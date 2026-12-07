@@ -1,0 +1,398 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "X-14-live-quiz",
+ "title": "Science after hours · live contest",
+ "languages": [
+  "en"
+ ],
+ "assets": {},
+ "screens": [
+  {
+   "id": "Ddpc0nf8v17",
+   "name": "Main screen",
+   "width": 1280,
+   "height": 720,
+   "start": "main",
+   "idleSeconds": 0
+  }
+ ],
+ "scenes": [
+  {
+   "id": "main",
+   "name": "Contest stage",
+   "width": 1280,
+   "height": 720,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Ldpc0nf8ulp",
+     "type": "audience",
+     "name": "Live contest",
+     "x": 54,
+     "y": 40,
+     "w": 1170,
+     "h": 630,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "view": "auto",
+      "theme": "dark"
+     }
+    }
+   ],
+   "transition": {
+    "type": "cut",
+    "duration": 0
+   }
+  }
+ ],
+ "variables": [],
+ "rules": [],
+ "timelines": [],
+ "installation": {
+  "template": "Kiosk",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "out_1",
+    "name": "Output 1",
+    "node": "pc1",
+    "kind": "touch",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1280,
+     720
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Ddpc0nf8v17",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": true,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [],
+ "audience": {
+  "decks": [
+   {
+    "id": "Kdpc0nf8xsd",
+    "title": "Science after hours",
+    "slides": [
+     {
+      "id": "Qdpc0nf923c",
+      "type": "choice",
+      "title": "Which planet takes the longest to orbit the Sun?",
+      "seconds": 30,
+      "points": 1000,
+      "options": [
+       {
+        "text": "Earth",
+        "correct": false
+       },
+       {
+        "text": "Neptune",
+        "correct": true
+       },
+       {
+        "text": "Mars",
+        "correct": false
+       },
+       {
+        "text": "Venus",
+        "correct": false
+       }
+      ],
+      "explanation": "Neptune takes about 165 Earth years to complete one orbit."
+     },
+     {
+      "id": "Qdpc0nf93fp",
+      "type": "multi",
+      "title": "Select the two materials that are usually good electrical conductors.",
+      "seconds": 30,
+      "points": 1000,
+      "options": [
+       {
+        "text": "Copper",
+        "correct": true
+       },
+       {
+        "text": "Dry glass",
+        "correct": false
+       },
+       {
+        "text": "Aluminium",
+        "correct": true
+       },
+       {
+        "text": "Rubber",
+        "correct": false
+       }
+      ]
+     },
+     {
+      "id": "Qdpc0nf94wr",
+      "type": "order",
+      "title": "Arrange these planets from nearest to farthest from the Sun.",
+      "seconds": 30,
+      "points": 1000,
+      "options": [
+       {
+        "text": "Mercury"
+       },
+       {
+        "text": "Venus"
+       },
+       {
+        "text": "Earth"
+       },
+       {
+        "text": "Mars"
+       }
+      ]
+     },
+     {
+      "id": "Qdpc0nf95n7",
+      "type": "type",
+      "title": "What do we call the change directly from solid to gas?",
+      "seconds": 30,
+      "points": 1000,
+      "accepted": [
+       "sublimation"
+      ]
+     },
+     {
+      "id": "Qdpc0nf96u",
+      "type": "number",
+      "title": "A 6 V source supplies 0.5 A. How many watts of power does it deliver?",
+      "seconds": 30,
+      "points": 1000,
+      "answer": 3,
+      "tolerance": 0.01,
+      "explanation": "Power equals voltage multiplied by current."
+     },
+     {
+      "id": "Qdpc0nf974c",
+      "type": "match",
+      "title": "Match each instrument to what it measures.",
+      "seconds": 30,
+      "points": 1000,
+      "pairs": [
+       [
+        "Thermometer",
+        "Temperature"
+       ],
+       [
+        "Ammeter",
+        "Current"
+       ],
+       [
+        "Barometer",
+        "Pressure"
+       ]
+      ]
+     },
+     {
+      "id": "Qdpc0nf98x3",
+      "type": "categorise",
+      "title": "Classify each example by its main energy store.",
+      "seconds": 30,
+      "points": 1000,
+      "groups": [
+       {
+        "name": "Kinetic",
+        "items": [
+         "Moving trolley"
+        ]
+       },
+       {
+        "name": "Elastic",
+        "items": [
+         "Stretched spring",
+         "Compressed spring"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "Qdpc0nf997h",
+      "type": "poll",
+      "title": "Which exhibit would you build next?",
+      "seconds": 30,
+      "points": 0,
+      "options": [
+       {
+        "text": "Projection globe"
+       },
+       {
+        "text": "Human-sized logic game"
+       },
+       {
+        "text": "Electricity bench"
+       }
+      ],
+      "live": true
+     },
+     {
+      "id": "Qdpc0nf9aqc",
+      "type": "wordcloud",
+      "title": "Name one science word you would like to explore.",
+      "seconds": 30,
+      "points": 0,
+      "limit": 3,
+      "live": true
+     },
+     {
+      "id": "Qdpc0nf9bmx",
+      "type": "scale",
+      "title": "How confident are you explaining power to a friend?",
+      "seconds": 30,
+      "points": 0,
+      "statements": [
+       "How confident are you explaining power to a friend?"
+      ],
+      "max": 5,
+      "labels": [
+       "",
+       ""
+      ],
+      "live": true
+     }
+    ],
+    "settings": {
+     "teams": [
+      "Faraday",
+      "Raman",
+      "Curie"
+     ],
+     "leaderboard": "each",
+     "speedBonus": true,
+     "anonymous": false,
+     "reactions": true,
+     "qa": true,
+     "selfPaced": false,
+     "theme": "dark"
+    }
+   }
+  ]
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Ddpc0nf8q2z",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 0,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {
+  "openexhibit-0.3": {
+   "importedFrom": 1
+  }
+ }
+}

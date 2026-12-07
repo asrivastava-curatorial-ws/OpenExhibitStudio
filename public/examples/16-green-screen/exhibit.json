@@ -1,0 +1,515 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "X-16-green-screen",
+ "title": "Step into another world",
+ "languages": [
+  "en"
+ ],
+ "assets": {
+  "space": {
+   "id": "space",
+   "name": "space.webm",
+   "path": "assets/space.webm",
+   "kind": "video",
+   "sha256": "83e9a89269f2f9521eb65b129cf152985f3e6345522c4173175be6d9e3d7ae92",
+   "size": 52230
+  },
+  "ocean": {
+   "id": "ocean",
+   "name": "ocean.webm",
+   "path": "assets/ocean.webm",
+   "kind": "video",
+   "sha256": "2a66326ad7010e583474835c4125013eaec247fa31bf1d55e7ad8ecb77ac0547",
+   "size": 327985
+  },
+  "sunset": {
+   "id": "sunset",
+   "name": "sunset.jpg",
+   "path": "assets/sunset.jpg",
+   "kind": "image",
+   "sha256": "15b6aee1f4b81c9175f987c69553f76090ced73dbf66f9f1312441ae9abd59da",
+   "size": 45959
+  }
+ },
+ "screens": [
+  {
+   "id": "Ddpc0nga8tf",
+   "name": "Main screen",
+   "width": 1280,
+   "height": 720,
+   "start": "Sdpc0ngaavz",
+   "idleSeconds": 0
+  }
+ ],
+ "scenes": [
+  {
+   "id": "main",
+   "name": "Booth welcome",
+   "width": 1280,
+   "height": 720,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Ldpc0nga616",
+     "type": "text",
+     "name": "Title",
+     "x": 80,
+     "y": 180,
+     "w": 1120,
+     "h": 120,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Step into another world",
+      "font": "Noto Sans",
+      "size": 64,
+      "weight": "400",
+      "color": "#e6edf3",
+      "align": "center",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0nga747",
+     "type": "text",
+     "name": "Help",
+     "x": 140,
+     "y": 330,
+     "w": 1000,
+     "h": 160,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Step in front of the green screen, choose a world and take a photo or a short video to keep.",
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "400",
+      "color": "#8b949e",
+      "align": "center",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "cut",
+    "duration": 0
+   }
+  },
+  {
+   "id": "Sdpc0ngaavz",
+   "name": "Photo booth",
+   "width": 1280,
+   "height": 720,
+   "background": "#000000",
+   "layers": [
+    {
+     "id": "Ldpc0ngablp",
+     "type": "video",
+     "name": "Deep space",
+     "x": 0,
+     "y": 0,
+     "w": 1280,
+     "h": 720,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "asset": "space",
+      "fit": "cover",
+      "loop": true,
+      "autoplay": true,
+      "volume": 1,
+      "timeline": "",
+      "offset": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0ngacac",
+     "type": "video",
+     "name": "Under the sea",
+     "x": 0,
+     "y": 0,
+     "w": 1280,
+     "h": 720,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": false,
+     "locked": false,
+     "props": {
+      "asset": "ocean",
+      "fit": "cover",
+      "loop": true,
+      "autoplay": true,
+      "volume": 1,
+      "timeline": "",
+      "offset": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0ngadt7",
+     "type": "image",
+     "name": "Sunset hills",
+     "x": 0,
+     "y": 0,
+     "w": 1280,
+     "h": 720,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": false,
+     "locked": false,
+     "props": {
+      "asset": "sunset",
+      "fit": "cover",
+      "radius": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0ngae2a",
+     "type": "camera",
+     "name": "Camera",
+     "x": 0,
+     "y": 0,
+     "w": 1280,
+     "h": 720,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "camera": "",
+      "mode": "chroma",
+      "key": "#00b140",
+      "tolerance": 0.16,
+      "softness": 0.08,
+      "spill": 0.6,
+      "crop": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "mirror": true,
+      "fit": "cover",
+      "scale": 1,
+      "offsetX": 0,
+      "offsetY": 0
+     }
+    },
+    {
+     "id": "Ldpc0ngaf80",
+     "type": "booth",
+     "name": "Booth panel",
+     "x": 0,
+     "y": 0,
+     "w": 1280,
+     "h": 720,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "prompt": "Step in front of the green screen",
+      "scan": "Scan to take it home",
+      "size": 56,
+      "color": "#ffffff"
+     }
+    },
+    {
+     "id": "Ldpc0nhag8u",
+     "type": "button",
+     "name": "◀",
+     "x": 128,
+     "y": 626,
+     "w": 205,
+     "h": 65,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": "◀",
+      "font": "Noto Sans",
+      "size": 36,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#238636",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "booth",
+       "command": "previous-background"
+      }
+     ]
+    },
+    {
+     "id": "Ldpc0nhahtl",
+     "type": "button",
+     "name": "📷 Photo",
+     "x": 384,
+     "y": 626,
+     "w": 205,
+     "h": 65,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": "📷 Photo",
+      "font": "Noto Sans",
+      "size": 36,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#238636",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "booth",
+       "command": "photo"
+      }
+     ]
+    },
+    {
+     "id": "Ldpc0nhaiza",
+     "type": "button",
+     "name": "🎥 Video",
+     "x": 640,
+     "y": 626,
+     "w": 205,
+     "h": 65,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": "🎥 Video",
+      "font": "Noto Sans",
+      "size": 36,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#238636",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "booth",
+       "command": "video"
+      }
+     ]
+    },
+    {
+     "id": "Ldpc0nhajqq",
+     "type": "button",
+     "name": "▶",
+     "x": 947,
+     "y": 626,
+     "w": 205,
+     "h": 65,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": "▶",
+      "font": "Noto Sans",
+      "size": 36,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#238636",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "booth",
+       "command": "next-background"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  }
+ ],
+ "variables": [],
+ "rules": [],
+ "timelines": [],
+ "installation": {
+  "template": "Kiosk",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "out_1",
+    "name": "Output 1",
+    "node": "pc1",
+    "kind": "touch",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1280,
+     720
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Ddpc0nga8tf",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": true,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [],
+ "audience": {
+  "decks": []
+ },
+ "booth": {
+  "enabled": true,
+  "screen": "Ddpc0nga8tf",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 8,
+  "keepMinutes": 30,
+  "backgrounds": [
+   "Ldpc0ngablp",
+   "Ldpc0ngacac",
+   "Ldpc0ngadt7"
+  ],
+  "idleCycle": 20,
+  "title": "Step into another world"
+ },
+ "settings": {
+  "idleSeconds": 0,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {
+  "openexhibit-0.3": {
+   "importedFrom": 1
+  }
+ }
+}

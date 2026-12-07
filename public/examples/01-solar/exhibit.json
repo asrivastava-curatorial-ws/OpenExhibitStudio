@@ -1,0 +1,696 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "X-01-solar",
+ "title": "Orbital atlas",
+ "languages": [
+  "en"
+ ],
+ "assets": {
+  "direction": {
+   "id": "direction",
+   "name": "direction.svg",
+   "path": "assets/direction.svg",
+   "kind": "image",
+   "sha256": "dda515c36aed4557e16d40fdbdd804f50481594f643e458ce63a61396025e561",
+   "size": 156
+  }
+ },
+ "screens": [
+  {
+   "id": "Ddpc0ms0leq",
+   "name": "Main screen",
+   "width": 1280,
+   "height": 720,
+   "start": "main",
+   "idleSeconds": 0
+  }
+ ],
+ "scenes": [
+  {
+   "id": "main",
+   "name": "Orbital atlas",
+   "width": 1280,
+   "height": 720,
+   "background": "#0b1b2a",
+   "layers": [
+    {
+     "id": "Ldpc0ms069e",
+     "type": "text",
+     "name": "Eyebrow",
+     "x": 48,
+     "y": 27,
+     "w": 1160,
+     "h": 35,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "ASTRONOMY   /   INTERACTIVE ATLAS",
+      "font": "Noto Sans",
+      "size": 17,
+      "weight": "400",
+      "color": "#75e2cb",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0ms07d6",
+     "type": "text",
+     "name": "Title",
+     "x": 46,
+     "y": 68,
+     "w": 1190,
+     "h": 78,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "A year around the Sun",
+      "font": "Noto Sans",
+      "size": 54,
+      "weight": "400",
+      "color": "#eaf2f9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0ms08jc",
+     "type": "text",
+     "name": "Subtitle",
+     "x": 49,
+     "y": 151,
+     "w": 1175,
+     "h": 60,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Choose a planet. Compare the time it takes to complete one orbit.",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "400",
+      "color": "#a2b8ca",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0ms09p2",
+     "type": "solar",
+     "name": "Orbit Diagram",
+     "x": 30,
+     "y": 201,
+     "w": 784,
+     "h": 417,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "daysPerSecond": 20,
+      "speedVar": "",
+      "highlightVar": "planet",
+      "labels": true,
+      "outer": true
+     }
+    },
+    {
+     "id": "Ldpc0ms0a1r",
+     "type": "shape",
+     "name": "Fact Panel",
+     "x": 837,
+     "y": 228,
+     "w": 391,
+     "h": 310,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "shape": "rect",
+      "fill": "#162c3b",
+      "stroke": "#2c4b59",
+      "strokeWidth": 4,
+      "radius": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0ms0b65",
+     "type": "text",
+     "name": "Focus Label",
+     "x": 862,
+     "y": 250,
+     "w": 325,
+     "h": 35,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "SELECTED PLANET",
+      "font": "Noto Sans",
+      "size": 16,
+      "weight": "400",
+      "color": "#75e2cb",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0ms0c1a",
+     "type": "text",
+     "name": "Planet",
+     "x": 858,
+     "y": 303,
+     "w": 344,
+     "h": 66,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "{planet}",
+      "font": "Noto Sans",
+      "size": 50,
+      "weight": "400",
+      "color": "#eaf2f9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0ms0d5q",
+     "type": "text",
+     "name": "Period",
+     "x": 861,
+     "y": 393,
+     "w": 346,
+     "h": 62,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "{days} Earth days",
+      "font": "Noto Sans",
+      "size": 28,
+      "weight": "400",
+      "color": "#f2c789",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0ms0evf",
+     "type": "text",
+     "name": "Period Label",
+     "x": 864,
+     "y": 467,
+     "w": 325,
+     "h": 46,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Mean orbital period",
+      "font": "Noto Sans",
+      "size": 20,
+      "weight": "400",
+      "color": "#a2b8ca",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0ms0fuc",
+     "type": "button",
+     "name": "Mercury",
+     "x": 47,
+     "y": 626,
+     "w": 180,
+     "h": 62,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": "Mercury",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "600",
+      "color": "#0d1117",
+      "background": "#75e2cb",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "emit",
+       "event": "tap.mercury"
+      }
+     ]
+    },
+    {
+     "id": "Ldpc0ms0g3n",
+     "type": "button",
+     "name": "Earth",
+     "x": 241,
+     "y": 626,
+     "w": 180,
+     "h": 62,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": "Earth",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "600",
+      "color": "#0d1117",
+      "background": "#75e2cb",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "emit",
+       "event": "tap.earth"
+      }
+     ]
+    },
+    {
+     "id": "Ldpc0ms0ht7",
+     "type": "button",
+     "name": "Mars",
+     "x": 435,
+     "y": 626,
+     "w": 180,
+     "h": 62,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": "Mars",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "600",
+      "color": "#0d1117",
+      "background": "#75e2cb",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "emit",
+       "event": "tap.mars"
+      }
+     ]
+    },
+    {
+     "id": "Ldpc0ms0ih0",
+     "type": "button",
+     "name": "Jupiter",
+     "x": 629,
+     "y": 626,
+     "w": 180,
+     "h": 62,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": "Jupiter",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "600",
+      "color": "#0d1117",
+      "background": "#75e2cb",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "emit",
+       "event": "tap.jupiter"
+      }
+     ]
+    },
+    {
+     "id": "Ldpc0ms0jb5",
+     "type": "text",
+     "name": "Scale Note",
+     "x": 846,
+     "y": 587,
+     "w": 380,
+     "h": 75,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Sizes and distances simplified.",
+      "font": "Noto Sans",
+      "size": 18,
+      "weight": "400",
+      "color": "#a2b8ca",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0ms0kzu",
+     "type": "image",
+     "name": "Direction",
+     "x": 1125,
+     "y": 37,
+     "w": 108,
+     "h": 23,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "asset": "direction",
+      "fit": "contain",
+      "radius": 0
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  }
+ ],
+ "variables": [
+  {
+   "name": "planet",
+   "value": "Earth"
+  },
+  {
+   "name": "days",
+   "value": 365.26
+  }
+ ],
+ "rules": [
+  {
+   "id": "rule_1",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "event",
+    "name": "tap.mercury"
+   },
+   "if": [],
+   "do": [
+    {
+     "type": "set",
+     "var": "planet",
+     "value": {
+      "value": "Mercury"
+     }
+    },
+    {
+     "type": "set",
+     "var": "days",
+     "value": {
+      "value": 87.97
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule_2",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "event",
+    "name": "tap.earth"
+   },
+   "if": [],
+   "do": [
+    {
+     "type": "set",
+     "var": "planet",
+     "value": {
+      "value": "Earth"
+     }
+    },
+    {
+     "type": "set",
+     "var": "days",
+     "value": {
+      "value": 365.26
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule_3",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "event",
+    "name": "tap.mars"
+   },
+   "if": [],
+   "do": [
+    {
+     "type": "set",
+     "var": "planet",
+     "value": {
+      "value": "Mars"
+     }
+    },
+    {
+     "type": "set",
+     "var": "days",
+     "value": {
+      "value": 686.98
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule_4",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "event",
+    "name": "tap.jupiter"
+   },
+   "if": [],
+   "do": [
+    {
+     "type": "set",
+     "var": "planet",
+     "value": {
+      "value": "Jupiter"
+     }
+    },
+    {
+     "type": "set",
+     "var": "days",
+     "value": {
+      "value": 4332.59
+     }
+    }
+   ]
+  }
+ ],
+ "timelines": [],
+ "installation": {
+  "template": "Kiosk",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "out_1",
+    "name": "Output 1",
+    "node": "pc1",
+    "kind": "touch",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1280,
+     720
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Ddpc0ms0leq",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": true,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [],
+ "audience": {
+  "decks": []
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Ddpc0ms02qf",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 120,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {
+  "openexhibit-0.3": {
+   "importedFrom": 1
+  }
+ }
+}

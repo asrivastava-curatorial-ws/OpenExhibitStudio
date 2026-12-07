@@ -1,0 +1,1516 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "X-05-room",
+ "title": "Inside a wave",
+ "languages": [
+  "en"
+ ],
+ "assets": {
+  "direction": {
+   "id": "direction",
+   "name": "direction.svg",
+   "path": "assets/direction.svg",
+   "kind": "image",
+   "sha256": "dda515c36aed4557e16d40fdbdd804f50481594f643e458ce63a61396025e561",
+   "size": 156
+  }
+ },
+ "screens": [
+  {
+   "id": "Ddpc0n138mo",
+   "name": "Screen “Source”",
+   "width": 1280,
+   "height": 720,
+   "start": "main",
+   "idleSeconds": 0
+  },
+  {
+   "id": "Ddpc0n1397v",
+   "name": "Screen “Propagation”",
+   "width": 1280,
+   "height": 720,
+   "start": "right",
+   "idleSeconds": 0
+  },
+  {
+   "id": "Ddpc0n13a4t",
+   "name": "Screen “Reflection”",
+   "width": 1280,
+   "height": 720,
+   "start": "back",
+   "idleSeconds": 0
+  },
+  {
+   "id": "Ddpc0n13bad",
+   "name": "Screen “Interference”",
+   "width": 1280,
+   "height": 720,
+   "start": "left",
+   "idleSeconds": 0
+  },
+  {
+   "id": "Ddpc0n13cco",
+   "name": "Screen “Particle motion”",
+   "width": 1280,
+   "height": 720,
+   "start": "floor",
+   "idleSeconds": 0
+  },
+  {
+   "id": "Ddpc0n13d8x",
+   "name": "Screen “Wavefront”",
+   "width": 1280,
+   "height": 720,
+   "start": "ceiling",
+   "idleSeconds": 0
+  }
+ ],
+ "scenes": [
+  {
+   "id": "main",
+   "name": "Source",
+   "width": 1280,
+   "height": 720,
+   "background": "#132b3b",
+   "layers": [
+    {
+     "id": "Ldpc0n128o1",
+     "type": "text",
+     "name": "Eyebrow",
+     "x": 48,
+     "y": 27,
+     "w": 1160,
+     "h": 35,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "WAVE ROOM   /   FRONT",
+      "font": "Noto Sans",
+      "size": 17,
+      "weight": "400",
+      "color": "#75e2cb",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n129dz",
+     "type": "text",
+     "name": "Title",
+     "x": 46,
+     "y": 68,
+     "w": 1190,
+     "h": 78,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Source",
+      "font": "Noto Sans",
+      "size": 54,
+      "weight": "400",
+      "color": "#eaf2f9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n12am1",
+     "type": "text",
+     "name": "Subtitle",
+     "x": 49,
+     "y": 151,
+     "w": 1175,
+     "h": 60,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "A disturbance starts here.",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "400",
+      "color": "#a2b8ca",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n12bdc",
+     "type": "particles",
+     "name": "Field",
+     "x": 80,
+     "y": 236,
+     "w": 1120,
+     "h": 415,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "count": 4000,
+      "color": "#8ddadc",
+      "color2": "#d2a8ff",
+      "size": 3,
+      "mode": "flow",
+      "xVar": "",
+      "yVar": "",
+      "touch": true,
+      "burstVar": ""
+     }
+    },
+    {
+     "id": "Ldpc0n12cbs",
+     "type": "image",
+     "name": "Direction",
+     "x": 1125,
+     "y": 37,
+     "w": 108,
+     "h": 23,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "asset": "direction",
+      "fit": "contain",
+      "radius": 0
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  },
+  {
+   "id": "right",
+   "name": "Propagation",
+   "width": 1280,
+   "height": 720,
+   "background": "#163447",
+   "layers": [
+    {
+     "id": "Ldpc0n12e5l",
+     "type": "text",
+     "name": "Eyebrow",
+     "x": 48,
+     "y": 27,
+     "w": 1160,
+     "h": 35,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "WAVE ROOM   /   RIGHT",
+      "font": "Noto Sans",
+      "size": 17,
+      "weight": "400",
+      "color": "#75e2cb",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n12fap",
+     "type": "text",
+     "name": "Title",
+     "x": 46,
+     "y": 68,
+     "w": 1190,
+     "h": 78,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Propagation",
+      "font": "Noto Sans",
+      "size": 54,
+      "weight": "400",
+      "color": "#eaf2f9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n12g9h",
+     "type": "text",
+     "name": "Subtitle",
+     "x": 49,
+     "y": 151,
+     "w": 1175,
+     "h": 60,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Follow the disturbance across the room.",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "400",
+      "color": "#a2b8ca",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n12h1i",
+     "type": "particles",
+     "name": "Field",
+     "x": 80,
+     "y": 236,
+     "w": 1120,
+     "h": 415,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "count": 4000,
+      "color": "#a2c3eb",
+      "color2": "#d2a8ff",
+      "size": 3,
+      "mode": "flow",
+      "xVar": "",
+      "yVar": "",
+      "touch": true,
+      "burstVar": ""
+     }
+    },
+    {
+     "id": "Ldpc0n12i8w",
+     "type": "image",
+     "name": "Direction",
+     "x": 1125,
+     "y": 37,
+     "w": 108,
+     "h": 23,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "asset": "direction",
+      "fit": "contain",
+      "radius": 0
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  },
+  {
+   "id": "back",
+   "name": "Reflection",
+   "width": 1280,
+   "height": 720,
+   "background": "#203144",
+   "layers": [
+    {
+     "id": "Ldpc0n12khz",
+     "type": "text",
+     "name": "Eyebrow",
+     "x": 48,
+     "y": 27,
+     "w": 1160,
+     "h": 35,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "WAVE ROOM   /   BACK",
+      "font": "Noto Sans",
+      "size": 17,
+      "weight": "400",
+      "color": "#75e2cb",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n12l1b",
+     "type": "text",
+     "name": "Title",
+     "x": 46,
+     "y": 68,
+     "w": 1190,
+     "h": 78,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Reflection",
+      "font": "Noto Sans",
+      "size": 54,
+      "weight": "400",
+      "color": "#eaf2f9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n12mdc",
+     "type": "text",
+     "name": "Subtitle",
+     "x": 49,
+     "y": 151,
+     "w": 1175,
+     "h": 60,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "A boundary returns part of the wave.",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "400",
+      "color": "#a2b8ca",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n12nj4",
+     "type": "particles",
+     "name": "Field",
+     "x": 80,
+     "y": 236,
+     "w": 1120,
+     "h": 415,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "count": 4000,
+      "color": "#e1b597",
+      "color2": "#d2a8ff",
+      "size": 3,
+      "mode": "flow",
+      "xVar": "",
+      "yVar": "",
+      "touch": true,
+      "burstVar": ""
+     }
+    },
+    {
+     "id": "Ldpc0n12o50",
+     "type": "image",
+     "name": "Direction",
+     "x": 1125,
+     "y": 37,
+     "w": 108,
+     "h": 23,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "asset": "direction",
+      "fit": "contain",
+      "radius": 0
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  },
+  {
+   "id": "left",
+   "name": "Interference",
+   "width": 1280,
+   "height": 720,
+   "background": "#203445",
+   "layers": [
+    {
+     "id": "Ldpc0n12q6l",
+     "type": "text",
+     "name": "Eyebrow",
+     "x": 48,
+     "y": 27,
+     "w": 1160,
+     "h": 35,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "WAVE ROOM   /   LEFT",
+      "font": "Noto Sans",
+      "size": 17,
+      "weight": "400",
+      "color": "#75e2cb",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n12r70",
+     "type": "text",
+     "name": "Title",
+     "x": 46,
+     "y": 68,
+     "w": 1190,
+     "h": 78,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Interference",
+      "font": "Noto Sans",
+      "size": 54,
+      "weight": "400",
+      "color": "#eaf2f9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n12s2i",
+     "type": "text",
+     "name": "Subtitle",
+     "x": 49,
+     "y": 151,
+     "w": 1175,
+     "h": 60,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Overlapping waves add together.",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "400",
+      "color": "#a2b8ca",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n12tf6",
+     "type": "particles",
+     "name": "Field",
+     "x": 80,
+     "y": 236,
+     "w": 1120,
+     "h": 415,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "count": 4000,
+      "color": "#d6b0dc",
+      "color2": "#d2a8ff",
+      "size": 3,
+      "mode": "flow",
+      "xVar": "",
+      "yVar": "",
+      "touch": true,
+      "burstVar": ""
+     }
+    },
+    {
+     "id": "Ldpc0n12uro",
+     "type": "image",
+     "name": "Direction",
+     "x": 1125,
+     "y": 37,
+     "w": 108,
+     "h": 23,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "asset": "direction",
+      "fit": "contain",
+      "radius": 0
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  },
+  {
+   "id": "floor",
+   "name": "Particle motion",
+   "width": 1280,
+   "height": 720,
+   "background": "#102e32",
+   "layers": [
+    {
+     "id": "Ldpc0n12w4v",
+     "type": "text",
+     "name": "Eyebrow",
+     "x": 48,
+     "y": 27,
+     "w": 1160,
+     "h": 35,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "WAVE ROOM   /   FLOOR",
+      "font": "Noto Sans",
+      "size": 17,
+      "weight": "400",
+      "color": "#75e2cb",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n12x9j",
+     "type": "text",
+     "name": "Title",
+     "x": 46,
+     "y": 68,
+     "w": 1190,
+     "h": 78,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Particle motion",
+      "font": "Noto Sans",
+      "size": 54,
+      "weight": "400",
+      "color": "#eaf2f9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n12ybm",
+     "type": "text",
+     "name": "Subtitle",
+     "x": 49,
+     "y": 151,
+     "w": 1175,
+     "h": 60,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Touch the surface to change the field.",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "400",
+      "color": "#a2b8ca",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n12zly",
+     "type": "particles",
+     "name": "Field",
+     "x": 80,
+     "y": 236,
+     "w": 1120,
+     "h": 415,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "count": 4000,
+      "color": "#88e4b1",
+      "color2": "#d2a8ff",
+      "size": 3,
+      "mode": "flow",
+      "xVar": "",
+      "yVar": "",
+      "touch": true,
+      "burstVar": ""
+     }
+    },
+    {
+     "id": "Ldpc0n13055",
+     "type": "image",
+     "name": "Direction",
+     "x": 1125,
+     "y": 37,
+     "w": 108,
+     "h": 23,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "asset": "direction",
+      "fit": "contain",
+      "radius": 0
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  },
+  {
+   "id": "ceiling",
+   "name": "Wavefront",
+   "width": 1280,
+   "height": 720,
+   "background": "#232639",
+   "layers": [
+    {
+     "id": "Ldpc0n1327c",
+     "type": "text",
+     "name": "Eyebrow",
+     "x": 48,
+     "y": 27,
+     "w": 1160,
+     "h": 35,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "WAVE ROOM   /   CEILING",
+      "font": "Noto Sans",
+      "size": 17,
+      "weight": "400",
+      "color": "#75e2cb",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n133ra",
+     "type": "text",
+     "name": "Title",
+     "x": 46,
+     "y": 68,
+     "w": 1190,
+     "h": 78,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Wavefront",
+      "font": "Noto Sans",
+      "size": 54,
+      "weight": "400",
+      "color": "#eaf2f9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n1344q",
+     "type": "text",
+     "name": "Subtitle",
+     "x": 49,
+     "y": 151,
+     "w": 1175,
+     "h": 60,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "A wavefront joins points at the same phase.",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "400",
+      "color": "#a2b8ca",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n135om",
+     "type": "particles",
+     "name": "Field",
+     "x": 80,
+     "y": 236,
+     "w": 1120,
+     "h": 415,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "count": 4000,
+      "color": "#c1b1f1",
+      "color2": "#d2a8ff",
+      "size": 3,
+      "mode": "flow",
+      "xVar": "",
+      "yVar": "",
+      "touch": true,
+      "burstVar": ""
+     }
+    },
+    {
+     "id": "Ldpc0n136d0",
+     "type": "image",
+     "name": "Direction",
+     "x": 1125,
+     "y": 37,
+     "w": 108,
+     "h": 23,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "asset": "direction",
+      "fit": "contain",
+      "radius": 0
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  }
+ ],
+ "variables": [],
+ "rules": [],
+ "timelines": [],
+ "installation": {
+  "template": "Immersive room",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "out_1",
+    "name": "Output 1",
+    "node": "pc1",
+    "kind": "projector",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1280,
+     720
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Ddpc0n138mo",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": false,
+    "audio": true
+   },
+   {
+    "id": "out_2",
+    "name": "Output 2",
+    "node": "pc1",
+    "kind": "projector",
+    "display": {
+     "monitor": "",
+     "index": 1,
+     "region": []
+    },
+    "resolution": [
+     1280,
+     720
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Ddpc0n1397v",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": false,
+    "audio": true
+   },
+   {
+    "id": "out_3",
+    "name": "Output 3",
+    "node": "pc1",
+    "kind": "projector",
+    "display": {
+     "monitor": "",
+     "index": 2,
+     "region": []
+    },
+    "resolution": [
+     1280,
+     720
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Ddpc0n13a4t",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": false,
+    "audio": true
+   },
+   {
+    "id": "out_4",
+    "name": "Output 4",
+    "node": "pc1",
+    "kind": "projector",
+    "display": {
+     "monitor": "",
+     "index": 3,
+     "region": []
+    },
+    "resolution": [
+     1280,
+     720
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Ddpc0n13bad",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": false,
+    "audio": true
+   },
+   {
+    "id": "out_5",
+    "name": "Output 5",
+    "node": "pc1",
+    "kind": "projector",
+    "display": {
+     "monitor": "",
+     "index": 4,
+     "region": []
+    },
+    "resolution": [
+     1280,
+     720
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Ddpc0n13cco",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": false,
+    "audio": true
+   },
+   {
+    "id": "out_6",
+    "name": "Output 6",
+    "node": "pc1",
+    "kind": "projector",
+    "display": {
+     "monitor": "",
+     "index": 5,
+     "region": []
+    },
+    "resolution": [
+     1280,
+     720
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Ddpc0n13d8x",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": false,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [],
+ "audience": {
+  "decks": []
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Ddpc0n1249y",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 120,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {
+  "openexhibit-0.3": {
+   "importedFrom": 1
+  }
+ }
+}

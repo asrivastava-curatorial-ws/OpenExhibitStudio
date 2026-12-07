@@ -1,0 +1,445 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "Xdpc0njbbwc",
+ "title": "Live audience: every slide type",
+ "languages": [
+  "en"
+ ],
+ "assets": {},
+ "screens": [
+  {
+   "id": "Ddpc0njbdjl",
+   "name": "Kiosk",
+   "width": 1920,
+   "height": 1080,
+   "start": "Sdpc0njbci3",
+   "idleSeconds": 0,
+   "wrap": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "Sdpc0njbci3",
+   "name": "Board",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Ldpc0njbzsb",
+     "type": "audience",
+     "name": "Live audience board",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "view": "auto",
+      "theme": "dark"
+     }
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  }
+ ],
+ "variables": [],
+ "rules": [],
+ "timelines": [],
+ "installation": {
+  "template": "Kiosk",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "Odpc0njbeax",
+    "name": "Touchscreen",
+    "node": "pc1",
+    "kind": "touch",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1920,
+     1080
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Ddpc0njbdjl",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": true,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [],
+ "audience": {
+  "decks": [
+   {
+    "id": "Kdpc0njbfzl",
+    "title": "Every slide type",
+    "slides": [
+     {
+      "id": "Qdpc0njbkg4",
+      "type": "content",
+      "title": "Welcome!",
+      "seconds": 0,
+      "points": 0,
+      "body": "Scan the code to join.",
+      "layout": "title"
+     },
+     {
+      "id": "Qdpc0njblc0",
+      "type": "choice",
+      "title": "Which planet is the largest?",
+      "seconds": 20,
+      "points": 1000,
+      "options": [
+       {
+        "text": "Earth"
+       },
+       {
+        "text": "Jupiter",
+        "correct": true
+       },
+       {
+        "text": "Mars"
+       },
+       {
+        "text": "Venus"
+       }
+      ]
+     },
+     {
+      "id": "Qdpc0njbmcu",
+      "type": "multi",
+      "title": "Which of these are noble gases?",
+      "seconds": 30,
+      "points": 1000,
+      "options": [
+       {
+        "text": "Neon",
+        "correct": true
+       },
+       {
+        "text": "Oxygen"
+       },
+       {
+        "text": "Argon",
+        "correct": true
+       },
+       {
+        "text": "Nitrogen"
+       }
+      ]
+     },
+     {
+      "id": "Qdpc0njbn3f",
+      "type": "type",
+      "title": "What gas do plants take in?",
+      "seconds": 30,
+      "points": 1000,
+      "accepted": [
+       "carbon dioxide",
+       "co2"
+      ]
+     },
+     {
+      "id": "Qdpc0njbos2",
+      "type": "number",
+      "title": "In what year did Chandrayaan-3 land on the Moon?",
+      "seconds": 30,
+      "points": 1000,
+      "answer": 2023,
+      "tolerance": 0
+     },
+     {
+      "id": "Qdpc0njbpzi",
+      "type": "order",
+      "title": "Put the planets in order from the Sun",
+      "seconds": 40,
+      "points": 1000,
+      "options": [
+       {
+        "text": "Mercury"
+       },
+       {
+        "text": "Venus"
+       },
+       {
+        "text": "Earth"
+       },
+       {
+        "text": "Mars"
+       }
+      ]
+     },
+     {
+      "id": "Qdpc0njbq82",
+      "type": "match",
+      "title": "Match the scientist to the discovery",
+      "seconds": 45,
+      "points": 1000,
+      "pairs": [
+       [
+        "C. V. Raman",
+        "Scattering of light"
+       ],
+       [
+        "J. C. Bose",
+        "Plant responses"
+       ],
+       [
+        "S. N. Bose",
+        "Boson statistics"
+       ]
+      ]
+     },
+     {
+      "id": "Qdpc0njbrqq",
+      "type": "categorise",
+      "title": "Living or non-living?",
+      "seconds": 45,
+      "points": 1000,
+      "groups": [
+       {
+        "name": "Living",
+        "items": [
+         "Fungus",
+         "Coral"
+        ]
+       },
+       {
+        "name": "Non-living",
+        "items": [
+         "Crystal",
+         "Cloud"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "Qdpc0njbshs",
+      "type": "poll",
+      "title": "Which gallery should open next?",
+      "seconds": 0,
+      "points": 0,
+      "options": [
+       {
+        "text": "Robots"
+       },
+       {
+        "text": "Oceans"
+       },
+       {
+        "text": "Space"
+       }
+      ],
+      "live": true
+     },
+     {
+      "id": "Qdpc0njbtjg",
+      "type": "wordcloud",
+      "title": "One word for science?",
+      "seconds": 0,
+      "points": 0,
+      "limit": 3,
+      "live": true
+     },
+     {
+      "id": "Qdpc0njbu17",
+      "type": "scale",
+      "title": "How did you find the show?",
+      "seconds": 0,
+      "points": 0,
+      "statements": [
+       "Fun",
+       "Easy to follow"
+      ],
+      "max": 5,
+      "labels": [
+       "Not at all",
+       "Very"
+      ],
+      "live": true
+     },
+     {
+      "id": "Qdpc0njbvva",
+      "type": "ranking",
+      "title": "Rank these inventions",
+      "seconds": 0,
+      "points": 0,
+      "options": [
+       {
+        "text": "Wheel"
+       },
+       {
+        "text": "Printing press"
+       },
+       {
+        "text": "Internet"
+       }
+      ],
+      "live": true
+     },
+     {
+      "id": "Qdpc0njbwb4",
+      "type": "ideas",
+      "title": "What should we build next?",
+      "seconds": 0,
+      "points": 0,
+      "limit": 3,
+      "voting": true,
+      "live": true
+     },
+     {
+      "id": "Qdpc0njbxcs",
+      "type": "qa",
+      "title": "Ask the scientist",
+      "seconds": 0,
+      "points": 0
+     },
+     {
+      "id": "Qdpc0njbyyo",
+      "type": "spinner",
+      "title": "Who wins the prize?",
+      "seconds": 0,
+      "points": 0,
+      "entries": [],
+      "removeWinner": true
+     }
+    ],
+    "settings": {
+     "teams": [
+      "Raman",
+      "Bose",
+      "Saha"
+     ],
+     "leaderboard": "each",
+     "speedBonus": true,
+     "anonymous": false,
+     "reactions": true,
+     "qa": true,
+     "selfPaced": false,
+     "theme": "dark"
+    }
+   }
+  ]
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Ddpc0njbdjl",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 0,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {}
+}

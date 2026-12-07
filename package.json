@@ -1,0 +1,33 @@
+{
+  "name": "openexhibit-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "tsc --noEmit -p .",
+    "test": "vitest run",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@mediapipe/selfie_segmentation": "^0.1.1675465747",
+    "@preact/signals": "2.11.4",
+    "js-aruco2": "^2.0.0",
+    "jszip": "3.10.2",
+    "pdfjs-dist": "6.5.438",
+    "preact": "11.3.0",
+    "qrcode-generator": "^2.0.4",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "2.10.6",
+    "@tauri-apps/cli": "2.13.0",
+    "@types/node": "22.20.7",
+    "@types/three": "0.187.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

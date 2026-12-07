@@ -1,0 +1,671 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "X-12-postcards",
+ "title": "Visitor drawing wall",
+ "languages": [
+  "en"
+ ],
+ "assets": {
+  "direction": {
+   "id": "direction",
+   "name": "direction.svg",
+   "path": "assets/direction.svg",
+   "kind": "image",
+   "sha256": "dda515c36aed4557e16d40fdbdd804f50481594f643e458ce63a61396025e561",
+   "size": 156
+  }
+ },
+ "screens": [
+  {
+   "id": "Ddpc0n97zdp",
+   "name": "Main screen",
+   "width": 1280,
+   "height": 720,
+   "start": "main",
+   "idleSeconds": 0
+  },
+  {
+   "id": "Ddpc0n980vv",
+   "name": "Screen “Projection wall”",
+   "width": 1280,
+   "height": 720,
+   "start": "projection",
+   "idleSeconds": 0
+  }
+ ],
+ "scenes": [
+  {
+   "id": "main",
+   "name": "Drawing kiosk",
+   "width": 1280,
+   "height": 720,
+   "background": "#101e2e",
+   "layers": [
+    {
+     "id": "Ldpc0n97nqq",
+     "type": "text",
+     "name": "Eyebrow",
+     "x": 48,
+     "y": 27,
+     "w": 1160,
+     "h": 35,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "VISITOR STUDIO   /   DRAWING WALL",
+      "font": "Noto Sans",
+      "size": 17,
+      "weight": "400",
+      "color": "#75e2cb",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n97ohf",
+     "type": "text",
+     "name": "Title",
+     "x": 46,
+     "y": 68,
+     "w": 1190,
+     "h": 78,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Send a shape to the wall",
+      "font": "Noto Sans",
+      "size": 54,
+      "weight": "400",
+      "color": "#eaf2f9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n97pv7",
+     "type": "text",
+     "name": "Subtitle",
+     "x": 49,
+     "y": 151,
+     "w": 1175,
+     "h": 60,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Draw in the box, type a caption and press Send.",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "400",
+      "color": "#a2b8ca",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n97qgc",
+     "type": "drawing",
+     "name": "Pad",
+     "x": 55,
+     "y": 222,
+     "w": 1170,
+     "h": 281,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "var": "ink",
+      "background": "#ffffff",
+      "colors": "#111111,#e5534b,#3fb950,#58a6ff,#d29922",
+      "brush": 8,
+      "keep": 24
+     }
+    },
+    {
+     "id": "Ldpc0n97r9e",
+     "type": "input",
+     "name": "Caption",
+     "x": 55,
+     "y": 524,
+     "w": 1160,
+     "h": 64,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "var": "caption",
+      "placeholder": "Write a short caption",
+      "size": 36,
+      "color": "#e6edf3",
+      "background": "#0d1117",
+      "maxLength": 80
+     }
+    },
+    {
+     "id": "Ldpc0n97s9x",
+     "type": "button",
+     "name": "Post",
+     "x": 55,
+     "y": 622,
+     "w": 420,
+     "h": 62,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": "Send to projection",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "600",
+      "color": "#0d1117",
+      "background": "#75e2cb",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "emit",
+       "event": "tap.post"
+      }
+     ]
+    },
+    {
+     "id": "Ldpc0n97tlc",
+     "type": "button",
+     "name": "Clear",
+     "x": 520,
+     "y": 622,
+     "w": 245,
+     "h": 62,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": "Clear pad",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "600",
+      "color": "#0d1117",
+      "background": "#75e2cb",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "emit",
+       "event": "tap.clear"
+      }
+     ]
+    },
+    {
+     "id": "Ldpc0n97ufg",
+     "type": "image",
+     "name": "Direction",
+     "x": 1125,
+     "y": 37,
+     "w": 108,
+     "h": 23,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "asset": "direction",
+      "fit": "contain",
+      "radius": 0
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  },
+  {
+   "id": "projection",
+   "name": "Projection wall",
+   "width": 1280,
+   "height": 720,
+   "background": "#101e2e",
+   "layers": [
+    {
+     "id": "Ldpc0n97w9d",
+     "type": "text",
+     "name": "Tag",
+     "x": 50,
+     "y": 33,
+     "w": 1100,
+     "h": 50,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "VISITOR DRAWING WALL",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "400",
+      "color": "#75e2cb",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n97x56",
+     "type": "gallery",
+     "name": "Wall",
+     "x": 50,
+     "y": 115,
+     "w": 1175,
+     "h": 447,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "var": "posted",
+      "layout": "grid",
+      "columns": 4,
+      "seconds": 5,
+      "background": ""
+     }
+    },
+    {
+     "id": "Ldpc0n97ykf",
+     "type": "text",
+     "name": "Caption",
+     "x": 55,
+     "y": 589,
+     "w": 1160,
+     "h": 90,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "{posted_caption}",
+      "font": "Noto Sans",
+      "size": 34,
+      "weight": "400",
+      "color": "#eaf2f9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  }
+ ],
+ "variables": [
+  {
+   "name": "ink",
+   "value": []
+  },
+  {
+   "name": "caption",
+   "value": ""
+  },
+  {
+   "name": "posted",
+   "value": []
+  },
+  {
+   "name": "posted_caption",
+   "value": "Your drawing will appear here"
+  }
+ ],
+ "rules": [
+  {
+   "id": "rule_1",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "change",
+    "layer": "Ldpc0n97r9e"
+   },
+   "if": [],
+   "do": [
+    {
+     "type": "set",
+     "var": "caption",
+     "value": {
+      "event": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule_2",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "event",
+    "name": "tap.post"
+   },
+   "if": [],
+   "do": [
+    {
+     "type": "set",
+     "var": "posted",
+     "value": {
+      "var": "ink"
+     }
+    },
+    {
+     "type": "set",
+     "var": "posted_caption",
+     "value": {
+      "var": "caption"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule_3",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "event",
+    "name": "tap.clear"
+   },
+   "if": [],
+   "do": [
+    {
+     "type": "set",
+     "var": "ink",
+     "value": {
+      "value": []
+     }
+    },
+    {
+     "type": "set",
+     "var": "caption",
+     "value": {
+      "value": ""
+     }
+    }
+   ]
+  }
+ ],
+ "timelines": [],
+ "installation": {
+  "template": "Touchscreen + projection",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "out_1",
+    "name": "Output 1",
+    "node": "pc1",
+    "kind": "projector",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1280,
+     720
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Ddpc0n97zdp",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": false,
+    "audio": true
+   },
+   {
+    "id": "out_2",
+    "name": "Output 2",
+    "node": "pc1",
+    "kind": "projector",
+    "display": {
+     "monitor": "",
+     "index": 1,
+     "region": []
+    },
+    "resolution": [
+     1280,
+     720
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Ddpc0n980vv",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": false,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [],
+ "audience": {
+  "decks": []
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Ddpc0n97j17",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 120,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {
+  "openexhibit-0.3": {
+   "importedFrom": 1
+  }
+ }
+}

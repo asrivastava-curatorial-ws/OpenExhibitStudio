@@ -1,0 +1,683 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "Xdpc0niant2",
+ "title": "Welcome kiosk (3 languages)",
+ "languages": [
+  "en",
+  "hi",
+  "kn"
+ ],
+ "assets": {},
+ "screens": [
+  {
+   "id": "Ddpc0niap9u",
+   "name": "Kiosk",
+   "width": 1920,
+   "height": 1080,
+   "start": "Sdpc0niaogb",
+   "idleSeconds": 0,
+   "wrap": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "Sdpc0niaogb",
+   "name": "Welcome",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Ldpc0njaraq",
+     "type": "text",
+     "name": "Welcome to the museum",
+     "x": 160,
+     "y": 120,
+     "w": 1600,
+     "h": 160,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Welcome to the museum",
+       "hi": "संग्रहालय में आपका स्वागत है",
+       "kn": "ವಸ್ತುಸಂಗ್ರಹಾಲಯಕ್ಕೆ ಸ್ವಾಗತ"
+      },
+      "font": "Noto Sans",
+      "size": 84,
+      "weight": "400",
+      "color": "#e6edf3",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0njassp",
+     "type": "text",
+     "name": "Choose a topic",
+     "x": 160,
+     "y": 300,
+     "w": 1600,
+     "h": 80,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Choose a topic",
+       "hi": "एक विषय चुनें",
+       "kn": "ಒಂದು ವಿಷಯವನ್ನು ಆರಿಸಿ"
+      },
+      "font": "Noto Sans",
+      "size": 40,
+      "weight": "400",
+      "color": "#8b949e",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0njaxhk",
+     "type": "button",
+     "name": "How engines work",
+     "x": 420,
+     "y": 480,
+     "w": 520,
+     "h": 120,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "How engines work",
+       "hi": "इंजन कैसे काम करते हैं",
+       "kn": "ಎಂಜಿನ್‌ಗಳು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತವೆ"
+      },
+      "font": "Noto Sans",
+      "size": 40,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#238636",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Sdpc0njatdd"
+      },
+      {
+       "type": "add",
+       "var": "visits",
+       "value": {
+        "value": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "Ldpc0njb2am",
+     "type": "button",
+     "name": "Electricity at home",
+     "x": 980,
+     "y": 480,
+     "w": 520,
+     "h": 120,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Electricity at home",
+       "hi": "घर में बिजली",
+       "kn": "ಮನೆಯಲ್ಲಿ ವಿದ್ಯುತ್"
+      },
+      "font": "Noto Sans",
+      "size": 40,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#238636",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Sdpc0njayhv"
+      },
+      {
+       "type": "add",
+       "var": "visits",
+       "value": {
+        "value": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "Ldpc0njb3jp",
+     "type": "button",
+     "name": "English",
+     "x": 480,
+     "y": 880,
+     "w": 300,
+     "h": 96,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": "English",
+      "font": "Noto Sans",
+      "size": 34,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#1f6feb",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "language",
+       "lang": "en"
+      }
+     ]
+    },
+    {
+     "id": "Ldpc0njb4q9",
+     "type": "button",
+     "name": "हिन्दी",
+     "x": 810,
+     "y": 880,
+     "w": 300,
+     "h": 96,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": "हिन्दी",
+      "font": "Noto Sans",
+      "size": 34,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#1f6feb",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "language",
+       "lang": "hi"
+      }
+     ]
+    },
+    {
+     "id": "Ldpc0njb5h8",
+     "type": "button",
+     "name": "ಕನ್ನಡ",
+     "x": 1140,
+     "y": 880,
+     "w": 300,
+     "h": 96,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": "ಕನ್ನಡ",
+      "font": "Noto Sans",
+      "size": 34,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#1f6feb",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "language",
+       "lang": "kn"
+      }
+     ]
+    },
+    {
+     "id": "Ldpc0njb65r",
+     "type": "text",
+     "name": "Visits",
+     "x": 1360,
+     "y": 40,
+     "w": 520,
+     "h": 60,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Topics opened today: {visits}",
+       "hi": "आज खोले गए विषय: {visits}",
+       "kn": "ಇಂದು ತೆರೆದ ವಿಷಯಗಳು: {visits}"
+      },
+      "font": "Noto Sans",
+      "size": 26,
+      "weight": "400",
+      "color": "#8b949e",
+      "align": "right",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  },
+  {
+   "id": "Sdpc0njatdd",
+   "name": "Engines",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Ldpc0njaum5",
+     "type": "text",
+     "name": "How engines work",
+     "x": 160,
+     "y": 120,
+     "w": 1600,
+     "h": 140,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "How engines work",
+       "hi": "इंजन कैसे काम करते हैं",
+       "kn": "ಎಂಜಿನ್‌ಗಳು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತವೆ"
+      },
+      "font": "Noto Sans",
+      "size": 72,
+      "weight": "400",
+      "color": "#e6edf3",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0njavhs",
+     "type": "text",
+     "name": "Fuel burns, gas expands ",
+     "x": 260,
+     "y": 320,
+     "w": 1400,
+     "h": 360,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Fuel burns, gas expands and pushes a piston. The crank turns that push into rotation.",
+       "hi": "ईंधन जलता है, गैस फैलती है और पिस्टन को धकेलती है। क्रैंक उस धक्के को घुमाव में बदलता है।",
+       "kn": "ಇಂಧನ ಉರಿಯುತ್ತದೆ, ಅನಿಲ ವಿಸ್ತರಿಸಿ ಪಿಸ್ಟನ್ ಅನ್ನು ತಳ್ಳುತ್ತದೆ. ಕ್ರ್ಯಾಂಕ್ ಆ ತಳ್ಳುವಿಕೆಯನ್ನು ತಿರುಗುವಿಕೆಯಾಗಿ ಬದಲಾಯಿಸುತ್ತದೆ."
+      },
+      "font": "Noto Sans",
+      "size": 40,
+      "weight": "400",
+      "color": "#c9d1d9",
+      "align": "left",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0njaw2m",
+     "type": "button",
+     "name": "‹ Back",
+     "x": 160,
+     "y": 860,
+     "w": 520,
+     "h": 120,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "‹ Back",
+       "hi": "‹ वापस",
+       "kn": "‹ ಹಿಂದೆ"
+      },
+      "font": "Noto Sans",
+      "size": 40,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#30363d",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "back"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "slide-left",
+    "duration": 0.45
+   }
+  },
+  {
+   "id": "Sdpc0njayhv",
+   "name": "Electricity",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Ldpc0njaznw",
+     "type": "text",
+     "name": "Electricity at home",
+     "x": 160,
+     "y": 120,
+     "w": 1600,
+     "h": 140,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Electricity at home",
+       "hi": "घर में बिजली",
+       "kn": "ಮನೆಯಲ್ಲಿ ವಿದ್ಯುತ್"
+      },
+      "font": "Noto Sans",
+      "size": 72,
+      "weight": "400",
+      "color": "#e6edf3",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0njb0vk",
+     "type": "text",
+     "name": "Power stations push char",
+     "x": 260,
+     "y": 320,
+     "w": 1400,
+     "h": 360,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Power stations push charges through wires. Switches close the circuit so current can flow.",
+       "hi": "बिजलीघर तारों के ज़रिये आवेश भेजते हैं। स्विच परिपथ पूरा करता है ताकि धारा बह सके।",
+       "kn": "ವಿದ್ಯುತ್ ಕೇಂದ್ರಗಳು ತಂತಿಗಳ ಮೂಲಕ ಆವೇಶವನ್ನು ಕಳುಹಿಸುತ್ತವೆ. ಸ್ವಿಚ್ ವಿದ್ಯುನ್ಮಂಡಲವನ್ನು ಮುಚ್ಚುತ್ತದೆ."
+      },
+      "font": "Noto Sans",
+      "size": 40,
+      "weight": "400",
+      "color": "#c9d1d9",
+      "align": "left",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0njb14u",
+     "type": "button",
+     "name": "‹ Back",
+     "x": 160,
+     "y": 860,
+     "w": 520,
+     "h": 120,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "‹ Back",
+       "hi": "‹ वापस",
+       "kn": "‹ ಹಿಂದೆ"
+      },
+      "font": "Noto Sans",
+      "size": 40,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#30363d",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "back"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "slide-left",
+    "duration": 0.45
+   }
+  }
+ ],
+ "variables": [
+  {
+   "name": "visits",
+   "value": 0,
+   "keep": true
+  }
+ ],
+ "rules": [
+  {
+   "id": "Rdpc0njb7kt",
+   "name": "Back to English for each visitor",
+   "enabled": true,
+   "when": {
+    "type": "visit"
+   },
+   "if": [],
+   "do": [
+    {
+     "type": "language",
+     "lang": "en"
+    }
+   ]
+  }
+ ],
+ "timelines": [],
+ "installation": {
+  "template": "Kiosk",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "Odpc0niaq9w",
+    "name": "Touchscreen",
+    "node": "pc1",
+    "kind": "touch",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1920,
+     1080
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Ddpc0niap9u",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": true,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [],
+ "audience": {
+  "decks": []
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Ddpc0niap9u",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 90,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {}
+}

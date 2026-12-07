@@ -1,0 +1,598 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "X-09-esp32",
+ "title": "Light and motion",
+ "languages": [
+  "en"
+ ],
+ "assets": {
+  "direction": {
+   "id": "direction",
+   "name": "direction.svg",
+   "path": "assets/direction.svg",
+   "kind": "image",
+   "sha256": "dda515c36aed4557e16d40fdbdd804f50481594f643e458ce63a61396025e561",
+   "size": 156
+  }
+ },
+ "screens": [
+  {
+   "id": "Ddpc0n76gy",
+   "name": "Main screen",
+   "width": 1280,
+   "height": 720,
+   "start": "main",
+   "idleSeconds": 0
+  }
+ ],
+ "scenes": [
+  {
+   "id": "main",
+   "name": "Light and motion",
+   "width": 1280,
+   "height": 720,
+   "background": "#101e2e",
+   "layers": [
+    {
+     "id": "Ldpc0n767ru",
+     "type": "text",
+     "name": "Eyebrow",
+     "x": 48,
+     "y": 27,
+     "w": 1160,
+     "h": 35,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "PHYSICAL COMPUTING   /   LOCAL MQTT",
+      "font": "Noto Sans",
+      "size": 17,
+      "weight": "400",
+      "color": "#75e2cb",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n768o7",
+     "type": "text",
+     "name": "Title",
+     "x": 46,
+     "y": 68,
+     "w": 1190,
+     "h": 78,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Light and motion",
+      "font": "Noto Sans",
+      "size": 54,
+      "weight": "400",
+      "color": "#eaf2f9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n769ge",
+     "type": "text",
+     "name": "Subtitle",
+     "x": 49,
+     "y": 151,
+     "w": 1175,
+     "h": 60,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Choose a position. The same cue requests an indicator and a bounded servo angle.",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "400",
+      "color": "#a2b8ca",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n76a6s",
+     "type": "text",
+     "name": "Angle",
+     "x": 50,
+     "y": 235,
+     "w": 600,
+     "h": 150,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "{angle}°",
+      "font": "Noto Sans",
+      "size": 100,
+      "weight": "400",
+      "color": "#ecc58a",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n76b68",
+     "type": "gauge",
+     "name": "Gauge",
+     "x": 55,
+     "y": 438,
+     "w": 1150,
+     "h": 64,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "source": "var",
+      "var": "angle",
+      "channel": "",
+      "min": 30,
+      "max": 150,
+      "units": "",
+      "style": "dial",
+      "color": "#58a6ff",
+      "label": ""
+     }
+    },
+    {
+     "id": "Ldpc0n76cev",
+     "type": "button",
+     "name": "Pos0",
+     "x": 56,
+     "y": 594,
+     "w": 220,
+     "h": 62,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": "30°",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "600",
+      "color": "#0d1117",
+      "background": "#75e2cb",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "emit",
+       "event": "tap.pos0"
+      }
+     ]
+    },
+    {
+     "id": "Ldpc0n76d7h",
+     "type": "button",
+     "name": "Pos1",
+     "x": 306,
+     "y": 594,
+     "w": 220,
+     "h": 62,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": "90°",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "600",
+      "color": "#0d1117",
+      "background": "#75e2cb",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "emit",
+       "event": "tap.pos1"
+      }
+     ]
+    },
+    {
+     "id": "Ldpc0n76enz",
+     "type": "button",
+     "name": "Pos2",
+     "x": 556,
+     "y": 594,
+     "w": 220,
+     "h": 62,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": "150°",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "600",
+      "color": "#0d1117",
+      "background": "#75e2cb",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "emit",
+       "event": "tap.pos2"
+      }
+     ]
+    },
+    {
+     "id": "Ldpc0n76f5q",
+     "type": "image",
+     "name": "Direction",
+     "x": 1125,
+     "y": 37,
+     "w": 108,
+     "h": 23,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "asset": "direction",
+      "fit": "contain",
+      "radius": 0
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  }
+ ],
+ "variables": [
+  {
+   "name": "angle",
+   "value": 90
+  }
+ ],
+ "rules": [
+  {
+   "id": "rule_1",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "event",
+    "name": "tap.pos0"
+   },
+   "if": [],
+   "do": [
+    {
+     "type": "set",
+     "var": "angle",
+     "value": {
+      "value": 30
+     }
+    },
+    {
+     "type": "output",
+     "channel": "servo",
+     "value": {
+      "value": 30
+     }
+    },
+    {
+     "type": "output",
+     "channel": "light",
+     "value": {
+      "value": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule_2",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "event",
+    "name": "tap.pos1"
+   },
+   "if": [],
+   "do": [
+    {
+     "type": "set",
+     "var": "angle",
+     "value": {
+      "value": 90
+     }
+    },
+    {
+     "type": "output",
+     "channel": "servo",
+     "value": {
+      "value": 90
+     }
+    },
+    {
+     "type": "output",
+     "channel": "light",
+     "value": {
+      "value": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule_3",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "event",
+    "name": "tap.pos2"
+   },
+   "if": [],
+   "do": [
+    {
+     "type": "set",
+     "var": "angle",
+     "value": {
+      "value": 150
+     }
+    },
+    {
+     "type": "output",
+     "channel": "servo",
+     "value": {
+      "value": 150
+     }
+    },
+    {
+     "type": "output",
+     "channel": "light",
+     "value": {
+      "value": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule_4",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "input",
+    "channel": "button"
+   },
+   "if": [
+    {
+     "left": {
+      "event": true
+     },
+     "op": "==",
+     "right": {
+      "value": 1
+     }
+    }
+   ],
+   "do": [
+    {
+     "type": "emit",
+     "event": "tap.pos2",
+     "value": {
+      "value": 1
+     }
+    }
+   ]
+  }
+ ],
+ "timelines": [],
+ "installation": {
+  "template": "Kiosk",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "out_1",
+    "name": "Output 1",
+    "node": "pc1",
+    "kind": "touch",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1280,
+     720
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Ddpc0n76gy",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": true,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [
+  {
+   "id": "esp32",
+   "name": "esp32",
+   "transport": "serial",
+   "protocol": "oes1",
+   "node": "pc1",
+   "settings": {
+    "baud": 115200
+   },
+   "channels": [
+    {
+     "name": "button",
+     "direction": "in",
+     "min": 0,
+     "max": 1023,
+     "address": ""
+    },
+    {
+     "name": "light",
+     "direction": "out",
+     "min": 0,
+     "max": 1,
+     "address": ""
+    },
+    {
+     "name": "servo",
+     "direction": "out",
+     "min": 0,
+     "max": 1,
+     "address": ""
+    }
+   ]
+  }
+ ],
+ "audience": {
+  "decks": []
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Ddpc0n763b3",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 120,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {
+  "openexhibit-0.3": {
+   "importedFrom": 1
+  }
+ }
+}

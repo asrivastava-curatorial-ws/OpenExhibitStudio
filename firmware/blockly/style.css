@@ -1,6 +1,9 @@
 * {
   box-sizing: border-box;
 }
+html {
+  color-scheme: dark;
+}
 html,
 body {
   height: 100%;
