@@ -37,6 +37,18 @@ They start cores headless (`openexhibit serve`) and drive the pages in Chrome wi
 | `hardware_vision.py` | UDP, TCP and OSC devices, arming, outputs, printed book markers seen by a fake camera |
 | `app_services.py` | firmware shipped with the app, block editor sketches, printable pages, CSV exports to files, caching of built-in files, refused requests, external apps started once and stopped with the core |
 
+## Continuous integration
+
+`.github/workflows/build.yml` runs the checks, the unit and core tests and the packaging on
+Ubuntu 22.04 (.deb, AppImage) and Windows (NSIS installer) for every push and pull request; a tag
+`v*` drafts a release with the packages. Step logs need a GitHub sign-in, so when the core tests
+or the packaging fail, the error lines are also published as an annotation and the last 150
+lines in the job summary, which anyone can read.
+
+On Windows the native dialogs need the Common Controls v6 manifest; `src-tauri/build.rs` has the
+linker embed `windows-app-manifest.xml` into every executable, test executables included
+(otherwise they stop at start with `STATUS_ENTRYPOINT_NOT_FOUND`).
+
 ## Desktop test (`tests/desktop/runner_smoke.sh`)
 
 Runs the real app (Tauri + WebKitGTK) on a virtual X display: the Runner opens one borderless
