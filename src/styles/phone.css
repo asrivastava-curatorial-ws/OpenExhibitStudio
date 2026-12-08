@@ -1,0 +1,35 @@
+/* Visitors' phones: large touch targets, content font, light or dark following the deck. */
+@import './theme.css';
+
+html, body { font: 16px/1.45 var(--content); overflow: auto; }
+body { overflow-x: hidden; }
+#app { min-height: 100%; height: auto; }
+button, input, select, textarea { font: inherit; }
+.phone { max-width: 560px; margin: 0 auto; padding: 14px 14px 110px; min-height: 100vh; }
+.phone h1 { font-size: 22px; line-height: 1.25; margin: 6px 0 12px; }
+.phone h2 { font-size: 18px; }
+.phone .big { font-size: 18px; padding: 14px 16px; border-radius: 12px; width: 100%; }
+.phone input[type='text'], .phone input[type='number'], .phone textarea { font-size: 18px; padding: 12px 14px; border-radius: 10px; }
+.phone .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.phone .tile { min-height: 84px; border: 0; border-radius: 14px; color: #fff; font-size: 17px; font-weight: 600; padding: 12px; display: flex; align-items: center; gap: 10px; text-align: left; white-space: normal; }
+.phone .tile .shape { font-size: 22px; opacity: 0.9; }
+.phone .tile.chosen { outline: 4px solid #fff; outline-offset: -4px; }
+.phone .tile.dim { opacity: 0.35; }
+.phone .tile img { max-width: 100%; max-height: 110px; border-radius: 8px; display: block; }
+.phone .opt { display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; background: var(--bg2); }
+.phone .opt.on { border-color: var(--accent); background: #1f6feb26; }
+.phone .timer { height: 6px; background: var(--bg3); border-radius: 3px; overflow: hidden; margin: 8px 0 14px; }
+.phone .timer > div { height: 100%; background: var(--accent); transition: width 0.25s linear; }
+.phone .center { text-align: center; }
+.phone .result { font-size: 26px; font-weight: 700; text-align: center; margin: 12px 0; }
+.phone .bar { height: 28px; border-radius: 6px; background: var(--bg3); position: relative; overflow: hidden; margin: 4px 0; }
+.phone .bar > div { position: absolute; inset: 0 auto 0 0; background: #1f6feb88; }
+.phone .bar > span { position: relative; padding: 0 10px; line-height: 28px; font-size: 14px; }
+.phone .bar.good > div { background: #2ea04388; }
+.reactbar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-evenly; align-items: center; gap: 0; padding: 6px 2px; overflow-x: auto; background: var(--bg2); border-top: 1px solid var(--border); z-index: 10; }
+.reactbar button { font-size: 20px; padding: 6px 3px; background: transparent; border: 0; flex: 0 0 auto; }
+.reactbar button.qa { font-size: 14px; border: 1px solid var(--border); border-radius: 20px; padding: 6px 12px; }
+.avatars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.avatars button { font-size: 26px; padding: 8px 0; border-radius: 10px; }
+.avatars button.on { border-color: var(--accent); background: #1f6feb33; }
+body.light { --bg: #ffffff; --bg2: #f6f8fa; --bg3: #eaeef2; --bg4: #d0d7de; --border: #d0d7de; --border2: #afb8c1; --fg: #1f2328; --fg2: #31363b; --muted: #59636e; --accent: #0969da; color-scheme: light; }

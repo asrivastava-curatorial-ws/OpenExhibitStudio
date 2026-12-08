@@ -1,0 +1,25 @@
+[Desktop Entry]
+Categories={{categories}}
+{{#if comment}}
+Comment={{comment}}
+{{/if}}
+Exec={{exec}} %f
+StartupWMClass={{exec}}
+Icon={{icon}}
+Name={{name}}
+GenericName=Exhibit authoring
+Keywords=museum;exhibit;kiosk;projection;mapping;blending;quiz;poll;green screen;
+Terminal=false
+Type=Application
+{{#if mime_type}}
+MimeType={{mime_type}}
+{{/if}}
+Actions=runner;runner-kiosk;
+
+[Desktop Action runner]
+Name=OpenExhibit Runner
+Exec={{exec}} run
+
+[Desktop Action runner-kiosk]
+Name=OpenExhibit Runner (kiosk, full screen)
+Exec={{exec}} run --kiosk

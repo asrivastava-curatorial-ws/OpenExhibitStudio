@@ -1,134 +1,134 @@
-# OpenExhibit Studio 0.3.0
+# OpenExhibit Studio 1.0
 
-Free, offline software for building museum and science-centre exhibits: touchscreen kiosks,
-projection-mapped installations, digital and physical flipbooks, Arduino/ESP32 interactives,
-AhaSlides-style live audience sessions (polls, quizzes, word clouds, Q&A) on visitors' phones, and
-a green-screen photo booth that puts visitors into your videos.
+Author and run museum and science-centre exhibits — touchscreen kiosks, video walls, blended
+multi-projector walls, domes, rooms, globes and objects, live audience quizzes and polls on
+visitors' phones, a green-screen photo booth, flipbooks and printed books, Arduino/ESP32 and
+show-control hardware. Free and open source (MIT), offline, for Linux and Windows.
 
-Everything runs on your own computers. There are no accounts, no cloud services and no
-telemetry. Studio authors exhibits; the standalone Player runs them on exhibit computers.
+One app, two roles:
 
-## Install and start
+* **Studio** — where you make the exhibit: scenes and layers, interactions, timelines, media,
+  the installation (screens, computers, monitors, projectors, 3D surfaces), hardware, live
+  audience decks, the booth and books. **Try it** (F5) plays the exhibit while you edit.
+* **Runner** — what runs on the exhibit computers: full-screen outputs on every display, an
+  operator panel (F10) and on-site **Setup** to configure, warp, blend, colour-correct and
+  camera-align every monitor and projector of the installation, on this computer or any other.
 
-### Ready-to-run packages
+## What it does
 
-**Linux (x86-64)** — `OpenExhibit-Studio-0.3.0-x86_64.AppImage`, one file, nothing to install:
+| Area | Highlights |
+|---|---|
+| Exhibits of any kind | Templates are only starting points. Any number of **screens** (content with its own navigation), **computers**, **outputs** (monitor, touchscreen, projector, LED wall) and **3D surfaces** (plane, cylinder, sphere, dome, room box, imported mesh). One computer can drive several screens; several computers can share one screen. |
+| Scenes and layers | Text in every Indian script (Noto), pictures, video (frame-locked to timelines across computers), sound, shapes, buttons, sliders, switches, text boxes, drawing pads and galleries, gauges and live charts, QR codes, clocks, 3D models, globes, solar system, particles, fractals, live camera with green-screen or AI cut-out, live audience board, booth panel, local web interactives (PhET), plug-in layers. Multiple languages per text. |
+| Behaviour | Interactions read as sentences: *When* (press, change, key, hardware input, scene opens, variable changes, timer, timeline marker/end, idle, new visit, book page, audience, booth, custom event) *if* (conditions) *do* (go to scene, back, page, set/add/toggle/random/list variables, show/hide, timelines, media, sound, events, hardware outputs, language, wait, booth, audience, start an app, reset). Timelines with cues and keyframes. Idle reset per screen and per visit. |
+| Projection | Corner pin + smooth grid warp, masks, rotation/flip, colour and black-level correction, test patterns. **Blending in every case**: rows, columns, grids, 360° rings with seam wrap, stacked (double-brightness) projectors, blend groups, manual edges — and 3D blending on curved surfaces and objects from virtual projectors. **Camera alignment** for flat screens: a camera and printed-on-screen markers align every projector automatically. |
+| Several computers | Runners find each other on the network, pair with a 6-digit code, share one visit (one leader, followers), keep a common show clock, copy the exhibit from the main computer, and share on-site calibration. Studio sends new versions; calibration is kept. |
+| Live audience | AhaSlides-style decks on phones over the museum Wi-Fi (QR code, no app, no internet): pick answer(s), picture choice, typed answer (typo-tolerant), number, order, match, categorise, pin on image, polls, word clouds, scales, ranking, brainstorm with voting, moderated Q&A with upvotes, spinner wheel, reactions, teams, speed bonus, leaderboards, self-paced mode, presenter console, board on any screen or inside exhibit scenes (even projection-mapped), CSV exports, power-cut-safe sessions. Import from Aiken, CSV, PowerPoint and PDF. |
+| Green-screen booth | Chroma key (BT.709 CbCr, spill removal) or offline AI cut-out, backgrounds that switch by button or cycle when nobody is there (presence detection), countdown, photos and short videos, download by QR code on the visitor's phone, automatic deletion. |
+| Books | Digital flipbooks with page turns, projected books, and printed books whose pages are recognised by printed markers (camera), sensors or RFID. PDF → pages. |
+| Hardware | Arduino/ESP32 with the OpenExhibit firmware (OES1), Firmata, MQTT, OSC, DMX over Art-Net and sACN, Modbus TCP/RTU, MIDI, USB HID, TCP/UDP text, camera vision (markers, motion, presence) and virtual test devices. Outputs only move when armed; disarmed on disconnect and on exit. |
+| Extending | Plug-in layers (JavaScript modules drawing into a canvas, mapped and blended like any layer), local HTML5 interactives, external apps (Godot, Unity, anything) with an HTTP/WebSocket API. |
+| Files | An exhibit is a folder (`exhibit.json` + `assets/`). A `.oex` package is a ZIP with SHA-256 for every file. OpenExhibit 0.3 projects import directly. |
+
+## Install
+
+Packages are built by the GitHub Actions workflow in `.github/workflows/build.yml` (artifacts of
+each run; pushing a tag `v1.0.0` drafts a release with them), or build them yourself (below).
+
+* **Ubuntu / Kubuntu 22.04+ (deb)**: `sudo apt install ./OpenExhibit*Studio_1.0.0_amd64.deb`
+  (pulls WebKitGTK and the GStreamer video codecs; installs `/usr/bin/openexhibit`)
+* **Any Linux (AppImage, codecs included)**: `chmod +x OpenExhibit*Studio_1.0.0_amd64.AppImage && ./OpenExhibit*Studio_1.0.0_amd64.AppImage`
+* **Windows 10/11**: run `OpenExhibit Studio_1.0.0_x64-setup.exe` (installs for the current user; WebView2 is part of Windows 11).
+
+Linux: the launcher entry **OpenExhibit Studio** has the actions **OpenExhibit Runner** and
+**OpenExhibit Runner (kiosk, full screen)** (right-click), and `.oex` packages open with it.
+Windows: Start-menu shortcuts **OpenExhibit Studio**, **OpenExhibit Runner** and **OpenExhibit Runner (kiosk)**.
+
+## Quick start
+
+1. Open Studio → **New exhibit** → pick *Custom* or a layout (kiosk, video wall, panorama, dome,
+   globe, room, book …).
+2. **Screens**: add layers from the toolbar or drop pictures and videos onto the scene.
+   Buttons get actions under *When pressed*; **Interactions** hold everything else.
+3. Press **F5** (Try it) to play it while you edit.
+4. **Installation**: add computers, outputs and surfaces; arrange projectors in *Picture layout*,
+   place them in the *3D stage*; *Show on this computer's displays* to see them for real.
+5. **Publish**: check, save a package (`.oex`), or pair with a Runner and *Send*.
+6. On site: start the Runner (`openexhibit run`), press **F10** → **Setup** to choose displays,
+   warp, blend and colour-correct — or **Camera alignment** for flat screens.
+
+The [user manual](docs/MANUAL.md) explains everything step by step.
+
+## Command line
 
 ```sh
-chmod +x OpenExhibit-Studio-0.3.0-x86_64.AppImage
-./OpenExhibit-Studio-0.3.0-x86_64.AppImage                              # Studio
-./OpenExhibit-Studio-0.3.0-x86_64.AppImage player exhibit.oex --kiosk   # Player
-./OpenExhibit-Studio-0.3.0-x86_64.AppImage desktop                      # add both to the app menu
+openexhibit                          # Studio
+openexhibit studio ~/Exhibits/Solar  # Studio with an exhibit
+openexhibit run ~/Exhibits/Solar     # Runner (folder or .oex)
+openexhibit run --kiosk              # Runner, last exhibit, full screen, operator password to leave
+openexhibit serve exhibit/ --port 8800   # services only (a leader without displays, tests)
 ```
 
-Live audience and hardware use the computer's `python3` (3.10 or newer, standard on Ubuntu,
-Kubuntu, Debian and Fedora); the serial and MQTT libraries are inside the AppImage. If it reports a
-FUSE problem, start it with `--appimage-extract-and-run` or install FUSE (`sudo apt install fuse3`).
+Options: `--node ID`, `--setup`, `--port N` (default 8790), `--bind ADDRESS` (default 0.0.0.0),
+`--data FOLDER`. Environment: `OPENEXHIBIT_DATA` (data folder), `OPENEXHIBIT_OPERATOR_KEY`
+(operator password set by deployment), `OPENEXHIBIT_FAKE_MONITORS=1280x720,1280x720` (pretend
+monitors side by side, to try a multi-display layout on one screen).
 
-**Windows 10/11 (x64)** — `OpenExhibit-Studio-0.3.0-Windows-x64-Setup.exe` installs for the
-current user without administrator rights: Start-menu entries for Studio and Player, optional
-desktop shortcuts, and double-click on an `.oex` package to play it. Python 3.12 is included. The
-installer is not code-signed, so SmartScreen may say *Windows protected your PC*: choose
-*More info → Run anyway*. Allow Python through the firewall on private networks the first time a
-live-audience session starts, so phones can join.
+Network ports: TCP 8790 (pages, phones, other computers; the next free port is used if taken)
+and UDP 47809 (finding other OpenExhibit computers). Allow both in the firewall on exhibit PCs.
 
-Build both with `packaging/build_appimage.py` and `packaging/build_windows_installer.py`
-([build guide](docs/BUILD.md)).
+## Build from source
 
-### From source
-
-**Ubuntu / Kubuntu / Debian (x86-64; ARM64 is supported by setup but untested)** — from the extracted folder:
+Needs Node 22+, Rust (stable) and, on Linux, the WebKitGTK development packages.
 
 ```sh
-bash setup.sh          # once: downloads Godot 4.7.1 from GitHub, checks its SHA-512, prepares the app
-bash studio.sh         # start Studio (runs setup by itself the first time)
-bash player.sh examples/06-digital-book/project.oes.json
+# Kubuntu/Ubuntu 24.04
+sudo apt install build-essential curl pkg-config libwebkit2gtk-4.1-dev libayatana-appindicator3-dev \
+  librsvg2-dev libudev-dev libasound2-dev patchelf
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+
+git clone https://github.com/asrivastava-curatorial-ws/openexhibitstudio.git
+cd openexhibitstudio
+npm ci
+npm run check && npm test                 # type check, unit tests
+npm run build                             # pages (the core embeds them)
+(cd src-tauri && cargo test)              # core tests
+npx tauri build --bundles deb,appimage    # packages in src-tauri/target/release/bundle/
 ```
 
-Optional: `bash setup.sh --hardware` adds pyserial and paho-mqtt for USB and Wi-Fi boards, and
-`bash setup.sh --desktop` adds Studio and Player to the application menu.
+Windows: install Rust (rustup-init.exe), Node 22 and the Visual Studio Build Tools (C++), then
+`npm ci` and `npx tauri build --bundles nsis`.
 
-**Windows 10/11** — double-click `Setup-Windows.cmd` once, then `Studio.cmd`. Setup downloads the
-engine with the same checksum check and offers to install Python 3.12 with winget if it is missing
-(Python is needed only for live audience sessions and USB hardware). Add `-Shortcuts` for
-Start-menu and desktop shortcuts.
+Development: `npx vite build --watch` in one terminal and `cd src-tauri && cargo run` in another.
+Debug builds read the pages from `dist/` on disk, so a reload (Ctrl+R) shows each change.
 
-**Offline computers** — on a connected machine, fetch the engine into `downloads/`:
+The bundled examples (`public/examples`) are converted from the OpenExhibit 0.3 examples, plus
+new ones; to regenerate them:
 
 ```sh
-mkdir -p downloads && curl -L -o downloads/Godot_v4.7.1-stable_linux.x86_64.zip \
-  https://github.com/godotengine/godot/releases/download/4.7.1-stable/Godot_v4.7.1-stable_linux.x86_64.zip
-# Windows: …/4.7.1-stable/Godot_v4.7.1-stable_win64.exe.zip
+git worktree add ../openexhibitstudio-0.3 v0.3.0      # the 0.3 code, kept under the tag v0.3.0
+npx rolldown scripts/make-examples.ts -p node -f esm -o /tmp/make-examples.mjs
+node /tmp/make-examples.mjs ../openexhibitstudio-0.3/examples public/examples
 ```
-
-Copy the folder to the offline computer and run `bash setup.sh --offline` (or
-`Setup-Windows.cmd -Offline`). Godot 4.6.3 also works: set `OPENEXHIBIT_GODOT_VERSION=4.6.3`.
-
-## A five-minute tour
-
-1. Studio opens with a **start screen**: pick *Touchscreen kiosk* (or any template), or a blank
-   exhibit. Templates open as read-only examples — **File → Save as** into an empty folder to
-   make your own copy.
-2. **Screens**: click any layer and edit it in the Inspector; changes apply as you type. Select a
-   button and choose what happens **When pressed** — go to a scene, set a variable, play a
-   timeline, switch a device output, turn a page.
-3. **Interactions** builds richer rules that read as sentences:
-   *When button “Mars” is pressed → set planet to “Mars”; go to scene “Mars facts”.*
-4. Press **F5 (Try it)** to use the exhibit as a visitor; F5 again returns to editing.
-5. **Publish → Export .oex package**, then on the exhibit computer:
-   `bash player.sh exhibit.oex --kiosk` (Windows: `Player.cmd exhibit.oex --kiosk`).
-
-## Live audience sessions (AhaSlides-style)
-
-Open the *Live audience talk* template, go to **Live audience**, choose your Wi-Fi or LAN under
-**Who can join**, and press **Start session and present**. The presenter console opens in the
-browser; press **F** there for the projector window. Visitors scan the QR code and answer on their
-phones. Slide types: content, pick one / several, type an answer, number, correct order, match,
-categorise, poll, word cloud, rating scale, ranking, open-ended ideas with voting, audience Q&A
-and a spinner wheel — with leaderboards, team play, emoji reactions and CSV exports.
-→ [Live audience guide](docs/LIVE-AUDIENCE.md)
-
-## Green-screen photo booth
-
-Visitors stand in front of a green cloth and appear in your videos and pictures. A webcam films
-them, the green is replaced live (WebGL in the browser on the booth computer), and they take a
-photo or a short video home by scanning a QR code — over the local network, deleted after 30
-minutes. Add your backgrounds under **Green screen**, press **Start booth**, calibrate with
-**Ctrl+Shift+S**. → [Green-screen guide](docs/GREEN-SCREEN.md)
-
-## Hardware
-
-**Hardware → Try it without hardware** gives virtual sliders and lamps for every channel. To use a
-real board, pick a board profile and its USB port and press **Start hardware service**; Studio
-runs the local gateway and connects to it. Outputs never switch on until you **Arm** them.
-The firmware block editor (Blockly, works offline) writes Arduino sketches for you.
-→ [Hardware guide](docs/HARDWARE.md)
 
 ## Documentation
 
-| I want to… | Read |
-| --- | --- |
-| Learn Studio step by step | [User manual](docs/USER-MANUAL.md) |
-| Run polls, quizzes and Q&A | [Live audience](docs/LIVE-AUDIENCE.md) |
-| Run a green-screen photo booth | [Green screen](docs/GREEN-SCREEN.md) |
-| Set up projectors, a dome, a sphere or a book | [Installation and mapping](docs/MAPPING.md) · [Calibration](docs/CALIBRATION.md) |
-| Connect Arduino, ESP32, OSC, DMX, Modbus | [Hardware](docs/HARDWARE.md) · [Field devices](docs/FIELD-IO.md) · [Protocol](docs/PROTOCOL.md) |
-| Run exhibits unattended | [Deployment](docs/DEPLOYMENT.md) |
-| Know exactly what works and what does not | [Capabilities and limits](docs/CAPABILITIES.md) · [Test results](docs/TEST-RESULTS.md) |
-| See what changed from 0.2.0 | [Changelog](CHANGELOG.md) |
-| Understand which open-source projects were reused or evaluated | [Reuse](docs/REUSE.md) · [Dependencies and licences](docs/DEPENDENCIES.md) |
-| Build, test or extend it | [Build](docs/BUILD.md) · [Architecture](docs/ARCHITECTURE.md) · [File format](docs/FORMAT.md) · [Plugins](docs/PLUGINS.md) |
+* [User manual](docs/MANUAL.md) — Studio, Runner, setup, projection, live audience, booth, books, hardware
+* [Hardware and protocols](docs/HARDWARE.md) — transports, channel addresses, OES1, firmware
+* [Exhibit format](docs/FORMAT.md) — `exhibit.json`, packages, site profiles
+* [Plug-ins and apps](docs/PLUGINS.md) — plug-in layers, web interactives, external apps, HTTP API
+* [Architecture](docs/ARCHITECTURE.md) — for developers
+* [Changes](CHANGELOG.md) · [Licences](licenses/README.md)
 
-## Repository layout
+## Testing
 
-| Folder | Contents |
-| --- | --- |
-| `app/` | Godot project. `core/` is shared by Studio and Player (project model, session engine, renderer, mapping); `studio/` is the authoring shell; `player/` the runtime; `qa/` native test suites. |
-| `tools/` | Python services and utilities: `quiz.py` + `contest/` (live audience), `greenscreen.py` + `booth/` (green-screen booth), calibration, PDF import, packaging, deployment. |
-| `gateway/` | Hardware service: serial, Firmata, MQTT, OSC, Art-Net/sACN, Modbus, MIDI, HID adapters and board profiles. |
-| `firmware/` | Arduino and ESP32 sketches, the shared protocol library and the offline block editor. |
-| `examples/` | Sixteen ready-to-run exhibits with their own assets. |
-| `tests/` | Python, browser and protocol tests; `tests/results/` holds recorded runs. |
+`npm test` (blending and mapping maths, camera alignment with a simulated camera), `cargo test`
+(sessions, packages, audience scoring, protocols), the end-to-end tests in `tests/e2e`
+(Playwright + headless cores: Studio, 14 multi-display layouts, live audience with two phones, two
+computers with pairing and shared calibration, booth capture and download, hardware over
+UDP/TCP/OSC, book markers, camera alignment, app services) and a desktop test of the real app on
+a virtual display (`tests/desktop`). See [docs/TESTING.md](docs/TESTING.md).
 
-Licence: MIT for the project's own code and example content. Bundled third-party components keep
-their licences — see [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) and `licenses/`.
+## Licence
+
+MIT © 2026 Abhisht Srivastava and contributors. Third-party components: [licenses/](licenses/README.md).

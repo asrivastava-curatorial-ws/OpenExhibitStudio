@@ -1,0 +1,106 @@
+# Builds and tests OpenExhibit Studio on Linux and Windows; packages go to the run's artifacts
+# (and to a draft release when a tag v* is pushed).
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            bundles: deb,appimage
+          - os: windows-latest
+            bundles: nsis
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Linux libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev \
+            libudev-dev libasound2-dev patchelf xdg-utils
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install
+        run: npm ci
+
+      - name: Type check, unit tests and pages
+        run: |
+          npm run check
+          npm test
+          npm run build
+
+      - name: Rust tests
+        working-directory: src-tauri
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo test --locked 2>&1 | tee ../rust-tests.log
+
+      - name: Package
+        shell: bash
+        run: |
+          set -o pipefail
+          npx tauri build --bundles ${{ matrix.bundles }} 2>&1 | tee package.log
+
+      # Step logs need a GitHub sign-in; annotations and the job summary are public, so a failure
+      # can be read (and fixed) from its error lines without the log.
+      - name: Report failure
+        if: failure()
+        shell: bash
+        run: |
+          for f in rust-tests.log package.log; do
+            [ -f "$f" ] || continue
+            name=${f%.log}
+            hits=$(tr -d '\r' < "$f" | grep -E "error(\[E[0-9]+\])?:|panicked|FAILED|failures:|STATUS_[A-Z_]+|exit code: |could not compile|LINK : |fatal error|RC[0-9]{4}|failed to" | head -n 40)
+            [ -n "$hits" ] || hits=$(tr -d '\r' < "$f" | tail -n 40)
+            msg=$(printf '%s\n' "$hits" | sed -e 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            echo "::error title=${name} on ${RUNNER_OS}::${msg}"
+            {
+              echo "### ${name} on ${RUNNER_OS}: last 150 lines"
+              echo '```'
+              tr -d '\r' < "$f" | tail -n 150
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openexhibit-${{ runner.os }}
+          path: |
+            src-tauri/target/release/bundle/deb/*.deb
+            src-tauri/target/release/bundle/appimage/*.AppImage
+            src-tauri/target/release/bundle/nsis/*.exe
+
+      - name: Draft release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          files: |
+            src-tauri/target/release/bundle/deb/*.deb
+            src-tauri/target/release/bundle/appimage/*.AppImage
+            src-tauri/target/release/bundle/nsis/*.exe

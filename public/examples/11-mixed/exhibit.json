@@ -1,0 +1,787 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "X-11-mixed",
+ "title": "Reef finder",
+ "languages": [
+  "en"
+ ],
+ "assets": {
+  "igneous": {
+   "id": "igneous",
+   "name": "igneous.svg",
+   "path": "assets/igneous.svg",
+   "kind": "image",
+   "sha256": "73e2f327d951fbf5c87f581ae37466513682ad38a6dcb34833e15b50dd9080c6",
+   "size": 4838
+  },
+  "sedimentary": {
+   "id": "sedimentary",
+   "name": "sedimentary.svg",
+   "path": "assets/sedimentary.svg",
+   "kind": "image",
+   "sha256": "063b953d10485e560c4f418208bd1195c61629f9d1dd9c4c4b99e05b4180e7f5",
+   "size": 10288
+  }
+ },
+ "screens": [
+  {
+   "id": "Ddpc0n87ebe",
+   "name": "Main screen",
+   "width": 1280,
+   "height": 720,
+   "start": "main",
+   "idleSeconds": 0
+  },
+  {
+   "id": "Ddpc0n87fkq",
+   "name": "Screen “Beneath the surface”",
+   "width": 1280,
+   "height": 720,
+   "start": "projection",
+   "idleSeconds": 0
+  }
+ ],
+ "scenes": [
+  {
+   "id": "main",
+   "name": "Find the reef",
+   "width": 1280,
+   "height": 720,
+   "background": "#101e2e",
+   "layers": [
+    {
+     "id": "Ldpc0n8706s",
+     "type": "text",
+     "name": "Eyebrow",
+     "x": 48,
+     "y": 27,
+     "w": 1160,
+     "h": 35,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "GEOLOGY   /   MODEL SCANNER",
+      "font": "Noto Sans",
+      "size": 17,
+      "weight": "400",
+      "color": "#75e2cb",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n8717k",
+     "type": "text",
+     "name": "Title",
+     "x": 46,
+     "y": 68,
+     "w": 1190,
+     "h": 78,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Find the reef",
+      "font": "Noto Sans",
+      "size": 54,
+      "weight": "400",
+      "color": "#eaf2f9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n872ym",
+     "type": "text",
+     "name": "Subtitle",
+     "x": 49,
+     "y": 151,
+     "w": 1175,
+     "h": 60,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Slide the scanner across the model.",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "400",
+      "color": "#a2b8ca",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n8738",
+     "type": "text",
+     "name": "Layer",
+     "x": 52,
+     "y": 261,
+     "w": 739,
+     "h": 114,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "{rock}",
+      "font": "Noto Sans",
+      "size": 61,
+      "weight": "400",
+      "color": "#eec795",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n874em",
+     "type": "image",
+     "name": "Core",
+     "x": 820,
+     "y": 244,
+     "w": 370,
+     "h": 260,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "asset": "igneous",
+      "fit": "contain",
+      "radius": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n8752a",
+     "type": "slider",
+     "name": "Scan",
+     "x": 57,
+     "y": 464,
+     "w": 700,
+     "h": 65,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "var": "dial",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "color": "#58a6ff",
+      "track": "#30363d",
+      "vertical": false
+     }
+    },
+    {
+     "id": "Ldpc0n876ig",
+     "type": "text",
+     "name": "Pos",
+     "x": 60,
+     "y": 593,
+     "w": 900,
+     "h": 74,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Scan position   {dial} %",
+      "font": "Noto Sans",
+      "size": 28,
+      "weight": "400",
+      "color": "#75e2cb",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  },
+  {
+   "id": "projection",
+   "name": "Beneath the surface",
+   "width": 1280,
+   "height": 720,
+   "background": "#101e2e",
+   "layers": [
+    {
+     "id": "Ldpc0n878wv",
+     "type": "text",
+     "name": "Eyebrow",
+     "x": 48,
+     "y": 27,
+     "w": 1160,
+     "h": 35,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "GEOLOGY   /   MODEL SCANNER",
+      "font": "Noto Sans",
+      "size": 17,
+      "weight": "400",
+      "color": "#75e2cb",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n8794m",
+     "type": "text",
+     "name": "Title",
+     "x": 46,
+     "y": 68,
+     "w": 1190,
+     "h": 78,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Beneath the surface",
+      "font": "Noto Sans",
+      "size": 54,
+      "weight": "400",
+      "color": "#eaf2f9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n87a9j",
+     "type": "text",
+     "name": "Subtitle",
+     "x": 49,
+     "y": 151,
+     "w": 1175,
+     "h": 60,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "The model’s position selects this geological layer.",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "400",
+      "color": "#a2b8ca",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n87b22",
+     "type": "text",
+     "name": "Layer",
+     "x": 52,
+     "y": 261,
+     "w": 739,
+     "h": 114,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "{rock}",
+      "font": "Noto Sans",
+      "size": 61,
+      "weight": "400",
+      "color": "#eec795",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n87c1e",
+     "type": "image",
+     "name": "Core",
+     "x": 820,
+     "y": 244,
+     "w": 370,
+     "h": 260,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "asset": "sedimentary",
+      "fit": "contain",
+      "radius": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n87dn8",
+     "type": "text",
+     "name": "Pos",
+     "x": 60,
+     "y": 593,
+     "w": 900,
+     "h": 74,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Scan position   {dial} %",
+      "font": "Noto Sans",
+      "size": 28,
+      "weight": "400",
+      "color": "#75e2cb",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  }
+ ],
+ "variables": [
+  {
+   "name": "dial",
+   "value": 0
+  },
+  {
+   "name": "rock",
+   "value": "Granite"
+  }
+ ],
+ "rules": [
+  {
+   "id": "rule_1",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "input",
+    "channel": "dial"
+   },
+   "if": [],
+   "do": [
+    {
+     "type": "set",
+     "var": "dial",
+     "value": {
+      "event": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule_2",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "input",
+    "channel": "dial"
+   },
+   "if": [
+    {
+     "left": {
+      "event": true
+     },
+     "op": "<",
+     "right": {
+      "value": 50
+     }
+    }
+   ],
+   "do": [
+    {
+     "type": "set",
+     "var": "rock",
+     "value": {
+      "value": "Granite"
+     }
+    },
+    {
+     "type": "output",
+     "channel": "lamp",
+     "value": {
+      "value": 0
+     }
+    },
+    {
+     "type": "output",
+     "channel": "light",
+     "value": {
+      "value": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule_3",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "input",
+    "channel": "dial"
+   },
+   "if": [
+    {
+     "left": {
+      "event": true
+     },
+     "op": ">=",
+     "right": {
+      "value": 50
+     }
+    }
+   ],
+   "do": [
+    {
+     "type": "set",
+     "var": "rock",
+     "value": {
+      "value": "Sandstone"
+     }
+    },
+    {
+     "type": "output",
+     "channel": "lamp",
+     "value": {
+      "value": 1
+     }
+    },
+    {
+     "type": "output",
+     "channel": "light",
+     "value": {
+      "value": 1
+     }
+    }
+   ]
+  }
+ ],
+ "timelines": [],
+ "installation": {
+  "template": "Mixed installation",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "out_1",
+    "name": "Output 1",
+    "node": "pc1",
+    "kind": "projector",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1280,
+     720
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Ddpc0n87ebe",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": false,
+    "audio": true
+   },
+   {
+    "id": "out_2",
+    "name": "Output 2",
+    "node": "pc1",
+    "kind": "projector",
+    "display": {
+     "monitor": "",
+     "index": 1,
+     "region": []
+    },
+    "resolution": [
+     1024,
+     768
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Ddpc0n87fkq",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": false,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [
+  {
+   "id": "model",
+   "name": "model",
+   "transport": "serial",
+   "protocol": "oes1",
+   "node": "pc1",
+   "settings": {
+    "baud": 115200
+   },
+   "channels": [
+    {
+     "name": "dial",
+     "direction": "in",
+     "min": 0,
+     "max": 1023,
+     "address": ""
+    },
+    {
+     "name": "lamp",
+     "direction": "out",
+     "min": 0,
+     "max": 1,
+     "address": ""
+    },
+    {
+     "name": "light",
+     "direction": "out",
+     "min": 0,
+     "max": 1,
+     "address": ""
+    }
+   ]
+  }
+ ],
+ "audience": {
+  "decks": []
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Ddpc0n86wow",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 120,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {
+  "openexhibit-0.3": {
+   "importedFrom": 1
+  }
+ }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- .oex packages open in OpenExhibit (installed to /usr/share/mime/packages by the .deb) -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-openexhibit">
+    <comment>OpenExhibit exhibit package</comment>
+    <sub-class-of type="application/zip"/>
+    <glob pattern="*.oex"/>
+    <icon name="openexhibit"/>
+  </mime-type>
+</mime-info>

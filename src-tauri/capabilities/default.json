@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "No IPC is exposed to pages: all pages talk to the local core over HTTP and WebSocket.",
+  "windows": ["*"],
+  "permissions": []
+}

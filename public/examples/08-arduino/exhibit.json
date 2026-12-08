@@ -1,0 +1,606 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "X-08-arduino",
+ "title": "Build a signal",
+ "languages": [
+  "en"
+ ],
+ "assets": {
+  "direction": {
+   "id": "direction",
+   "name": "direction.svg",
+   "path": "assets/direction.svg",
+   "kind": "image",
+   "sha256": "dda515c36aed4557e16d40fdbdd804f50481594f643e458ce63a61396025e561",
+   "size": 156
+  }
+ },
+ "screens": [
+  {
+   "id": "Ddpc0n660hm",
+   "name": "Main screen",
+   "width": 1280,
+   "height": 720,
+   "start": "main",
+   "idleSeconds": 0
+  }
+ ],
+ "scenes": [
+  {
+   "id": "main",
+   "name": "Signal bench",
+   "width": 1280,
+   "height": 720,
+   "background": "#101e2e",
+   "layers": [
+    {
+     "id": "Ldpc0n65qjh",
+     "type": "text",
+     "name": "Eyebrow",
+     "x": 48,
+     "y": 27,
+     "w": 1160,
+     "h": 35,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "PHYSICAL COMPUTING   /   ELECTRICITY",
+      "font": "Noto Sans",
+      "size": 17,
+      "weight": "400",
+      "color": "#75e2cb",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n65red",
+     "type": "text",
+     "name": "Title",
+     "x": 46,
+     "y": 68,
+     "w": 1190,
+     "h": 78,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Build a signal",
+      "font": "Noto Sans",
+      "size": 54,
+      "weight": "400",
+      "color": "#eaf2f9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n65s1l",
+     "type": "text",
+     "name": "Subtitle",
+     "x": 49,
+     "y": 151,
+     "w": 1175,
+     "h": 60,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Move the dial. Press the switch to change the indicator.",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "400",
+      "color": "#a2b8ca",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n65trm",
+     "type": "text",
+     "name": "Dial Read",
+     "x": 54,
+     "y": 227,
+     "w": 735,
+     "h": 55,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Input level    {level} %",
+      "font": "Noto Sans",
+      "size": 29,
+      "weight": "400",
+      "color": "#eaf2f9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n65u37",
+     "type": "gauge",
+     "name": "Gauge",
+     "x": 58,
+     "y": 308,
+     "w": 706,
+     "h": 80,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "source": "var",
+      "var": "level",
+      "channel": "",
+      "min": 0,
+      "max": 100,
+      "units": "",
+      "style": "dial",
+      "color": "#75e2cb",
+      "label": ""
+     }
+    },
+    {
+     "id": "Ldpc0n65vgp",
+     "type": "slider",
+     "name": "Dial",
+     "x": 61,
+     "y": 440,
+     "w": 700,
+     "h": 72,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "var": "level",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "color": "#58a6ff",
+      "track": "#30363d",
+      "vertical": false
+     }
+    },
+    {
+     "id": "Ldpc0n65w92",
+     "type": "chart",
+     "name": "Wave",
+     "x": 810,
+     "y": 234,
+     "w": 395,
+     "h": 279,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "source": "channel",
+      "var": "",
+      "channel": "dial",
+      "min": 0,
+      "max": 100,
+      "seconds": 20,
+      "color": "#e8c084",
+      "fill": true,
+      "label": ""
+     }
+    },
+    {
+     "id": "Ldpc0n65x7j",
+     "type": "button",
+     "name": "Switch",
+     "x": 58,
+     "y": 589,
+     "w": 380,
+     "h": 62,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": "Toggle indicator",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "600",
+      "color": "#0d1117",
+      "background": "#75e2cb",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "emit",
+       "event": "tap.switch"
+      }
+     ]
+    },
+    {
+     "id": "Ldpc0n65y3c",
+     "type": "text",
+     "name": "State",
+     "x": 485,
+     "y": 591,
+     "w": 735,
+     "h": 66,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Indicator request   {lamp}",
+      "font": "Noto Sans",
+      "size": 27,
+      "weight": "400",
+      "color": "#a2b8ca",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n65zii",
+     "type": "image",
+     "name": "Direction",
+     "x": 1125,
+     "y": 37,
+     "w": 108,
+     "h": 23,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "asset": "direction",
+      "fit": "contain",
+      "radius": 0
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  }
+ ],
+ "variables": [
+  {
+   "name": "level",
+   "value": 0
+  },
+  {
+   "name": "lamp",
+   "value": 0
+  }
+ ],
+ "rules": [
+  {
+   "id": "rule_1",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "input",
+    "channel": "dial"
+   },
+   "if": [],
+   "do": [
+    {
+     "type": "set",
+     "var": "level",
+     "value": {
+      "event": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule_2",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "input",
+    "channel": "button"
+   },
+   "if": [
+    {
+     "left": {
+      "event": true
+     },
+     "op": "==",
+     "right": {
+      "value": 1
+     }
+    }
+   ],
+   "do": [
+    {
+     "type": "emit",
+     "event": "tap.switch",
+     "value": {
+      "value": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule_3",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "event",
+    "name": "tap.switch"
+   },
+   "if": [],
+   "do": [
+    {
+     "type": "add",
+     "var": "lamp",
+     "value": {
+      "value": 1
+     }
+    },
+    {
+     "type": "emit",
+     "event": "lamp.check",
+     "value": {
+      "value": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule_4",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "event",
+    "name": "lamp.check"
+   },
+   "if": [
+    {
+     "left": {
+      "var": "lamp"
+     },
+     "op": "==",
+     "right": {
+      "value": 2
+     }
+    }
+   ],
+   "do": [
+    {
+     "type": "set",
+     "var": "lamp",
+     "value": {
+      "value": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule_5",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "event",
+    "name": "lamp.check"
+   },
+   "if": [],
+   "do": [
+    {
+     "type": "output",
+     "channel": "lamp",
+     "value": {
+      "var": "lamp"
+     }
+    }
+   ]
+  }
+ ],
+ "timelines": [],
+ "installation": {
+  "template": "Kiosk",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "out_1",
+    "name": "Output 1",
+    "node": "pc1",
+    "kind": "touch",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1280,
+     720
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Ddpc0n660hm",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": true,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [
+  {
+   "id": "uno",
+   "name": "uno",
+   "transport": "serial",
+   "protocol": "oes1",
+   "node": "pc1",
+   "settings": {
+    "baud": 115200
+   },
+   "channels": [
+    {
+     "name": "dial",
+     "direction": "in",
+     "min": 0,
+     "max": 1023,
+     "address": ""
+    },
+    {
+     "name": "button",
+     "direction": "in",
+     "min": 0,
+     "max": 1023,
+     "address": ""
+    },
+    {
+     "name": "lamp",
+     "direction": "out",
+     "min": 0,
+     "max": 1,
+     "address": ""
+    }
+   ]
+  }
+ ],
+ "audience": {
+  "decks": []
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Ddpc0n65mwj",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 120,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {
+  "openexhibit-0.3": {
+   "importedFrom": 1
+  }
+ }
+}

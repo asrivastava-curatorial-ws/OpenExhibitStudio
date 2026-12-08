@@ -1,0 +1,391 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "X-15-live-show",
+ "title": "Science after dark · live talk",
+ "languages": [
+  "en"
+ ],
+ "assets": {},
+ "screens": [
+  {
+   "id": "Ddpc0ng9i39",
+   "name": "Main screen",
+   "width": 1280,
+   "height": 720,
+   "start": "main",
+   "idleSeconds": 0
+  }
+ ],
+ "scenes": [
+  {
+   "id": "main",
+   "name": "Live talk",
+   "width": 1280,
+   "height": 720,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Ldpc0ng9h40",
+     "type": "audience",
+     "name": "Live contest",
+     "x": 54,
+     "y": 40,
+     "w": 1170,
+     "h": 630,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "view": "auto",
+      "theme": "dark"
+     }
+    }
+   ],
+   "transition": {
+    "type": "cut",
+    "duration": 0
+   }
+  }
+ ],
+ "variables": [],
+ "rules": [],
+ "timelines": [],
+ "installation": {
+  "template": "Kiosk",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "out_1",
+    "name": "Output 1",
+    "node": "pc1",
+    "kind": "touch",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1280,
+     720
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Ddpc0ng9i39",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": true,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [],
+ "audience": {
+  "decks": [
+   {
+    "id": "Kdpc0ng9kx2",
+    "title": "Science after dark · live show",
+    "slides": [
+     {
+      "id": "Qdpc0ng9pg8",
+      "type": "content",
+      "title": "Welcome to Science after dark",
+      "seconds": 0,
+      "points": 0,
+      "body": "- Scan the code on the screen\n- Pick a nickname\n- Answer on your phone — no app needed",
+      "layout": "title",
+      "notes": "Greet the audience. Wait until most people have joined before pressing Next."
+     },
+     {
+      "id": "Qdpc0ng9qg4",
+      "type": "poll",
+      "title": "Which gallery did you visit first today?",
+      "seconds": 0,
+      "points": 0,
+      "options": [
+       {
+        "text": "Space"
+       },
+       {
+        "text": "Engines"
+       },
+       {
+        "text": "Life sciences"
+       },
+       {
+        "text": "Electricity"
+       }
+      ],
+      "live": true
+     },
+     {
+      "id": "Qdpc0ng9rqk",
+      "type": "wordcloud",
+      "title": "One word that comes to mind when you hear “energy”",
+      "seconds": 0,
+      "points": 0,
+      "limit": 3,
+      "live": true
+     },
+     {
+      "id": "Qdpc0ng9sne",
+      "type": "choice",
+      "title": "Which planet takes the longest to orbit the Sun?",
+      "seconds": 20,
+      "points": 1000,
+      "options": [
+       {
+        "text": "Mars",
+        "correct": false
+       },
+       {
+        "text": "Jupiter",
+        "correct": false
+       },
+       {
+        "text": "Neptune",
+        "correct": true
+       },
+       {
+        "text": "Earth",
+        "correct": false
+       }
+      ],
+      "explanation": "Neptune takes about 165 Earth years to complete one orbit."
+     },
+     {
+      "id": "Qdpc0ng9t1x",
+      "type": "multi",
+      "title": "Select the two good electrical conductors",
+      "seconds": 25,
+      "points": 1000,
+      "options": [
+       {
+        "text": "Copper",
+        "correct": true
+       },
+       {
+        "text": "Glass",
+        "correct": false
+       },
+       {
+        "text": "Aluminium",
+        "correct": true
+       },
+       {
+        "text": "Rubber",
+        "correct": false
+       }
+      ]
+     },
+     {
+      "id": "Qdpc0ng9ua2",
+      "type": "number",
+      "title": "A 6 V battery drives 0.5 A through a bulb. How many watts?",
+      "seconds": 30,
+      "points": 1000,
+      "answer": 3,
+      "tolerance": 0.01,
+      "explanation": "Power = voltage × current = 6 × 0.5 = 3 W."
+     },
+     {
+      "id": "Qdpc0ng9vk2",
+      "type": "scale",
+      "title": "How confident are you explaining electric power now?",
+      "seconds": 0,
+      "points": 0,
+      "statements": [
+       "How confident are you explaining electric power now?"
+      ],
+      "max": 5,
+      "labels": [
+       "Not yet",
+       "Very"
+      ],
+      "live": true
+     },
+     {
+      "id": "Qdpc0ng9w16",
+      "type": "ranking",
+      "title": "Rank the exhibits you would like to see next",
+      "seconds": 0,
+      "points": 0,
+      "options": [
+       {
+        "text": "Robotics lab"
+       },
+       {
+        "text": "Tsunami tank"
+       },
+       {
+        "text": "Planetarium show"
+       },
+       {
+        "text": "Bio-lab"
+       }
+      ],
+      "live": true
+     },
+     {
+      "id": "Qdpc0ng9x7b",
+      "type": "ideas",
+      "title": "What should our next hands-on exhibit be about?",
+      "seconds": 0,
+      "points": 0,
+      "limit": 2,
+      "voting": true,
+      "live": true
+     },
+     {
+      "id": "Qdpc0ng9y6c",
+      "type": "qa",
+      "title": "Ask our scientist anything",
+      "seconds": 0,
+      "points": 0,
+      "notes": "Approve questions in the Q&A tab on the right; they appear on screen sorted by votes."
+     },
+     {
+      "id": "Qdpc0ng9z4l",
+      "type": "spinner",
+      "title": "Who wins the museum goodie bag?",
+      "seconds": 0,
+      "points": 0,
+      "entries": [],
+      "removeWinner": true
+     },
+     {
+      "id": "Qdpc0nga0fj",
+      "type": "content",
+      "title": "Thank you!",
+      "seconds": 0,
+      "points": 0,
+      "body": "See you at the next Science after dark.",
+      "layout": "statement"
+     }
+    ],
+    "settings": {
+     "teams": [],
+     "leaderboard": "each",
+     "speedBonus": true,
+     "anonymous": false,
+     "reactions": true,
+     "qa": true,
+     "selfPaced": false,
+     "theme": "dark"
+    }
+   }
+  ]
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Ddpc0ng9dp1",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 0,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {
+  "openexhibit-0.3": {
+   "importedFrom": 1
+  }
+ }
+}

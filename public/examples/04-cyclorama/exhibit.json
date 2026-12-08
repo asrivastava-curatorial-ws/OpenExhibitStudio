@@ -1,0 +1,646 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "X-04-cyclorama",
+ "title": "Waves in three languages",
+ "languages": [
+  "en"
+ ],
+ "assets": {
+  "waves": {
+   "id": "waves",
+   "name": "waves.svg",
+   "path": "assets/waves.svg",
+   "kind": "image",
+   "sha256": "7feb6096f79e4649ecb9643da9d28b19a1065670524ce6bbdfac94380b84cec4",
+   "size": 24281
+  }
+ },
+ "screens": [
+  {
+   "id": "Ddpc0n01zoh",
+   "name": "Main screen",
+   "width": 2160,
+   "height": 720,
+   "start": "main",
+   "idleSeconds": 0
+  }
+ ],
+ "scenes": [
+  {
+   "id": "main",
+   "name": "Wave field",
+   "width": 2160,
+   "height": 720,
+   "background": "#101e2e",
+   "layers": [
+    {
+     "id": "Ldpc0mz1stt",
+     "type": "text",
+     "name": "Name0",
+     "x": 42,
+     "y": 94,
+     "w": 635,
+     "h": 110,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Waves",
+      "font": "Noto Sans",
+      "size": 67,
+      "weight": "400",
+      "color": "#eaf2f9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0mz1tdo",
+     "type": "text",
+     "name": "Sub0",
+     "x": 45,
+     "y": 233,
+     "w": 636,
+     "h": 112,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "A wave transfers energy.",
+      "font": "Noto Sans",
+      "size": 36,
+      "weight": "400",
+      "color": "#75e2cb",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0mz1u9q",
+     "type": "text",
+     "name": "Name1",
+     "x": 762,
+     "y": 94,
+     "w": 635,
+     "h": 110,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "তরঙ্গ",
+      "font": "Noto Sans",
+      "size": 67,
+      "weight": "400",
+      "color": "#eaf2f9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0mz1vp9",
+     "type": "text",
+     "name": "Sub1",
+     "x": 765,
+     "y": 233,
+     "w": 636,
+     "h": 112,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "তরঙ্গ শক্তি সঞ্চালন করে।",
+      "font": "Noto Sans",
+      "size": 36,
+      "weight": "400",
+      "color": "#75e2cb",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0mz1wr1",
+     "type": "text",
+     "name": "Name2",
+     "x": 1482,
+     "y": 94,
+     "w": 635,
+     "h": 110,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "तरंगें",
+      "font": "Noto Sans",
+      "size": 67,
+      "weight": "400",
+      "color": "#eaf2f9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0mz1xcq",
+     "type": "text",
+     "name": "Sub2",
+     "x": 1485,
+     "y": 233,
+     "w": 636,
+     "h": 112,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "तरंग ऊर्जा का संचार करती है।",
+      "font": "Noto Sans",
+      "size": 36,
+      "weight": "400",
+      "color": "#75e2cb",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0mz1yos",
+     "type": "image",
+     "name": "Wave",
+     "x": 0,
+     "y": 388,
+     "w": 2160,
+     "h": 220,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "asset": "waves",
+      "fit": "fill",
+      "radius": 0
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  }
+ ],
+ "variables": [],
+ "rules": [],
+ "timelines": [],
+ "installation": {
+  "template": "Cyclorama",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [
+   {
+    "id": "s1",
+    "name": "Surface 1",
+    "shape": "cylinder",
+    "width": 3.2,
+    "height": 2.4,
+    "depth": 4,
+    "radius": 2,
+    "arc": 180,
+    "tilt": 0,
+    "faces": [
+     true,
+     true,
+     false,
+     true,
+     false,
+     false
+    ],
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "side": "inside",
+    "content": {
+     "screen": "Ddpc0n01zoh",
+     "mapping": "uv"
+    }
+   }
+  ],
+  "outputs": [
+   {
+    "id": "out_1",
+    "name": "Output 1",
+    "node": "pc1",
+    "kind": "projector",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1280,
+     720
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "surface",
+     "surface": "s1",
+     "projector": {
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "target": [
+       -1.73205080756888,
+       0,
+       1
+      ],
+      "up": [
+       0,
+       1,
+       0
+      ],
+      "throw": 0.46875,
+      "shift": [
+       0,
+       0
+      ]
+     }
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "auto",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": false,
+    "audio": true
+   },
+   {
+    "id": "out_2",
+    "name": "Output 2",
+    "node": "pc1",
+    "kind": "projector",
+    "display": {
+     "monitor": "",
+     "index": 1,
+     "region": []
+    },
+    "resolution": [
+     1280,
+     720
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "surface",
+     "surface": "s1",
+     "projector": {
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "target": [
+       0,
+       0,
+       2
+      ],
+      "up": [
+       0,
+       1,
+       0
+      ],
+      "throw": 0.46875,
+      "shift": [
+       0,
+       0
+      ]
+     }
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "auto",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": false,
+    "audio": true
+   },
+   {
+    "id": "out_3",
+    "name": "Output 3",
+    "node": "pc1",
+    "kind": "projector",
+    "display": {
+     "monitor": "",
+     "index": 2,
+     "region": []
+    },
+    "resolution": [
+     1280,
+     720
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "surface",
+     "surface": "s1",
+     "projector": {
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "target": [
+       1.73205080756888,
+       0,
+       1
+      ],
+      "up": [
+       0,
+       1,
+       0
+      ],
+      "throw": 0.46875,
+      "shift": [
+       0,
+       0
+      ]
+     }
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "auto",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": false,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [],
+ "audience": {
+  "decks": []
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Ddpc0mz1obw",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 120,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {
+  "openexhibit-0.3": {
+   "importedFrom": 1
+  }
+ }
+}

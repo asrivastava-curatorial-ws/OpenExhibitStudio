@@ -121,7 +121,7 @@
         board: $('board').value,
         interval: $('interval').value,
       });
-      $('status').textContent = 'Ready — export the sketch and upload it with Arduino IDE or Arduino CLI.';
+      $('status').textContent = 'Ready — save the sketch and upload it from Studio → Hardware → Firmware, Arduino CLI or Arduino IDE.';
       $('status').className = '';
       $('save').disabled = $('copy').disabled = false;
     } catch (err) {
@@ -136,8 +136,29 @@
   });
   $('board').addEventListener('change', refresh);
   $('interval').addEventListener('input', refresh);
+  // Inside the OpenExhibit app downloads do nothing: the core asks where to save the sketch folder.
+  async function saveInApp(code) {
+    const call = async (path, body) => {
+      const res = await fetch(path, {method: 'POST', credentials: 'same-origin', headers: {'content-type': 'application/json'}, body: JSON.stringify(body)});
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || res.statusText);
+      return data;
+    };
+    const {paths} = await call('/api/dialog', {kind: 'folder', title: 'Where to save the sketch folder'});
+    if (!paths || !paths.length) return;
+    const r = await call('/api/hw/sketch', {folder: paths[0], name: 'ExhibitInputs', code});
+    $('status').textContent = 'Saved ' + r.path;
+  }
   $('save').addEventListener('click', () => {
-    const url = URL.createObjectURL(new Blob([$('code').textContent], {type: 'text/plain'}));
+    const code = $('code').textContent;
+    if (window.__OEX_SHELL__) {
+      saveInApp(code).catch(err => {
+        $('status').textContent = err.message;
+        $('status').className = 'problem';
+      });
+      return;
+    }
+    const url = URL.createObjectURL(new Blob([code], {type: 'text/plain'}));
     const a = Object.assign(document.createElement('a'), {href: url, download: 'ExhibitInputs.ino'});
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 3000);

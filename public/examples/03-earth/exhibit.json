@@ -1,0 +1,650 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "X-03-earth",
+ "title": "Earth in longitude",
+ "languages": [
+  "en"
+ ],
+ "assets": {
+  "earth": {
+   "id": "earth",
+   "name": "earth.png",
+   "path": "assets/earth.png",
+   "kind": "image",
+   "sha256": "3b309c498e91d0660cb0f9c619257e67a67fcb2df756955223f6c397a5181470",
+   "size": 31332
+  }
+ },
+ "screens": [
+  {
+   "id": "Ddpc0my1izz",
+   "name": "Main screen",
+   "width": 1440,
+   "height": 720,
+   "start": "main",
+   "idleSeconds": 0
+  }
+ ],
+ "scenes": [
+  {
+   "id": "main",
+   "name": "Geographic layer",
+   "width": 1440,
+   "height": 720,
+   "background": "#101e2e",
+   "layers": [
+    {
+     "id": "Ldpc0my1hy6",
+     "type": "image",
+     "name": "Earth",
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 720,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "asset": "earth",
+      "fit": "fill",
+      "radius": 0
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  }
+ ],
+ "variables": [
+  {
+   "name": "longitude",
+   "value": 0
+  }
+ ],
+ "rules": [
+  {
+   "id": "rule_1",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "input",
+    "channel": "encoder"
+   },
+   "if": [],
+   "do": [
+    {
+     "type": "set",
+     "var": "longitude",
+     "value": {
+      "event": true
+     }
+    }
+   ]
+  }
+ ],
+ "timelines": [],
+ "installation": {
+  "template": "Earth sphere",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [
+   {
+    "id": "s1",
+    "name": "Surface 1",
+    "shape": "sphere",
+    "width": 3.2,
+    "height": 2.4,
+    "depth": 4,
+    "radius": 2,
+    "arc": 180,
+    "tilt": 0,
+    "faces": [
+     true,
+     true,
+     false,
+     true,
+     false,
+     false
+    ],
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "side": "outside",
+    "content": {
+     "screen": "Ddpc0my1izz",
+     "mapping": "uv"
+    }
+   }
+  ],
+  "outputs": [
+   {
+    "id": "out_1",
+    "name": "Output 1",
+    "node": "pc1",
+    "kind": "projector",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1280,
+     720
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "surface",
+     "surface": "s1",
+     "projector": {
+      "position": [
+       -3.39411254969543,
+       0,
+       -3.39411254969543
+      ],
+      "target": [
+       0,
+       0,
+       0
+      ],
+      "up": [
+       0,
+       1,
+       0
+      ],
+      "throw": 0.76,
+      "shift": [
+       0,
+       0
+      ]
+     }
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "auto",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": false,
+    "audio": true
+   },
+   {
+    "id": "out_2",
+    "name": "Output 2",
+    "node": "pc1",
+    "kind": "projector",
+    "display": {
+     "monitor": "",
+     "index": 1,
+     "region": []
+    },
+    "resolution": [
+     1280,
+     720
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "surface",
+     "surface": "s1",
+     "projector": {
+      "position": [
+       -3.39411254969543,
+       0,
+       3.39411254969543
+      ],
+      "target": [
+       0,
+       0,
+       0
+      ],
+      "up": [
+       0,
+       1,
+       0
+      ],
+      "throw": 0.76,
+      "shift": [
+       0,
+       0
+      ]
+     }
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "auto",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": false,
+    "audio": true
+   },
+   {
+    "id": "out_3",
+    "name": "Output 3",
+    "node": "pc1",
+    "kind": "projector",
+    "display": {
+     "monitor": "",
+     "index": 2,
+     "region": []
+    },
+    "resolution": [
+     1280,
+     720
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "surface",
+     "surface": "s1",
+     "projector": {
+      "position": [
+       3.39411254969543,
+       0,
+       3.39411254969543
+      ],
+      "target": [
+       0,
+       0,
+       0
+      ],
+      "up": [
+       0,
+       1,
+       0
+      ],
+      "throw": 0.76,
+      "shift": [
+       0,
+       0
+      ]
+     }
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "auto",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": false,
+    "audio": true
+   },
+   {
+    "id": "out_4",
+    "name": "Output 4",
+    "node": "pc1",
+    "kind": "projector",
+    "display": {
+     "monitor": "",
+     "index": 3,
+     "region": []
+    },
+    "resolution": [
+     1280,
+     720
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "surface",
+     "surface": "s1",
+     "projector": {
+      "position": [
+       3.39411254969543,
+       0,
+       -3.39411254969543
+      ],
+      "target": [
+       0,
+       0,
+       0
+      ],
+      "up": [
+       0,
+       1,
+       0
+      ],
+      "throw": 0.76,
+      "shift": [
+       0,
+       0
+      ]
+     }
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "auto",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": false,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [
+  {
+   "id": "uno",
+   "name": "uno",
+   "transport": "serial",
+   "protocol": "oes1",
+   "node": "pc1",
+   "settings": {
+    "baud": 115200
+   },
+   "channels": [
+    {
+     "name": "encoder",
+     "direction": "in",
+     "min": 0,
+     "max": 1023,
+     "address": ""
+    }
+   ]
+  }
+ ],
+ "audience": {
+  "decks": []
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Ddpc0my1dhx",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 120,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {
+  "openexhibit-0.3": {
+   "importedFrom": 1
+  }
+ }
+}

@@ -1,0 +1,67 @@
+[package]
+name = "openexhibit"
+version = "1.0.0"
+description = "OpenExhibit Studio: author and run museum exhibits — kiosks, projection mapping, live audience, green screen, hardware"
+authors = ["Abhisht Srivastava"]
+license = "MIT"
+edition = "2021"
+rust-version = "1.80"
+
+[lib]
+name = "openexhibit_lib"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "openexhibit"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+tokio = { version = "1", features = ["full"] }
+axum = { version = "0.8", features = ["ws", "multipart"] }
+tower-http = { version = "0.6", features = ["fs"] }
+tower = "0.5"
+futures-util = "0.3"
+tokio-tungstenite = "0.27"
+rust-embed = { version = "8", features = ["mime-guess"] }
+mime_guess = "2"
+rusqlite = { version = "0.37", features = ["bundled"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+sha2 = "0.10"
+hmac = "0.12"
+pbkdf2 = { version = "0.12", default-features = false, features = ["hmac"] }
+hex = "0.4"
+base64 = "0.22"
+rand = "0.8"
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }
+if-addrs = "0.13"
+dirs = "6"
+parking_lot = "0.12"
+anyhow = "1"
+quick-xml = "0.37"
+socket2 = { version = "0.5", features = ["all"] }
+serialport = { version = "4", default-features = false }
+rumqttc = { version = "0.24", default-features = false }
+rosc = "0.11"
+tokio-modbus = { version = "0.16", default-features = false, features = ["tcp", "rtu"] }
+tokio-serial = "5.4"
+midir = "0.10"
+hidapi = { version = "2", default-features = false, features = ["linux-static-hidraw"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+webkit2gtk = "2.0"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true

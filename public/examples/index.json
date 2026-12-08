@@ -1,0 +1,92 @@
+[
+ {
+  "name": "01-solar",
+  "title": "Orbital atlas",
+  "summary": "A touch kiosk: planets orbit at their real periods; buttons pick a planet."
+ },
+ {
+  "name": "02-panorama",
+  "title": "Electricity across time",
+  "summary": "Three blended projectors show one wide timeline."
+ },
+ {
+  "name": "03-earth",
+  "title": "Earth in longitude",
+  "summary": "A globe lit by four projectors; the map turns with a dial."
+ },
+ {
+  "name": "04-cyclorama",
+  "title": "Waves in three languages",
+  "summary": "A curved screen with the same story in three languages."
+ },
+ {
+  "name": "05-room",
+  "title": "Inside a wave",
+  "summary": "Walls and floor of an immersive room, one scene per surface."
+ },
+ {
+  "name": "06-digital-book",
+  "title": "A field guide to rocks",
+  "summary": "A touchscreen book with page turns."
+ },
+ {
+  "name": "07-physical-book",
+  "title": "Rock pages under projection",
+  "summary": "A printed book whose pages bring up projected media."
+ },
+ {
+  "name": "08-arduino",
+  "title": "Build a signal",
+  "summary": "An Arduino dial and lamp wired to the exhibit (OES1 firmware)."
+ },
+ {
+  "name": "09-esp32",
+  "title": "Light and motion",
+  "summary": "An ESP32 over Wi-Fi: buttons move a servo, a sensor drives the picture."
+ },
+ {
+  "name": "10-floor",
+  "title": "Wake the floor",
+  "summary": "Particles on a table or floor that follow visitors."
+ },
+ {
+  "name": "11-mixed",
+  "title": "Reef finder",
+  "summary": "A kiosk and a projection on two computers sharing one visit."
+ },
+ {
+  "name": "12-postcards",
+  "title": "Visitor drawing wall",
+  "summary": "Visitors draw postcards on a tablet; they float onto a projected wall."
+ },
+ {
+  "name": "13-shows",
+  "title": "Travelling waves",
+  "summary": "Short films in a loop with a “next film” button."
+ },
+ {
+  "name": "14-live-quiz",
+  "title": "Science after hours · live contest",
+  "summary": "A team quiz on visitors’ phones with leaderboards."
+ },
+ {
+  "name": "15-live-show",
+  "title": "Science after dark · live talk",
+  "summary": "A live talk with polls, word cloud, scales, ideas, Q&A and a prize spinner."
+ },
+ {
+  "name": "16-green-screen",
+  "title": "Step into another world",
+  "summary": "A green-screen photo booth with video backgrounds and QR downloads."
+ },
+ {
+  "name": "20-welcome-kiosk",
+  "title": "Welcome kiosk (3 languages)",
+  "summary": "A touch kiosk in English, Hindi and Kannada with topics, back button, visit counter and idle reset."
+ },
+ {
+  "name": "21-every-slide",
+  "title": "Live audience: every slide type",
+  "summary": "A deck with every live-audience slide type and a board on the exhibit screen."
+ }
+]

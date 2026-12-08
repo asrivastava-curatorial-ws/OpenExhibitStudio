@@ -1,0 +1,1339 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "X-07-physical-book",
+ "title": "Rock pages under projection",
+ "languages": [
+  "en"
+ ],
+ "assets": {
+  "igneous": {
+   "id": "igneous",
+   "name": "igneous.svg",
+   "path": "assets/igneous.svg",
+   "kind": "image",
+   "sha256": "73e2f327d951fbf5c87f581ae37466513682ad38a6dcb34833e15b50dd9080c6",
+   "size": 4838
+  },
+  "sedimentary": {
+   "id": "sedimentary",
+   "name": "sedimentary.svg",
+   "path": "assets/sedimentary.svg",
+   "kind": "image",
+   "sha256": "063b953d10485e560c4f418208bd1195c61629f9d1dd9c4c4b99e05b4180e7f5",
+   "size": 10288
+  },
+  "metamorphic": {
+   "id": "metamorphic",
+   "name": "metamorphic.svg",
+   "path": "assets/metamorphic.svg",
+   "kind": "image",
+   "sha256": "b1ac8d14af495a5a4d1540fa77f50feb287cafe52434b19c1c64f7de369d0b62",
+   "size": 16775
+  }
+ },
+ "screens": [
+  {
+   "id": "Ddpc0n45iie",
+   "name": "Main screen",
+   "width": 1280,
+   "height": 720,
+   "start": "main",
+   "idleSeconds": 0
+  }
+ ],
+ "scenes": [
+  {
+   "id": "main",
+   "name": "Igneous",
+   "width": 1280,
+   "height": 720,
+   "background": "#162631",
+   "layers": [
+    {
+     "id": "Ldpc0n44p31",
+     "type": "text",
+     "name": "Series",
+     "x": 50,
+     "y": 34,
+     "w": 850,
+     "h": 46,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "FIELD NOTES   /   GEOLOGY",
+      "font": "Noto Sans",
+      "size": 20,
+      "weight": "400",
+      "color": "#75e2cb",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n44q6z",
+     "type": "text",
+     "name": "Heading",
+     "x": 48,
+     "y": 107,
+     "w": 620,
+     "h": 82,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Igneous",
+      "font": "Noto Sans",
+      "size": 53,
+      "weight": "400",
+      "color": "#eaf2f9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n44rw2",
+     "type": "text",
+     "name": "Sub",
+     "x": 50,
+     "y": 214,
+     "w": 572,
+     "h": 93,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Cooling creates crystals.",
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "400",
+      "color": "#f0cb9c",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n44sl6",
+     "type": "text",
+     "name": "Detail",
+     "x": 50,
+     "y": 325,
+     "w": 550,
+     "h": 167,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Magma or lava solidifies. Slow cooling can give crystals more time to grow.",
+      "font": "Noto Sans",
+      "size": 27,
+      "weight": "400",
+      "color": "#eaf2f9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n44t9x",
+     "type": "image",
+     "name": "Specimen",
+     "x": 655,
+     "y": 150,
+     "w": 570,
+     "h": 390,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "asset": "igneous",
+      "fit": "contain",
+      "radius": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n44u76",
+     "type": "text",
+     "name": "Caption",
+     "x": 665,
+     "y": 550,
+     "w": 550,
+     "h": 42,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Schematic rock texture",
+      "font": "Noto Sans",
+      "size": 20,
+      "weight": "400",
+      "color": "#a2b8ca",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n44v7a",
+     "type": "button",
+     "name": "Previous",
+     "x": 52,
+     "y": 625,
+     "w": 220,
+     "h": 62,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": "‹  Previous",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "600",
+      "color": "#0d1117",
+      "background": "#75e2cb",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n44wfs",
+     "type": "button",
+     "name": "Next",
+     "x": 1000,
+     "y": 625,
+     "w": 222,
+     "h": 62,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": "Next  ›",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "600",
+      "color": "#0d1117",
+      "background": "#75e2cb",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n44xe6",
+     "type": "text",
+     "name": "Page",
+     "x": 552,
+     "y": 622,
+     "w": 190,
+     "h": 65,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "01 / 03",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "400",
+      "color": "#75e2cb",
+      "align": "center",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "slide-left",
+    "duration": 0.5
+   }
+  },
+  {
+   "id": "layers",
+   "name": "Sedimentary",
+   "width": 1280,
+   "height": 720,
+   "background": "#162631",
+   "layers": [
+    {
+     "id": "Ldpc0n44zhl",
+     "type": "text",
+     "name": "Series",
+     "x": 50,
+     "y": 34,
+     "w": 850,
+     "h": 46,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "FIELD NOTES   /   GEOLOGY",
+      "font": "Noto Sans",
+      "size": 20,
+      "weight": "400",
+      "color": "#75e2cb",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n450ij",
+     "type": "text",
+     "name": "Heading",
+     "x": 48,
+     "y": 107,
+     "w": 620,
+     "h": 82,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Sedimentary",
+      "font": "Noto Sans",
+      "size": 53,
+      "weight": "400",
+      "color": "#eaf2f9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n451ud",
+     "type": "text",
+     "name": "Sub",
+     "x": 50,
+     "y": 214,
+     "w": 572,
+     "h": 93,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Sediments become rock.",
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "400",
+      "color": "#f0cb9c",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n452v4",
+     "type": "text",
+     "name": "Detail",
+     "x": 50,
+     "y": 325,
+     "w": 550,
+     "h": 167,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Layers of sediment can be compacted and cemented together.",
+      "font": "Noto Sans",
+      "size": 27,
+      "weight": "400",
+      "color": "#eaf2f9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n453vq",
+     "type": "image",
+     "name": "Specimen",
+     "x": 655,
+     "y": 150,
+     "w": 570,
+     "h": 390,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "asset": "sedimentary",
+      "fit": "contain",
+      "radius": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n454g4",
+     "type": "text",
+     "name": "Caption",
+     "x": 665,
+     "y": 550,
+     "w": 550,
+     "h": 42,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Schematic rock texture",
+      "font": "Noto Sans",
+      "size": 20,
+      "weight": "400",
+      "color": "#a2b8ca",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n455w3",
+     "type": "button",
+     "name": "Previous",
+     "x": 52,
+     "y": 625,
+     "w": 220,
+     "h": 62,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": "‹  Previous",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "600",
+      "color": "#0d1117",
+      "background": "#75e2cb",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n456iu",
+     "type": "button",
+     "name": "Next",
+     "x": 1000,
+     "y": 625,
+     "w": 222,
+     "h": 62,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": "Next  ›",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "600",
+      "color": "#0d1117",
+      "background": "#75e2cb",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n4579b",
+     "type": "text",
+     "name": "Page",
+     "x": 552,
+     "y": 622,
+     "w": 190,
+     "h": 65,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "02 / 03",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "400",
+      "color": "#75e2cb",
+      "align": "center",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "slide-left",
+    "duration": 0.5
+   }
+  },
+  {
+   "id": "pressure",
+   "name": "Metamorphic",
+   "width": 1280,
+   "height": 720,
+   "background": "#162631",
+   "layers": [
+    {
+     "id": "Ldpc0n459ik",
+     "type": "text",
+     "name": "Series",
+     "x": 50,
+     "y": 34,
+     "w": 850,
+     "h": 46,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "FIELD NOTES   /   GEOLOGY",
+      "font": "Noto Sans",
+      "size": 20,
+      "weight": "400",
+      "color": "#75e2cb",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n45aqj",
+     "type": "text",
+     "name": "Heading",
+     "x": 48,
+     "y": 107,
+     "w": 620,
+     "h": 82,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Metamorphic",
+      "font": "Noto Sans",
+      "size": 53,
+      "weight": "400",
+      "color": "#eaf2f9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n45bkj",
+     "type": "text",
+     "name": "Sub",
+     "x": 50,
+     "y": 214,
+     "w": 572,
+     "h": 93,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Heat and pressure transform.",
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "400",
+      "color": "#f0cb9c",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n45cfe",
+     "type": "text",
+     "name": "Detail",
+     "x": 50,
+     "y": 325,
+     "w": 550,
+     "h": 167,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Minerals and rock textures change while the rock remains predominantly solid.",
+      "font": "Noto Sans",
+      "size": 27,
+      "weight": "400",
+      "color": "#eaf2f9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n45d7b",
+     "type": "image",
+     "name": "Specimen",
+     "x": 655,
+     "y": 150,
+     "w": 570,
+     "h": 390,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "asset": "metamorphic",
+      "fit": "contain",
+      "radius": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n45evc",
+     "type": "text",
+     "name": "Caption",
+     "x": 665,
+     "y": 550,
+     "w": 550,
+     "h": 42,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "Schematic rock texture",
+      "font": "Noto Sans",
+      "size": 20,
+      "weight": "400",
+      "color": "#a2b8ca",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Ldpc0n45f4m",
+     "type": "button",
+     "name": "Previous",
+     "x": 52,
+     "y": 625,
+     "w": 220,
+     "h": 62,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": "‹  Previous",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "600",
+      "color": "#0d1117",
+      "background": "#75e2cb",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "emit",
+       "event": "book.prev"
+      }
+     ]
+    },
+    {
+     "id": "Ldpc0n45gpm",
+     "type": "button",
+     "name": "Next",
+     "x": 1000,
+     "y": 625,
+     "w": 222,
+     "h": 62,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": "Next  ›",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "600",
+      "color": "#0d1117",
+      "background": "#75e2cb",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "emit",
+       "event": "book.next"
+      }
+     ]
+    },
+    {
+     "id": "Ldpc0n45hwg",
+     "type": "text",
+     "name": "Page",
+     "x": 552,
+     "y": 622,
+     "w": 190,
+     "h": 65,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": "03 / 03",
+      "font": "Noto Sans",
+      "size": 23,
+      "weight": "400",
+      "color": "#75e2cb",
+      "align": "center",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "slide-left",
+    "duration": 0.5
+   }
+  }
+ ],
+ "variables": [
+  {
+   "name": "page",
+   "value": 1
+  }
+ ],
+ "rules": [
+  {
+   "id": "rule_1",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "enter",
+    "scene": "main"
+   },
+   "if": [],
+   "do": [
+    {
+     "type": "set",
+     "var": "page",
+     "value": {
+      "value": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule_2",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "event",
+    "name": "book.prev"
+   },
+   "if": [
+    {
+     "left": {
+      "var": "page"
+     },
+     "op": "==",
+     "right": {
+      "value": 1
+     }
+    }
+   ],
+   "do": [
+    {
+     "type": "goto",
+     "scene": "main"
+    }
+   ]
+  },
+  {
+   "id": "rule_3",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "event",
+    "name": "book.next"
+   },
+   "if": [
+    {
+     "left": {
+      "var": "page"
+     },
+     "op": "==",
+     "right": {
+      "value": 1
+     }
+    }
+   ],
+   "do": [
+    {
+     "type": "goto",
+     "scene": "layers"
+    }
+   ]
+  },
+  {
+   "id": "rule_4",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "input",
+    "channel": "page"
+   },
+   "if": [
+    {
+     "left": {
+      "event": true
+     },
+     "op": "==",
+     "right": {
+      "value": 1
+     }
+    }
+   ],
+   "do": [
+    {
+     "type": "goto",
+     "scene": "main"
+    }
+   ]
+  },
+  {
+   "id": "rule_5",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "enter",
+    "scene": "layers"
+   },
+   "if": [],
+   "do": [
+    {
+     "type": "set",
+     "var": "page",
+     "value": {
+      "value": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule_6",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "event",
+    "name": "book.prev"
+   },
+   "if": [
+    {
+     "left": {
+      "var": "page"
+     },
+     "op": "==",
+     "right": {
+      "value": 2
+     }
+    }
+   ],
+   "do": [
+    {
+     "type": "goto",
+     "scene": "main"
+    }
+   ]
+  },
+  {
+   "id": "rule_7",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "event",
+    "name": "book.next"
+   },
+   "if": [
+    {
+     "left": {
+      "var": "page"
+     },
+     "op": "==",
+     "right": {
+      "value": 2
+     }
+    }
+   ],
+   "do": [
+    {
+     "type": "goto",
+     "scene": "pressure"
+    }
+   ]
+  },
+  {
+   "id": "rule_8",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "input",
+    "channel": "page"
+   },
+   "if": [
+    {
+     "left": {
+      "event": true
+     },
+     "op": "==",
+     "right": {
+      "value": 2
+     }
+    }
+   ],
+   "do": [
+    {
+     "type": "goto",
+     "scene": "layers"
+    }
+   ]
+  },
+  {
+   "id": "rule_9",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "enter",
+    "scene": "pressure"
+   },
+   "if": [],
+   "do": [
+    {
+     "type": "set",
+     "var": "page",
+     "value": {
+      "value": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "rule_10",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "event",
+    "name": "book.prev"
+   },
+   "if": [
+    {
+     "left": {
+      "var": "page"
+     },
+     "op": "==",
+     "right": {
+      "value": 3
+     }
+    }
+   ],
+   "do": [
+    {
+     "type": "goto",
+     "scene": "layers"
+    }
+   ]
+  },
+  {
+   "id": "rule_11",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "event",
+    "name": "book.next"
+   },
+   "if": [
+    {
+     "left": {
+      "var": "page"
+     },
+     "op": "==",
+     "right": {
+      "value": 3
+     }
+    }
+   ],
+   "do": [
+    {
+     "type": "goto",
+     "scene": "pressure"
+    }
+   ]
+  },
+  {
+   "id": "rule_12",
+   "name": "",
+   "enabled": true,
+   "when": {
+    "type": "input",
+    "channel": "page"
+   },
+   "if": [
+    {
+     "left": {
+      "event": true
+     },
+     "op": "==",
+     "right": {
+      "value": 3
+     }
+    }
+   ],
+   "do": [
+    {
+     "type": "goto",
+     "scene": "pressure"
+    }
+   ]
+  }
+ ],
+ "timelines": [],
+ "installation": {
+  "template": "Physical book",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "out_1",
+    "name": "Output 1",
+    "node": "pc1",
+    "kind": "projector",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1280,
+     720
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Ddpc0n45iie",
+     "view": [
+      0,
+      0,
+      0.5,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": false,
+    "audio": true
+   },
+   {
+    "id": "out_2",
+    "name": "Output 2",
+    "node": "pc1",
+    "kind": "projector",
+    "display": {
+     "monitor": "",
+     "index": 1,
+     "region": []
+    },
+    "resolution": [
+     1280,
+     720
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Ddpc0n45iie",
+     "view": [
+      0.5,
+      0,
+      0.5,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": false,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [
+  {
+   "id": "book",
+   "name": "book",
+   "transport": "serial",
+   "protocol": "oes1",
+   "node": "pc1",
+   "settings": {
+    "baud": 115200
+   },
+   "channels": [
+    {
+     "name": "page",
+     "direction": "in",
+     "min": 0,
+     "max": 1023,
+     "address": ""
+    }
+   ]
+  }
+ ],
+ "audience": {
+  "decks": []
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Ddpc0n44l7i",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 120,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {
+  "openexhibit-0.3": {
+   "importedFrom": 1
+  }
+ }
+}
