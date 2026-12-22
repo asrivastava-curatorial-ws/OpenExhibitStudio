@@ -118,7 +118,7 @@ for name in sys.argv[1:]:
     print(name.split('/')[-1], len(p.slides), len(texts), pics)
 `;
     const out = execFileSync('python3', ['-I', '-c', script, ...DECK_TEMPLATES.map((t) => join(OUT, `${t.id}.pptx`)), join(OUT, 'quiz-with-picture.pptx')]).toString();
-    const lines = out.trim().split('\n').map((l) => l.split(' '));
+    const lines = out.trim().split(/\r?\n/).map((l) => l.split(' '));
     expect(lines).toHaveLength(DECK_TEMPLATES.length + 1);
     for (const [, n, texts] of lines) {
       expect(Number(n)).toBeGreaterThan(3);

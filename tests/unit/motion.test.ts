@@ -70,7 +70,8 @@ function runFirmware(code: string, input: string): string {
   return execFileSync(join(dir, 'fw'), { input }).toString();
 }
 
-describe.skipIf(!hasGpp)('motion firmware (built and run on this computer)', () => {
+// Compiling with g++ takes long on Windows runners.
+describe.skipIf(!hasGpp)('motion firmware (built and run on this computer)', { timeout: 120000 }, () => {
   it('drives servos on pins and PCA9685 boards from live commands', () => {
     const out = runFirmware(motionSketch(), ['send 132 9 112 46', 'send 132 67 112 46', 'send 170', 'send 132 9 0 0', 'loop 2'].join('\n'));
     expect(out).toContain('servo 9 1500');
@@ -87,7 +88,7 @@ describe.skipIf(!hasGpp)('motion firmware (built and run on this computer)', () 
       idle: 'k',
     };
     const out = runFirmware(motionSketch(rig), ['t 30', 'loop 1', 't 530', 'loop 1'].join('\n'));
-    const writes = out.split('\n').filter((l) => l.startsWith('servo 9 ')).map((l) => Number(l.split(' ')[2]));
+    const writes = out.split(/\r?\n/).filter((l) => l.startsWith('servo 9 ')).map((l) => Number(l.split(' ')[2]));
     expect(writes[0]).toBe(1000);
     // 0.53 s into a straight second from 1000 to 2000 µs.
     expect(writes[writes.length - 1]).toBeGreaterThan(1525);
@@ -104,7 +105,7 @@ describe.skipIf(!hasGpp)('motion firmware (built and run on this computer)', () 
     };
     const out = runFirmware(motionSketch(rig), ['t 100', 'loop 1', 't 400', 'loop 1', 't 520', 'loop 1', 't 2100', 'loop 1', 't 2700', 'loop 1'].join('\n'));
     // DFPlayer "play /mp3/0001": 7E FF 06 12 00 00 01 checksum EF; volume (06) first.
-    const plays = out.split('\n').filter((l) => / 7E FF 06 12 00 00 01 /.test(l)).map((l) => Number(l.split(' ')[0].slice(1)));
+    const plays = out.split(/\r?\n/).filter((l) => / 7E FF 06 12 00 00 01 /.test(l)).map((l) => Number(l.split(' ')[0].slice(1)));
     expect(out).toMatch(/uart 10: 7E FF 06 06 00 00 19/);
     expect(plays).toEqual([520, 2700]);
   });

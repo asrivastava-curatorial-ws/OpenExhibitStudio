@@ -23,7 +23,7 @@ jobs:
           - os: windows-latest
             bundles: nsis
           # One app for Apple silicon and Intel Macs.
-          - os: macos-14
+          - os: macos-15
             bundles: app,dmg
             target: universal-apple-darwin
             rust-targets: aarch64-apple-darwin,x86_64-apple-darwin

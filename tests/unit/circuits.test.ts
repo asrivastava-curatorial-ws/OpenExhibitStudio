@@ -193,7 +193,7 @@ describe('code generation', () => {
     execFileSync('python3', ['-I', '-m', 'py_compile', file]);
     const sim = join(__dirname, '..', 'circuits', 'mpy_sim.py');
     const out = execFileSync('python3', ['-I', sim, file, '1.6', 'pin2=1', 'pin2=0@0.6', 'adc26=300', 'adc26=700@0.8'], { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] });
-    const lines = out.trim().split('\n');
+    const lines = out.trim().split(/\r?\n/); // Windows prints \r\n
     const log: any[][] = JSON.parse(lines[lines.length - 1]);
     const prints = lines.slice(0, -1);
     expect(prints).toContain('ready');

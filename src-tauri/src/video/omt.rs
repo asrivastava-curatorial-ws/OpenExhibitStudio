@@ -320,12 +320,25 @@ pub struct OmtSender {
     pub port: u16,
 }
 
+/// An IPv6 listener that also takes IPv4 connections. Windows makes IPv6 sockets IPv6-only by
+/// default, so receivers connecting over IPv4 (127.0.0.1, most LANs) were refused there.
+fn dual_stack(port: u16) -> std::io::Result<TcpListener> {
+    use socket2::{Domain, Protocol, Socket, Type};
+    let s = Socket::new(Domain::IPV6, Type::STREAM, Some(Protocol::TCP))?;
+    s.set_only_v6(false)?;
+    #[cfg(not(windows))]
+    s.set_reuse_address(true)?;
+    s.bind(&SocketAddr::from(([0u16; 8], port)).into())?;
+    s.listen(16)?;
+    Ok(s.into())
+}
+
 impl OmtSender {
     pub fn start(name: &str) -> Result<OmtSender> {
         let mut listener = None;
         for port in 6400..=6600u16 {
             // Dual-stack where possible (other OMT programs listen on IPv6 with IPv4 mapped).
-            if let Ok(l) = TcpListener::bind(SocketAddr::from(([0u8; 16], port))).or_else(|_| TcpListener::bind(("0.0.0.0", port))) {
+            if let Ok(l) = dual_stack(port).or_else(|_| TcpListener::bind(("0.0.0.0", port))) {
                 listener = Some(l);
                 break;
             }
