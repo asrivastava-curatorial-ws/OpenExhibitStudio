@@ -1,5 +1,5 @@
 // The final pass of one output: warp mesh → blend weight (computed per pixel against every other
-// output lighting the same content) → colour correction → black-level lift → masks. A camera
+// output lighting the same content) → colour correction → black-level lift → masks (drawn, and live from a camera). A camera
 // calibration map replaces the warp and the computed blend with measured ones; structured-light
 // patterns for calibrating are drawn here too, pixel-exact on the output's raster.
 // The blend maths is the same as engine/math.ts, which is unit-tested.
@@ -10,6 +10,7 @@ import { blendUnits, orient, squareToQuad, unitKey, warpPoint, coverage } from '
 import { viewProjection, surfaceMatrix, surfaceShapeCode } from './surfaces';
 import { calibMap, calibGeneration } from './calibstore';
 import type { OutputMap, SlPattern } from './calib';
+import type { LiveMaskView } from './livemask';
 
 export const MAX_UNITS = 16;
 
@@ -61,6 +62,11 @@ uniform float bgamma;
 uniform float blackLift;
 uniform float maxOverlap;
 uniform bool hasMask;
+uniform int live;            // live mask: 0 none, 1 light what the camera found, 2 light the rest, 3 no camera picture: dark
+uniform sampler2D liveTex;   // what the camera found (its own picture, top row first)
+uniform sampler2D liveMap;   // projector points → camera picture (x, y, seen)
+uniform vec2 liveShift;
+uniform float liveFloor;
 uniform vec4 cc;             // brightness, contrast, saturation, gamma
 uniform vec3 gain;
 uniform float showBlend;     // 1 = show the blend weight as grey (setup view)
@@ -82,6 +88,24 @@ float narrowF(float w, float f) {
   if (f >= 1.0) return w;
   float lo = 0.5 - f * 0.5, hi = 0.5 + f * 0.5;
   return clamp((w - lo) / (hi - lo), 0.0, 1.0);
+}
+
+/** How much light the live mask lets through here. */
+float liveLight() {
+  if (live == 3) return 0.0;
+  ivec2 n = textureSize(liveMap, 0);
+  vec2 g = clamp(vR - liveShift, 0.0, 1.0) * vec2(n - 1);
+  ivec2 i = clamp(ivec2(floor(g)), ivec2(0), n - 2);
+  vec2 f = g - vec2(i);
+  vec3 a = vec3(0.0);
+  for (int q = 0; q < 4; q++) {
+    ivec2 o = ivec2(q & 1, q >> 1);
+    vec4 t = texelFetch(liveMap, i + o, 0);
+    a += vec3(t.xy, 1.0) * t.z * (o.x == 1 ? f.x : 1.0 - f.x) * (o.y == 1 ? f.y : 1.0 - f.y);
+  }
+  // Where the camera cannot see, nothing was found.
+  float found = a.z > 0.01 ? texture(liveTex, a.xy / a.z).r : 0.0;
+  return mix(liveFloor, 1.0, live == 1 ? found : 1.0 - found);
 }
 
 /** Inner-facing normal of the surface at x (for "can projector k see this point"). */
@@ -224,6 +248,7 @@ void main() {
   d = d * m * inside + lift;
   if (showBlend > 0.5) d = vec3(m);
   if (hasMask) d *= texture(maskTex, vec2(vR.x, 1.0 - vR.y)).r;
+  if (live != 0) d *= liveLight();
   outColor = vec4(clamp(d, 0.0, 1.0), 1.0);
 }`;
 
@@ -241,6 +266,8 @@ export class OutputView {
   /** Structured light shown instead of content (calibration), or null. */
   sl: SlPattern | null = null;
   private baseMode = 0;
+  /** The live mask this frame, or null. */
+  live: LiveMaskView | null = null;
   /** The calibration map in use, if any. */
   map: OutputMap | null = null;
 
@@ -259,6 +286,7 @@ export class OutputView {
         surfShape: { value: 0 }, surfCenter: { value: new THREE.Vector3() }, surfRot: { value: new THREE.Matrix3() }, surfHalf: { value: new THREE.Vector3(1, 1, 1) }, surfInside: { value: false },
         edges: { value: new THREE.Vector4() }, bcurve: { value: 2 }, bfeather: { value: 1 }, bgamma: { value: 2.2 },
         blackLift: { value: 0 }, maxOverlap: { value: 1 }, hasMask: { value: false },
+        live: { value: 0 }, liveTex: { value: null }, liveMap: { value: null }, liveShift: { value: new THREE.Vector2() }, liveFloor: { value: 0 },
         cc: { value: new THREE.Vector4(0, 1, 1, 1) }, gain: { value: new THREE.Vector3(1, 1, 1) }, showBlend: { value: 0 },
       },
     });
@@ -472,6 +500,14 @@ export class OutputView {
       u.slAt.value.set(...(sl.kind === 'dots' ? sl.spacing ?? [64, 64] : sl.at ?? [0, 0]));
       u.slStripe.value = sl.kind === 'dots' ? sl.radius ?? 6 : sl.stripe ?? 8;
       u.slColor.value.set(...(sl.color ?? [1, 1, 1]));
+    }
+    const lm = this.live;
+    u.live.value = !lm ? 0 : lm.ok ? (lm.settings.light === 'found' ? 1 : 2) : lm.settings.lost === 'none' ? 3 : 0;
+    if (lm) {
+      u.liveTex.value = lm.tex;
+      u.liveMap.value = lm.map;
+      u.liveShift.value.set(...lm.settings.shift);
+      u.liveFloor.value = lm.settings.floor;
     }
     u.showBlend.value = this.showBlend ? 1 : 0;
     const gy = canvasH - (y + h);

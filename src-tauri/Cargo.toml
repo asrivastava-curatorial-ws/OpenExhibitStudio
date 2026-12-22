@@ -1,6 +1,6 @@
 [package]
 name = "openexhibit"
-version = "2.0.0"
+version = "2.1.0"
 description = "OpenExhibit Studio: author and run museum exhibits — kiosks, projection mapping, live audience, green screen, hardware"
 authors = ["Abhisht Srivastava"]
 license = "GPL-3.0-or-later"

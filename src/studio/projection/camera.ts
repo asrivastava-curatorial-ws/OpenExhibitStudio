@@ -2,7 +2,7 @@
 // network camera or phone app that serves still pictures (fetched through the core, which avoids
 // the browser's cross-site limits), or the simulator (no hardware needed).
 
-import { openCamera, closeCamera, listCameras } from '../../engine/layers/media';
+import { openCamera, closeCamera, listCameras as listed } from '../../engine/layers/media';
 import { simRigFor, type SlPattern, type V2 } from '../../engine/calib';
 
 /** A camera a calibration was measured with, so a later check can open it again. */
@@ -28,7 +28,16 @@ export interface CameraSource {
   close(): void;
 }
 
-export { listCameras };
+/** The cameras of this computer. Browsers give no ids or names before a camera was allowed once. */
+export async function listCameras(): Promise<{ id: string; label: string }[]> {
+  const l = await listed();
+  if (l.every((c) => c.id)) return l;
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ video: true });
+    s.getTracks().forEach((t) => t.stop());
+  } catch { /* not allowed, or no camera */ }
+  return (await listed()).filter((c) => c.id);
+}
 
 function canvasOf(w: number, h: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
   const c = document.createElement('canvas');
@@ -140,7 +149,16 @@ export function snapshotSource(url: string): CameraSource {
 }
 
 /** What happens in the simulated room: projectors and cameras that moved (alignment checks, tests). */
-export const simWorld = { drift: new Map<string, V2>(), shift: new Map<string, V2>() };
+export const simWorld = { drift: new Map<string, V2>(), shift: new Map<string, V2>(), objects: null as { outlines: V2[][]; wall: number } | null };
+
+/** Two objects on a table for trying camera masks without hardware: a vase and a box. */
+export const SIM_OBJECTS: { outlines: V2[][]; wall: number } = {
+  wall: 0.35,
+  outlines: [
+    [[300, 200], [350, 200], [342, 235], [372, 290], [360, 345], [290, 345], [278, 290], [308, 235]],
+    [[560, 240], [690, 250], [684, 350], [556, 342]],
+  ],
+};
 (globalThis as any).__oexSim = {
   nudge: (id: string, dx: number, dy: number) => simWorld.drift.set(id, [dx, dy]),
   moveCamera: (view: string, dx: number, dy: number) => simWorld.shift.set(view, [dx, dy]),
@@ -158,6 +176,7 @@ export function simSource(outputs: { id: string; resolution: V2 }[], showing: ()
   c.className = 'proj-cam-video';
   const sync = () => {
     rig.drift = simWorld.drift;
+    rig.objects = simWorld.objects;
     rig.shift = simWorld.shift.get(view ?? 'main') ?? [0, 0];
   };
   const draw = () => {

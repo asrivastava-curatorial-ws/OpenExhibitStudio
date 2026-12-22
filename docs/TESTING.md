@@ -45,6 +45,8 @@ python3 tests/e2e/studio_smoke.py  # end-to-end (needs Playwright for Python and
   part counts, wall facing, floating parts; packing on printer beds; terrain and ground tiles.
 * `tests/unit/plugins.test.ts` — plug-in ids from names, the template's manifest and files,
   finding the plug-ins an exhibit uses.
+* `tests/unit/camera-masks.test.ts` — masks from a camera: growing, cleaning and outlining shapes, objects found by a simulated
+  rig, the packed projector → camera map, the live detector (new, bright, dark, exposure changes, learning, fading).
 * `tests/unit/film.test.ts`, `film-audio.test.ts`, `film-interchange.test.ts`, `film-keys.test.ts` — Film: timecodes
   (drop frame), edits (insert, overwrite, ripple, roll, slip, slide, split, compound and multicam
   clips), speed ramps, transitions and grades; sound (stretching with the pitch kept, WAV files,
@@ -108,6 +110,7 @@ They start cores headless (`openexhibit serve`) and drive the pages in Chrome wi
 | `openmedia_flow.py`, `splat_flow.py`, `sim_flow.py`, `theatre_flow.py`, `translit_flow.py` | open media search (stand-ins for the libraries' APIs); Gaussian splats and OpenLift Studio jobs; simulation packs; a 5Dx 4D theatre against a stand-in Control Server; typing Indian languages in Roman letters |
 | `passport_flow.py`, `planner_flow.py`, `sandbox_flow.py`, `sky_flow.py`, `story_flow.py`, `tour_flow.py`, `ar_flow.py` | passports (cards, a keyboard reader, a camera QR, phones, badges, take-home page); the Planner's checks, exports and stand finder; the physics sandbox; the planetarium and dome layers; story worlds; virtual tours and their web page; AR panels with a fake camera |
 | `film_flow.py` | Film: media brought in from a folder (a ProRes file plays from optimised media), insert, append, ripple delete and undo, playback, a grade seen in the viewer, a serial node and a still, loudness measured, a 1280×720 H.264 + AAC render into media, EDL and OpenTimelineIO export and import, a Film layer playing the timeline in the Runner |
+| `camera_masks.py` | Masks from a camera: objects found with the simulator and lit alone, or left dark; a live mask following a simulated visitor in the Runner; a real camera stream (Chrome's fake camera), the person model, moving and dimming the mask, no camera |
 | `film_multicam.py` | Film: three cameras lined up by their sound into a multicam clip, edited in from the source viewer, the multicam viewer's angles (their colours checked), cuts with 2 and with 3 while playing, Alt+1 switching a piece, a keyboard shortcut added and kept by the core, the EDL listing each camera's file and times |
 | `run_all.py [outdir] [names…]` | runs every flow above one after another, with a summary |
 

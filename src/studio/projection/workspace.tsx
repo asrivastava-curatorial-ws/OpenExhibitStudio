@@ -18,10 +18,11 @@ import { InstallationWorkspace, DisplaysView, setInst } from '../installation';
 import { Stage3D } from '../stage3d';
 import { SlicesStep } from '../mapping';
 import { DmxStep } from '../dmx';
+import { MasksStep } from './masks';
 import { listCameras, webcamSource, snapshotSource, simSource, openSource, SIM_CAMERAS, type CameraSource, type CameraDesc } from './camera';
 import { Run, Checker, realign, applySession, defaultArea, saveSession, loadSession, DEFAULT_OPTIONS, PALETTE, MOVED_PX, type Session, type RunSettings, type CheckResult } from './runner';
 
-type Step = 'arrange' | 'calibrate' | 'content' | 'blend' | 'slices' | 'dmx' | 'check';
+type Step = 'arrange' | 'calibrate' | 'content' | 'blend' | 'slices' | 'masks' | 'dmx' | 'check';
 export const step = signal<Step>('arrange');
 export const session = signal<Session | null>(null);
 let sessionFor = '';
@@ -40,6 +41,7 @@ const STEPS: [Step, string, string][] = [
   ['content', 'Content', 'Where the picture lies on the screen: flat, curved, dome or ring'],
   ['blend', 'Blend & colour', 'Soft overlaps, black level, matching brightness and colour'],
   ['slices', 'Slices', 'Map objects: pieces of the picture placed one by one'],
+  ['masks', 'Masks', 'Light only objects or visitors: outlines or a live mask from a camera'],
   ['dmx', 'DMX lights', 'LED strips, matrices and lights that take their colours from the picture (Art-Net, sACN)'],
   ['check', 'Check & export', 'Fine adjustment, masks, test patterns, export'],
 ];
@@ -65,6 +67,7 @@ export function ProjectionWorkspace() {
         {step.value === 'content' && <ContentStep />}
         {step.value === 'blend' && <BlendStep />}
         {step.value === 'slices' && <SlicesStep />}
+        {step.value === 'masks' && <MasksStep session={session.value} />}
         {step.value === 'dmx' && <DmxStep />}
         {step.value === 'check' && <CheckStep />}
       </div>

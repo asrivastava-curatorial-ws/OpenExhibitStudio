@@ -812,6 +812,10 @@ export class SimCamera {
   drift = new Map<string, V2>();
   /** The camera's own movement: its picture shifts by this many pixels. */
   shift: V2 = [0, 0];
+  /** Objects standing in front of the screen (outlines in the reference picture): they reflect all
+   * the light, the wall `wall` of it. Null: a plain white screen. */
+  objects: { outlines: V2[][]; wall: number } | null = null;
+  private reflect: { of: unknown; map: Float32Array } | null = null;
   constructor(readonly baseW: number, readonly baseH: number, readonly projectors: SimProjector[], readonly o = { sag: 0.06, ambient: 6, noise: 2, gain: 210 }, readonly view: SimView | null = null) {
     this.w = view?.w ?? baseW;
     this.h = view?.h ?? baseH;
@@ -868,19 +872,41 @@ export class SimCamera {
     return this.seed / 0x7fffffff;
   }
 
+  /** How much of the light comes back, per pixel of the reference picture. */
+  private reflectance(): Float32Array | null {
+    const o = this.objects;
+    if (!o) return null;
+    if (this.reflect?.of === o) return this.reflect.map;
+    const map = new Float32Array(this.baseW * this.baseH).fill(o.wall);
+    for (const p of o.outlines) {
+      const xs = p.map((q) => q[0]), ys = p.map((q) => q[1]);
+      for (let y = Math.max(0, Math.floor(Math.min(...ys))); y < Math.min(this.baseH, Math.max(...ys)); y++)
+        for (let x = Math.max(0, Math.floor(Math.min(...xs))); x < Math.min(this.baseW, Math.max(...xs)); x++) {
+          let c = false;
+          for (let i = 0, j = p.length - 1; i < p.length; j = i++)
+            if (p[i][1] > y + 0.5 !== p[j][1] > y + 0.5 && x + 0.5 < ((p[j][0] - p[i][0]) * (y + 0.5 - p[i][1])) / (p[j][1] - p[i][1]) + p[i][0]) c = !c;
+          if (c) map[y * this.baseW + x] = 1;
+        }
+    }
+    this.reflect = { of: o, map };
+    return map;
+  }
+
   /** RGBA picture while `shows` maps projector ids to what they show (others black). */
   frame(shows: Map<string, SlPattern>): Uint8ClampedArray<ArrayBuffer> {
     const out = new Uint8ClampedArray(this.w * this.h * 4);
     const lit = this.projectors.map((p, k) => ({ p, k, s: shows.get(p.id) })).filter((x) => x.s && x.s.kind !== 'black');
+    const refl = this.reflectance();
     for (let y = 0; y < this.h; y++)
       for (let x = 0; x < this.w; x++) {
         let r = this.o.ambient, g = this.o.ambient, b = this.o.ambient;
         if (lit.length) {
           const [bx, by] = this.fromPicture(x + 0.5, y + 0.5);
+          const back = refl ? refl[Math.min(this.baseH - 1, Math.max(0, Math.floor(by))) * this.baseW + Math.min(this.baseW - 1, Math.max(0, Math.floor(bx)))] : 1;
           for (const { p, k, s } of lit) {
             const q = this.fromBase(k, bx, by);
             if (!q) continue;
-            const tint = p.tint ?? [1, 1, 1], br = (p.brightness ?? 1) * this.o.gain;
+            const tint = p.tint ?? [1, 1, 1], br = (p.brightness ?? 1) * this.o.gain * back;
             if (s!.kind === 'color') {
               r += s!.color![0] * tint[0] * br; g += s!.color![1] * tint[1] * br; b += s!.color![2] * tint[2] * br;
             } else {

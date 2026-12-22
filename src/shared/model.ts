@@ -1626,6 +1626,40 @@ export interface Mask {
   invert: boolean;
 }
 
+/** A mask that follows what a camera sees in front of a projector (kept with the site: it belongs to
+ * this camera and where the projector stands). */
+export interface LiveMask {
+  on: boolean;
+  /** Camera id on the output's computer, and its name to find it again; 'sim' = simulated visitor. */
+  camera: string;
+  cameraLabel: string;
+  /** people (person model), new (compared with the empty scene), bright or dark (infrared lamp). */
+  detect: 'people' | 'new' | 'bright' | 'dark';
+  /** Light what was found, or everything else. */
+  light: 'found' | 'rest';
+  /** 0..1: how sure, how different, or how bright. */
+  threshold: number;
+  /** Grow (or shrink) and soften the mask, as fractions of the camera picture's width. */
+  grow: number;
+  feather: number;
+  /** Smallest thing that counts, as a fraction of the camera picture. */
+  smallest: number;
+  /** Milliseconds the mask fades after something has gone. */
+  hold: number;
+  /** Seconds over which slow changes of the empty scene are learned (0 = never). */
+  learn: number;
+  /** Moves the mask on the projector's picture (fractions), for people nearer than what was measured. */
+  shift: Vec2;
+  /** Light left where the mask is dark (0 = black). */
+  floor: number;
+  /** Without a camera picture: show everything, or nothing. */
+  lost: 'all' | 'none';
+  /** The empty scene (small JPEG data address). */
+  ref?: string;
+  /** Where projector points land in the camera picture (engine/maskshape.ts). */
+  map?: { cols: number; rows: number; uv: string };
+}
+
 export interface ColorCorrection {
   brightness: number; // -1..1
   contrast: number; // 0..2
@@ -1676,6 +1710,8 @@ export interface Output {
   slices?: Slice[];
   /** This output plays the screen's sound. */
   audio: boolean;
+  /** On site only: a mask that follows what a camera sees. */
+  liveMask?: LiveMask;
   /** On site only: a camera calibration map (warp, blend, brightness) kept on this computer. */
   calib?: { v: string; at?: string };
 }

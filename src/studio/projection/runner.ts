@@ -9,6 +9,7 @@ import {
   Decoder, toGrey, average, chooseStripe, graySequence, gridFor, measureNodes, sample, fitOutline, areaMapper, areaWraps, contentOfNodes,
   blendMaps, brightnessGains, colourGains, outputMap, packMap, packFloats, unpackFloats, type ContentArea, type SlPattern, type V2, type ProjectorMap,
 } from '../../engine/calib';
+import type { LightPicture } from '../../engine/maskshape';
 import type { CameraSource, CameraDesc } from './camera';
 import type { Mat3 } from '../../engine/math';
 import { invert3 } from '../../engine/math';
@@ -264,6 +265,39 @@ export class Run extends Stepper {
   }
 }
 
+/** Photographs what one output lights (its white minus its black), averaged and in colour. */
+export class LightShot extends Stepper {
+  constructor(cam: CameraSource, output: Output, settle: number, private n = 4) {
+    super([cam], [output], settle, 1, () => {});
+  }
+
+  private async mean(): Promise<{ w: number; h: number; v: Float32Array; last: Uint8ClampedArray }> {
+    let v: Float32Array | null = null, last: Shot | null = null;
+    for (let i = 0; i < this.n; i++) {
+      const s = (await this.shots())[0]!;
+      if (!v || v.length !== s.w * s.h * 3) v = new Float32Array(s.w * s.h * 3);
+      for (let k = 0; k < s.w * s.h; k++) for (let c = 0; c < 3; c++) v[k * 3 + c] += s.rgba[k * 4 + c] / this.n;
+      last = s;
+    }
+    return { w: last!.w, h: last!.h, v: v!, last: last!.rgba };
+  }
+
+  async take(): Promise<{ light: LightPicture; picture: string }> {
+    try {
+      await this.show('*', { kind: 'black' });
+      await sleep(Math.min(1500, this.settle * 2));
+      const black = await this.mean();
+      await this.show(this.outputs[0].id, { kind: 'white' });
+      const white = await this.mean();
+      const rgb = white.v;
+      for (let i = 0; i < rgb.length; i++) rgb[i] = Math.max(0, rgb[i] - black.v[i]);
+      return { light: { w: white.w, h: white.h, rgb }, picture: toDataUrl(white.last, white.w, white.h, 'image/jpeg') };
+    } finally {
+      await this.finish();
+    }
+  }
+}
+
 function toDataUrl(rgba: Uint8ClampedArray, w: number, h: number, type: string): string {
   const [c, g] = canvas(w, h);
   g.putImageData(new ImageData(new Uint8ClampedArray(rgba), w, h), 0, 0);
@@ -287,7 +321,7 @@ export interface CheckResult {
 export const MOVED_PX = 0.6;
 
 /** The nodes of an output in each camera's own picture (one camera: its measured nodes). */
-const viewsOf = (c: Captured) => c.raws ?? [{ camera: 0, cam: c.cam }];
+export const viewsOf = (c: Captured) => c.raws ?? [{ camera: 0, cam: c.cam }];
 
 /** Shows dots on every measured output and compares them with the measurement in every camera that saw it. */
 export class Checker extends Stepper {

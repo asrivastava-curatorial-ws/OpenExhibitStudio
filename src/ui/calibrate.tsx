@@ -303,7 +303,10 @@ export function OutputPanel(p: {
         <button onClick={() => set({ color: { brightness: 0, contrast: 1, saturation: 1, gamma: 1, gain: [1, 1, 1], blackLift: o.color.blackLift } })}>Reset colour</button>
       </Section>
 
-      <Section title="Masks" open={o.masks.length > 0}>
+      <Section title="Masks" open={o.masks.length > 0 || !!o.liveMask}>
+        {o.liveMask && (p.site
+          ? <Check value={o.liveMask.on} onChange={(on) => set({ liveMask: { ...o.liveMask!, on } })} label="Live mask from a camera" hint="Set up in Studio: Mapping → Masks → Live" />
+          : <p class="hint">A live mask from a camera is {o.liveMask.on ? 'on' : 'set up, but off'} (Mapping → Masks → Live).</p>)}
         {o.masks.map((m, i) => (
           <div key={m.id} class="row" style={{ marginBottom: '4px' }}>
             <span class="small grow">Mask {i + 1} · {m.points.length} points</span>

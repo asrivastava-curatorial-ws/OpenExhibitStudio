@@ -226,7 +226,8 @@ Every output has (Installation inspector or Runner Setup):
   resets a grid point.
 * **Masks** — polygons that black out parts of the output (doors, frames, irregular screens);
   *keep inside* for round or shaped screens, and several *keep inside* masks for one projector
-  lighting several objects (it lights what is inside any of them); soft edges.
+  lighting several objects (it lights what is inside any of them); soft edges. A camera can find
+  the outlines of objects, or keep a live mask on visitors: [MAPPING.md](MAPPING.md).
 * **Blending** — *Automatic* computes, for every pixel, how much light each projector should give
   so the sum is even (a partition of unity with smooth S-curves, then projector gamma). It covers
   side-by-side rows, columns, grids with four-way corners, 360° rings across the seam, stacked

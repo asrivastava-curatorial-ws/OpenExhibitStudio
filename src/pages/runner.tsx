@@ -450,7 +450,7 @@ function Setup(p: { engine: Engine; plan: any; onClose: () => void; reloadPlan: 
             />
             <button class="danger" style={{ marginTop: '8px' }} onClick={async () => {
               if (await confirmBox('Forget this site’s calibration for this output?', 'It goes back to the settings in the exhibit.', 'Reset', true)) {
-                const keys: (keyof Output)[] = ['warp', 'blend', 'masks', 'color', 'display', 'source', 'resolution', 'rotation', 'flipX', 'flipY', 'node', 'touch', 'audio', 'name', 'kind', 'slices'];
+                const keys: (keyof Output)[] = ['warp', 'blend', 'masks', 'color', 'display', 'source', 'resolution', 'rotation', 'flipX', 'flipY', 'node', 'touch', 'audio', 'name', 'kind', 'slices', 'liveMask'];
                 patchOutput(o.id, Object.fromEntries(keys.map((k) => [k, null])) as any);
               }
             }}>Reset to the exhibit's settings</button>

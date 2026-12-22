@@ -10,6 +10,7 @@ import { Assets } from './assets';
 import { ScreenView } from './screen';
 import { SceneView } from './scene';
 import { OutputView } from './output';
+import { LiveMasks } from './livemask';
 import { ProjectorRig, loadSurfaceMesh } from './surfaces';
 import { contentPattern, rasterPattern } from './patterns';
 import { rasterToContent } from './math';
@@ -608,6 +609,7 @@ export class Engine implements LiveHost {
     r.setClearColor(this.layout.kind === 'window' ? 0x000000 : this.layout.kind === 'views' ? (this.layout.background ?? 0x0d1117) : 0x010409, 1);
     r.clear();
     this.liveRenderer.begin(t, dt);
+    this.liveMasks.begin();
     if (this.layout.kind === 'views') {
       this.renderViews(h, dpr);
       this.afterFrame?.();
@@ -753,6 +755,7 @@ export class Engine implements LiveHost {
     }
   }
 
+  private liveMasks = new LiveMasks();
   private screenFrameNo = new Map<string, number>();
 
   /** Renders a screen's content (once per frame). */
@@ -787,13 +790,15 @@ export class Engine implements LiveHost {
     d.rect = rect;
     const calibrated = o.source.type === 'screen' && !!calibMap(o);
     const sliced = !!o.slices?.length && !calibrated;
-    const cfgKey = JSON.stringify(o) + this.inst.outputs.length + JSON.stringify(this.inst.surfaces) + calibGeneration();
+    const cfgKey = JSON.stringify(o.liveMask ? { ...o, liveMask: undefined } : o) + this.inst.outputs.length + JSON.stringify(this.inst.surfaces) + calibGeneration();
     const sid = screenOf(this.inst, o);
     const screenDef = this.doc!.screens.find((s) => s.id === sid);
     if (cfgKey !== d.key) {
       d.key = cfgKey;
       d.view.configure(sliced ? sliceOutput(o) : o, this.inst, sliced ? false : !!screenDef?.wrap);
     }
+    // Cameras are only opened where the output really plays, not in Studio's views.
+    d.view.live = this.editing || !o.liveMask ? null : this.liveMasks.view(o.id, o.liveMask);
     d.view.showBlend = this.blendView.has(o.id) || this.blendView.has('*');
     d.view.sl = this.slPatterns[o.id] ?? this.slPatterns['*'] ?? null;
     const rp = this.rasterPatterns[o.id] ?? this.rasterPatterns['*'];
@@ -1060,6 +1065,7 @@ export class Engine implements LiveHost {
   }
 
   dispose() {
+    this.liveMasks.dispose();
     this.cueAudio.dispose();
     for (const off of this.offs.splice(0)) off();
     this.stop();

@@ -55,3 +55,7 @@
 .proj-check-row .grow { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mpcdi-regions { width: 100%; border-collapse: collapse; margin-top: 8px; }
 .mpcdi-regions td, .mpcdi-regions th { padding: 4px 6px; border-bottom: 1px solid var(--border); text-align: left; font-size: 12px; }
+.mask-shape { fill: rgba(63, 185, 80, 0.28); stroke: #3fb950; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.mask-shape.dark { fill: rgba(248, 81, 73, 0.3); stroke: #f85149; }
+.proj-cam > canvas.mask-live { width: 100%; height: auto; max-height: 100%; object-fit: contain; }
+.mask-state { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; }

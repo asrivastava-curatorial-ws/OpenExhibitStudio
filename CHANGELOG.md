@@ -1,5 +1,13 @@
 # Changes
 
+## 2.1.0 — 2026-12-22
+
+* **Masks from a camera** (Mapping → Masks): the camera finds objects in front of a projector and
+  turns their outlines into masks, so only they are lit; or a live mask follows visitors and
+  things that move — light only them, or everything but them. With ordinary webcams (people) and
+  infrared cameras; a simulator to try it without hardware.
+* Mapping lists cameras by name the first time, before a camera was used.
+
 ## 2.0.0 — unreleased
 
 OpenExhibit Studio 2.0 adds live visuals, electronics-only exhibits, dioramas, 3D model editing,

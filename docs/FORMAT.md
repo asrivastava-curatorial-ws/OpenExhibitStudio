@@ -390,7 +390,11 @@ Stored on each Runner (and on the main computer of an installation) in
 ```
 
 Each output entry replaces those fields of the exhibit's output; everything else comes from
-the exhibit. `<data>/node.json` says which node this computer is and its cluster settings;
+the exhibit. `outputs.<id>.liveMask` is a mask that follows a camera: `on`, `camera` and
+`cameraLabel`, `detect` (people, new, bright, dark), `light` (found, rest), `threshold`, `grow`,
+`feather`, `smallest`, `hold` (ms), `learn` (s), `shift`, `floor`, `lost` (all, none), `ref` (the empty
+scene, a JPEG data address) and `map` (where a `cols` × `rows` grid of projector points lands in the
+camera picture: base64 of little-endian 16-bit x, y; 65535 = not seen). `<data>/node.json` says which node this computer is and its cluster settings;
 `<data>/operator.json` holds the operator password hash (PBKDF2-SHA256).
 
 The data folder is `~/.local/share/OpenExhibit` (Linux) or `%APPDATA%\OpenExhibit` (Windows),
