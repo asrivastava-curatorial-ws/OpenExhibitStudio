@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#16243a"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#58a6ff" stop-opacity="0.55"/><stop offset="1" stop-color="#58a6ff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <path d="M120 640 C 260 420, 400 420, 540 640 S 820 860, 960 640 S 1240 420, 1480 640" fill="none" stroke="#f0883e" stroke-width="10" stroke-linecap="round" opacity="0.85"/>
+  <path d="M120 640 C 260 520, 400 520, 540 640 S 820 760, 960 640 S 1240 520, 1480 640" fill="none" stroke="#3fb950" stroke-width="6" stroke-dasharray="18 14" opacity="0.7"/>
+  <line x1="300" y1="90" x2="700" y2="90" stroke="#8b949e" stroke-width="8"/>
+  <polyline points="500,90 545,120 455,150 545,180 455,210 545,240 455,270 545,300 500,330" fill="none" stroke="#e6edf3" stroke-width="9" stroke-linejoin="round"/>
+  <circle cx="500" cy="395" r="120" fill="url(#glow)"/>
+  <rect x="440" y="330" width="120" height="110" rx="16" fill="#58a6ff"/>
+  <line x1="1050" y1="90" x2="1250" y2="90" stroke="#8b949e" stroke-width="8"/>
+  <line x1="1150" y1="90" x2="1290" y2="390" stroke="#e6edf3" stroke-width="7"/>
+  <circle cx="1290" cy="390" r="120" fill="url(#glow)"/>
+  <circle cx="1290" cy="390" r="52" fill="#58a6ff"/>
+  <path d="M1150 330 A 240 240 0 0 0 1260 300" fill="none" stroke="#d29922" stroke-width="6" stroke-dasharray="10 10"/>
+</svg>

@@ -12,7 +12,7 @@ use crate::{api, exhibit, site, util};
 use anyhow::{anyhow, bail, Context};
 use axum::body::Body;
 use axum::extract::ws::{Message, WebSocket, WebSocketUpgrade};
-use axum::extract::{Request, State};
+use axum::extract::{Path as UrlPath, Request, State};
 use axum::http::{HeaderMap, StatusCode};
 use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
@@ -63,6 +63,14 @@ impl Cluster {
     pub fn forward_event(&self, ev: &Event) {
         if let Some(tx) = &self.inner.lock().to_leader {
             let _ = tx.send(json!({ "t": "ev", "kind": ev.kind, "source": ev.source, "screen": ev.screen, "value": ev.value }).to_string());
+        }
+    }
+
+    /// Sends a message to the leader (followers only); false when this computer leads or stands alone.
+    pub fn forward(&self, msg: &Value) -> bool {
+        match &self.inner.lock().to_leader {
+            Some(tx) => tx.send(msg.to_string()).is_ok(),
+            None => false,
         }
     }
 
@@ -167,12 +175,15 @@ fn make_socket(bind: bool) -> std::io::Result<UdpSocket> {
 }
 
 fn beacon(core: &CoreRef) -> Value {
+    // Before taking the locks: a second read of a lock this thread holds waits behind a writer
+    // that waits for this thread (opening an exhibit while the beacon is sent hung the core).
+    let leader = is_leader_role(core);
     let site = core.site.read();
     let ex = core.exhibit.read();
     json!({
         "app": "openexhibit", "v": 1, "machine": site.machine(), "name": util::s(&site.node, "name"), "node": site.node_id(),
         "mode": core.mode.name(), "port": core.port(), "exhibit": ex.as_ref().map(|l| l.id()), "title": ex.as_ref().map(|l| l.title()),
-        "revision": ex.as_ref().map(|l| l.revision.clone()), "role": util::s(&site.node, "role"), "leader": is_leader_role(core),
+        "revision": ex.as_ref().map(|l| l.revision.clone()), "role": util::s(&site.node, "role"), "leader": leader,
         "addresses": util::lan_addresses(),
     })
 }
@@ -334,6 +345,10 @@ async fn on_leader_message(core: &CoreRef, v: Value, samples: &mut Vec<(f64, f64
                 core.session.replace(st);
             }
         }
+        "params" => {
+            let set = v.get("set").and_then(Value::as_object).cloned().unwrap_or_default();
+            core.live.apply(core, set, v["reset"].as_bool().unwrap_or(false));
+        }
         "exhibit-rev" => {
             let mine = core.exhibit.read().as_ref().map(|l| l.revision.clone());
             if mine.as_deref() != v["revision"].as_str() {
@@ -351,6 +366,16 @@ async fn on_leader_message(core: &CoreRef, v: Value, samples: &mut Vec<(f64, f64
                 s.set_profile(p.clone());
                 let _ = s.save_profile();
             }
+            // Projector calibration maps the profile names come from the main computer too.
+            let c = core.clone();
+            tokio::spawn(async move {
+                let (url, key) = (c.cluster.inner.lock().leader_url.clone(), c.site.read().cluster_key());
+                crate::calib::sync_from_leader(&c, move |id| {
+                    let (url, key) = (url.clone(), key.clone());
+                    Box::pin(async move { http_get(&format!("{url}/api/cluster/calib/{id}"), &key).await })
+                })
+                .await;
+            });
             core.broadcast(json!({ "t": "site", "site": core.site.read().profile }));
             if v["rebuild"].as_bool().unwrap_or(false) {
                 crate::windows::rebuild(core);
@@ -407,6 +432,7 @@ async fn lead(core: CoreRef, socket: WebSocket) {
     let mut machine = String::new();
     // Start the follower with the current picture.
     let _ = tx.send(json!({ "t": "state", "state": core.session.snapshot() }).to_string());
+    let _ = tx.send(json!({ "t": "params", "set": core.live.snapshot(), "reset": true }).to_string());
     let _ = tx.send(json!({ "t": "site", "profile": core.site.read().profile, "rebuild": true }).to_string());
     if let Some(l) = core.exhibit.read().as_ref() {
         let _ = tx.send(json!({ "t": "exhibit-rev", "id": l.id(), "revision": l.revision }).to_string());
@@ -443,6 +469,9 @@ async fn lead(core: CoreRef, socket: WebSocket) {
                     }
                     "ping" => { let _ = tx.send(json!({ "t": "pong", "t0": v["t0"], "ts": core.now() }).to_string()); }
                     "ev" => core.dispatch(Event::from_json(&v)),
+                    "p" => core.live.set(&core, v.get("set").and_then(Value::as_object).cloned().unwrap_or_default()),
+                    "act" => core.perform_event(util::arr(&v, "actions"), Event::new(util::s(&v, "kind"), util::s(&v, "source"), "", v.get("value").cloned().unwrap_or(Value::Null))),
+                    "ctl-in" => core.controls.input(&core, util::s(&v, "id"), v["value"].as_f64().unwrap_or(0.0)),
                     "relay" => {
                         if let Some(msg) = v.get("msg") {
                             core.broadcast(msg.clone());
@@ -500,6 +529,7 @@ pub fn public_routes() -> Router<CoreRef> {
         .route("/api/cluster/pair", post(pair))
         .route("/ws/cluster", get(ws_cluster))
         .route("/api/cluster/package", get(package))
+        .route("/api/cluster/calib/{output}", get(calib_file))
         .route("/api/cluster/deploy", post(deploy))
 }
 
@@ -580,6 +610,17 @@ async fn leave(State(core): State<CoreRef>) -> ApiResult {
 }
 
 /// The leader's exhibit as a package (built once per revision).
+/// A follower copies a projector calibration map.
+async fn calib_file(State(core): State<CoreRef>, headers: HeaderMap, UrlPath(output): UrlPath<String>) -> Response {
+    if !is_cluster(&core, &headers) {
+        return (StatusCode::UNAUTHORIZED, "wrong cluster key").into_response();
+    }
+    match crate::calib::read(&core, &output) {
+        Some(v) => Json(v).into_response(),
+        None => (StatusCode::NOT_FOUND, "not calibrated").into_response(),
+    }
+}
+
 async fn package(State(core): State<CoreRef>, headers: HeaderMap, req: Request) -> Response {
     if !is_cluster(&core, &headers) {
         return (StatusCode::UNAUTHORIZED, "wrong cluster key").into_response();

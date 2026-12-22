@@ -1,0 +1,18 @@
+# Starting points for the console's "preset" command: distance from the star (AU) and speed as a share of the
+# speed of a circular orbit there.
+earth:
+  name: An Earth-like planet
+  distance: 1
+  speed: 1
+mercury:
+  name: A Mercury-like planet
+  distance: 0.387
+  speed: 1.1
+comet:
+  name: A comet
+  distance: 4
+  speed: 0.35
+escape:
+  name: Too fast to stay
+  distance: 1
+  speed: 1.45

@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import type { Exhibit, Scene, Screen } from '../shared/model';
 import { SceneView } from './scene';
+import { applyBlend } from './show/show';
 import type { Frame, Host } from './layers';
 
 const QUAD_VERT = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
@@ -49,6 +50,10 @@ export class ScreenView {
   rt: THREE.WebGLRenderTarget;
   private cur: SceneView | null = null;
   private prev: SceneView | null = null;
+  /** Show-control cue pictures and text, over the scene. */
+  private cues: SceneView | null = null;
+  /** Media cues of show timelines (this screen is their stage), over the scene. */
+  private show: SceneView | null = null;
   private trans: { kind: number; start: number; dur: number } | null = null;
   private rtA: THREE.WebGLRenderTarget | null = null;
   private rtB: THREE.WebGLRenderTarget | null = null;
@@ -116,6 +121,8 @@ export class ScreenView {
       renderer.setRenderTarget(this.rt);
       renderer.setClearColor(0x000000, 1);
       renderer.clear();
+      this.drawShow(renderer, f, doc);
+      this.drawCues(renderer, f, doc);
       renderer.setRenderTarget(prevTarget);
       return;
     }
@@ -143,7 +150,46 @@ export class ScreenView {
       }
       this.draw(renderer, this.cur, this.rt);
     }
+    this.drawShow(renderer, f, doc);
+    this.drawCues(renderer, f, doc);
     renderer.setRenderTarget(prevTarget);
+  }
+
+  /** Media cues of the show timelines on this stage. */
+  private drawShow(renderer: THREE.WebGLRenderer, f: Omit<Frame, 'scene' | 'since' | 'screen'>, doc: Exhibit | null) {
+    const layers = this.host.stageLayers?.(this.def.id, f.t) ?? [];
+    if (!layers.length) {
+      if (this.show) {
+        this.show.dispose();
+        this.show = null;
+      }
+      return;
+    }
+    const def = { id: `show:${this.def.id}`, name: 'Show', width: this.def.width, height: this.def.height, background: '#000000', transition: { type: 'cut', duration: 0 }, layers } as unknown as Scene;
+    if (!this.show) this.show = new SceneView(def, this.host);
+    else this.show.sync(def);
+    this.show.update({ ...f, scene: def, since: 0, screen: this.def.id }, doc);
+    for (const v of this.show.views.values()) applyBlend(v.material, v.layer.props.blend);
+    renderer.setRenderTarget(this.rt);
+    this.show.renderOver(renderer);
+  }
+
+  /** Running video, picture and text cues of this screen, over everything. */
+  private drawCues(renderer: THREE.WebGLRenderer, f: Omit<Frame, 'scene' | 'since' | 'screen'>, doc: Exhibit | null) {
+    const layers = f.editing ? [] : this.host.cueOverlays?.(this.def.id, f.t) ?? [];
+    if (!layers.length) {
+      if (this.cues) {
+        this.cues.dispose();
+        this.cues = null;
+      }
+      return;
+    }
+    const def = { id: `cues:${this.def.id}`, name: 'Cues', width: this.def.width, height: this.def.height, background: '#000000', transition: { type: 'cut', duration: 0 }, layers } as unknown as Scene;
+    if (!this.cues) this.cues = new SceneView(def, this.host);
+    else this.cues.sync(def);
+    this.cues.update({ ...f, scene: def, since: 0, screen: this.def.id }, doc);
+    renderer.setRenderTarget(this.rt);
+    this.cues.renderOver(renderer);
   }
 
   /** Draws a scene into a target, letterboxed when its size differs from the screen. */
@@ -168,6 +214,8 @@ export class ScreenView {
   dispose() {
     this.cur?.dispose();
     this.prev?.dispose();
+    this.cues?.dispose();
+    this.show?.dispose();
     this.rt.dispose();
     this.rtA?.dispose();
     this.rtB?.dispose();

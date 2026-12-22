@@ -1,0 +1,5016 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "Xuop77u04l1",
+ "title": "Machine hall",
+ "languages": [
+  "en"
+ ],
+ "assets": {},
+ "screens": [
+  {
+   "id": "Duop77v061w",
+   "name": "Kiosk",
+   "width": 1920,
+   "height": 1080,
+   "start": "Suop77v05r4",
+   "idleSeconds": 0,
+   "wrap": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "Suop77v05r4",
+   "name": "Scoreboard",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Luop78b08sd",
+     "type": "text",
+     "name": "Machine hall",
+     "x": 0,
+     "y": 60,
+     "w": 1920,
+     "h": 120,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Machine hall"
+      },
+      "font": "Noto Sans",
+      "size": 88,
+      "weight": "600",
+      "color": "#e6edf3",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luop78b09pj",
+     "type": "text",
+     "name": "Try every machine: what ",
+     "x": 0,
+     "y": 180,
+     "w": 1920,
+     "h": 60,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Try every machine: what you do shows up here."
+      },
+      "font": "Noto Sans",
+      "size": 34,
+      "weight": "400",
+      "color": "#8b949e",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luop78b0acv",
+     "type": "shape",
+     "name": "Tile",
+     "x": 60,
+     "y": 280,
+     "w": 560,
+     "h": 350,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "shape": "rect",
+      "fill": "#161b22",
+      "stroke": "#f0883e",
+      "strokeWidth": 3,
+      "radius": 18
+     },
+     "actions": []
+    },
+    {
+     "id": "Luop78b0bh2",
+     "type": "text",
+     "name": "Spinning table",
+     "x": 60,
+     "y": 310,
+     "w": 560,
+     "h": 80,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Spinning table"
+      },
+      "font": "Noto Sans",
+      "size": 52,
+      "weight": "600",
+      "color": "#f0883e",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luop78b0c4a",
+     "type": "text",
+     "name": "Hold the button; the dia",
+     "x": 90,
+     "y": 400,
+     "w": 500,
+     "h": 60,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Hold the button; the dial sets the speed"
+      },
+      "font": "Noto Sans",
+      "size": 28,
+      "weight": "400",
+      "color": "#8b949e",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luop78b0dpk",
+     "type": "text",
+     "name": "Top speed today: {topSpe",
+     "x": 60,
+     "y": 490,
+     "w": 560,
+     "h": 90,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Top speed today: {topSpeed} %"
+      },
+      "font": "Noto Sans",
+      "size": 44,
+      "weight": "600",
+      "color": "#e6edf3",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luop78b0elp",
+     "type": "shape",
+     "name": "Tile",
+     "x": 680,
+     "y": 280,
+     "w": 560,
+     "h": 350,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "shape": "rect",
+      "fill": "#161b22",
+      "stroke": "#58a6ff",
+      "strokeWidth": 3,
+      "radius": 18
+     },
+     "actions": []
+    },
+    {
+     "id": "Luop78b0fob",
+     "type": "text",
+     "name": "Wind tunnel",
+     "x": 680,
+     "y": 310,
+     "w": 560,
+     "h": 80,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Wind tunnel"
+      },
+      "font": "Noto Sans",
+      "size": 52,
+      "weight": "600",
+      "color": "#58a6ff",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luop78b0gkc",
+     "type": "text",
+     "name": "Drop a ball through the ",
+     "x": 710,
+     "y": 400,
+     "w": 500,
+     "h": 60,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Drop a ball through the beam"
+      },
+      "font": "Noto Sans",
+      "size": 28,
+      "weight": "400",
+      "color": "#8b949e",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luop78b0hmy",
+     "type": "text",
+     "name": "Fan runs: {fanRuns}",
+     "x": 680,
+     "y": 490,
+     "w": 560,
+     "h": 90,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Fan runs: {fanRuns}"
+      },
+      "font": "Noto Sans",
+      "size": 44,
+      "weight": "600",
+      "color": "#e6edf3",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luop78b0ieo",
+     "type": "shape",
+     "name": "Tile",
+     "x": 1300,
+     "y": 280,
+     "w": 560,
+     "h": 350,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "shape": "rect",
+      "fill": "#161b22",
+      "stroke": "#3fb950",
+      "strokeWidth": 3,
+      "radius": 18
+     },
+     "actions": []
+    },
+    {
+     "id": "Luop78b0jha",
+     "type": "text",
+     "name": "Touch wall",
+     "x": 1300,
+     "y": 310,
+     "w": 560,
+     "h": 80,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Touch wall"
+      },
+      "font": "Noto Sans",
+      "size": 52,
+      "weight": "600",
+      "color": "#3fb950",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luop78b0k9l",
+     "type": "text",
+     "name": "Touch the pads to light ",
+     "x": 1330,
+     "y": 400,
+     "w": 500,
+     "h": 60,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Touch the pads to light them"
+      },
+      "font": "Noto Sans",
+      "size": 28,
+      "weight": "400",
+      "color": "#8b949e",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luop78b0lgo",
+     "type": "text",
+     "name": "Last pad touched: {pad}",
+     "x": 1300,
+     "y": 490,
+     "w": 560,
+     "h": 90,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Last pad touched: {pad}"
+      },
+      "font": "Noto Sans",
+      "size": 44,
+      "weight": "600",
+      "color": "#e6edf3",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luop78b0msx",
+     "type": "shape",
+     "name": "Tile",
+     "x": 60,
+     "y": 670,
+     "w": 560,
+     "h": 350,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "shape": "rect",
+      "fill": "#161b22",
+      "stroke": "#f85149",
+      "strokeWidth": 3,
+      "radius": 18
+     },
+     "actions": []
+    },
+    {
+     "id": "Luop78b0nio",
+     "type": "text",
+     "name": "Heartbeat drum",
+     "x": 60,
+     "y": 700,
+     "w": 560,
+     "h": 80,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Heartbeat drum"
+      },
+      "font": "Noto Sans",
+      "size": 52,
+      "weight": "600",
+      "color": "#f85149",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luop78b0oab",
+     "type": "text",
+     "name": "Rest a fingertip on the ",
+     "x": 90,
+     "y": 790,
+     "w": 500,
+     "h": 60,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Rest a fingertip on the sensor"
+      },
+      "font": "Noto Sans",
+      "size": 28,
+      "weight": "400",
+      "color": "#8b949e",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luop78b0p5y",
+     "type": "text",
+     "name": "Heartbeats drummed: {bea",
+     "x": 60,
+     "y": 880,
+     "w": 560,
+     "h": 90,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Heartbeats drummed: {beats}"
+      },
+      "font": "Noto Sans",
+      "size": 44,
+      "weight": "600",
+      "color": "#e6edf3",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luop78b0qyy",
+     "type": "shape",
+     "name": "Tile",
+     "x": 680,
+     "y": 670,
+     "w": 560,
+     "h": 350,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "shape": "rect",
+      "fill": "#161b22",
+      "stroke": "#a371f7",
+      "strokeWidth": 3,
+      "radius": 18
+     },
+     "actions": []
+    },
+    {
+     "id": "Luop78b0rfz",
+     "type": "text",
+     "name": "Air rocket",
+     "x": 680,
+     "y": 700,
+     "w": 560,
+     "h": 80,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Air rocket"
+      },
+      "font": "Noto Sans",
+      "size": 52,
+      "weight": "600",
+      "color": "#a371f7",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luop78b0s8z",
+     "type": "text",
+     "name": "Press to fill and launch",
+     "x": 710,
+     "y": 790,
+     "w": 500,
+     "h": 60,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Press to fill and launch"
+      },
+      "font": "Noto Sans",
+      "size": 28,
+      "weight": "400",
+      "color": "#8b949e",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luop78b0tkf",
+     "type": "text",
+     "name": "Rockets launched: {launc",
+     "x": 680,
+     "y": 880,
+     "w": 560,
+     "h": 90,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Rockets launched: {launches}"
+      },
+      "font": "Noto Sans",
+      "size": 44,
+      "weight": "600",
+      "color": "#e6edf3",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luop78b0ufk",
+     "type": "shape",
+     "name": "Tile",
+     "x": 1300,
+     "y": 670,
+     "w": 560,
+     "h": 350,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "shape": "rect",
+      "fill": "#161b22",
+      "stroke": "#e3b341",
+      "strokeWidth": 3,
+      "radius": 18
+     },
+     "actions": []
+    },
+    {
+     "id": "Luop78b0vqv",
+     "type": "text",
+     "name": "Buzz seat",
+     "x": 1300,
+     "y": 700,
+     "w": 560,
+     "h": 80,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Buzz seat"
+      },
+      "font": "Noto Sans",
+      "size": 52,
+      "weight": "600",
+      "color": "#e3b341",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luop78b0wzg",
+     "type": "text",
+     "name": "Turn the dial and sit do",
+     "x": 1330,
+     "y": 790,
+     "w": 500,
+     "h": 60,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Turn the dial and sit down"
+      },
+      "font": "Noto Sans",
+      "size": 28,
+      "weight": "400",
+      "color": "#8b949e",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luop78b0xex",
+     "type": "text",
+     "name": "Buzz setting: {buzz} %",
+     "x": 1300,
+     "y": 880,
+     "w": 560,
+     "h": 90,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Buzz setting: {buzz} %"
+      },
+      "font": "Noto Sans",
+      "size": 44,
+      "weight": "600",
+      "color": "#e6edf3",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  }
+ ],
+ "variables": [
+  {
+   "name": "topSpeed",
+   "value": 0
+  },
+  {
+   "name": "fanRuns",
+   "value": 0
+  },
+  {
+   "name": "pad",
+   "value": "–"
+  },
+  {
+   "name": "beats",
+   "value": 0
+  },
+  {
+   "name": "launches",
+   "value": 0
+  },
+  {
+   "name": "buzz",
+   "value": 0
+  }
+ ],
+ "rules": [
+  {
+   "id": "Ruop78b0yon",
+   "name": "A faster spin",
+   "enabled": true,
+   "when": {
+    "type": "circuit",
+    "circuit": "cmxuop77v6ka",
+    "event": "spin"
+   },
+   "if": [
+    {
+     "left": {
+      "event": true
+     },
+     "op": ">",
+     "right": {
+      "var": "topSpeed"
+     }
+    }
+   ],
+   "do": [
+    {
+     "type": "set",
+     "var": "topSpeed",
+     "value": {
+      "event": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ruop78b0zs5",
+   "name": "Count fan runs",
+   "enabled": true,
+   "when": {
+    "type": "circuit",
+    "circuit": "cmxuop78171a",
+    "event": "beam"
+   },
+   "if": [],
+   "do": [
+    {
+     "type": "add",
+     "var": "fanRuns",
+     "value": {
+      "value": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ruop78b106f",
+   "name": "Which pad",
+   "enabled": true,
+   "when": {
+    "type": "circuit",
+    "circuit": "cmxuop78420u",
+    "event": "touch"
+   },
+   "if": [],
+   "do": [
+    {
+     "type": "set",
+     "var": "pad",
+     "value": {
+      "event": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ruop78b11ig",
+   "name": "Count heartbeats",
+   "enabled": true,
+   "when": {
+    "type": "circuit",
+    "circuit": "cmxuop7863i3",
+    "event": "beat"
+   },
+   "if": [],
+   "do": [
+    {
+     "type": "add",
+     "var": "beats",
+     "value": {
+      "value": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ruop78b12al",
+   "name": "Count launches",
+   "enabled": true,
+   "when": {
+    "type": "circuit",
+    "circuit": "cmxuop7873n8",
+    "event": "launch"
+   },
+   "if": [],
+   "do": [
+    {
+     "type": "add",
+     "var": "launches",
+     "value": {
+      "value": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ruop78b13jn",
+   "name": "Buzz setting",
+   "enabled": true,
+   "when": {
+    "type": "circuit",
+    "circuit": "cmxuop78a12e",
+    "event": "buzz"
+   },
+   "if": [],
+   "do": [
+    {
+     "type": "set",
+     "var": "buzz",
+     "value": {
+      "event": true
+     }
+    }
+   ]
+  }
+ ],
+ "timelines": [],
+ "installation": {
+  "template": "Kiosk",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "Ouop77v07n0",
+    "name": "Touchscreen",
+    "node": "pc1",
+    "kind": "touch",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1920,
+     1080
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Duop77v061w",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": true,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [],
+ "audience": {
+  "decks": []
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Duop77v061w",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 600,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {},
+ "circuits": [
+  {
+   "id": "cmxuop77v6ka",
+   "name": "Spinning table",
+   "board": "uno",
+   "breadboard": "half",
+   "boardAt": {
+    "x": 0,
+    "y": 240
+   },
+   "breadboardAt": {
+    "x": 0,
+    "y": 0
+   },
+   "parts": [
+    {
+     "id": "pmxuop77v7gj",
+     "type": "button",
+     "name": "BUTTON1",
+     "x": 30,
+     "y": 90,
+     "rotation": 0,
+     "props": {
+      "color": "red"
+     }
+    },
+    {
+     "id": "pmxuop77v65q",
+     "type": "pot",
+     "name": "DIAL1",
+     "x": 80,
+     "y": 90,
+     "rotation": 0,
+     "props": {
+      "ohms": 10000
+     }
+    },
+    {
+     "id": "pmxuop77v5dk",
+     "type": "dcmotor",
+     "name": "MOTOR1",
+     "x": 170,
+     "y": -50,
+     "rotation": 0,
+     "props": {
+      "size": "hobby"
+     }
+    },
+    {
+     "id": "pmxuop77v42s",
+     "type": "batterypack",
+     "name": "BAT1",
+     "x": 270,
+     "y": -40,
+     "rotation": 0,
+     "props": {
+      "cells": 4
+     }
+    },
+    {
+     "id": "pmxuop77v2y8",
+     "type": "nmos",
+     "name": "Q1",
+     "x": 140,
+     "y": 90,
+     "rotation": 0,
+     "props": {
+      "model": "IRLZ44N"
+     }
+    },
+    {
+     "id": "pmxuop77v3wv",
+     "type": "resistor",
+     "name": "R1",
+     "x": 140,
+     "y": 60,
+     "rotation": 0,
+     "props": {
+      "ohms": 10000
+     }
+    },
+    {
+     "id": "pmxuop77v60z",
+     "type": "diode",
+     "name": "D1",
+     "x": 150,
+     "y": 70,
+     "rotation": 0,
+     "props": {
+      "model": "1N4007"
+     }
+    }
+   ],
+   "wires": [
+    {
+     "id": "wmxuop77v4nr",
+     "a": [
+      "board",
+      "GND"
+     ],
+     "b": [
+      "bb",
+      "tn1"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop77vfr",
+     "a": [
+      "board",
+      "5V"
+     ],
+     "b": [
+      "bb",
+      "tp1"
+     ],
+     "color": "#e5484d"
+    },
+    {
+     "id": "wmxuop77v4ph",
+     "a": [
+      "board",
+      "D2"
+     ],
+     "b": [
+      "bb",
+      "a2"
+     ],
+     "color": "#30a46c"
+    },
+    {
+     "id": "wmxuop77v2vt",
+     "a": [
+      "bb",
+      "j4"
+     ],
+     "b": [
+      "bb",
+      "tn4"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop77v4pt",
+     "a": [
+      "bb",
+      "a7"
+     ],
+     "b": [
+      "bb",
+      "tp7"
+     ],
+     "color": "#e5484d"
+    },
+    {
+     "id": "wmxuop77v5aa",
+     "a": [
+      "bb",
+      "a9"
+     ],
+     "b": [
+      "bb",
+      "tn9"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop77v546",
+     "a": [
+      "board",
+      "A0"
+     ],
+     "b": [
+      "bb",
+      "a8"
+     ],
+     "color": "#f5d90a"
+    },
+    {
+     "id": "wmxuop77v18r",
+     "a": [
+      "board",
+      "D9"
+     ],
+     "b": [
+      "bb",
+      "a13"
+     ],
+     "color": "#f76b15"
+    },
+    {
+     "id": "wmxuop77v5zz",
+     "a": [
+      "bb",
+      "a17"
+     ],
+     "b": [
+      "bb",
+      "tn17"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop77v4i4",
+     "a": [
+      "bb",
+      "a15"
+     ],
+     "b": [
+      "bb",
+      "tn15"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop77v57v",
+     "a": [
+      "pmxuop77v5dk",
+      "N"
+     ],
+     "b": [
+      "bb",
+      "a14"
+     ],
+     "color": "#3e63dd"
+    },
+    {
+     "id": "wmxuop77v1fc",
+     "a": [
+      "pmxuop77v5dk",
+      "P"
+     ],
+     "b": [
+      "bb",
+      "a18"
+     ],
+     "color": "#e5484d"
+    },
+    {
+     "id": "wmxuop77v5e4",
+     "a": [
+      "pmxuop77v42s",
+      "P"
+     ],
+     "b": [
+      "bb",
+      "b18"
+     ],
+     "color": "#e5484d"
+    },
+    {
+     "id": "wmxuop77v4eu",
+     "a": [
+      "pmxuop77v42s",
+      "N"
+     ],
+     "b": [
+      "bb",
+      "tn21"
+     ],
+     "color": "#1b1f24"
+    }
+   ],
+   "run": "board",
+   "program": {
+    "mode": "blocks",
+    "blocks": {
+     "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+       {
+        "type": "ex_on_every",
+        "fields": {
+         "SECS": 0.1
+        },
+        "inputs": {
+         "DO": {
+          "block": {
+           "type": "controls_if",
+           "extraState": {
+            "hasElse": true
+           },
+           "inputs": {
+            "IF0": {
+             "block": {
+              "type": "ex_pressed",
+              "fields": {
+               "PART": "pmxuop77v7gj"
+              }
+             }
+            },
+            "DO0": {
+             "block": {
+              "type": "ex_level",
+              "fields": {
+               "PART": "pmxuop77v5dk"
+              },
+              "inputs": {
+               "LEVEL": {
+                "block": {
+                 "type": "ex_read",
+                 "fields": {
+                  "READ": "pmxuop77v65q:value"
+                 }
+                }
+               }
+              }
+             }
+            },
+            "ELSE": {
+             "block": {
+              "type": "ex_switch",
+              "fields": {
+               "PART": "pmxuop77v5dk",
+               "STATE": "off"
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "x": 20,
+        "y": 20
+       },
+       {
+        "type": "ex_on_press",
+        "fields": {
+         "PART": "pmxuop77v7gj",
+         "WHAT": "pressed"
+        },
+        "inputs": {
+         "DO": {
+          "block": {
+           "type": "ex_emit",
+           "fields": {
+            "NAME": "spin"
+           },
+           "inputs": {
+            "VALUE": {
+             "block": {
+              "type": "ex_read",
+              "fields": {
+               "READ": "pmxuop77v65q:value"
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "x": 20,
+        "y": 250
+       }
+      ]
+     }
+    },
+    "ast": {
+     "vars": [],
+     "scripts": [
+      {
+       "on": {
+        "on": "every",
+        "secs": 0.1
+       },
+       "body": [
+        {
+         "op": "if",
+         "c": {
+          "op": "pressed",
+          "part": "pmxuop77v7gj"
+         },
+         "then": [
+          {
+           "op": "level",
+           "part": "pmxuop77v5dk",
+           "v": {
+            "op": "read",
+            "part": "pmxuop77v65q",
+            "prop": "value"
+           }
+          }
+         ],
+         "else": [
+          {
+           "op": "out",
+           "part": "pmxuop77v5dk",
+           "state": "off"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "on": {
+        "on": "press",
+        "part": "pmxuop77v7gj",
+        "what": "pressed"
+       },
+       "body": [
+        {
+         "op": "emit",
+         "name": "spin",
+         "v": {
+          "op": "read",
+          "part": "pmxuop77v65q",
+          "prop": "value"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "compiled": {
+     "v": 1,
+     "board": "uno",
+     "volts": 5,
+     "pins": {
+      "BUTTON1": {
+       "id": "D2",
+       "num": 2,
+       "part": "BUTTON1",
+       "role": ""
+      },
+      "MOTOR1": {
+       "id": "D9",
+       "num": 9,
+       "part": "MOTOR1",
+       "role": ""
+      },
+      "DIAL1": {
+       "id": "A0",
+       "num": 14,
+       "part": "DIAL1",
+       "role": ""
+      }
+     },
+     "config": [
+      {
+       "op": "pullup",
+       "pin": "BUTTON1"
+      },
+      {
+       "op": "pwm",
+       "pin": "MOTOR1"
+      },
+      {
+       "op": "adc",
+       "pin": "DIAL1"
+      }
+     ],
+     "vars": [
+      {
+       "name": "__on_MOTOR1",
+       "value": 0
+      }
+     ],
+     "scripts": [
+      {
+       "name": "every 0.1s",
+       "on": {
+        "on": "every",
+        "ms": 100
+       },
+       "body": [
+        {
+         "op": "if",
+         "c": {
+          "op": "bin",
+          "o": "==",
+          "a": {
+           "op": "dr",
+           "pin": "BUTTON1"
+          },
+          "b": 0
+         },
+         "then": [
+          {
+           "op": "set",
+           "name": "__on_MOTOR1",
+           "v": {
+            "op": "bin",
+            "o": ">",
+            "a": {
+             "op": "fn",
+             "f": "percent",
+             "args": [
+              {
+               "op": "ar",
+               "pin": "DIAL1"
+              }
+             ]
+            },
+            "b": 0
+           }
+          },
+          {
+           "op": "pw",
+           "pin": "MOTOR1",
+           "v": {
+            "op": "fn",
+            "f": "percent",
+            "args": [
+             {
+              "op": "ar",
+              "pin": "DIAL1"
+             }
+            ]
+           }
+          }
+         ],
+         "else": [
+          {
+           "op": "set",
+           "name": "__on_MOTOR1",
+           "v": 0
+          },
+          {
+           "op": "pw",
+           "pin": "MOTOR1",
+           "v": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "BUTTON1 pressed",
+       "on": {
+        "on": "rise",
+        "c": {
+         "op": "bin",
+         "o": "==",
+         "a": {
+          "op": "dr",
+          "pin": "BUTTON1"
+         },
+         "b": 0
+        },
+        "db": 25
+       },
+       "body": [
+        {
+         "op": "emit",
+         "name": "spin",
+         "v": {
+          "op": "fn",
+          "f": "percent",
+          "args": [
+           {
+            "op": "ar",
+            "pin": "DIAL1"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ],
+     "parts": [
+      {
+       "name": "BUTTON1",
+       "label": "Push button, red",
+       "pins": "D2"
+      },
+      {
+       "name": "DIAL1",
+       "label": "Potentiometer",
+       "pins": "A0"
+      },
+      {
+       "name": "MOTOR1",
+       "label": "DC motor",
+       "pins": "D9"
+      }
+     ]
+    }
+   },
+   "link": true
+  },
+  {
+   "id": "cmxuop78171a",
+   "name": "Wind tunnel",
+   "board": "uno",
+   "breadboard": "half",
+   "boardAt": {
+    "x": 0,
+    "y": 240
+   },
+   "breadboardAt": {
+    "x": 0,
+    "y": 0
+   },
+   "parts": [
+    {
+     "id": "pmxuop781ie",
+     "type": "beam",
+     "name": "BEAM1",
+     "x": 40,
+     "y": -40,
+     "rotation": 0,
+     "props": {}
+    },
+    {
+     "id": "pmxuop7817bx",
+     "type": "supply",
+     "name": "PSU1",
+     "x": 140,
+     "y": -120,
+     "rotation": 0,
+     "props": {
+      "volts": 12
+     }
+    },
+    {
+     "id": "pmxuop7816pz",
+     "type": "fan",
+     "name": "FAN1",
+     "x": 250,
+     "y": -60,
+     "rotation": 0,
+     "props": {
+      "volts": 12
+     }
+    },
+    {
+     "id": "pmxuop7816e0",
+     "type": "fan",
+     "name": "FAN2",
+     "x": 310,
+     "y": -60,
+     "rotation": 0,
+     "props": {
+      "volts": 12
+     }
+    },
+    {
+     "id": "pmxuop7814yf",
+     "type": "mosmod",
+     "name": "MOSFET1",
+     "x": 130,
+     "y": -40,
+     "rotation": 0,
+     "props": {}
+    }
+   ],
+   "wires": [
+    {
+     "id": "wmxuop7811gr",
+     "a": [
+      "board",
+      "GND"
+     ],
+     "b": [
+      "bb",
+      "tn1"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop7812w1",
+     "a": [
+      "board",
+      "5V"
+     ],
+     "b": [
+      "bb",
+      "tp1"
+     ],
+     "color": "#e5484d"
+    },
+    {
+     "id": "wmxuop7816ai",
+     "a": [
+      "pmxuop781ie",
+      "VCC"
+     ],
+     "b": [
+      "bb",
+      "tp3"
+     ],
+     "color": "#e5484d"
+    },
+    {
+     "id": "wmxuop7816j5",
+     "a": [
+      "pmxuop781ie",
+      "GND"
+     ],
+     "b": [
+      "bb",
+      "tn4"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop78119r",
+     "a": [
+      "pmxuop781ie",
+      "OUT"
+     ],
+     "b": [
+      "board",
+      "D2"
+     ],
+     "color": "#f76b15"
+    },
+    {
+     "id": "wmxuop78158p",
+     "a": [
+      "pmxuop7814yf",
+      "SIG"
+     ],
+     "b": [
+      "board",
+      "D9"
+     ],
+     "color": "#f76b15"
+    },
+    {
+     "id": "wmxuop7813fk",
+     "a": [
+      "pmxuop7814yf",
+      "GND"
+     ],
+     "b": [
+      "bb",
+      "tn13"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop781v8",
+     "a": [
+      "pmxuop7817bx",
+      "P"
+     ],
+     "b": [
+      "pmxuop7814yf",
+      "VIN+"
+     ],
+     "color": "#e5484d"
+    },
+    {
+     "id": "wmxuop7812nt",
+     "a": [
+      "pmxuop7817bx",
+      "N"
+     ],
+     "b": [
+      "pmxuop7814yf",
+      "VIN-"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop7813dp",
+     "a": [
+      "pmxuop7814yf",
+      "OUT+"
+     ],
+     "b": [
+      "pmxuop7816pz",
+      "P"
+     ],
+     "color": "#e5484d"
+    },
+    {
+     "id": "wmxuop78111f",
+     "a": [
+      "pmxuop7814yf",
+      "OUT-"
+     ],
+     "b": [
+      "pmxuop7816pz",
+      "N"
+     ],
+     "color": "#3e63dd"
+    },
+    {
+     "id": "wmxuop7812vf",
+     "a": [
+      "pmxuop7816pz",
+      "P"
+     ],
+     "b": [
+      "pmxuop7816e0",
+      "P"
+     ],
+     "color": "#e5484d"
+    },
+    {
+     "id": "wmxuop7816vf",
+     "a": [
+      "pmxuop7816pz",
+      "N"
+     ],
+     "b": [
+      "pmxuop7816e0",
+      "N"
+     ],
+     "color": "#3e63dd"
+    }
+   ],
+   "run": "board",
+   "program": {
+    "mode": "blocks",
+    "blocks": {
+     "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+       {
+        "type": "ex_on_press",
+        "fields": {
+         "PART": "pmxuop781ie",
+         "WHAT": "pressed"
+        },
+        "inputs": {
+         "DO": {
+          "block": {
+           "type": "ex_switch",
+           "fields": {
+            "PART": "pmxuop7816pz",
+            "STATE": "on"
+           },
+           "next": {
+            "block": {
+             "type": "ex_switch",
+             "fields": {
+              "PART": "pmxuop7816e0",
+              "STATE": "on"
+             },
+             "next": {
+              "block": {
+               "type": "ex_emit",
+               "fields": {
+                "NAME": "beam"
+               },
+               "inputs": {
+                "VALUE": {
+                 "shadow": {
+                  "type": "math_number",
+                  "fields": {
+                   "NUM": 1
+                  }
+                 }
+                }
+               },
+               "next": {
+                "block": {
+                 "type": "ex_wait",
+                 "inputs": {
+                  "SECS": {
+                   "shadow": {
+                    "type": "math_number",
+                    "fields": {
+                     "NUM": 5
+                    }
+                   }
+                  }
+                 },
+                 "next": {
+                  "block": {
+                   "type": "ex_switch",
+                   "fields": {
+                    "PART": "pmxuop7816pz",
+                    "STATE": "off"
+                   },
+                   "next": {
+                    "block": {
+                     "type": "ex_switch",
+                     "fields": {
+                      "PART": "pmxuop7816e0",
+                      "STATE": "off"
+                     }
+                    }
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "x": 20,
+        "y": 20
+       }
+      ]
+     }
+    },
+    "ast": {
+     "vars": [],
+     "scripts": [
+      {
+       "on": {
+        "on": "press",
+        "part": "pmxuop781ie",
+        "what": "pressed"
+       },
+       "body": [
+        {
+         "op": "out",
+         "part": "pmxuop7816pz",
+         "state": "on"
+        },
+        {
+         "op": "out",
+         "part": "pmxuop7816e0",
+         "state": "on"
+        },
+        {
+         "op": "emit",
+         "name": "beam",
+         "v": 1
+        },
+        {
+         "op": "wait",
+         "secs": 5
+        },
+        {
+         "op": "out",
+         "part": "pmxuop7816pz",
+         "state": "off"
+        },
+        {
+         "op": "out",
+         "part": "pmxuop7816e0",
+         "state": "off"
+        }
+       ]
+      }
+     ]
+    },
+    "compiled": {
+     "v": 1,
+     "board": "uno",
+     "volts": 5,
+     "pins": {
+      "BEAM1": {
+       "id": "D2",
+       "num": 2,
+       "part": "BEAM1",
+       "role": ""
+      },
+      "FAN1": {
+       "id": "D9",
+       "num": 9,
+       "part": "FAN1",
+       "role": ""
+      },
+      "FAN2": {
+       "id": "D9",
+       "num": 9,
+       "part": "FAN2",
+       "role": ""
+      }
+     },
+     "config": [
+      {
+       "op": "pullup",
+       "pin": "BEAM1"
+      },
+      {
+       "op": "out",
+       "pin": "FAN1"
+      },
+      {
+       "op": "out",
+       "pin": "FAN2"
+      }
+     ],
+     "vars": [
+      {
+       "name": "__on_FAN1",
+       "value": 0
+      },
+      {
+       "name": "__on_FAN2",
+       "value": 0
+      }
+     ],
+     "scripts": [
+      {
+       "name": "BEAM1 pressed",
+       "on": {
+        "on": "rise",
+        "c": {
+         "op": "bin",
+         "o": "==",
+         "a": {
+          "op": "dr",
+          "pin": "BEAM1"
+         },
+         "b": 0
+        },
+        "db": 25
+       },
+       "body": [
+        {
+         "op": "set",
+         "name": "__on_FAN1",
+         "v": 1
+        },
+        {
+         "op": "dw",
+         "pin": "FAN1",
+         "v": 1
+        },
+        {
+         "op": "set",
+         "name": "__on_FAN2",
+         "v": 1
+        },
+        {
+         "op": "dw",
+         "pin": "FAN2",
+         "v": 1
+        },
+        {
+         "op": "emit",
+         "name": "beam",
+         "v": 1
+        },
+        {
+         "op": "wait",
+         "ms": 5000
+        },
+        {
+         "op": "set",
+         "name": "__on_FAN1",
+         "v": 0
+        },
+        {
+         "op": "dw",
+         "pin": "FAN1",
+         "v": 0
+        },
+        {
+         "op": "set",
+         "name": "__on_FAN2",
+         "v": 0
+        },
+        {
+         "op": "dw",
+         "pin": "FAN2",
+         "v": 0
+        }
+       ]
+      }
+     ],
+     "parts": [
+      {
+       "name": "BEAM1",
+       "label": "Beam-break sensor",
+       "pins": "D2"
+      },
+      {
+       "name": "FAN1",
+       "label": "Fan",
+       "pins": "D9"
+      },
+      {
+       "name": "FAN2",
+       "label": "Fan",
+       "pins": "D9"
+      }
+     ]
+    }
+   },
+   "link": true
+  },
+  {
+   "id": "cmxuop78420u",
+   "name": "Touch wall",
+   "board": "uno",
+   "breadboard": "half",
+   "boardAt": {
+    "x": 0,
+    "y": 240
+   },
+   "breadboardAt": {
+    "x": 0,
+    "y": 0
+   },
+   "parts": [
+    {
+     "id": "pmxuop7841w7",
+     "type": "resistor",
+     "name": "R1",
+     "x": 30,
+     "y": 60,
+     "rotation": 0,
+     "props": {
+      "ohms": 220
+     }
+    },
+    {
+     "id": "pmxuop78410u",
+     "type": "led",
+     "name": "LED1",
+     "x": 70,
+     "y": 80,
+     "rotation": 0,
+     "props": {
+      "color": "red"
+     }
+    },
+    {
+     "id": "pmxuop7841k7",
+     "type": "resistor",
+     "name": "R2",
+     "x": 100,
+     "y": 60,
+     "rotation": 0,
+     "props": {
+      "ohms": 220
+     }
+    },
+    {
+     "id": "pmxuop7842l6",
+     "type": "led",
+     "name": "LED2",
+     "x": 140,
+     "y": 80,
+     "rotation": 0,
+     "props": {
+      "color": "green"
+     }
+    },
+    {
+     "id": "pmxuop7841a2",
+     "type": "resistor",
+     "name": "R3",
+     "x": 170,
+     "y": 60,
+     "rotation": 0,
+     "props": {
+      "ohms": 220
+     }
+    },
+    {
+     "id": "pmxuop7844tu",
+     "type": "led",
+     "name": "LED3",
+     "x": 210,
+     "y": 80,
+     "rotation": 0,
+     "props": {
+      "color": "yellow"
+     }
+    },
+    {
+     "id": "pmxuop784ps",
+     "type": "touch",
+     "name": "TOUCH1",
+     "x": 40,
+     "y": -40,
+     "rotation": 0,
+     "props": {}
+    },
+    {
+     "id": "pmxuop7845p0",
+     "type": "touch",
+     "name": "TOUCH2",
+     "x": 120,
+     "y": -40,
+     "rotation": 0,
+     "props": {}
+    },
+    {
+     "id": "pmxuop7846xs",
+     "type": "touch",
+     "name": "TOUCH3",
+     "x": 200,
+     "y": -40,
+     "rotation": 0,
+     "props": {}
+    }
+   ],
+   "wires": [
+    {
+     "id": "wmxuop784al",
+     "a": [
+      "board",
+      "GND"
+     ],
+     "b": [
+      "bb",
+      "tn1"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop78435n",
+     "a": [
+      "board",
+      "5V"
+     ],
+     "b": [
+      "bb",
+      "tp1"
+     ],
+     "color": "#e5484d"
+    },
+    {
+     "id": "wmxuop7843z0",
+     "a": [
+      "board",
+      "D9"
+     ],
+     "b": [
+      "bb",
+      "a2"
+     ],
+     "color": "#f76b15"
+    },
+    {
+     "id": "wmxuop78417h",
+     "a": [
+      "bb",
+      "a7"
+     ],
+     "b": [
+      "bb",
+      "tn7"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop7842v6",
+     "a": [
+      "board",
+      "D10"
+     ],
+     "b": [
+      "bb",
+      "a9"
+     ],
+     "color": "#f76b15"
+    },
+    {
+     "id": "wmxuop784xj",
+     "a": [
+      "bb",
+      "a14"
+     ],
+     "b": [
+      "bb",
+      "tn14"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop78454q",
+     "a": [
+      "board",
+      "D11"
+     ],
+     "b": [
+      "bb",
+      "a16"
+     ],
+     "color": "#f76b15"
+    },
+    {
+     "id": "wmxuop78420y",
+     "a": [
+      "bb",
+      "a21"
+     ],
+     "b": [
+      "bb",
+      "tn21"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop7845s8",
+     "a": [
+      "pmxuop784ps",
+      "VCC"
+     ],
+     "b": [
+      "bb",
+      "tp3"
+     ],
+     "color": "#e5484d"
+    },
+    {
+     "id": "wmxuop7844mc",
+     "a": [
+      "pmxuop784ps",
+      "GND"
+     ],
+     "b": [
+      "bb",
+      "tn4"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop7841bc",
+     "a": [
+      "pmxuop784ps",
+      "SIG"
+     ],
+     "b": [
+      "board",
+      "D2"
+     ],
+     "color": "#f76b15"
+    },
+    {
+     "id": "wmxuop78440p",
+     "a": [
+      "pmxuop7845p0",
+      "VCC"
+     ],
+     "b": [
+      "bb",
+      "tp11"
+     ],
+     "color": "#e5484d"
+    },
+    {
+     "id": "wmxuop78443q",
+     "a": [
+      "pmxuop7845p0",
+      "GND"
+     ],
+     "b": [
+      "bb",
+      "tn11"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop7844dw",
+     "a": [
+      "pmxuop7845p0",
+      "SIG"
+     ],
+     "b": [
+      "board",
+      "D3"
+     ],
+     "color": "#f76b15"
+    },
+    {
+     "id": "wmxuop784638",
+     "a": [
+      "pmxuop7846xs",
+      "VCC"
+     ],
+     "b": [
+      "bb",
+      "tp19"
+     ],
+     "color": "#e5484d"
+    },
+    {
+     "id": "wmxuop7842og",
+     "a": [
+      "pmxuop7846xs",
+      "GND"
+     ],
+     "b": [
+      "bb",
+      "tn20"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop7841qp",
+     "a": [
+      "pmxuop7846xs",
+      "SIG"
+     ],
+     "b": [
+      "board",
+      "D4"
+     ],
+     "color": "#f76b15"
+    }
+   ],
+   "run": "board",
+   "program": {
+    "mode": "blocks",
+    "blocks": {
+     "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+       {
+        "type": "ex_on_press",
+        "fields": {
+         "PART": "pmxuop784ps",
+         "WHAT": "pressed"
+        },
+        "inputs": {
+         "DO": {
+          "block": {
+           "type": "ex_switch",
+           "fields": {
+            "PART": "pmxuop78410u",
+            "STATE": "on"
+           },
+           "next": {
+            "block": {
+             "type": "ex_emit",
+             "fields": {
+              "NAME": "touch"
+             },
+             "inputs": {
+              "VALUE": {
+               "shadow": {
+                "type": "math_number",
+                "fields": {
+                 "NUM": 1
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "x": 20,
+        "y": 20
+       },
+       {
+        "type": "ex_on_press",
+        "fields": {
+         "PART": "pmxuop784ps",
+         "WHAT": "released"
+        },
+        "inputs": {
+         "DO": {
+          "block": {
+           "type": "ex_switch",
+           "fields": {
+            "PART": "pmxuop78410u",
+            "STATE": "off"
+           }
+          }
+         }
+        },
+        "x": 20,
+        "y": 250
+       },
+       {
+        "type": "ex_on_press",
+        "fields": {
+         "PART": "pmxuop7845p0",
+         "WHAT": "pressed"
+        },
+        "inputs": {
+         "DO": {
+          "block": {
+           "type": "ex_switch",
+           "fields": {
+            "PART": "pmxuop7842l6",
+            "STATE": "on"
+           },
+           "next": {
+            "block": {
+             "type": "ex_emit",
+             "fields": {
+              "NAME": "touch"
+             },
+             "inputs": {
+              "VALUE": {
+               "shadow": {
+                "type": "math_number",
+                "fields": {
+                 "NUM": 2
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "x": 20,
+        "y": 480
+       },
+       {
+        "type": "ex_on_press",
+        "fields": {
+         "PART": "pmxuop7845p0",
+         "WHAT": "released"
+        },
+        "inputs": {
+         "DO": {
+          "block": {
+           "type": "ex_switch",
+           "fields": {
+            "PART": "pmxuop7842l6",
+            "STATE": "off"
+           }
+          }
+         }
+        },
+        "x": 20,
+        "y": 710
+       },
+       {
+        "type": "ex_on_press",
+        "fields": {
+         "PART": "pmxuop7846xs",
+         "WHAT": "pressed"
+        },
+        "inputs": {
+         "DO": {
+          "block": {
+           "type": "ex_switch",
+           "fields": {
+            "PART": "pmxuop7844tu",
+            "STATE": "on"
+           },
+           "next": {
+            "block": {
+             "type": "ex_emit",
+             "fields": {
+              "NAME": "touch"
+             },
+             "inputs": {
+              "VALUE": {
+               "shadow": {
+                "type": "math_number",
+                "fields": {
+                 "NUM": 3
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "x": 20,
+        "y": 940
+       },
+       {
+        "type": "ex_on_press",
+        "fields": {
+         "PART": "pmxuop7846xs",
+         "WHAT": "released"
+        },
+        "inputs": {
+         "DO": {
+          "block": {
+           "type": "ex_switch",
+           "fields": {
+            "PART": "pmxuop7844tu",
+            "STATE": "off"
+           }
+          }
+         }
+        },
+        "x": 20,
+        "y": 1170
+       }
+      ]
+     }
+    },
+    "ast": {
+     "vars": [],
+     "scripts": [
+      {
+       "on": {
+        "on": "press",
+        "part": "pmxuop784ps",
+        "what": "pressed"
+       },
+       "body": [
+        {
+         "op": "out",
+         "part": "pmxuop78410u",
+         "state": "on"
+        },
+        {
+         "op": "emit",
+         "name": "touch",
+         "v": 1
+        }
+       ]
+      },
+      {
+       "on": {
+        "on": "press",
+        "part": "pmxuop784ps",
+        "what": "released"
+       },
+       "body": [
+        {
+         "op": "out",
+         "part": "pmxuop78410u",
+         "state": "off"
+        }
+       ]
+      },
+      {
+       "on": {
+        "on": "press",
+        "part": "pmxuop7845p0",
+        "what": "pressed"
+       },
+       "body": [
+        {
+         "op": "out",
+         "part": "pmxuop7842l6",
+         "state": "on"
+        },
+        {
+         "op": "emit",
+         "name": "touch",
+         "v": 2
+        }
+       ]
+      },
+      {
+       "on": {
+        "on": "press",
+        "part": "pmxuop7845p0",
+        "what": "released"
+       },
+       "body": [
+        {
+         "op": "out",
+         "part": "pmxuop7842l6",
+         "state": "off"
+        }
+       ]
+      },
+      {
+       "on": {
+        "on": "press",
+        "part": "pmxuop7846xs",
+        "what": "pressed"
+       },
+       "body": [
+        {
+         "op": "out",
+         "part": "pmxuop7844tu",
+         "state": "on"
+        },
+        {
+         "op": "emit",
+         "name": "touch",
+         "v": 3
+        }
+       ]
+      },
+      {
+       "on": {
+        "on": "press",
+        "part": "pmxuop7846xs",
+        "what": "released"
+       },
+       "body": [
+        {
+         "op": "out",
+         "part": "pmxuop7844tu",
+         "state": "off"
+        }
+       ]
+      }
+     ]
+    },
+    "compiled": {
+     "v": 1,
+     "board": "uno",
+     "volts": 5,
+     "pins": {
+      "TOUCH1": {
+       "id": "D2",
+       "num": 2,
+       "part": "TOUCH1",
+       "role": ""
+      },
+      "LED1": {
+       "id": "D9",
+       "num": 9,
+       "part": "LED1",
+       "role": ""
+      },
+      "TOUCH2": {
+       "id": "D3",
+       "num": 3,
+       "part": "TOUCH2",
+       "role": ""
+      },
+      "LED2": {
+       "id": "D10",
+       "num": 10,
+       "part": "LED2",
+       "role": ""
+      },
+      "TOUCH3": {
+       "id": "D4",
+       "num": 4,
+       "part": "TOUCH3",
+       "role": ""
+      },
+      "LED3": {
+       "id": "D11",
+       "num": 11,
+       "part": "LED3",
+       "role": ""
+      }
+     },
+     "config": [
+      {
+       "op": "in",
+       "pin": "TOUCH1"
+      },
+      {
+       "op": "out",
+       "pin": "LED1"
+      },
+      {
+       "op": "in",
+       "pin": "TOUCH2"
+      },
+      {
+       "op": "out",
+       "pin": "LED2"
+      },
+      {
+       "op": "in",
+       "pin": "TOUCH3"
+      },
+      {
+       "op": "out",
+       "pin": "LED3"
+      }
+     ],
+     "vars": [
+      {
+       "name": "__on_LED1",
+       "value": 0
+      },
+      {
+       "name": "__on_LED2",
+       "value": 0
+      },
+      {
+       "name": "__on_LED3",
+       "value": 0
+      }
+     ],
+     "scripts": [
+      {
+       "name": "TOUCH1 pressed",
+       "on": {
+        "on": "rise",
+        "c": {
+         "op": "dr",
+         "pin": "TOUCH1"
+        },
+        "db": 0
+       },
+       "body": [
+        {
+         "op": "set",
+         "name": "__on_LED1",
+         "v": 1
+        },
+        {
+         "op": "dw",
+         "pin": "LED1",
+         "v": 1
+        },
+        {
+         "op": "emit",
+         "name": "touch",
+         "v": 1
+        }
+       ]
+      },
+      {
+       "name": "TOUCH1 released",
+       "on": {
+        "on": "fall",
+        "c": {
+         "op": "dr",
+         "pin": "TOUCH1"
+        },
+        "db": 0
+       },
+       "body": [
+        {
+         "op": "set",
+         "name": "__on_LED1",
+         "v": 0
+        },
+        {
+         "op": "dw",
+         "pin": "LED1",
+         "v": 0
+        }
+       ]
+      },
+      {
+       "name": "TOUCH2 pressed",
+       "on": {
+        "on": "rise",
+        "c": {
+         "op": "dr",
+         "pin": "TOUCH2"
+        },
+        "db": 0
+       },
+       "body": [
+        {
+         "op": "set",
+         "name": "__on_LED2",
+         "v": 1
+        },
+        {
+         "op": "dw",
+         "pin": "LED2",
+         "v": 1
+        },
+        {
+         "op": "emit",
+         "name": "touch",
+         "v": 2
+        }
+       ]
+      },
+      {
+       "name": "TOUCH2 released",
+       "on": {
+        "on": "fall",
+        "c": {
+         "op": "dr",
+         "pin": "TOUCH2"
+        },
+        "db": 0
+       },
+       "body": [
+        {
+         "op": "set",
+         "name": "__on_LED2",
+         "v": 0
+        },
+        {
+         "op": "dw",
+         "pin": "LED2",
+         "v": 0
+        }
+       ]
+      },
+      {
+       "name": "TOUCH3 pressed",
+       "on": {
+        "on": "rise",
+        "c": {
+         "op": "dr",
+         "pin": "TOUCH3"
+        },
+        "db": 0
+       },
+       "body": [
+        {
+         "op": "set",
+         "name": "__on_LED3",
+         "v": 1
+        },
+        {
+         "op": "dw",
+         "pin": "LED3",
+         "v": 1
+        },
+        {
+         "op": "emit",
+         "name": "touch",
+         "v": 3
+        }
+       ]
+      },
+      {
+       "name": "TOUCH3 released",
+       "on": {
+        "on": "fall",
+        "c": {
+         "op": "dr",
+         "pin": "TOUCH3"
+        },
+        "db": 0
+       },
+       "body": [
+        {
+         "op": "set",
+         "name": "__on_LED3",
+         "v": 0
+        },
+        {
+         "op": "dw",
+         "pin": "LED3",
+         "v": 0
+        }
+       ]
+      }
+     ],
+     "parts": [
+      {
+       "name": "LED1",
+       "label": "LED, red",
+       "pins": "D9"
+      },
+      {
+       "name": "LED2",
+       "label": "LED, green",
+       "pins": "D10"
+      },
+      {
+       "name": "LED3",
+       "label": "LED, yellow",
+       "pins": "D11"
+      },
+      {
+       "name": "TOUCH1",
+       "label": "Touch sensor",
+       "pins": "D2"
+      },
+      {
+       "name": "TOUCH2",
+       "label": "Touch sensor",
+       "pins": "D3"
+      },
+      {
+       "name": "TOUCH3",
+       "label": "Touch sensor",
+       "pins": "D4"
+      }
+     ]
+    }
+   },
+   "link": true
+  },
+  {
+   "id": "cmxuop7863i3",
+   "name": "Heartbeat drum",
+   "board": "uno",
+   "breadboard": "half",
+   "boardAt": {
+    "x": 0,
+    "y": 240
+   },
+   "breadboardAt": {
+    "x": 0,
+    "y": 0
+   },
+   "parts": [
+    {
+     "id": "pmxuop786zf",
+     "type": "resistor",
+     "name": "R1",
+     "x": 30,
+     "y": 60,
+     "rotation": 0,
+     "props": {
+      "ohms": 220
+     }
+    },
+    {
+     "id": "pmxuop7867hr",
+     "type": "led",
+     "name": "LED1",
+     "x": 70,
+     "y": 80,
+     "rotation": 0,
+     "props": {
+      "color": "red"
+     }
+    },
+    {
+     "id": "pmxuop786me",
+     "type": "pulse",
+     "name": "PULSE1",
+     "x": 90,
+     "y": -40,
+     "rotation": 0,
+     "props": {}
+    },
+    {
+     "id": "pmxuop7862ch",
+     "type": "solenoid",
+     "name": "SOL1",
+     "x": 180,
+     "y": -50,
+     "rotation": 0,
+     "props": {
+      "volts": 12
+     }
+    },
+    {
+     "id": "pmxuop786h3",
+     "type": "supply",
+     "name": "PSU1",
+     "x": 270,
+     "y": -40,
+     "rotation": 0,
+     "props": {
+      "volts": 12
+     }
+    },
+    {
+     "id": "pmxuop7861a6",
+     "type": "nmos",
+     "name": "Q1",
+     "x": 140,
+     "y": 90,
+     "rotation": 0,
+     "props": {
+      "model": "IRLZ44N"
+     }
+    },
+    {
+     "id": "pmxuop786rm",
+     "type": "resistor",
+     "name": "R1",
+     "x": 140,
+     "y": 60,
+     "rotation": 0,
+     "props": {
+      "ohms": 10000
+     }
+    },
+    {
+     "id": "pmxuop7866kp",
+     "type": "diode",
+     "name": "D1",
+     "x": 150,
+     "y": 70,
+     "rotation": 0,
+     "props": {
+      "model": "1N4007"
+     }
+    }
+   ],
+   "wires": [
+    {
+     "id": "wmxuop7866t2",
+     "a": [
+      "board",
+      "GND"
+     ],
+     "b": [
+      "bb",
+      "tn1"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop78648c",
+     "a": [
+      "board",
+      "5V"
+     ],
+     "b": [
+      "bb",
+      "tp1"
+     ],
+     "color": "#e5484d"
+    },
+    {
+     "id": "wmxuop7861um",
+     "a": [
+      "board",
+      "D10"
+     ],
+     "b": [
+      "bb",
+      "a2"
+     ],
+     "color": "#f76b15"
+    },
+    {
+     "id": "wmxuop786f7",
+     "a": [
+      "bb",
+      "a7"
+     ],
+     "b": [
+      "bb",
+      "tn7"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop7862y6",
+     "a": [
+      "pmxuop786me",
+      "VCC"
+     ],
+     "b": [
+      "bb",
+      "tp8"
+     ],
+     "color": "#e5484d"
+    },
+    {
+     "id": "wmxuop7866jv",
+     "a": [
+      "pmxuop786me",
+      "GND"
+     ],
+     "b": [
+      "bb",
+      "tn9"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop7862i4",
+     "a": [
+      "pmxuop786me",
+      "S"
+     ],
+     "b": [
+      "board",
+      "A0"
+     ],
+     "color": "#f76b15"
+    },
+    {
+     "id": "wmxuop78615k",
+     "a": [
+      "board",
+      "D9"
+     ],
+     "b": [
+      "bb",
+      "a13"
+     ],
+     "color": "#f76b15"
+    },
+    {
+     "id": "wmxuop78672k",
+     "a": [
+      "bb",
+      "a17"
+     ],
+     "b": [
+      "bb",
+      "tn17"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop78626v",
+     "a": [
+      "bb",
+      "a15"
+     ],
+     "b": [
+      "bb",
+      "tn15"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop7862uf",
+     "a": [
+      "pmxuop7862ch",
+      "N"
+     ],
+     "b": [
+      "bb",
+      "a14"
+     ],
+     "color": "#3e63dd"
+    },
+    {
+     "id": "wmxuop7865ur",
+     "a": [
+      "pmxuop7862ch",
+      "P"
+     ],
+     "b": [
+      "bb",
+      "a18"
+     ],
+     "color": "#e5484d"
+    },
+    {
+     "id": "wmxuop78624u",
+     "a": [
+      "pmxuop786h3",
+      "P"
+     ],
+     "b": [
+      "bb",
+      "b18"
+     ],
+     "color": "#e5484d"
+    },
+    {
+     "id": "wmxuop786vw",
+     "a": [
+      "pmxuop786h3",
+      "N"
+     ],
+     "b": [
+      "bb",
+      "tn21"
+     ],
+     "color": "#1b1f24"
+    }
+   ],
+   "run": "board",
+   "program": {
+    "mode": "blocks",
+    "blocks": {
+     "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+       {
+        "type": "ex_on_threshold",
+        "fields": {
+         "READ": "pmxuop786me:signal",
+         "DIR": "above",
+         "VALUE": 62
+        },
+        "inputs": {
+         "DO": {
+          "block": {
+           "type": "ex_switch",
+           "fields": {
+            "PART": "pmxuop7862ch",
+            "STATE": "on"
+           },
+           "next": {
+            "block": {
+             "type": "ex_switch",
+             "fields": {
+              "PART": "pmxuop7867hr",
+              "STATE": "on"
+             },
+             "next": {
+              "block": {
+               "type": "ex_emit",
+               "fields": {
+                "NAME": "beat"
+               },
+               "inputs": {
+                "VALUE": {
+                 "shadow": {
+                  "type": "math_number",
+                  "fields": {
+                   "NUM": 1
+                  }
+                 }
+                }
+               },
+               "next": {
+                "block": {
+                 "type": "ex_wait",
+                 "inputs": {
+                  "SECS": {
+                   "shadow": {
+                    "type": "math_number",
+                    "fields": {
+                     "NUM": 0.08
+                    }
+                   }
+                  }
+                 },
+                 "next": {
+                  "block": {
+                   "type": "ex_switch",
+                   "fields": {
+                    "PART": "pmxuop7862ch",
+                    "STATE": "off"
+                   },
+                   "next": {
+                    "block": {
+                     "type": "ex_switch",
+                     "fields": {
+                      "PART": "pmxuop7867hr",
+                      "STATE": "off"
+                     }
+                    }
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "x": 20,
+        "y": 20
+       }
+      ]
+     }
+    },
+    "ast": {
+     "vars": [],
+     "scripts": [
+      {
+       "on": {
+        "on": "above",
+        "part": "pmxuop786me",
+        "prop": "signal",
+        "value": 62
+       },
+       "body": [
+        {
+         "op": "out",
+         "part": "pmxuop7862ch",
+         "state": "on"
+        },
+        {
+         "op": "out",
+         "part": "pmxuop7867hr",
+         "state": "on"
+        },
+        {
+         "op": "emit",
+         "name": "beat",
+         "v": 1
+        },
+        {
+         "op": "wait",
+         "secs": 0.08
+        },
+        {
+         "op": "out",
+         "part": "pmxuop7862ch",
+         "state": "off"
+        },
+        {
+         "op": "out",
+         "part": "pmxuop7867hr",
+         "state": "off"
+        }
+       ]
+      }
+     ]
+    },
+    "compiled": {
+     "v": 1,
+     "board": "uno",
+     "volts": 5,
+     "pins": {
+      "PULSE1": {
+       "id": "A0",
+       "num": 14,
+       "part": "PULSE1",
+       "role": ""
+      },
+      "SOL1": {
+       "id": "D9",
+       "num": 9,
+       "part": "SOL1",
+       "role": ""
+      },
+      "LED1": {
+       "id": "D10",
+       "num": 10,
+       "part": "LED1",
+       "role": ""
+      }
+     },
+     "config": [
+      {
+       "op": "adc",
+       "pin": "PULSE1"
+      },
+      {
+       "op": "out",
+       "pin": "SOL1"
+      },
+      {
+       "op": "out",
+       "pin": "LED1"
+      }
+     ],
+     "vars": [
+      {
+       "name": "__on_SOL1",
+       "value": 0
+      },
+      {
+       "name": "__on_LED1",
+       "value": 0
+      }
+     ],
+     "scripts": [
+      {
+       "name": "PULSE1 signal above 62",
+       "on": {
+        "on": "above",
+        "v": {
+         "op": "fn",
+         "f": "percent",
+         "args": [
+          {
+           "op": "ar",
+           "pin": "PULSE1"
+          }
+         ]
+        },
+        "th": 62,
+        "hy": 1
+       },
+       "body": [
+        {
+         "op": "set",
+         "name": "__on_SOL1",
+         "v": 1
+        },
+        {
+         "op": "dw",
+         "pin": "SOL1",
+         "v": 1
+        },
+        {
+         "op": "set",
+         "name": "__on_LED1",
+         "v": 1
+        },
+        {
+         "op": "dw",
+         "pin": "LED1",
+         "v": 1
+        },
+        {
+         "op": "emit",
+         "name": "beat",
+         "v": 1
+        },
+        {
+         "op": "wait",
+         "ms": 80
+        },
+        {
+         "op": "set",
+         "name": "__on_SOL1",
+         "v": 0
+        },
+        {
+         "op": "dw",
+         "pin": "SOL1",
+         "v": 0
+        },
+        {
+         "op": "set",
+         "name": "__on_LED1",
+         "v": 0
+        },
+        {
+         "op": "dw",
+         "pin": "LED1",
+         "v": 0
+        }
+       ]
+      }
+     ],
+     "parts": [
+      {
+       "name": "LED1",
+       "label": "LED, red",
+       "pins": "D10"
+      },
+      {
+       "name": "PULSE1",
+       "label": "Pulse sensor",
+       "pins": "A0"
+      },
+      {
+       "name": "SOL1",
+       "label": "Solenoid",
+       "pins": "D9"
+      }
+     ]
+    }
+   },
+   "link": true
+  },
+  {
+   "id": "cmxuop7873n8",
+   "name": "Air rocket",
+   "board": "uno",
+   "breadboard": "half",
+   "boardAt": {
+    "x": 0,
+    "y": 240
+   },
+   "breadboardAt": {
+    "x": 0,
+    "y": 0
+   },
+   "parts": [
+    {
+     "id": "pmxuop787mc",
+     "type": "resistor",
+     "name": "R1",
+     "x": 30,
+     "y": 60,
+     "rotation": 0,
+     "props": {
+      "ohms": 220
+     }
+    },
+    {
+     "id": "pmxuop78724y",
+     "type": "led",
+     "name": "LED1",
+     "x": 70,
+     "y": 80,
+     "rotation": 0,
+     "props": {
+      "color": "green"
+     }
+    },
+    {
+     "id": "pmxuop7876ei",
+     "type": "button",
+     "name": "BUTTON1",
+     "x": 100,
+     "y": 90,
+     "rotation": 0,
+     "props": {
+      "color": "red"
+     }
+    },
+    {
+     "id": "pmxuop78827x",
+     "type": "supply",
+     "name": "PSU1",
+     "x": 170,
+     "y": -140,
+     "rotation": 0,
+     "props": {
+      "volts": 12
+     }
+    },
+    {
+     "id": "pmxuop788by",
+     "type": "pump",
+     "name": "PUMP1",
+     "x": 320,
+     "y": -60,
+     "rotation": 0,
+     "props": {
+      "volts": 12
+     }
+    },
+    {
+     "id": "pmxuop78811u",
+     "type": "valve",
+     "name": "VALVE1",
+     "x": 400,
+     "y": -60,
+     "rotation": 0,
+     "props": {
+      "volts": 12,
+      "medium": "air"
+     }
+    },
+    {
+     "id": "pmxuop7886s0",
+     "type": "mosmod",
+     "name": "MOSFET1",
+     "x": 120,
+     "y": -50,
+     "rotation": 0,
+     "props": {}
+    },
+    {
+     "id": "pmxuop78826",
+     "type": "mosmod",
+     "name": "MOSFET2",
+     "x": 210,
+     "y": -50,
+     "rotation": 0,
+     "props": {}
+    }
+   ],
+   "wires": [
+    {
+     "id": "wmxuop7873om",
+     "a": [
+      "board",
+      "GND"
+     ],
+     "b": [
+      "bb",
+      "tn1"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop7872hy",
+     "a": [
+      "board",
+      "5V"
+     ],
+     "b": [
+      "bb",
+      "tp1"
+     ],
+     "color": "#e5484d"
+    },
+    {
+     "id": "wmxuop7872i8",
+     "a": [
+      "board",
+      "D10"
+     ],
+     "b": [
+      "bb",
+      "a2"
+     ],
+     "color": "#f76b15"
+    },
+    {
+     "id": "wmxuop787y1",
+     "a": [
+      "bb",
+      "a7"
+     ],
+     "b": [
+      "bb",
+      "tn7"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop78846k",
+     "a": [
+      "board",
+      "D2"
+     ],
+     "b": [
+      "bb",
+      "a9"
+     ],
+     "color": "#30a46c"
+    },
+    {
+     "id": "wmxuop7884ga",
+     "a": [
+      "bb",
+      "j11"
+     ],
+     "b": [
+      "bb",
+      "tn11"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop7885bj",
+     "a": [
+      "pmxuop7886s0",
+      "SIG"
+     ],
+     "b": [
+      "board",
+      "D9"
+     ],
+     "color": "#f76b15"
+    },
+    {
+     "id": "wmxuop7882ow",
+     "a": [
+      "pmxuop7886s0",
+      "GND"
+     ],
+     "b": [
+      "bb",
+      "tn11"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop7881ge",
+     "a": [
+      "pmxuop78827x",
+      "P"
+     ],
+     "b": [
+      "pmxuop7886s0",
+      "VIN+"
+     ],
+     "color": "#e5484d"
+    },
+    {
+     "id": "wmxuop78821c",
+     "a": [
+      "pmxuop78827x",
+      "N"
+     ],
+     "b": [
+      "pmxuop7886s0",
+      "VIN-"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop7885yw",
+     "a": [
+      "pmxuop7886s0",
+      "OUT+"
+     ],
+     "b": [
+      "pmxuop788by",
+      "P"
+     ],
+     "color": "#e5484d"
+    },
+    {
+     "id": "wmxuop7883q3",
+     "a": [
+      "pmxuop7886s0",
+      "OUT-"
+     ],
+     "b": [
+      "pmxuop788by",
+      "N"
+     ],
+     "color": "#3e63dd"
+    },
+    {
+     "id": "wmxuop7883w9",
+     "a": [
+      "pmxuop78826",
+      "SIG"
+     ],
+     "b": [
+      "board",
+      "D11"
+     ],
+     "color": "#f76b15"
+    },
+    {
+     "id": "wmxuop78848",
+     "a": [
+      "pmxuop78826",
+      "GND"
+     ],
+     "b": [
+      "bb",
+      "tn21"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop78835q",
+     "a": [
+      "pmxuop78827x",
+      "P"
+     ],
+     "b": [
+      "pmxuop78826",
+      "VIN+"
+     ],
+     "color": "#e5484d"
+    },
+    {
+     "id": "wmxuop78815f",
+     "a": [
+      "pmxuop78827x",
+      "N"
+     ],
+     "b": [
+      "pmxuop78826",
+      "VIN-"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop7886x",
+     "a": [
+      "pmxuop78826",
+      "OUT+"
+     ],
+     "b": [
+      "pmxuop78811u",
+      "P"
+     ],
+     "color": "#e5484d"
+    },
+    {
+     "id": "wmxuop7883fr",
+     "a": [
+      "pmxuop78826",
+      "OUT-"
+     ],
+     "b": [
+      "pmxuop78811u",
+      "N"
+     ],
+     "color": "#3e63dd"
+    }
+   ],
+   "run": "board",
+   "program": {
+    "mode": "blocks",
+    "blocks": {
+     "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+       {
+        "type": "ex_on_start",
+        "inputs": {
+         "DO": {
+          "block": {
+           "type": "ex_switch",
+           "fields": {
+            "PART": "pmxuop78724y",
+            "STATE": "on"
+           }
+          }
+         }
+        },
+        "x": 20,
+        "y": 20
+       },
+       {
+        "type": "ex_on_press",
+        "fields": {
+         "PART": "pmxuop7876ei",
+         "WHAT": "pressed"
+        },
+        "inputs": {
+         "DO": {
+          "block": {
+           "type": "ex_switch",
+           "fields": {
+            "PART": "pmxuop78724y",
+            "STATE": "off"
+           },
+           "next": {
+            "block": {
+             "type": "ex_switch",
+             "fields": {
+              "PART": "pmxuop788by",
+              "STATE": "on"
+             },
+             "next": {
+              "block": {
+               "type": "ex_emit",
+               "fields": {
+                "NAME": "filling"
+               },
+               "inputs": {
+                "VALUE": {
+                 "shadow": {
+                  "type": "math_number",
+                  "fields": {
+                   "NUM": 1
+                  }
+                 }
+                }
+               },
+               "next": {
+                "block": {
+                 "type": "ex_wait",
+                 "inputs": {
+                  "SECS": {
+                   "shadow": {
+                    "type": "math_number",
+                    "fields": {
+                     "NUM": 3
+                    }
+                   }
+                  }
+                 },
+                 "next": {
+                  "block": {
+                   "type": "ex_switch",
+                   "fields": {
+                    "PART": "pmxuop788by",
+                    "STATE": "off"
+                   },
+                   "next": {
+                    "block": {
+                     "type": "ex_wait",
+                     "inputs": {
+                      "SECS": {
+                       "shadow": {
+                        "type": "math_number",
+                        "fields": {
+                         "NUM": 0.5
+                        }
+                       }
+                      }
+                     },
+                     "next": {
+                      "block": {
+                       "type": "ex_switch",
+                       "fields": {
+                        "PART": "pmxuop78811u",
+                        "STATE": "on"
+                       },
+                       "next": {
+                        "block": {
+                         "type": "ex_emit",
+                         "fields": {
+                          "NAME": "launch"
+                         },
+                         "inputs": {
+                          "VALUE": {
+                           "shadow": {
+                            "type": "math_number",
+                            "fields": {
+                             "NUM": 1
+                            }
+                           }
+                          }
+                         },
+                         "next": {
+                          "block": {
+                           "type": "ex_wait",
+                           "inputs": {
+                            "SECS": {
+                             "shadow": {
+                              "type": "math_number",
+                              "fields": {
+                               "NUM": 0.3
+                              }
+                             }
+                            }
+                           },
+                           "next": {
+                            "block": {
+                             "type": "ex_switch",
+                             "fields": {
+                              "PART": "pmxuop78811u",
+                              "STATE": "off"
+                             },
+                             "next": {
+                              "block": {
+                               "type": "ex_wait",
+                               "inputs": {
+                                "SECS": {
+                                 "shadow": {
+                                  "type": "math_number",
+                                  "fields": {
+                                   "NUM": 2
+                                  }
+                                 }
+                                }
+                               },
+                               "next": {
+                                "block": {
+                                 "type": "ex_switch",
+                                 "fields": {
+                                  "PART": "pmxuop78724y",
+                                  "STATE": "on"
+                                 }
+                                }
+                               }
+                              }
+                             }
+                            }
+                           }
+                          }
+                         }
+                        }
+                       }
+                      }
+                     }
+                    }
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "x": 20,
+        "y": 250
+       }
+      ]
+     }
+    },
+    "ast": {
+     "vars": [],
+     "scripts": [
+      {
+       "on": {
+        "on": "start"
+       },
+       "body": [
+        {
+         "op": "out",
+         "part": "pmxuop78724y",
+         "state": "on"
+        }
+       ]
+      },
+      {
+       "on": {
+        "on": "press",
+        "part": "pmxuop7876ei",
+        "what": "pressed"
+       },
+       "body": [
+        {
+         "op": "out",
+         "part": "pmxuop78724y",
+         "state": "off"
+        },
+        {
+         "op": "out",
+         "part": "pmxuop788by",
+         "state": "on"
+        },
+        {
+         "op": "emit",
+         "name": "filling",
+         "v": 1
+        },
+        {
+         "op": "wait",
+         "secs": 3
+        },
+        {
+         "op": "out",
+         "part": "pmxuop788by",
+         "state": "off"
+        },
+        {
+         "op": "wait",
+         "secs": 0.5
+        },
+        {
+         "op": "out",
+         "part": "pmxuop78811u",
+         "state": "on"
+        },
+        {
+         "op": "emit",
+         "name": "launch",
+         "v": 1
+        },
+        {
+         "op": "wait",
+         "secs": 0.3
+        },
+        {
+         "op": "out",
+         "part": "pmxuop78811u",
+         "state": "off"
+        },
+        {
+         "op": "wait",
+         "secs": 2
+        },
+        {
+         "op": "out",
+         "part": "pmxuop78724y",
+         "state": "on"
+        }
+       ]
+      }
+     ]
+    },
+    "compiled": {
+     "v": 1,
+     "board": "uno",
+     "volts": 5,
+     "pins": {
+      "LED1": {
+       "id": "D10",
+       "num": 10,
+       "part": "LED1",
+       "role": ""
+      },
+      "BUTTON1": {
+       "id": "D2",
+       "num": 2,
+       "part": "BUTTON1",
+       "role": ""
+      },
+      "PUMP1": {
+       "id": "D9",
+       "num": 9,
+       "part": "PUMP1",
+       "role": ""
+      },
+      "VALVE1": {
+       "id": "D11",
+       "num": 11,
+       "part": "VALVE1",
+       "role": ""
+      }
+     },
+     "config": [
+      {
+       "op": "out",
+       "pin": "LED1"
+      },
+      {
+       "op": "pullup",
+       "pin": "BUTTON1"
+      },
+      {
+       "op": "out",
+       "pin": "PUMP1"
+      },
+      {
+       "op": "out",
+       "pin": "VALVE1"
+      }
+     ],
+     "vars": [
+      {
+       "name": "__on_LED1",
+       "value": 0
+      },
+      {
+       "name": "__on_PUMP1",
+       "value": 0
+      },
+      {
+       "name": "__on_VALVE1",
+       "value": 0
+      }
+     ],
+     "scripts": [
+      {
+       "name": "start 1",
+       "on": {
+        "on": "start"
+       },
+       "body": [
+        {
+         "op": "set",
+         "name": "__on_LED1",
+         "v": 1
+        },
+        {
+         "op": "dw",
+         "pin": "LED1",
+         "v": 1
+        }
+       ]
+      },
+      {
+       "name": "BUTTON1 pressed",
+       "on": {
+        "on": "rise",
+        "c": {
+         "op": "bin",
+         "o": "==",
+         "a": {
+          "op": "dr",
+          "pin": "BUTTON1"
+         },
+         "b": 0
+        },
+        "db": 25
+       },
+       "body": [
+        {
+         "op": "set",
+         "name": "__on_LED1",
+         "v": 0
+        },
+        {
+         "op": "dw",
+         "pin": "LED1",
+         "v": 0
+        },
+        {
+         "op": "set",
+         "name": "__on_PUMP1",
+         "v": 1
+        },
+        {
+         "op": "dw",
+         "pin": "PUMP1",
+         "v": 1
+        },
+        {
+         "op": "emit",
+         "name": "filling",
+         "v": 1
+        },
+        {
+         "op": "wait",
+         "ms": 3000
+        },
+        {
+         "op": "set",
+         "name": "__on_PUMP1",
+         "v": 0
+        },
+        {
+         "op": "dw",
+         "pin": "PUMP1",
+         "v": 0
+        },
+        {
+         "op": "wait",
+         "ms": 500
+        },
+        {
+         "op": "set",
+         "name": "__on_VALVE1",
+         "v": 1
+        },
+        {
+         "op": "dw",
+         "pin": "VALVE1",
+         "v": 1
+        },
+        {
+         "op": "emit",
+         "name": "launch",
+         "v": 1
+        },
+        {
+         "op": "wait",
+         "ms": 300
+        },
+        {
+         "op": "set",
+         "name": "__on_VALVE1",
+         "v": 0
+        },
+        {
+         "op": "dw",
+         "pin": "VALVE1",
+         "v": 0
+        },
+        {
+         "op": "wait",
+         "ms": 2000
+        },
+        {
+         "op": "set",
+         "name": "__on_LED1",
+         "v": 1
+        },
+        {
+         "op": "dw",
+         "pin": "LED1",
+         "v": 1
+        }
+       ]
+      }
+     ],
+     "parts": [
+      {
+       "name": "LED1",
+       "label": "LED, green",
+       "pins": "D10"
+      },
+      {
+       "name": "BUTTON1",
+       "label": "Push button, red",
+       "pins": "D2"
+      },
+      {
+       "name": "PUMP1",
+       "label": "Water pump",
+       "pins": "D9"
+      },
+      {
+       "name": "VALVE1",
+       "label": "Solenoid valve",
+       "pins": "D11"
+      }
+     ]
+    }
+   },
+   "link": true
+  },
+  {
+   "id": "cmxuop78a12e",
+   "name": "Buzz seat",
+   "board": "uno",
+   "breadboard": "half",
+   "boardAt": {
+    "x": 0,
+    "y": 240
+   },
+   "breadboardAt": {
+    "x": 0,
+    "y": 0
+   },
+   "parts": [
+    {
+     "id": "pmxuop78a4k3",
+     "type": "pot",
+     "name": "DIAL1",
+     "x": 30,
+     "y": 90,
+     "rotation": 0,
+     "props": {
+      "ohms": 10000
+     }
+    },
+    {
+     "id": "pmxuop78a4ck",
+     "type": "vibration",
+     "name": "VIB1",
+     "x": 190,
+     "y": -40,
+     "rotation": 0,
+     "props": {}
+    },
+    {
+     "id": "pmxuop78a616",
+     "type": "batterypack",
+     "name": "BAT1",
+     "x": 260,
+     "y": -40,
+     "rotation": 0,
+     "props": {
+      "cells": 2
+     }
+    },
+    {
+     "id": "pmxuop78a39j",
+     "type": "npn",
+     "name": "Q1",
+     "x": 100,
+     "y": 90,
+     "rotation": 0,
+     "props": {
+      "model": "2N2222"
+     }
+    },
+    {
+     "id": "pmxuop78a5vr",
+     "type": "resistor",
+     "name": "R1",
+     "x": 110,
+     "y": 60,
+     "rotation": 0,
+     "props": {
+      "ohms": 1000
+     }
+    },
+    {
+     "id": "pmxuop78a6nc",
+     "type": "diode",
+     "name": "D1",
+     "x": 120,
+     "y": 70,
+     "rotation": 0,
+     "props": {
+      "model": "1N4007"
+     }
+    },
+    {
+     "id": "pmxuop78a6cf",
+     "type": "display4",
+     "name": "DISPLAY1",
+     "x": 60,
+     "y": -50,
+     "rotation": 0,
+     "props": {}
+    }
+   ],
+   "wires": [
+    {
+     "id": "wmxuop78a4zb",
+     "a": [
+      "board",
+      "GND"
+     ],
+     "b": [
+      "bb",
+      "tn1"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop78a3mv",
+     "a": [
+      "board",
+      "5V"
+     ],
+     "b": [
+      "bb",
+      "tp1"
+     ],
+     "color": "#e5484d"
+    },
+    {
+     "id": "wmxuop78alt",
+     "a": [
+      "bb",
+      "a2"
+     ],
+     "b": [
+      "bb",
+      "tp2"
+     ],
+     "color": "#e5484d"
+    },
+    {
+     "id": "wmxuop78a7gh",
+     "a": [
+      "bb",
+      "a4"
+     ],
+     "b": [
+      "bb",
+      "tn4"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop78a2cm",
+     "a": [
+      "board",
+      "A0"
+     ],
+     "b": [
+      "bb",
+      "a3"
+     ],
+     "color": "#f5d90a"
+    },
+    {
+     "id": "wmxuop78a6qk",
+     "a": [
+      "bb",
+      "a9"
+     ],
+     "b": [
+      "bb",
+      "tn9"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop78a4c",
+     "a": [
+      "board",
+      "D9"
+     ],
+     "b": [
+      "bb",
+      "a14"
+     ],
+     "color": "#f76b15"
+    },
+    {
+     "id": "wmxuop78a4vs",
+     "a": [
+      "pmxuop78a4ck",
+      "N"
+     ],
+     "b": [
+      "bb",
+      "a11"
+     ],
+     "color": "#3e63dd"
+    },
+    {
+     "id": "wmxuop78a38u",
+     "a": [
+      "pmxuop78a4ck",
+      "P"
+     ],
+     "b": [
+      "bb",
+      "a15"
+     ],
+     "color": "#e5484d"
+    },
+    {
+     "id": "wmxuop78a3sn",
+     "a": [
+      "pmxuop78a616",
+      "P"
+     ],
+     "b": [
+      "bb",
+      "b15"
+     ],
+     "color": "#e5484d"
+    },
+    {
+     "id": "wmxuop78a269",
+     "a": [
+      "pmxuop78a616",
+      "N"
+     ],
+     "b": [
+      "bb",
+      "tn17"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop78a7n5",
+     "a": [
+      "pmxuop78a6cf",
+      "VCC"
+     ],
+     "b": [
+      "bb",
+      "tp7"
+     ],
+     "color": "#e5484d"
+    },
+    {
+     "id": "wmxuop78a5vy",
+     "a": [
+      "pmxuop78a6cf",
+      "GND"
+     ],
+     "b": [
+      "bb",
+      "tn8"
+     ],
+     "color": "#1b1f24"
+    },
+    {
+     "id": "wmxuop78a7ip",
+     "a": [
+      "pmxuop78a6cf",
+      "CLK"
+     ],
+     "b": [
+      "board",
+      "D3"
+     ],
+     "color": "#8e4ec6"
+    },
+    {
+     "id": "wmxuop78a61h",
+     "a": [
+      "pmxuop78a6cf",
+      "DIO"
+     ],
+     "b": [
+      "board",
+      "D4"
+     ],
+     "color": "#30a46c"
+    }
+   ],
+   "run": "board",
+   "program": {
+    "mode": "blocks",
+    "blocks": {
+     "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+       {
+        "type": "ex_on_start",
+        "inputs": {
+         "DO": {
+          "block": {
+           "type": "ex_show_text",
+           "fields": {
+            "PART": "pmxuop78a6cf",
+            "LINE": "1"
+           },
+           "inputs": {
+            "VALUE": {
+             "block": {
+              "type": "math_round",
+              "fields": {
+               "OP": "ROUND"
+              },
+              "inputs": {
+               "NUM": {
+                "block": {
+                 "type": "ex_read",
+                 "fields": {
+                  "READ": "pmxuop78a4k3:value"
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "x": 20,
+        "y": 20
+       },
+       {
+        "type": "ex_on_change",
+        "fields": {
+         "READ": "pmxuop78a4k3:value"
+        },
+        "inputs": {
+         "DO": {
+          "block": {
+           "type": "ex_level",
+           "fields": {
+            "PART": "pmxuop78a4ck"
+           },
+           "inputs": {
+            "LEVEL": {
+             "block": {
+              "type": "math_round",
+              "fields": {
+               "OP": "ROUND"
+              },
+              "inputs": {
+               "NUM": {
+                "block": {
+                 "type": "ex_read",
+                 "fields": {
+                  "READ": "pmxuop78a4k3:value"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           "next": {
+            "block": {
+             "type": "ex_show_text",
+             "fields": {
+              "PART": "pmxuop78a6cf",
+              "LINE": "1"
+             },
+             "inputs": {
+              "VALUE": {
+               "block": {
+                "type": "math_round",
+                "fields": {
+                 "OP": "ROUND"
+                },
+                "inputs": {
+                 "NUM": {
+                  "block": {
+                   "type": "ex_read",
+                   "fields": {
+                    "READ": "pmxuop78a4k3:value"
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             },
+             "next": {
+              "block": {
+               "type": "ex_emit",
+               "fields": {
+                "NAME": "buzz"
+               },
+               "inputs": {
+                "VALUE": {
+                 "block": {
+                  "type": "math_round",
+                  "fields": {
+                   "OP": "ROUND"
+                  },
+                  "inputs": {
+                   "NUM": {
+                    "block": {
+                     "type": "ex_read",
+                     "fields": {
+                      "READ": "pmxuop78a4k3:value"
+                     }
+                    }
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "x": 20,
+        "y": 250
+       }
+      ]
+     }
+    },
+    "ast": {
+     "vars": [],
+     "scripts": [
+      {
+       "on": {
+        "on": "start"
+       },
+       "body": [
+        {
+         "op": "text",
+         "part": "pmxuop78a6cf",
+         "v": {
+          "op": "fn",
+          "f": "round",
+          "args": [
+           {
+            "op": "read",
+            "part": "pmxuop78a4k3",
+            "prop": "value"
+           }
+          ]
+         },
+         "row": 0
+        }
+       ]
+      },
+      {
+       "on": {
+        "on": "change",
+        "part": "pmxuop78a4k3",
+        "prop": "value"
+       },
+       "body": [
+        {
+         "op": "level",
+         "part": "pmxuop78a4ck",
+         "v": {
+          "op": "fn",
+          "f": "round",
+          "args": [
+           {
+            "op": "read",
+            "part": "pmxuop78a4k3",
+            "prop": "value"
+           }
+          ]
+         }
+        },
+        {
+         "op": "text",
+         "part": "pmxuop78a6cf",
+         "v": {
+          "op": "fn",
+          "f": "round",
+          "args": [
+           {
+            "op": "read",
+            "part": "pmxuop78a4k3",
+            "prop": "value"
+           }
+          ]
+         },
+         "row": 0
+        },
+        {
+         "op": "emit",
+         "name": "buzz",
+         "v": {
+          "op": "fn",
+          "f": "round",
+          "args": [
+           {
+            "op": "read",
+            "part": "pmxuop78a4k3",
+            "prop": "value"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "compiled": {
+     "v": 1,
+     "board": "uno",
+     "volts": 5,
+     "pins": {
+      "DISPLAY1_CLK": {
+       "id": "D3",
+       "num": 3,
+       "part": "DISPLAY1",
+       "role": "CLK"
+      },
+      "DISPLAY1_DIO": {
+       "id": "D4",
+       "num": 4,
+       "part": "DISPLAY1",
+       "role": "DIO"
+      },
+      "DIAL1": {
+       "id": "A0",
+       "num": 14,
+       "part": "DIAL1",
+       "role": ""
+      },
+      "VIB1": {
+       "id": "D9",
+       "num": 9,
+       "part": "VIB1",
+       "role": ""
+      }
+     },
+     "config": [
+      {
+       "op": "seg",
+       "clk": "DISPLAY1_CLK",
+       "dio": "DISPLAY1_DIO"
+      },
+      {
+       "op": "adc",
+       "pin": "DIAL1"
+      },
+      {
+       "op": "pwm",
+       "pin": "VIB1"
+      }
+     ],
+     "vars": [
+      {
+       "name": "__on_VIB1",
+       "value": 0
+      }
+     ],
+     "scripts": [
+      {
+       "name": "start 1",
+       "on": {
+        "on": "start"
+       },
+       "body": [
+        {
+         "op": "st",
+         "pin": "DISPLAY1_CLK",
+         "v": {
+          "op": "fn",
+          "f": "round",
+          "args": [
+           {
+            "op": "fn",
+            "f": "percent",
+            "args": [
+             {
+              "op": "ar",
+              "pin": "DIAL1"
+             }
+            ]
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "name": "DIAL1 value changes",
+       "on": {
+        "on": "change",
+        "v": {
+         "op": "fn",
+         "f": "percent",
+         "args": [
+          {
+           "op": "ar",
+           "pin": "DIAL1"
+          }
+         ]
+        },
+        "step": 2
+       },
+       "body": [
+        {
+         "op": "set",
+         "name": "__on_VIB1",
+         "v": {
+          "op": "bin",
+          "o": ">",
+          "a": {
+           "op": "fn",
+           "f": "round",
+           "args": [
+            {
+             "op": "fn",
+             "f": "percent",
+             "args": [
+              {
+               "op": "ar",
+               "pin": "DIAL1"
+              }
+             ]
+            }
+           ]
+          },
+          "b": 0
+         }
+        },
+        {
+         "op": "pw",
+         "pin": "VIB1",
+         "v": {
+          "op": "fn",
+          "f": "round",
+          "args": [
+           {
+            "op": "fn",
+            "f": "percent",
+            "args": [
+             {
+              "op": "ar",
+              "pin": "DIAL1"
+             }
+            ]
+           }
+          ]
+         }
+        },
+        {
+         "op": "st",
+         "pin": "DISPLAY1_CLK",
+         "v": {
+          "op": "fn",
+          "f": "round",
+          "args": [
+           {
+            "op": "fn",
+            "f": "percent",
+            "args": [
+             {
+              "op": "ar",
+              "pin": "DIAL1"
+             }
+            ]
+           }
+          ]
+         }
+        },
+        {
+         "op": "emit",
+         "name": "buzz",
+         "v": {
+          "op": "fn",
+          "f": "round",
+          "args": [
+           {
+            "op": "fn",
+            "f": "percent",
+            "args": [
+             {
+              "op": "ar",
+              "pin": "DIAL1"
+             }
+            ]
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ],
+     "parts": [
+      {
+       "name": "DIAL1",
+       "label": "Potentiometer",
+       "pins": "A0"
+      },
+      {
+       "name": "VIB1",
+       "label": "Vibration motor",
+       "pins": "D9"
+      },
+      {
+       "name": "DISPLAY1",
+       "label": "4-digit display",
+       "pins": "CLK D3, DIO D4"
+      }
+     ]
+    }
+   },
+   "link": true
+  }
+ ]
+}

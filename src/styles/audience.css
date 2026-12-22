@@ -1,0 +1,40 @@
+/* Audience editor: a slide editor's three panes (slides, live preview, Content / Design). */
+.aud-top { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-bottom: 1px solid var(--border); background: var(--bg2); white-space: nowrap; overflow-x: auto; }
+.aud-top select { width: auto; max-width: 220px; flex: none; }
+.aud-top .aud-title { width: 260px; flex: none; }
+.aud-top .aud-title input { font-weight: 600; }
+.aud-edit { display: grid; grid-template-columns: 210px 1fr 360px; height: 100%; }
+.aud-rail { border-right: 1px solid var(--border); background: var(--bg2); padding: 8px; min-height: 0; }
+.aud-new { width: 100%; margin-bottom: 8px; }
+.aud-thumb { display: flex; align-items: flex-start; gap: 6px; padding: 6px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; position: relative; margin-bottom: 4px; }
+.aud-thumb:hover { background: var(--bg3); }
+.aud-thumb.on { border-color: #388bfd; background: rgba(56, 139, 253, 0.1); }
+.aud-thumb .n { width: 16px; font-size: 11px; color: var(--muted); padding-top: 2px; }
+.aud-thumb .label { color: var(--muted); margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aud-thumb .actions { position: absolute; right: 6px; top: 6px; display: none; gap: 2px; }
+.aud-thumb:hover .actions { display: flex; }
+.aud-thumb-canvas { width: 100%; aspect-ratio: 16 / 9; border-radius: 4px; border: 1px solid var(--border); display: block; }
+.aud-stage { min-width: 0; min-height: 0; padding: 18px; overflow: auto; display: flex; flex-direction: column; gap: 8px; background: #010409; }
+.aud-stage-inner { display: flex; gap: 18px; align-items: flex-start; }
+.aud-board { width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; border: 1px solid var(--border); display: block; }
+.aud-props { border-left: 1px solid var(--border); background: var(--bg2); padding: 10px; min-height: 0; }
+.aud-types { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+.aud-type { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; white-space: normal; padding: 10px; border-radius: 10px; }
+.aud-type .ic { font-size: 22px; }
+.aud-themes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.aud-theme { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; }
+.aud-theme.on { border-color: #388bfd; background: rgba(56, 139, 253, 0.12); }
+.aud-theme .sw { width: 26px; height: 18px; border-radius: 4px; border: 1px solid var(--border); flex: none; }
+.aud-phone { width: 220px; flex: none; min-height: 400px; border: 8px solid #30363d; border-radius: 28px; padding: 14px 12px; background: #0d1117; color: #e6edf3; font-family: var(--content); }
+.aud-phone .q { font-size: 15px; font-weight: 700; margin: 4px 0 10px; }
+.aud-phone .opt { display: flex; align-items: center; gap: 8px; padding: 7px; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 9px; margin-bottom: 6px; font-size: 13px; background: rgba(255, 255, 255, 0.05); }
+.aud-phone .opt .l { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 12px; flex: none; }
+.aud-phone .field { border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 8px; padding: 8px; color: rgba(255, 255, 255, 0.5); font-size: 13px; }
+.aud-phone.theme-light, .aud-phone.theme-paper { background: #f8f4ec; color: #2b2118; }
+.aud-phone.theme-light .opt, .aud-phone.theme-paper .opt { border-color: #d0d7de; background: #fff; }
+.aud-phone.theme-aurora { background: linear-gradient(160deg, #1b1446, #0b4f6c); }
+.aud-phone.theme-ocean { background: linear-gradient(160deg, #03396c, #0e7490); }
+.aud-phone.theme-sunset { background: linear-gradient(160deg, #5f0f40, #fb8b24); }
+.aud-phone.theme-forest { background: linear-gradient(160deg, #0b3d2e, #2d6a4f); }
+.aud-join-field { border: 1px solid var(--border); border-radius: 6px; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+.aud-join-field .row { gap: 6px; align-items: center; }

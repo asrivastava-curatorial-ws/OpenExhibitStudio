@@ -6,12 +6,19 @@ import '../styles/theme.css';
 import { render } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { api, dialog, Live, openWindow, type Hello } from '../shared/api';
-import type { Output, Rect, Warp, Mask } from '../shared/model';
+import type { Output, Rect, Warp, Mask, Op } from '../shared/model';
 import { Engine } from '../engine/engine';
+import { pluginHost } from '../engine/plugins';
+import { setNodesBridge, noteControl, PANEL_TYPES } from '../engine/nodes';
+import { StreamHost } from '../engine/live/streamhost';
+import { BeatSync } from '../engine/live/beatsync';
+import { tempoOf } from '../engine/live/timing';
 import { VisionInputs, siteDevices } from '../engine/vision';
 import { effectiveInstallation, screenOf } from '../shared/installation';
 import { WarpHandles, OutputPanel, setArrangeHandler, type HandleMode } from '../ui/calibrate';
 import { CameraAlign } from '../ui/align';
+import { SliceHandles, SliceList, SlicePanel } from '../ui/mapping';
+import type { Slice } from '../shared/model';
 import { Toasts, Dialogs, toast, errorToast, Modal, Field, Text, Select, Check, Section, Empty, confirmBox } from '../ui/kit';
 
 const params = new URLSearchParams(location.search);
@@ -60,8 +67,11 @@ function OutputWindow() {
 
   // Camera inputs (markers, motion) run in the first window of this computer.
   const vision = useRef<VisionInputs | null>(null);
+  // Node networks talk to the exhibit from one window only: the first window of the main computer.
+  const primary = useRef(false);
   useEffect(() => {
     const labels = ((plan?.windows ?? []) as any[]).map((w) => w.label).sort();
+    primary.current = labels[0] === label && live.hello?.mode !== 'studio' && live.hello?.cluster?.role !== 'follower';
     if (!doc || labels[0] !== label) {
       vision.current?.dispose();
       vision.current = null;
@@ -74,8 +84,61 @@ function OutputWindow() {
   }, [doc, site, plan]);
   useEffect(() => () => vision.current?.dispose(), []);
 
+  // The main window sends the exhibit's video streams and answers WebRTC (see engine/live/streamhost).
+  const streams = useRef<StreamHost | null>(null);
+  useEffect(() => {
+    if (!engine) return;
+    if (primary.current && !streams.current) streams.current = new StreamHost(() => engine, () => engine.exhibit(), 3);
+    else if (!primary.current && streams.current) {
+      streams.current.close();
+      streams.current = null;
+    }
+    streams.current?.sync();
+  }, [engine, doc, plan]);
+  useEffect(() => () => streams.current?.close(), []);
+
+  // Tempo from sound: the main window listens while a composition takes its tempo from sound.
+  const beatSync = useMemo(() => new BeatSync({
+    now: () => live.clock.now(),
+    tempo: (c) => tempoOf(c, live.params),
+    send: (comp, bpm, at) => live.act([{ type: 'mixer', comp, op: 'bpm-sync' }], { bpm, at }),
+    heard: (comp, v) => live.setParams({ [`${comp}.heard`]: v }),
+  }), []);
+  useEffect(() => beatSync.update(doc?.compositions, primary.current), [doc, plan]);
+  useEffect(() => () => beatSync.dispose(), []);
+
   useEffect(() => {
     const e = new Engine(canvasRef.current!, live);
+    // For tests and the developer console.
+    (window as any).__engine = e;
+    const seen: Record<string, number> = {};
+    const offCtl = live.on('ctl', (m) => {
+      seen[m.id] = m.value;
+      noteControl(m.id, m.value);
+    });
+    setNodesBridge(e.liveRenderer, {
+      get primary() { return primary.current; },
+      always: true,
+      vars: () => live.state?.vars ?? {},
+      channels: () => live.channels,
+      setVar: (name, value) => live.act([{ type: 'set', var: name, value: { value } }]),
+      emit: (name, value) => live.event('event', name, '', value),
+      output: (channel, value) => live.act([{ type: 'output', channel, value: { value } }]),
+      setParam: (path, value) => live.setParams({ [path]: value }),
+      controls: () => seen,
+      act: (actions) => live.act(actions),
+    });
+    e.scriptsPrimary = () => primary.current;
+    // Plug-in actions and services run in the exhibit's main window.
+    pluginHost.configure({
+      studio: false,
+      primary: () => primary.current,
+      vars: () => live.state?.vars ?? {},
+      set: (name, value) => live.act([{ type: 'set', var: name, value: { value } }]),
+      emit: (name, value) => live.event('event', name, '', value),
+      act: (actions) => live.act(actions),
+      onEvent: (fn) => live.on('trace', (m) => m.kind === 'event' && fn(m.source, m.value)),
+    });
     e.start();
     setEngine(e);
     loadPlan().catch(errorToast);
@@ -103,6 +166,7 @@ function OutputWindow() {
     window.addEventListener('contextmenu', ctx);
     return () => {
       off();
+      offCtl();
       clearInterval(report);
       clearTimeout(hint);
       window.removeEventListener('keydown', key);
@@ -148,6 +212,64 @@ function OutputWindow() {
 
 // ---------------------------------------------------------------- operator panel
 
+/** Show controls on the operator panel: mixer compositions (columns, crossfader, master) and node network panels. */
+function LiveControls() {
+  const doc = useLive((h) => h?.exhibit);
+  const [, force] = useState(0);
+  useEffect(() => live.on('params', () => force((n) => n + 1)), []);
+  const comps = doc?.compositions ?? [];
+  const every = (ops: Op[]): Op[] => ops.flatMap((o) => [o, ...every(o.children ?? [])]);
+  const panels = (doc?.networks ?? []).flatMap((n) => every(n.ops).filter((o) => PANEL_TYPES.includes(o.type)).map((o) => ({ net: n.name, o })));
+  if (!comps.length && !panels.length) return null;
+  return (
+    <div class="card" style={{ padding: '8px' }}>
+      <h3>Show controls</h3>
+      {comps.map((c) => {
+        const deck = c.decks.find((d) => d.id === live.params[`${c.id}.deck`]) ?? c.decks[0];
+        return (
+          <div key={c.id} style={{ marginBottom: '8px' }}>
+            <div class="small muted">{c.name}</div>
+            <div class="row wrap" style={{ gap: '4px' }}>
+              {deck?.columns.map((col, i) => (
+                <button key={col.id} class={live.params[`${c.id}.column`] === col.id ? 'blue' : ''} onClick={() => live.act([{ type: 'mixer', comp: c.id, op: 'column', column: i + 1 }], 1)}>{col.name}</button>
+              ))}
+              <button class="danger" onClick={() => live.act([{ type: 'mixer', comp: c.id, op: 'clear-all' }], 1)}>Clear</button>
+            </div>
+            <label class="row small" style={{ marginTop: '4px' }}>Master <input type="range" min={0} max={1} step={0.01} value={Number(live.params[`${c.id}.opacity`] ?? c.opacity)} onInput={(e) => live.setParams({ [`${c.id}.opacity`]: Number(e.currentTarget.value) })} /></label>
+            <label class="row small">A ◂ ▸ B <input type="range" min={0} max={1} step={0.01} value={Number(live.params[`${c.id}.xfade`] ?? c.xfade)} onInput={(e) => live.setParams({ [`${c.id}.xfade`]: Number(e.currentTarget.value) })} /></label>
+          </div>
+        );
+      })}
+      {panels.map(({ net, o }) => {
+        const path = `${o.id}.value`;
+        const v = Number(live.params[path] ?? o.params.value ?? 0);
+        const label = `${net}: ${String(o.params.label ?? o.name)}`;
+        if (o.type === 'knob') return <label key={o.id} class="row small">{label} <input type="range" min={Number(o.params.min ?? 0)} max={Number(o.params.max ?? 1)} step={0.001} value={v} onInput={(e) => live.setParams({ [path]: Number(e.currentTarget.value) })} /></label>;
+        if (o.type === 'field') return <label key={o.id} class="row small">{label} <input type="text" value={String(live.params[`${o.id}.text`] ?? o.params.text ?? '')} onInput={(e) => live.setParams({ [`${o.id}.text`]: e.currentTarget.value })} /></label>;
+        if (o.type === 'radio') {
+          const opts = String(o.params.options ?? '').split(',').map((x) => x.trim()).filter(Boolean);
+          return <div key={o.id} class="row wrap small" style={{ gap: '4px' }}>{label} {opts.map((t, i) => <button key={i} class={Math.round(v) === i ? 'blue' : ''} onClick={() => live.setParams({ [path]: i })}>{t}</button>)}</div>;
+        }
+        if (o.type === 'xypad') {
+          const [x0, x1] = Array.isArray(o.params.xr) ? o.params.xr.map(Number) : [0, 1];
+          const [y0, y1] = Array.isArray(o.params.yr) ? o.params.yr.map(Number) : [0, 1];
+          return (
+            <div key={o.id} class="col small">{label}
+              <label class="row">X <input type="range" min={x0} max={x1} step={0.001} value={Number(live.params[`${o.id}.x`] ?? o.params.x ?? 0.5)} onInput={(e) => live.setParams({ [`${o.id}.x`]: Number(e.currentTarget.value) })} /></label>
+              <label class="row">Y <input type="range" min={y0} max={y1} step={0.001} value={Number(live.params[`${o.id}.y`] ?? o.params.y ?? 0.5)} onInput={(e) => live.setParams({ [`${o.id}.y`]: Number(e.currentTarget.value) })} /></label>
+            </div>
+          );
+        }
+        return o.type === 'slider' ? (
+          <label key={o.id} class="row small">{net}: {String(o.params.label ?? o.name)} <input type="range" min={Number(o.params.min ?? 0)} max={Number(o.params.max ?? 1)} step={0.001} value={v} onInput={(e) => live.setParams({ [path]: Number(e.currentTarget.value) })} /></label>
+        ) : (
+          <button key={o.id} class={v ? 'blue' : ''} onPointerDown={() => live.setParams({ [path]: o.params.mode === 'toggle' ? (v ? 0 : 1) : 1 })} onPointerUp={() => o.params.mode !== 'toggle' && live.setParams({ [path]: 0 })}>{net}: {String(o.params.label ?? o.name)}</button>
+        );
+      })}
+    </div>
+  );
+}
+
 function Operator(p: { onClose: () => void; onSetup: () => void }) {
   const [ok, setOk] = useState(false);
   const [set, setSet] = useState<boolean | null>(null);
@@ -189,6 +311,7 @@ function Operator(p: { onClose: () => void; onSetup: () => void }) {
           <span class={`pill ${armed ? 'red' : ''}`}>{armed ? 'ARMED' : 'safe'}</span>
         </div>
         <button onClick={() => api('/api/booth/clear', {}).then(() => toast('Visitor photos and videos deleted', 'ok'))}>Delete visitor photos and videos</button>
+        <LiveControls />
         <button onClick={() => openWindow('/runner.html?w=home', { title: 'OpenExhibit Runner', width: 1100, height: 760, label: 'home' }).catch(errorToast)}>Runner home (exhibits, network, start-up)…</button>
         <button class="danger" onClick={async () => (await confirmBox('Quit the Runner?', 'All outputs close and hardware outputs switch off.', 'Quit', true)) && api('/api/runner/quit', {})}>Quit the Runner</button>
       </div>
@@ -209,7 +332,21 @@ function Setup(p: { engine: Engine; plan: any; onClose: () => void; reloadPlan: 
   const [blendView, setBlendView] = useState(false);
   const [side, setSide] = useState<'right' | 'left'>('right');
   const [aligning, setAligning] = useState(false);
+  const [slicing, setSlicing] = useState(false);
+  const [sliceSel, setSliceSel] = useState('');
+  // Slices being dragged are shown at once and saved when the handle is let go.
+  const [draft, setDraft] = useState<Slice[] | null>(null);
   const o = inst.outputs.find((x) => x.id === sel);
+  const oSlices = draft ?? o?.slices ?? [];
+  const saveSlices = (list: Slice[]) => {
+    setDraft(null);
+    if (o) patchOutput(o.id, { slices: list.length ? list : (null as any) });
+  };
+  const changeSlice = (s: Slice, done: boolean) => {
+    const list = oSlices.map((x) => (x.id === s.id ? s : x));
+    if (done) saveSlices(list);
+    else setDraft(list);
+  };
   const nodes = inst.nodes;
   const byNode = nodes.map((n) => ({ node: n, outputs: inst.outputs.filter((x) => x.node === n.id || (!x.node && n === nodes[0])) }));
   const dpr = window.devicePixelRatio || 1;
@@ -241,10 +378,15 @@ function Setup(p: { engine: Engine; plan: any; onClose: () => void; reloadPlan: 
   }
   return (
     <div data-ui style={{ position: 'fixed', inset: 0, pointerEvents: 'none' }}>
-      {here && o && (
+      {here && o && !slicing && (
         <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
           <WarpHandles output={o} rect={here.rect} mode={mode} active
             onWarp={(warp: Warp) => patchOutput(o.id, { warp })} onMasks={(masks: Mask[]) => patchOutput(o.id, { masks })} />
+        </div>
+      )}
+      {here && o && slicing && (
+        <div style={{ position: 'absolute', inset: 0 }}>
+          <SliceHandles slices={oSlices} rect={here.rect as [number, number, number, number]} selected={sliceSel || oSlices[0]?.id || ''} onSelect={setSliceSel} onChange={changeSlice} raster={o.resolution} />
         </div>
       )}
       <div class="card" style={{
@@ -281,6 +423,18 @@ function Setup(p: { engine: Engine; plan: any; onClose: () => void; reloadPlan: 
         {o && (
           <>
             <div class="row wrap" style={{ margin: '8px 0' }}>
+              <button class={slicing ? 'on' : ''} title="Projection mapping with slices of the content" onClick={() => setSlicing(!slicing)}>{slicing ? 'Done with slices' : `Slices (${o.slices?.length ?? 0})…`}</button>
+            </div>
+            {slicing && (
+              <div class="card" style={{ marginBottom: '8px' }}>
+                <SliceList output={{ ...o, slices: oSlices }} selected={sliceSel || oSlices[0]?.id || ''} onSelect={setSliceSel} onSlices={saveSlices} />
+                {oSlices.find((s) => s.id === (sliceSel || oSlices[0]?.id)) && (
+                  <SlicePanel slice={oSlices.find((s) => s.id === (sliceSel || oSlices[0]?.id))!} output={o} screens={doc.screens} tool="warp" onTool={() => {}}
+                    onChange={(patch) => { const cur = oSlices.find((s) => s.id === (sliceSel || oSlices[0]?.id))!; changeSlice({ ...cur, ...patch }, true); }} />
+                )}
+              </div>
+            )}
+            <div class="row wrap" style={{ margin: '8px 0', display: slicing ? 'none' : undefined }}>
               <span class="small muted">Drag:</span>
               {(['corners', 'grid', 'mask', 'none'] as HandleMode[]).map((m) => (
                 <button key={m} class={mode === m ? 'on' : ''} onClick={() => setMode(m)}>{m === 'corners' ? 'Corners' : m === 'grid' ? 'Grid' : m === 'mask' ? 'Mask' : 'Nothing'}</button>
@@ -296,7 +450,7 @@ function Setup(p: { engine: Engine; plan: any; onClose: () => void; reloadPlan: 
             />
             <button class="danger" style={{ marginTop: '8px' }} onClick={async () => {
               if (await confirmBox('Forget this site’s calibration for this output?', 'It goes back to the settings in the exhibit.', 'Reset', true)) {
-                const keys: (keyof Output)[] = ['warp', 'blend', 'masks', 'color', 'display', 'source', 'resolution', 'rotation', 'flipX', 'flipY', 'node', 'touch', 'audio', 'name', 'kind'];
+                const keys: (keyof Output)[] = ['warp', 'blend', 'masks', 'color', 'display', 'source', 'resolution', 'rotation', 'flipX', 'flipY', 'node', 'touch', 'audio', 'name', 'kind', 'slices'];
                 patchOutput(o.id, Object.fromEntries(keys.map((k) => [k, null])) as any);
               }
             }}>Reset to the exhibit's settings</button>

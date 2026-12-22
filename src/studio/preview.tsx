@@ -13,7 +13,8 @@ export function TryItWindow() {
   const engine = useRef<Engine | null>(null);
   const [screen, setScreen] = useState('');
   const [fps, setFps] = useState(0);
-  const [big, setBig] = useState(false);
+  const [size, setSize] = useState<'small' | 'normal' | 'big'>('normal');
+  const big = size === 'big';
   const d = doc.value!;
 
   useEffect(() => {
@@ -41,17 +42,18 @@ export function TryItWindow() {
 
   return (
     <div data-ui style={{
-      position: 'fixed', right: '14px', bottom: '14px', width: big ? 'calc(100vw - 90px)' : '560px', height: big ? 'calc(100vh - 80px)' : '380px',
-      minWidth: '320px', minHeight: '220px', resize: 'both', overflow: 'hidden', zIndex: 40, background: '#010409',
+      position: 'fixed', right: '14px', bottom: '14px', width: big ? 'calc(100vw - 90px)' : size === 'small' ? '300px' : '560px', height: big ? 'calc(100vh - 80px)' : size === 'small' ? '200px' : '380px',
+      minWidth: size === 'small' ? '240px' : '320px', minHeight: size === 'small' ? '150px' : '220px', resize: 'both', overflow: 'hidden', zIndex: 40, background: '#010409',
       border: '1px solid var(--border)', borderRadius: '10px', boxShadow: '0 16px 48px #010409cc', display: 'flex', flexDirection: 'column',
     }}>
       <div class="row" style={{ padding: '5px 8px', background: 'var(--bg2)', borderBottom: '1px solid var(--border)' }}>
         <span class="pill green">▶ Try it</span>
-        <Select value={screen} onChange={setScreen} options={[['', 'All outputs'], ...d.screens.map((s) => [s.id, s.name] as [string, string])]} />
+        {size !== 'small' && <Select value={screen} onChange={setScreen} options={[['', 'All outputs'], ...d.screens.map((s) => [s.id, s.name] as [string, string])]} />}
         <span class="spacer" />
-        <span class="small muted">{fps} fps</span>
-        <button class="small" title="Start a new visit (reset)" onClick={() => api('/api/session/reset', {}).catch(errorToast)}>↺ New visit</button>
-        <button class="icon ghost" title={big ? 'Smaller' : 'Bigger'} onClick={() => setBig(!big)}>{big ? '▭' : '⛶'}</button>
+        {size !== 'small' && <span class="small muted">{fps} fps</span>}
+        {size !== 'small' && <button class="small" title="Start a new visit (reset)" onClick={() => api('/api/session/reset', {}).catch(errorToast)}>↺ New visit</button>}
+        <button class="icon ghost" title={size === 'small' ? 'Normal size' : 'Small (out of the way)'} onClick={() => setSize(size === 'small' ? 'normal' : 'small')}>{size === 'small' ? '▭' : '▁'}</button>
+        <button class="icon ghost" title={big ? 'Normal size' : 'Bigger'} onClick={() => setSize(big ? 'normal' : 'big')}>{big ? '▭' : '⛶'}</button>
         <button class="icon ghost" title="Stop (F5)" onClick={() => setTrying(false)}>■</button>
       </div>
       <div style={{ position: 'relative', flex: 1 }}>

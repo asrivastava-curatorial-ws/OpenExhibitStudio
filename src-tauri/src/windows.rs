@@ -254,7 +254,37 @@ fn allow_media(win: &tauri::WebviewWindow) {
 }
 
 /// Native file dialogs (only inside the app; the browser test harness passes paths directly).
+/// Files the person chose in a save dialog lately: pages may write those (and only those).
+static CHOSEN: std::sync::Mutex<Vec<(String, std::time::Instant)>> = std::sync::Mutex::new(Vec::new());
+
+/// Whether `path` came from a save dialog in the last ten minutes.
+pub fn chosen_for_saving(path: &str) -> bool {
+    let mut list = CHOSEN.lock().unwrap_or_else(|e| e.into_inner());
+    list.retain(|(_, at)| at.elapsed() < std::time::Duration::from_secs(600));
+    list.iter().any(|(p, _)| p == path)
+}
+
+fn remember_chosen(paths: &[String]) {
+    let mut list = CHOSEN.lock().unwrap_or_else(|e| e.into_inner());
+    for p in paths {
+        list.push((p.clone(), std::time::Instant::now()));
+    }
+    if list.len() > 64 {
+        let n = list.len() - 64;
+        list.drain(..n);
+    }
+}
+
 pub async fn dialog(core: &CoreRef, req: Value) -> Result<Vec<String>> {
+    let save = util::s(&req, "kind") == "save";
+    let paths = pick(core, req).await?;
+    if save {
+        remember_chosen(&paths);
+    }
+    Ok(paths)
+}
+
+async fn pick(core: &CoreRef, req: Value) -> Result<Vec<String>> {
     use tauri_plugin_dialog::DialogExt;
     let app = core.app.get().cloned().ok_or_else(|| anyhow!("File dialogs are only available in the OpenExhibit app"))?;
     let kind = util::s(&req, "kind").to_string();

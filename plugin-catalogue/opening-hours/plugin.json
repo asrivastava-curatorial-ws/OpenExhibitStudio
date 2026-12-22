@@ -1,0 +1,22 @@
+{
+  "id": "opening-hours",
+  "name": "Opening hours",
+  "version": "1.0.0",
+  "description": "Keeps variables saying whether the museum is open now, when it opens and closes today, and how many minutes are left; the hours are set on each computer.",
+  "author": "OpenExhibit",
+  "license": "GPL-3.0-or-later",
+  "api": 1,
+  "main": "main.js",
+  "permissions": ["variables"],
+  "settings": [
+    { "key": "monday", "label": "Monday", "type": "text", "default": "09:30-17:30", "help": "Like 09:30-17:30, two spans like 10:00-13:00, 14:00-18:00, or closed" },
+    { "key": "tuesday", "label": "Tuesday", "type": "text", "default": "09:30-17:30" },
+    { "key": "wednesday", "label": "Wednesday", "type": "text", "default": "09:30-17:30" },
+    { "key": "thursday", "label": "Thursday", "type": "text", "default": "09:30-17:30" },
+    { "key": "friday", "label": "Friday", "type": "text", "default": "09:30-17:30" },
+    { "key": "saturday", "label": "Saturday", "type": "text", "default": "10:00-18:00" },
+    { "key": "sunday", "label": "Sunday", "type": "text", "default": "10:00-18:00" },
+    { "key": "closedDays", "label": "Closed days (YYYY-MM-DD, one a line)", "type": "longtext", "default": "" },
+    { "key": "prefix", "label": "Variables start with", "type": "text", "default": "museum_" }
+  ]
+}

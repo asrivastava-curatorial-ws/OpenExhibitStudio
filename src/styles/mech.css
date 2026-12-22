@@ -1,0 +1,89 @@
+/* Mechanics workspace: ribbon, browser, 3D view, timeline, feature dialogs. GitHub dark, JetBrains Mono. */
+.mk-ws { display: flex; flex-direction: column; height: 100%; min-height: 0; background: #0d1117; color: #e6edf3; font-family: 'JetBrains Mono', ui-monospace, monospace; }
+.mk-top { display: flex; gap: 6px; align-items: center; padding: 6px 8px; border-bottom: 1px solid #30363d; background: #161b22; }
+.mk-top select { min-width: 220px; }
+.mk-part { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.mk-ribbon { background: #161b22; border-bottom: 1px solid #30363d; }
+.mk-tabs { display: flex; gap: 2px; padding: 4px 8px 0; }
+.mk-tabs button { background: none; border: none; border-bottom: 2px solid transparent; color: #8b949e; padding: 3px 12px; font-size: 11px; letter-spacing: 0.06em; border-radius: 0; }
+.mk-tabs button.on { color: #e6edf3; border-bottom-color: #58a6ff; }
+.mk-groups { display: flex; align-items: stretch; padding: 4px 6px 2px; gap: 2px; overflow-x: auto; }
+.mk-group { display: flex; flex-direction: column; border-right: 1px solid #21262d; padding: 0 6px; }
+.mk-group-tools { display: flex; gap: 2px; flex: 1; align-items: flex-start; flex-wrap: nowrap; }
+.mk-group-title { font-size: 9px; color: #8b949e; text-align: center; letter-spacing: 0.08em; padding-top: 2px; }
+.mk-tool { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px; min-width: 44px; max-width: 62px; padding: 4px 2px; background: none; border: 1px solid transparent; border-radius: 6px; color: #c9d1d9; cursor: pointer; }
+.mk-tool:hover:not(:disabled) { background: #21262d; border-color: #30363d; }
+.mk-tool.on { background: #1f6feb33; border-color: #1f6feb; }
+.mk-tool:disabled { opacity: 0.35; cursor: default; }
+.mk-ico { font-size: 17px; line-height: 20px; color: #79c0ff; }
+.mk-lbl { font-size: 9.5px; line-height: 12px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60px; }
+.mk-main { display: flex; flex: 1; min-height: 0; }
+.mk-browser { width: 220px; flex: none; overflow: auto; background: #0d1117; border-right: 1px solid #30363d; padding: 6px; font-size: 12px; }
+.mk-bhead { display: flex; gap: 4px; margin-bottom: 6px; }
+.mk-bsec { color: #8b949e; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; margin: 8px 0 2px; }
+.mk-bitem { display: flex; align-items: center; gap: 4px; padding: 2px 4px; border-radius: 4px; cursor: pointer; }
+.mk-bitem:hover { background: #161b22; }
+.mk-bitem.on { background: #1f6feb33; }
+.mk-centre { position: relative; flex: 1; min-width: 0; }
+.mk-view { position: absolute; inset: 0; overflow: hidden; }
+.mk-view canvas { position: absolute; inset: 0; }
+.mk-overlay { pointer-events: none; }
+.mk-status { position: absolute; left: 8px; bottom: 6px; font-size: 11px; color: #8b949e; pointer-events: none; background: #0d1117cc; padding: 2px 6px; border-radius: 4px; }
+.mk-status .bad, .mk-sketchbar .bad { color: #f85149; }
+.mk-sketchbar { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; background: #161b22ee; border: 1px solid #30363d; border-radius: 8px; padding: 4px 6px 4px 12px; font-size: 12px; }
+.mk-sketchbar .ok { color: #3fb950; }
+.mk-sketchbar input { width: 48px; }
+.mk-dimbox { position: absolute; z-index: 5; width: 110px; font-family: inherit; font-size: 12px; padding: 2px 6px; background: #0d1117; color: #e6edf3; border: 1px solid #58a6ff; border-radius: 4px; }
+.mk-dialog { width: 290px; flex: none; display: flex; flex-direction: column; background: #161b22; border-left: 1px solid #30363d; font-size: 12px; }
+.mk-dialog-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid #30363d; }
+.mk-dialog-head .mk-name { flex: 1; min-width: 0; }
+.mk-dialog-body { flex: 1; overflow: auto; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+.mk-dialog-foot { display: flex; justify-content: flex-end; gap: 6px; padding: 8px 10px; border-top: 1px solid #30363d; }
+.mk-row { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 6px; }
+.mk-row > span:first-child { color: #8b949e; }
+.mk-expr { font-family: inherit; }
+.mk-picked { color: #58a6ff; }
+.mk-error { color: #f85149; padding: 0 10px; font-size: 12px; }
+.mk-timeline { display: flex; align-items: center; gap: 4px; padding: 4px 8px; border-top: 1px solid #30363d; background: #161b22; min-height: 40px; position: relative; }
+.mk-tl-track { display: flex; align-items: center; gap: 3px; overflow-x: auto; flex: 0 1 auto; max-width: 75%; padding: 2px 0; }
+.mk-tl-item { display: flex; align-items: center; gap: 4px; padding: 2px 8px; border: 1px solid #30363d; background: #0d1117; border-radius: 6px; font-size: 11px; color: #c9d1d9; white-space: nowrap; }
+.mk-tl-item .mk-ico { font-size: 13px; line-height: 14px; }
+.mk-tl-item.later { opacity: 0.4; }
+.mk-tl-item.off { text-decoration: line-through; opacity: 0.6; }
+.mk-tl-item.error { border-color: #f85149; color: #f85149; }
+.mk-tl-item.on { border-color: #58a6ff; }
+.mk-tl-marker { width: 4px; align-self: stretch; background: #d29922; border-radius: 2px; margin: 0 2px; }
+.mk-menu { position: fixed; z-index: 30; display: flex; flex-direction: column; background: #161b22; border: 1px solid #30363d; border-radius: 6px; padding: 4px; min-width: 150px; }
+.mk-menu button { text-align: left; background: none; border: none; padding: 4px 8px; color: #e6edf3; border-radius: 4px; }
+.mk-menu button:hover { background: #21262d; }
+.mk-menu button.danger { color: #f85149; }
+.mk-modal { position: fixed; inset: 0; z-index: 40; background: #0008; display: flex; align-items: center; justify-content: center; }
+.mk-modal-box { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 14px 16px; min-width: 520px; max-width: 90vw; max-height: 85vh; overflow: auto; font-size: 12px; }
+.mk-modal-box h3 { margin: 0 0 6px; }
+.mk-modal-foot { display: flex; gap: 6px; margin-top: 10px; }
+.mk-params { width: 100%; border-collapse: collapse; }
+.mk-params th { text-align: left; color: #8b949e; font-weight: normal; padding: 2px 4px; }
+.mk-params td { padding: 2px 4px; }
+.mk-params input { width: 100%; font-family: inherit; }
+.mk-params input.bad { border-color: #f85149; }
+.mk-materials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 8px; }
+.mk-materials button { display: flex; align-items: center; gap: 6px; text-align: left; }
+.mk-materials button.on { border-color: #58a6ff; }
+.mk-swatch { width: 14px; height: 14px; border-radius: 3px; border: 1px solid #30363d; flex: none; }
+.mk-inspect { font-size: 11px; line-height: 17px; padding: 0 8px; min-width: 380px; }
+.mk-measure { color: #58a6ff; }
+.mk-asm-list, .mk-draft-side { width: 240px; flex: none; overflow: auto; border-right: 1px solid #30363d; padding: 6px; font-size: 12px; }
+.mk-asm-panel { margin-top: 10px; padding-top: 8px; border-top: 1px solid #30363d; display: flex; flex-direction: column; gap: 6px; }
+.mk-asm-panel .mk-row { grid-template-columns: 80px 1fr; }
+.mk-pair { display: flex; gap: 4px; }
+.mk-pair input { width: 50%; }
+.mk-draft-canvas { position: absolute; inset: 0; cursor: none; outline: none; }
+.mk-cmdline { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-top: 1px solid #30363d; background: #161b22; font-size: 12px; }
+.mk-prompt { color: #d29922; white-space: nowrap; max-width: 46%; overflow: hidden; text-overflow: ellipsis; }
+.mk-cmd { flex: 1; font-family: inherit; font-size: 12px; background: #0d1117; color: #e6edf3; border: 1px solid #30363d; border-radius: 4px; padding: 3px 6px; }
+.mk-toggles { display: flex; gap: 2px; }
+.mk-toggles button.on { border-color: #58a6ff; color: #58a6ff; }
+.mk-draft-side .mk-row { grid-template-columns: 70px 1fr; margin: 3px 0; }
+.mk-draft-side .mk-bitem select { width: 54px; flex: none; font-size: 10px; padding: 0 2px; }
+.mk-draft-side .mk-bitem .grow, .mk-browser .mk-bitem .grow { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mk-bad { color: #f85149 !important; }

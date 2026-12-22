@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- macOS: merged into the app's Info.plist by the Tauri bundler. macOS shows these texts when it
+     first asks for each permission. -->
+<plist version="1.0">
+<dict>
+  <key>NSCameraUsageDescription</key>
+  <string>Exhibits can use a camera: live video, green screen and visitor interaction.</string>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Exhibits can listen to a microphone: sound-reactive visuals and audio input.</string>
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>OpenExhibit serves exhibits to phones and other computers on this network, runs clusters of exhibit computers and finds video sources (OMT, NDI).</string>
+  <key>NSBonjourServices</key>
+  <array>
+    <string>_omt._tcp</string>
+    <string>_ndi._tcp</string>
+  </array>
+</dict>
+</plist>

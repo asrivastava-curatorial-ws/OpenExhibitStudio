@@ -6,6 +6,8 @@ import qrcode from './qr';
 
 export interface BoardTheme {
   bg: string;
+  /** Second background colour: a diagonal gradient from bg. */
+  bg2?: string;
   panel: string;
   fg: string;
   muted: string;
@@ -16,6 +18,17 @@ export interface BoardTheme {
 
 export const DARK: BoardTheme = { bg: '#0d1117', panel: '#161b22', fg: '#e6edf3', muted: '#8b949e', accent: '#58a6ff', good: '#3fb950', bad: '#f85149' };
 export const LIGHT: BoardTheme = { bg: '#ffffff', panel: '#f6f8fa', fg: '#1f2328', muted: '#59636e', accent: '#0969da', good: '#1a7f37', bad: '#cf222e' };
+/** Deck themes (DeckTheme in the model). */
+export const THEMES: Record<string, BoardTheme> = {
+  dark: DARK,
+  light: LIGHT,
+  aurora: { bg: '#1b1446', bg2: '#0b4f6c', panel: 'rgba(255,255,255,0.10)', fg: '#ffffff', muted: '#c9c3ff', accent: '#7ee8fa', good: '#5ef38c', bad: '#ff6b81' },
+  ocean: { bg: '#03396c', bg2: '#0e7490', panel: 'rgba(255,255,255,0.12)', fg: '#f0fbff', muted: '#a5d8ff', accent: '#ffd166', good: '#6ee7b7', bad: '#ff8787' },
+  sunset: { bg: '#5f0f40', bg2: '#fb8b24', panel: 'rgba(255,255,255,0.14)', fg: '#fffaf3', muted: '#ffd6c0', accent: '#ffe066', good: '#b9fbc0', bad: '#ffadad' },
+  forest: { bg: '#0b3d2e', bg2: '#2d6a4f', panel: 'rgba(255,255,255,0.10)', fg: '#f1faee', muted: '#b7e4c7', accent: '#ffd166', good: '#95d5b2', bad: '#ff8fa3' },
+  paper: { bg: '#f8f4ec', bg2: '#efe6d6', panel: '#ffffff', fg: '#2b2118', muted: '#7a6a58', accent: '#c2410c', good: '#2f855a', bad: '#c53030' },
+};
+const LETTERS = 'ABCDEFGH';
 export const TILE = ['#e5534b', '#3b82f6', '#d29922', '#3fb950', '#a371f7', '#ec6cb9', '#39c5cf', '#f0883e'];
 const SHAPES = ['▲', '◆', '●', '■', '★', '⬟', '⬢', '✚'];
 
@@ -31,9 +44,64 @@ function img(url: string): HTMLImageElement | null {
   return images.get(url) ?? null;
 }
 
-function fitImage(ctx: CanvasRenderingContext2D, im: HTMLImageElement, x: number, y: number, w: number, h: number, cover = false) {
-  const s = cover ? Math.max(w / im.naturalWidth, h / im.naturalHeight) : Math.min(w / im.naturalWidth, h / im.naturalHeight);
-  const iw = im.naturalWidth * s, ih = im.naturalHeight * s;
+/** Videos of content slides: playing while drawn, paused when not drawn for a moment. */
+const videos = new Map<string, { el: HTMLVideoElement; drawn: number }>();
+function vid(url: string, now: number): HTMLVideoElement | null {
+  if (!url || typeof document === 'undefined') return null;
+  let v = videos.get(url);
+  if (!v) {
+    const el = document.createElement('video');
+    el.src = url;
+    el.loop = true;
+    el.playsInline = true;
+    el.crossOrigin = 'anonymous';
+    v = { el, drawn: now };
+    videos.set(url, v);
+  }
+  v.drawn = performance.now();
+  if (v.el.paused) v.el.play().catch(() => { v!.el.muted = true; v!.el.play().catch(() => {}); });
+  return v.el.readyState >= 2 ? v.el : null;
+}
+function pauseIdleVideos() {
+  const t = performance.now();
+  for (const v of videos.values()) if (!v.el.paused && t - v.drawn > 400) v.el.pause();
+}
+
+/** Background music by phase (lobby, open questions, leaderboard), faded in and out. */
+const music = { el: null as HTMLAudioElement | null, url: '', target: 0, volume: 0.5 };
+function playMusic(a: any, view: string) {
+  if (typeof document === 'undefined') return;
+  const m = a?.music;
+  const url: string = !m ? '' : view === 'join' ? m.lobby ?? '' : view === 'leaderboard' ? m.leaderboard ?? '' : view === 'slide' && a.phase === 'open' && a.slide?.type !== 'content' ? m.questions ?? '' : '';
+  music.volume = m?.volume ?? 0.5;
+  if (url && url !== music.url) {
+    // A new track: the old one fades out, then the new one starts.
+    if (!music.el || music.el.volume < 0.02 || music.el.paused) {
+      music.el?.pause();
+      music.el = new Audio(url);
+      music.el.loop = true;
+      music.el.volume = 0;
+      music.url = url;
+      music.el.play().catch(() => {});
+    }
+    music.target = 0;
+  } else music.target = url ? music.volume : 0;
+  if (music.el) {
+    const v = music.el.volume + Math.sign(music.target - music.el.volume) * 0.02;
+    music.el.volume = Math.max(0, Math.min(1, Math.abs(music.target - music.el.volume) < 0.02 ? music.target : v));
+    if (music.el.volume === 0 && music.target === 0 && !url) {
+      music.el.pause();
+      music.url = '';
+      music.el = null;
+    } else if (music.el.paused && music.target > 0) music.el.play().catch(() => {});
+  }
+}
+
+function fitImage(ctx: CanvasRenderingContext2D, im: HTMLImageElement | HTMLVideoElement, x: number, y: number, w: number, h: number, cover = false) {
+  const nw = im instanceof HTMLVideoElement ? im.videoWidth : im.naturalWidth, nh = im instanceof HTMLVideoElement ? im.videoHeight : im.naturalHeight;
+  if (!nw || !nh) return;
+  const s = cover ? Math.max(w / nw, h / nh) : Math.min(w / nw, h / nh);
+  const iw = nw * s, ih = nh * s;
   if (cover) {
     ctx.save();
     ctx.beginPath();
@@ -76,28 +144,34 @@ export interface BoardOptions {
   theme?: string;
   /** Show-clock milliseconds, for timers and animations. */
   now: number;
+  /** Play the deck's background music (the board page and exhibit layers do; previews do not). */
+  music?: boolean;
 }
 
 /** Paints the whole board for the session state `a` (the `aud` message). */
 export function paintBoard(ctx: CanvasRenderingContext2D, w: number, h: number, a: any, o: BoardOptions) {
-  const th = (o.theme ?? a?.theme) === 'light' ? LIGHT : DARK;
-  ctx.fillStyle = th.bg;
-  ctx.fillRect(0, 0, w, h);
+  const base = THEMES[o.theme ?? a?.theme ?? 'dark'] ?? DARK;
   const u = Math.min(w / 1920, h / 1080);
-  if (!a?.active) {
+  const view = !a?.active ? 'none' : o.view && o.view !== 'auto' ? o.view : a.phase === 'lobby' ? 'join' : a.phase === 'leaderboard' || a.phase === 'end' ? 'leaderboard' : 'slide';
+  // A slide's own design (background colour or picture, text colour) on top of the deck theme.
+  const design = view === 'slide' ? a.slide?.design ?? {} : {};
+  const th: BoardTheme = { ...base, ...(design.text ? { fg: design.text, muted: design.text } : {}) };
+  paintBackground(ctx, w, h, base, design);
+  if (view === 'none') {
     T(ctx, 'No live session is running', 0, 0, w, h, 54 * u, th.muted, 'center', 'middle');
     return;
   }
-  const view = o.view && o.view !== 'auto' ? o.view : a.phase === 'lobby' ? 'join' : a.phase === 'leaderboard' || a.phase === 'end' ? 'leaderboard' : 'slide';
-  // Header: join code always visible (except on the join screen itself).
-  const head = 96 * u;
+  // A slim bar with how to join stays on every slide (the join screen shows it large).
+  const head = 74 * u;
   if (view !== 'join') {
-    ctx.fillStyle = th.panel;
+    ctx.fillStyle = 'rgba(0,0,0,0.28)';
     ctx.fillRect(0, 0, w, head);
     const link = String(a.join || '').replace(/^https?:\/\//, '');
-    T(ctx, `Join at ${link}`, 32 * u, 0, w * 0.6, head, 30 * u, th.muted, 'left', 'middle', '600', 'JetBrains Mono');
-    T(ctx, `${a.count} 👤`, w * 0.6, 0, w * 0.4 - 140 * u, head, 30 * u, th.muted, 'right', 'middle', '600', 'JetBrains Mono');
-    qr(ctx, a.join || ' ', w - 120 * u, 8 * u, 80 * u);
+    const code = String(a.code ?? '').replace(/(\d{3})(\d{3})/, '$1 $2');
+    T(ctx, `Join at ${link}`, 32 * u, 0, w * 0.55, head, 26 * u, '#ffffffcc', 'left', 'middle', '600');
+    T(ctx, `code ${code}`, w * 0.45, 0, w * 0.3, head, 30 * u, '#ffffff', 'left', 'middle', '800', 'JetBrains Mono');
+    T(ctx, `👤 ${a.count}`, w * 0.7, 0, w * 0.3 - 110 * u, head, 28 * u, '#ffffffcc', 'right', 'middle', '700', 'JetBrains Mono');
+    qr(ctx, a.join || ' ', w - 86 * u, 7 * u, 60 * u);
     if (a.total > 1 && view === 'slide') {
       ctx.fillStyle = th.accent;
       ctx.fillRect(0, head - 4 * u, (w * (a.index + 1)) / a.total, 4 * u);
@@ -109,6 +183,30 @@ export function paintBoard(ctx: CanvasRenderingContext2D, w: number, h: number, 
   else if (view === 'qa') qaBoard(ctx, box, a, th, u);
   else slide(ctx, box, a, th, u, o.now);
   reactions(ctx, w, h, a, u, o.now);
+  if (o.music !== false) playMusic(a, view);
+  pauseIdleVideos();
+}
+
+function paintBackground(ctx: CanvasRenderingContext2D, w: number, h: number, th: BoardTheme, design: any) {
+  if (design.background) {
+    ctx.fillStyle = design.background;
+    ctx.fillRect(0, 0, w, h);
+  } else if (th.bg2) {
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, th.bg);
+    g.addColorStop(1, th.bg2);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+  } else {
+    ctx.fillStyle = th.bg;
+    ctx.fillRect(0, 0, w, h);
+  }
+  const pic = img(design.image || '');
+  if (pic) {
+    fitImage(ctx, pic, 0, 0, w, h, true);
+    ctx.fillStyle = `rgba(0,0,0,${Math.min(0.9, Math.max(0, design.dim ?? 0.45))})`;
+    ctx.fillRect(0, 0, w, h);
+  }
 }
 
 function join(ctx: CanvasRenderingContext2D, w: number, h: number, a: any, th: BoardTheme, u: number) {
@@ -160,7 +258,7 @@ function slide(ctx: CanvasRenderingContext2D, b: { x: number; y: number; w: numb
   if (!s) return;
   const res = a.results ?? {};
   const reveal = a.phase === 'reveal' || a.phase === 'closed';
-  if (s.type === 'content') return content(ctx, b, s, th, u);
+  if (s.type === 'content') return content(ctx, b, s, th, u, now);
   // Question text, timer at the right
   const titleH = 170 * u;
   timer(ctx, b.x + b.w - 70 * u, b.y + 70 * u, 60 * u, a, th, u, now);
@@ -197,9 +295,44 @@ function waiting(ctx: CanvasRenderingContext2D, b: any, msg: string, th: BoardTh
   T(ctx, msg, b.x, b.y, b.w, b.h, 44 * u, th.muted, 'center', 'middle', '400');
 }
 
-function content(ctx: CanvasRenderingContext2D, b: any, s: any, th: BoardTheme, u: number) {
+function content(ctx: CanvasRenderingContext2D, b: any, s: any, th: BoardTheme, u: number, now = 0) {
   const picture = img(s.image || '');
   if (s.layout === 'statement') return fitText(ctx, s.title || '', b.x, b.y, b.w, b.h, 110 * u, th.fg);
+  if (s.layout === 'bullets') {
+    fitText(ctx, s.title || '', b.x, b.y, b.w, 150 * u, 72 * u, th.fg, 'left', 'top');
+    const lines = String(s.body || '').split('\n').filter((l) => l.trim()).map((l) => `- ${l.replace(/^[-•*]\s*/, '')}`);
+    return bullets(ctx, lines.join('\n'), b.x + 20 * u, b.y + 180 * u, b.w - 40 * u, b.h - 180 * u, th, u);
+  }
+  if (s.layout === 'quote') {
+    T(ctx, '“', b.x, b.y - 40 * u, 200 * u, 260 * u, 260 * u, th.accent, 'left', 'top', '700', 'Noto Serif');
+    fitText(ctx, s.title || '', b.x + 140 * u, b.y + 60 * u, b.w - 280 * u, b.h * 0.62, 84 * u, th.fg, 'left', 'middle', '500');
+    if (s.body) T(ctx, `— ${s.body}`, b.x + 140 * u, b.y + b.h * 0.72, b.w - 280 * u, 80 * u, 42 * u, th.muted, 'right', 'top', '600');
+    return;
+  }
+  if (s.layout === 'number') {
+    fitText(ctx, s.title || '', b.x, b.y + b.h * 0.05, b.w, b.h * 0.55, 300 * u, th.accent, 'center', 'middle', '800');
+    if (s.body) bullets(ctx, s.body, b.x + b.w * 0.1, b.y + b.h * 0.64, b.w * 0.8, b.h * 0.36, th, u, 'center');
+    return;
+  }
+  if (s.layout === 'columns') {
+    fitText(ctx, s.title || '', b.x, b.y, b.w, 150 * u, 72 * u, th.fg, 'left', 'top');
+    const [left, right] = String(s.body || '').split(/\n\s*-{3,}\s*\n/);
+    const cw = (b.w - 60 * u) / 2;
+    for (const [i, part] of [left ?? '', right ?? ''].entries()) {
+      roundRect(ctx, b.x + i * (cw + 60 * u), b.y + 180 * u, cw, b.h - 180 * u, 18 * u);
+      ctx.fillStyle = th.panel;
+      ctx.fill();
+      bullets(ctx, part.trim(), b.x + i * (cw + 60 * u) + 30 * u, b.y + 210 * u, cw - 60 * u, b.h - 240 * u, th, u);
+    }
+    return;
+  }
+  if (s.layout === 'video') {
+    const v = vid(s.video || '', now);
+    if (s.title) fitText(ctx, s.title, b.x, b.y, b.w, 80 * u, 56 * u, th.fg, 'center', 'top');
+    if (v) fitImage(ctx, v, b.x, b.y + (s.title ? 90 * u : 0), b.w, b.h - (s.title ? 90 * u : 0));
+    else waiting(ctx, b, s.video ? 'Loading the video…' : 'No video chosen', th, u);
+    return;
+  }
   if (s.layout === 'image' && picture) {
     fitImage(ctx, picture, b.x, b.y + 90 * u, b.w, b.h - 90 * u);
     return fitText(ctx, s.title || '', b.x, b.y, b.w, 80 * u, 56 * u, th.fg, 'center', 'top');
@@ -226,7 +359,8 @@ function options(ctx: CanvasRenderingContext2D, b: any, s: any, res: any, th: Bo
   const correct: number[] = Array.isArray(res.correct) ? res.correct : [];
   const n = opts.length || 1;
   const imageMode = s.type === 'image-choice';
-  // Bars when results are shown; coloured tiles while answering.
+  // Charts when results are shown; coloured tiles while answering.
+  if (showCounts && !imageMode && (s.chart === 'bars' || s.chart === 'pie' || s.chart === 'donut')) return chart(ctx, b, s, counts, correct, th, u, a);
   if (showCounts && !imageMode) {
     const bw = Math.min(260 * u, (b.w - (n - 1) * 30 * u) / n);
     const gap = (b.w - bw * n) / Math.max(1, n - 1 + 2);
@@ -240,7 +374,7 @@ function options(ctx: CanvasRenderingContext2D, b: any, s: any, res: any, th: Bo
       roundRect(ctx, x, b.y + maxH - hh + 50 * u, bw, Math.max(hh, 6 * u), 12 * u);
       ctx.fillStyle = TILE[i % TILE.length];
       ctx.fill();
-      T(ctx, `${counts[i]}`, x, b.y + maxH - hh, bw, 46 * u, 36 * u, th.fg, 'center', 'bottom', '700');
+      T(ctx, `${counts[i]}  ·  ${Math.round((100 * counts[i]) / total)}%`, x - 20 * u, b.y + maxH - hh, bw + 40 * u, 46 * u, 32 * u, th.fg, 'center', 'bottom', '700');
       T(ctx, `${right && a.phase === 'reveal' ? '✓ ' : ''}${o.text}`, x - 20 * u, b.y + maxH + 60 * u, bw + 40 * u, 80 * u, 28 * u, right && a.phase === 'reveal' ? th.good : th.fg, 'center', 'top', '600');
       ctx.globalAlpha = 1;
     });
@@ -255,17 +389,82 @@ function options(ctx: CanvasRenderingContext2D, b: any, s: any, res: any, th: Bo
     const x = b.x + (i % cols) * (tw + gw), y = b.y + Math.floor(i / cols) * (tht + gw);
     const right = correct.includes(i);
     ctx.globalAlpha = reveal && a.phase === 'reveal' && correct.length && !right ? 0.35 : 1;
-    roundRect(ctx, x, y, tw, tht, 16 * u);
-    ctx.fillStyle = TILE[i % TILE.length];
-    ctx.fill();
     if (imageMode) {
+      roundRect(ctx, x, y, tw, tht, 16 * u);
+      ctx.fillStyle = TILE[i % TILE.length];
+      ctx.fill();
       const pic = img(o.image || '');
       if (pic) fitImage(ctx, pic, x + 8 * u, y + 8 * u, tw - 16 * u, tht - 70 * u, true);
       T(ctx, `${SHAPES[i % 8]} ${o.text}${showCounts ? ` — ${counts[i]}` : ''}`, x, y + tht - 62 * u, tw, 56 * u, 30 * u, '#fff', 'center', 'middle', '700');
     } else {
-      T(ctx, SHAPES[i % 8], x + 24 * u, y, 60 * u, tht, 44 * u, '#ffffffcc', 'left', 'middle', '700');
-      fitText(ctx, `${o.text}${right && a.phase === 'reveal' ? '  ✓' : ''}`, x + 90 * u, y + 10 * u, tw - 110 * u, tht - 20 * u, 44 * u, '#ffffff', 'left', 'middle', '700');
+      // A lettered box on the slide's panel colour, the letter on its answer colour.
+      roundRect(ctx, x, y, tw, tht, 16 * u);
+      ctx.fillStyle = right && a.phase === 'reveal' ? th.good : th.panel;
+      ctx.fill();
+      const badge = Math.min(tht - 28 * u, 86 * u);
+      roundRect(ctx, x + 14 * u, y + (tht - badge) / 2, badge, badge, 12 * u);
+      ctx.fillStyle = TILE[i % TILE.length];
+      ctx.fill();
+      T(ctx, LETTERS[i] ?? SHAPES[i % 8], x + 14 * u, y + (tht - badge) / 2, badge, badge, badge * 0.5, '#ffffff', 'center', 'middle', '800');
+      fitText(ctx, `${o.text}${right && a.phase === 'reveal' ? '  ✓' : ''}`, x + badge + 36 * u, y + 10 * u, tw - badge - 56 * u, tht - 20 * u, 44 * u, right && a.phase === 'reveal' ? '#ffffff' : th.fg, 'left', 'middle', '700');
     }
+    ctx.globalAlpha = 1;
+  });
+}
+
+/** Results as horizontal bars, a pie or a donut (the right answers marked after the reveal). */
+function chart(ctx: CanvasRenderingContext2D, b: any, s: any, counts: number[], correct: number[], th: BoardTheme, u: number, a: any) {
+  const opts: any[] = s.options ?? [];
+  const total = Math.max(1, counts.reduce((x, y) => x + y, 0));
+  const revealed = a.phase === 'reveal' && correct.length > 0;
+  if (s.chart === 'bars') {
+    const n = Math.max(1, opts.length), gap = 18 * u, bh = Math.min(110 * u, (b.h - gap * (n - 1)) / n);
+    const lw = b.w * 0.3, max = Math.max(1, ...counts);
+    opts.forEach((o, i) => {
+      const y = b.y + i * (bh + gap);
+      ctx.globalAlpha = revealed && !correct.includes(i) ? 0.35 : 1;
+      fitText(ctx, `${revealed && correct.includes(i) ? '✓ ' : ''}${o.text}`, b.x, y, lw - 20 * u, bh, 40 * u, revealed && correct.includes(i) ? th.good : th.fg, 'right', 'middle', '600');
+      const bw = ((b.w - lw - 220 * u) * counts[i]) / max;
+      roundRect(ctx, b.x + lw, y + bh * 0.12, Math.max(bw, 8 * u), bh * 0.76, 10 * u);
+      ctx.fillStyle = TILE[i % TILE.length];
+      ctx.fill();
+      T(ctx, `${counts[i]} · ${Math.round((100 * counts[i]) / total)}%`, b.x + lw + Math.max(bw, 8 * u) + 16 * u, y, 220 * u, bh, 34 * u, th.fg, 'left', 'middle', '700');
+      ctx.globalAlpha = 1;
+    });
+    return;
+  }
+  // Pie or donut on the left, the legend on the right.
+  const r = Math.min(b.h, b.w * 0.5) / 2 - 10 * u, cx = b.x + b.w * 0.27, cy = b.y + b.h / 2;
+  let at = -Math.PI / 2;
+  const sum = counts.reduce((x, y) => x + y, 0);
+  opts.forEach((_, i) => {
+    const sweep = sum ? (counts[i] / sum) * Math.PI * 2 : (Math.PI * 2) / Math.max(1, opts.length);
+    ctx.globalAlpha = (revealed && !correct.includes(i) ? 0.35 : 1) * (sum ? 1 : 0.25);
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, at, at + sweep);
+    ctx.closePath();
+    ctx.fillStyle = TILE[i % TILE.length];
+    ctx.fill();
+    at += sweep;
+  });
+  ctx.globalAlpha = 1;
+  if (s.chart === 'donut') {
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 0.58, 0, Math.PI * 2);
+    ctx.fillStyle = th.bg2 ? 'rgba(0,0,0,0.35)' : th.bg;
+    ctx.fill();
+    T(ctx, String(sum), cx - r, cy - 60 * u, 2 * r, 90 * u, 80 * u, th.fg, 'center', 'middle', '800');
+    T(ctx, sum === 1 ? 'answer' : 'answers', cx - r, cy + 30 * u, 2 * r, 50 * u, 30 * u, th.muted, 'center', 'middle', '600');
+  }
+  const lx = b.x + b.w * 0.56, n = Math.max(1, opts.length), rowH = Math.min(90 * u, b.h / n);
+  opts.forEach((o, i) => {
+    const y = cy - (n * rowH) / 2 + i * rowH;
+    ctx.globalAlpha = revealed && !correct.includes(i) ? 0.35 : 1;
+    roundRect(ctx, lx, y + rowH * 0.25, rowH * 0.5, rowH * 0.5, 6 * u);
+    ctx.fillStyle = TILE[i % TILE.length];
+    ctx.fill();
+    fitText(ctx, `${revealed && correct.includes(i) ? '✓ ' : ''}${o.text} — ${Math.round((100 * counts[i]) / total)}%`, lx + rowH * 0.7, y, b.x + b.w - lx - rowH * 0.7, rowH, 38 * u, revealed && correct.includes(i) ? th.good : th.fg, 'left', 'middle', '600');
     ctx.globalAlpha = 1;
   });
 }
@@ -493,15 +692,21 @@ function leaderboard(ctx: CanvasRenderingContext2D, b: any, a: any, th: BoardThe
       T(ctx, `${p.avatar} ${p.name}`, x - 20 * u, y - 110 * u, pw + 40 * u, 100 * u, 38 * u, th.fg, 'center', 'bottom', '700');
       T(ctx, `${Math.round(p.score)}`, x, y + hh - 70 * u, pw, 60 * u, 36 * u, '#ffffff', 'center', 'middle', '700', 'JetBrains Mono');
     });
-    void now;
+    confetti(ctx, b, u, now);
     return;
   }
   const split = teams.length ? 0.62 : 1;
   const rowH = Math.min(84 * u, (b.h - 120 * u) / Math.max(1, Math.min(10, people.length)));
+  const best = Math.max(1, ...people.map((p) => p.score));
   people.slice(0, 10).forEach((p, i) => {
     const y = top + i * rowH;
     roundRect(ctx, b.x, y, b.w * split - 20 * u, rowH - 10 * u, 12 * u);
     ctx.fillStyle = th.panel;
+    ctx.fill();
+    // Score bar behind the row, growing in when the leaderboard appears.
+    const grow = Math.min(1, Math.max(0, (now - (a.phaseAt ?? now - 2000)) / 900));
+    roundRect(ctx, b.x, y, Math.max(12 * u, (b.w * split - 20 * u) * (p.score / best) * grow), rowH - 10 * u, 12 * u);
+    ctx.fillStyle = i === 0 ? 'rgba(210,153,34,0.35)' : 'rgba(88,166,255,0.18)';
     ctx.fill();
     T(ctx, `${p.rank}`, b.x + 20 * u, y, 70 * u, rowH - 10 * u, 34 * u, th.muted, 'left', 'middle', '700', 'JetBrains Mono');
     T(ctx, `${p.avatar} ${p.name}`, b.x + 100 * u, y, b.w * split * 0.6, rowH - 10 * u, 34 * u, th.fg, 'left', 'middle', '700');
@@ -518,6 +723,22 @@ function leaderboard(ctx: CanvasRenderingContext2D, b: any, a: any, th: BoardThe
       ctx.fillStyle = TILE[i % TILE.length];
       ctx.fill();
     });
+  }
+}
+
+/** Falling confetti over the podium. */
+function confetti(ctx: CanvasRenderingContext2D, b: any, u: number, now: number) {
+  for (let i = 0; i < 90; i++) {
+    const seed = (i * 9301 + 49297) % 233280 / 233280;
+    const speed = 0.06 + seed * 0.08;
+    const y = ((now * speed * 0.004 + seed * 1.7) % 1.2 - 0.1) * b.h + b.y;
+    const x = b.x + ((seed * 7.31 + Math.sin(now / 900 + i) * 0.03) % 1) * b.w;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(now / (300 + seed * 400) + i);
+    ctx.fillStyle = TILE[i % TILE.length];
+    ctx.fillRect(-7 * u, -3 * u, 14 * u, 6 * u);
+    ctx.restore();
   }
 }
 

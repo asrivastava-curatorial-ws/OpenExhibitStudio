@@ -88,6 +88,18 @@ export const TRANSPORTS: Record<Transport, TransportInfo> = {
     settings: [{ key: 'camera', label: 'Camera (name contains, empty = default)', site: true }, { key: 'mode', label: 'Measure: markers or motion', placeholder: 'markers' }, { key: 'pageOffset', label: 'Page = marker id +', placeholder: '0' }, { key: 'threshold', label: 'Motion sensitivity (lower = more)', placeholder: '22' }, { key: 'mirror', label: 'Mirror x (true/false)', placeholder: 'true' }],
     address: 'Markers: marker · page · count · x · y — Motion: motion · x · y · present. Runs in the Runner window of this computer.',
   },
+  expeyes: {
+    label: 'ExpEYES-17 / SEELab3 science lab',
+    protocols: [['binary', 'ExpEYES']],
+    settings: [{ key: 'port', label: 'Port (“sim” = simulated ExpEYES)', placeholder: '/dev/ttyACM0, COM3 or sim', site: true }, { key: 'interval', label: 'Read every (ms)', placeholder: '200' }],
+    address: 'In: A1 A2 A3 MIC IN1 SEN (volts) · IN2 (frequency, Hz) · IN2_STATE · RES (SEN resistance, Ω). Out: PV1 PV2 (volts) · WG SQ1 (Hz) · WG_AMP (0–2) · OD1 CCS (0/1)',
+  },
+  '5dx': {
+    label: '5Dx 4D theatre (Control Server)',
+    protocols: [['rest', '5Dx Control Server (5dx/1)']],
+    settings: [{ key: 'url', label: 'Control Server', placeholder: 'http://192.168.10.2:8080', site: true }, { key: 'user', label: 'User (operator)', placeholder: 'operator', site: true }, { key: 'password', label: 'Password', site: true, secret: true }, { key: 'poll', label: 'Read the show every (ms)', placeholder: '500' }, { key: 'stopOnDisarm', label: 'Stop the show when outputs are disarmed (true/false)', placeholder: 'true' }],
+    address: 'Out: play (value = the programme’s code) · pause · resume · stop · restart · sync · black (1 on, 0 off). In: state · programme · title · position · duration · black · transition · loops · devices',
+  },
   virtual: {
     label: 'Virtual (test without hardware)',
     protocols: [['lines', '—']],
@@ -98,6 +110,14 @@ export const TRANSPORTS: Record<Transport, TransportInfo> = {
 
 /** Ready-made devices: transport, protocol and typical channels. */
 export const DEVICE_PRESETS: { name: string; transport: Transport; protocol: string; channels: Channel[]; settings?: Record<string, string | number> }[] = [
+  { name: '5Dx 4D theatre (Control Server)', transport: '5dx', protocol: 'rest', settings: { user: 'operator', poll: 500 }, channels: [
+    { name: '4d-play', direction: 'out', min: 1, max: 9999, address: 'play' }, { name: '4d-pause', direction: 'out', min: 0, max: 1, address: 'pause' }, { name: '4d-resume', direction: 'out', min: 0, max: 1, address: 'resume' },
+    { name: '4d-stop', direction: 'out', min: 0, max: 1, address: 'stop' }, { name: '4d-restart', direction: 'out', min: 0, max: 1, address: 'restart' }, { name: '4d-sync', direction: 'out', min: 0, max: 1, address: 'sync' },
+    { name: '4d-black', direction: 'out', min: 0, max: 1, address: 'black' },
+    { name: '4d-state', direction: 'in', min: 0, max: 1, address: 'state' }, { name: '4d-programme', direction: 'in', min: 0, max: 9999, address: 'programme' }, { name: '4d-title', direction: 'in', min: 0, max: 1, address: 'title' },
+    { name: '4d-position', direction: 'in', min: 0, max: 36000, address: 'position' }, { name: '4d-duration', direction: 'in', min: 0, max: 36000, address: 'duration' }, { name: '4d-blackout', direction: 'in', min: 0, max: 1, address: 'black' },
+    { name: '4d-devices', direction: 'in', min: 0, max: 40, address: 'devices' },
+  ] },
   { name: 'Arduino (OpenExhibit firmware)', transport: 'serial', protocol: 'oes1', settings: { baud: 115200 }, channels: [{ name: 'dial', direction: 'in', min: 0, max: 100, address: '' }, { name: 'button', direction: 'in', min: 0, max: 1, address: '' }, { name: 'encoder', direction: 'in', min: -1000, max: 1000, address: '' }, { name: 'lamp', direction: 'out', min: 0, max: 1, address: '' }] },
   { name: 'ESP32 over Wi-Fi (OpenExhibit firmware, MQTT)', transport: 'mqtt', protocol: 'oes1', settings: { device: 'esp32', port: 1883 }, channels: [{ name: 'button', direction: 'in', min: 0, max: 1 }, { name: 'light', direction: 'out', min: 0, max: 1 }, { name: 'servo', direction: 'out', min: 30, max: 150 }] },
   { name: 'Wi-Fi sensor (MQTT values)', transport: 'mqtt', protocol: 'jsonl', settings: { prefix: 'exhibit', port: 1883 }, channels: [{ name: 'distance', direction: 'in', min: 0, max: 400, smooth: 0.3 }, { name: 'relay', direction: 'out', min: 0, max: 1 }] },
@@ -112,6 +132,7 @@ export const DEVICE_PRESETS: { name: string; transport: Transport; protocol: str
   { name: 'Show control (TCP text)', transport: 'tcp', protocol: 'lines', settings: { port: 7000 }, channels: [{ name: 'cue', direction: 'in', min: 0, max: 999 }, { name: 'go', direction: 'out', min: 0, max: 1 }] },
   { name: 'Book camera (printed markers)', transport: 'vision', protocol: 'binary', settings: { mode: 'markers', pageOffset: 0 }, channels: [{ name: 'page', direction: 'in', min: 1, max: 200, address: 'page' }, { name: 'marker', direction: 'in', min: -1, max: 1000, address: 'marker' }] },
   { name: 'Motion camera (floors, walls)', transport: 'vision', protocol: 'binary', settings: { mode: 'motion', threshold: 22 }, channels: [{ name: 'motion', direction: 'in', min: 0, max: 1, address: 'motion', smooth: 0.5 }, { name: 'motion-x', direction: 'in', min: 0, max: 1, address: 'x', smooth: 0.5 }, { name: 'motion-y', direction: 'in', min: 0, max: 1, address: 'y', smooth: 0.5 }, { name: 'present', direction: 'in', min: 0, max: 1, address: 'present' }] },
+  { name: 'ExpEYES-17 science lab', transport: 'expeyes', protocol: 'binary', settings: { interval: 200 }, channels: [{ name: 'A1', direction: 'in', min: -16, max: 16, address: 'A1' }, { name: 'A2', direction: 'in', min: -16, max: 16, address: 'A2' }, { name: 'A3', direction: 'in', min: -3.3, max: 3.3, address: 'A3' }, { name: 'resistance', direction: 'in', min: 0, max: 100000, address: 'RES' }, { name: 'frequency', direction: 'in', min: 0, max: 10000, address: 'IN2' }, { name: 'PV1', direction: 'out', min: -5, max: 5, address: 'PV1' }, { name: 'WG', direction: 'out', min: 0, max: 5000, address: 'WG' }, { name: 'OD1', direction: 'out', min: 0, max: 1, address: 'OD1' }] },
   { name: 'Virtual device (testing)', transport: 'virtual', protocol: 'lines', channels: [{ name: 'dial', direction: 'in', min: 0, max: 100 }, { name: 'button', direction: 'in', min: 0, max: 1 }, { name: 'lamp', direction: 'out', min: 0, max: 1 }] },
 ];
 
@@ -143,13 +164,14 @@ export function ConnectionForm(p: { device: Device; site: Record<string, unknown
     p.device.transport === 'vision' ? ports.cameras ?? [] :
     p.device.transport === 'midi' ? ports.midiIn ?? [] :
     p.device.transport === 'hid' ? (ports.hid ?? []).map((h: any) => `${h.vid.toString(16).padStart(4, '0')}:${h.pid.toString(16).padStart(4, '0')} ${h.product ?? ''}`) :
+    p.device.transport === 'expeyes' ? [...(ports.serial ?? []).map((s: any) => s.port), 'sim'] :
     (ports.serial ?? []).map((s: any) => s.port);
   return (
     <div>
       <div class="grid2">
         {info.settings.map((f) => (
           <Field key={f.key} label={`${f.label}${f.site ? '' : ' ·'}`} hint={f.site ? 'Stored on this computer only' : 'Also the default in the exhibit'}>
-            {((f.key === 'port' && ['serial', 'firmata', 'midi', 'modbus'].includes(p.device.transport)) || (f.key === 'camera' && p.device.transport === 'vision')) && suggestions.length ? (
+            {((f.key === 'port' && ['serial', 'firmata', 'midi', 'modbus', 'expeyes'].includes(p.device.transport)) || (f.key === 'camera' && p.device.transport === 'vision')) && suggestions.length ? (
               <>
                 <input list={`ports-${p.device.id}`} type="text" value={v[f.key] ?? ''} placeholder={f.placeholder} onInput={(e) => setV({ ...v, [f.key]: e.currentTarget.value })} />
                 <datalist id={`ports-${p.device.id}`}>{suggestions.map((s) => <option key={s} value={s} />)}</datalist>
@@ -204,10 +226,11 @@ export function ChannelMonitor(p: { device: Device; values: Record<string, any>;
   );
 }
 
-export function StatusPill(p: { status: any }) {
+/** A device's state; `compact` (lists): the state only, the message in its tooltip. */
+export function StatusPill(p: { status: any; compact?: boolean }) {
   const st = p.status?.state ?? 'idle';
-  const cls = st === 'connected' ? 'green' : st === 'error' || st === 'fault' ? 'red' : st === 'connecting' ? 'yellow' : '';
-  return <span class={`pill ${cls}`} title={p.status?.message ?? ''}>{st}{p.status?.message ? ` · ${String(p.status.message).slice(0, 40)}` : ''}</span>;
+  const cls = st === 'connected' ? 'green' : st === 'error' || st === 'fault' || st === 'lost' ? 'red' : st === 'connecting' ? 'yellow' : '';
+  return <span class={`pill ${cls}`} title={p.status?.message ?? ''} style={{ flex: 'none' }}>{st}{!p.compact && p.status?.message ? ` · ${String(p.status.message).slice(0, 40)}` : ''}</span>;
 }
 
 export { Text };

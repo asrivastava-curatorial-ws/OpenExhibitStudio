@@ -1,0 +1,7060 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "Xu7aok323gd",
+ "title": "Hands-on physics",
+ "languages": [
+  "en"
+ ],
+ "assets": {
+  "chime": {
+   "id": "chime",
+   "name": "chime.wav",
+   "path": "assets/chime.wav",
+   "kind": "audio",
+   "sha256": "c05ae48813d486ed2756f3d5e6c468c94872ea8cedc5a7f164c2cf631c9f8c3b",
+   "size": 35324,
+   "duration": 0.8
+  }
+ },
+ "screens": [
+  {
+   "id": "Du7aok325tw",
+   "name": "Kiosk",
+   "width": 1920,
+   "height": 1080,
+   "start": "Su7aok324tj",
+   "idleSeconds": 0,
+   "wrap": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "Su7aok324tj",
+   "name": "Menu",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Lu7aok627il",
+     "type": "text",
+     "name": "Title",
+     "x": 120,
+     "y": 60,
+     "w": 1680,
+     "h": 120,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Hands-on physics"
+      },
+      "font": "Noto Sans",
+      "size": 76,
+      "weight": "700",
+      "color": "#e6edf3",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Lu7aok628im",
+     "type": "text",
+     "name": "Choose",
+     "x": 120,
+     "y": 180,
+     "w": 1680,
+     "h": 70,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Choose something to try"
+      },
+      "font": "Noto Sans",
+      "size": 34,
+      "weight": "400",
+      "color": "#8b949e",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Lu7aokf2cep",
+     "type": "button",
+     "name": "Marble machine",
+     "x": 115,
+     "y": 290,
+     "w": 400,
+     "h": 130,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Marble machine"
+      },
+      "font": "Noto Sans",
+      "size": 34,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#1f6feb",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su7aokf29ti"
+      }
+     ]
+    },
+    {
+     "id": "Lu7aokf2g3b",
+     "type": "button",
+     "name": "Gear wall",
+     "x": 545,
+     "y": 290,
+     "w": 400,
+     "h": 130,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Gear wall"
+      },
+      "font": "Noto Sans",
+      "size": 34,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#238636",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su7aokf2df2"
+      }
+     ]
+    },
+    {
+     "id": "Lu7aoki2k2p",
+     "type": "button",
+     "name": "Mechanisms",
+     "x": 975,
+     "y": 290,
+     "w": 400,
+     "h": 130,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Mechanisms"
+      },
+      "font": "Noto Sans",
+      "size": 34,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#8957e5",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su7aoki2h4f"
+      }
+     ]
+    },
+    {
+     "id": "Lu7aokj2o4t",
+     "type": "button",
+     "name": "Air column",
+     "x": 1405,
+     "y": 290,
+     "w": 400,
+     "h": 130,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Air column"
+      },
+      "font": "Noto Sans",
+      "size": 34,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#bf4b8a",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su7aokj2lo1"
+      }
+     ]
+    },
+    {
+     "id": "Lu7aokj2so8",
+     "type": "button",
+     "name": "Shake table",
+     "x": 115,
+     "y": 446,
+     "w": 400,
+     "h": 130,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Shake table"
+      },
+      "font": "Noto Sans",
+      "size": 34,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#9e6a03",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su7aokj2p8f"
+      }
+     ]
+    },
+    {
+     "id": "Lu7aokl2wvr",
+     "type": "button",
+     "name": "Water table",
+     "x": 545,
+     "y": 446,
+     "w": 400,
+     "h": 130,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Water table"
+      },
+      "font": "Noto Sans",
+      "size": 34,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#1f6feb",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su7aokl2tx9"
+      }
+     ]
+    },
+    {
+     "id": "Lu7aokl30l9",
+     "type": "button",
+     "name": "Rocket launch",
+     "x": 975,
+     "y": 446,
+     "w": 400,
+     "h": 130,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Rocket launch"
+      },
+      "font": "Noto Sans",
+      "size": 34,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#238636",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su7aokl2x5b"
+      }
+     ]
+    },
+    {
+     "id": "Lu7aokm34r1",
+     "type": "button",
+     "name": "Flyer launcher",
+     "x": 1405,
+     "y": 446,
+     "w": 400,
+     "h": 130,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Flyer launcher"
+      },
+      "font": "Noto Sans",
+      "size": 34,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#8957e5",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su7aokm313i"
+      }
+     ]
+    },
+    {
+     "id": "Lu7aokm38kg",
+     "type": "button",
+     "name": "Light and lenses",
+     "x": 115,
+     "y": 602,
+     "w": 400,
+     "h": 130,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Light and lenses"
+      },
+      "font": "Noto Sans",
+      "size": 34,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#bf4b8a",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su7aokm357r"
+      }
+     ]
+    },
+    {
+     "id": "Lu7aokm3c92",
+     "type": "button",
+     "name": "Turntable",
+     "x": 545,
+     "y": 602,
+     "w": 400,
+     "h": 130,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Turntable"
+      },
+      "font": "Noto Sans",
+      "size": 34,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#9e6a03",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su7aokm39ap"
+      }
+     ]
+    },
+    {
+     "id": "Lu7aokn3g5y",
+     "type": "button",
+     "name": "Magnets",
+     "x": 975,
+     "y": 602,
+     "w": 400,
+     "h": 130,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Magnets"
+      },
+      "font": "Noto Sans",
+      "size": 34,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#1f6feb",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su7aokn3dn6"
+      }
+     ]
+    },
+    {
+     "id": "Lu7aokn3kz8",
+     "type": "button",
+     "name": "Car race",
+     "x": 1405,
+     "y": 602,
+     "w": 400,
+     "h": 130,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Car race"
+      },
+      "font": "Noto Sans",
+      "size": 34,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#238636",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su7aokn3hen"
+      }
+     ]
+    },
+    {
+     "id": "Lu7aokp3ozd",
+     "type": "button",
+     "name": "Ball track wall",
+     "x": 115,
+     "y": 758,
+     "w": 400,
+     "h": 130,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Ball track wall"
+      },
+      "font": "Noto Sans",
+      "size": 34,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#8957e5",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su7aokp3l2x"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  },
+  {
+   "id": "Su7aokf29ti",
+   "name": "Marble machine",
+   "width": 1920,
+   "height": 1080,
+   "background": "#000000",
+   "layers": [
+    {
+     "id": "Lu7aokf2ahb",
+     "type": "sandbox",
+     "name": "Marble machine",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "sandbox": "SB-marble",
+      "interactive": true,
+      "ui": true,
+      "autoplay": true
+     }
+    },
+    {
+     "id": "Lu7aokf2ba",
+     "type": "button",
+     "name": "Menu",
+     "x": 1670,
+     "y": 960,
+     "w": 220,
+     "h": 90,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "‹ Menu"
+      },
+      "font": "Noto Sans",
+      "size": 32,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#30363d",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su7aok324tj"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.3
+   }
+  },
+  {
+   "id": "Su7aokf2df2",
+   "name": "Gear wall",
+   "width": 1920,
+   "height": 1080,
+   "background": "#000000",
+   "layers": [
+    {
+     "id": "Lu7aokf2eiq",
+     "type": "sandbox",
+     "name": "Gear wall",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "sandbox": "SB-gears",
+      "interactive": true,
+      "ui": true,
+      "autoplay": true
+     }
+    },
+    {
+     "id": "Lu7aokf2f4v",
+     "type": "button",
+     "name": "Menu",
+     "x": 1670,
+     "y": 960,
+     "w": 220,
+     "h": 90,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "‹ Menu"
+      },
+      "font": "Noto Sans",
+      "size": 32,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#30363d",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su7aok324tj"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.3
+   }
+  },
+  {
+   "id": "Su7aoki2h4f",
+   "name": "Mechanisms",
+   "width": 1920,
+   "height": 1080,
+   "background": "#000000",
+   "layers": [
+    {
+     "id": "Lu7aoki2ij2",
+     "type": "sandbox",
+     "name": "Mechanisms",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "sandbox": "SB-mechanisms",
+      "interactive": true,
+      "ui": true,
+      "autoplay": true
+     }
+    },
+    {
+     "id": "Lu7aoki2j28",
+     "type": "button",
+     "name": "Menu",
+     "x": 1670,
+     "y": 960,
+     "w": 220,
+     "h": 90,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "‹ Menu"
+      },
+      "font": "Noto Sans",
+      "size": 32,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#30363d",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su7aok324tj"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.3
+   }
+  },
+  {
+   "id": "Su7aokj2lo1",
+   "name": "Air column",
+   "width": 1920,
+   "height": 1080,
+   "background": "#000000",
+   "layers": [
+    {
+     "id": "Lu7aokj2mie",
+     "type": "sandbox",
+     "name": "Air column",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "sandbox": "SB-air",
+      "interactive": true,
+      "ui": true,
+      "autoplay": true
+     }
+    },
+    {
+     "id": "Lu7aokj2nwe",
+     "type": "button",
+     "name": "Menu",
+     "x": 1670,
+     "y": 960,
+     "w": 220,
+     "h": 90,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "‹ Menu"
+      },
+      "font": "Noto Sans",
+      "size": 32,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#30363d",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su7aok324tj"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.3
+   }
+  },
+  {
+   "id": "Su7aokj2p8f",
+   "name": "Shake table",
+   "width": 1920,
+   "height": 1080,
+   "background": "#000000",
+   "layers": [
+    {
+     "id": "Lu7aokj2quv",
+     "type": "sandbox",
+     "name": "Shake table",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "sandbox": "SB-shake",
+      "interactive": true,
+      "ui": true,
+      "autoplay": true
+     }
+    },
+    {
+     "id": "Lu7aokj2r61",
+     "type": "button",
+     "name": "Menu",
+     "x": 1670,
+     "y": 960,
+     "w": 220,
+     "h": 90,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "‹ Menu"
+      },
+      "font": "Noto Sans",
+      "size": 32,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#30363d",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su7aok324tj"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.3
+   }
+  },
+  {
+   "id": "Su7aokl2tx9",
+   "name": "Water table",
+   "width": 1920,
+   "height": 1080,
+   "background": "#000000",
+   "layers": [
+    {
+     "id": "Lu7aokl2us7",
+     "type": "sandbox",
+     "name": "Water table",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "sandbox": "SB-water",
+      "interactive": true,
+      "ui": true,
+      "autoplay": true
+     }
+    },
+    {
+     "id": "Lu7aokl2vej",
+     "type": "button",
+     "name": "Menu",
+     "x": 1670,
+     "y": 960,
+     "w": 220,
+     "h": 90,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "‹ Menu"
+      },
+      "font": "Noto Sans",
+      "size": 32,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#30363d",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su7aok324tj"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.3
+   }
+  },
+  {
+   "id": "Su7aokl2x5b",
+   "name": "Rocket launch",
+   "width": 1920,
+   "height": 1080,
+   "background": "#000000",
+   "layers": [
+    {
+     "id": "Lu7aokl2y4q",
+     "type": "sandbox",
+     "name": "Rocket launch",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "sandbox": "SB-rocket",
+      "interactive": true,
+      "ui": true,
+      "autoplay": true
+     }
+    },
+    {
+     "id": "Lu7aokl2zwl",
+     "type": "button",
+     "name": "Menu",
+     "x": 1670,
+     "y": 960,
+     "w": 220,
+     "h": 90,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "‹ Menu"
+      },
+      "font": "Noto Sans",
+      "size": 32,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#30363d",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su7aok324tj"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.3
+   }
+  },
+  {
+   "id": "Su7aokm313i",
+   "name": "Flyer launcher",
+   "width": 1920,
+   "height": 1080,
+   "background": "#000000",
+   "layers": [
+    {
+     "id": "Lu7aokm321l",
+     "type": "sandbox",
+     "name": "Flyer launcher",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "sandbox": "SB-flyers",
+      "interactive": true,
+      "ui": true,
+      "autoplay": true
+     }
+    },
+    {
+     "id": "Lu7aokm33ct",
+     "type": "button",
+     "name": "Menu",
+     "x": 1670,
+     "y": 960,
+     "w": 220,
+     "h": 90,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "‹ Menu"
+      },
+      "font": "Noto Sans",
+      "size": 32,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#30363d",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su7aok324tj"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.3
+   }
+  },
+  {
+   "id": "Su7aokm357r",
+   "name": "Light and lenses",
+   "width": 1920,
+   "height": 1080,
+   "background": "#000000",
+   "layers": [
+    {
+     "id": "Lu7aokm36ie",
+     "type": "sandbox",
+     "name": "Light and lenses",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "sandbox": "SB-light",
+      "interactive": true,
+      "ui": true,
+      "autoplay": true
+     }
+    },
+    {
+     "id": "Lu7aokm37ih",
+     "type": "button",
+     "name": "Menu",
+     "x": 1670,
+     "y": 960,
+     "w": 220,
+     "h": 90,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "‹ Menu"
+      },
+      "font": "Noto Sans",
+      "size": 32,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#30363d",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su7aok324tj"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.3
+   }
+  },
+  {
+   "id": "Su7aokm39ap",
+   "name": "Turntable",
+   "width": 1920,
+   "height": 1080,
+   "background": "#000000",
+   "layers": [
+    {
+     "id": "Lu7aokm3a5y",
+     "type": "sandbox",
+     "name": "Turntable",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "sandbox": "SB-turntable",
+      "interactive": true,
+      "ui": true,
+      "autoplay": true
+     }
+    },
+    {
+     "id": "Lu7aokm3b2x",
+     "type": "button",
+     "name": "Menu",
+     "x": 1670,
+     "y": 960,
+     "w": 220,
+     "h": 90,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "‹ Menu"
+      },
+      "font": "Noto Sans",
+      "size": 32,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#30363d",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su7aok324tj"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.3
+   }
+  },
+  {
+   "id": "Su7aokn3dn6",
+   "name": "Magnets",
+   "width": 1920,
+   "height": 1080,
+   "background": "#000000",
+   "layers": [
+    {
+     "id": "Lu7aokn3ezi",
+     "type": "sandbox",
+     "name": "Magnets",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "sandbox": "SB-magnets",
+      "interactive": true,
+      "ui": true,
+      "autoplay": true
+     }
+    },
+    {
+     "id": "Lu7aokn3fxn",
+     "type": "button",
+     "name": "Menu",
+     "x": 1670,
+     "y": 960,
+     "w": 220,
+     "h": 90,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "‹ Menu"
+      },
+      "font": "Noto Sans",
+      "size": 32,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#30363d",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su7aok324tj"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.3
+   }
+  },
+  {
+   "id": "Su7aokn3hen",
+   "name": "Car race",
+   "width": 1920,
+   "height": 1080,
+   "background": "#000000",
+   "layers": [
+    {
+     "id": "Lu7aokn3i9f",
+     "type": "sandbox",
+     "name": "Car race",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "sandbox": "SB-race",
+      "interactive": true,
+      "ui": true,
+      "autoplay": true
+     }
+    },
+    {
+     "id": "Lu7aokn3j9e",
+     "type": "button",
+     "name": "Menu",
+     "x": 1670,
+     "y": 960,
+     "w": 220,
+     "h": 90,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "‹ Menu"
+      },
+      "font": "Noto Sans",
+      "size": 32,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#30363d",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su7aok324tj"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.3
+   }
+  },
+  {
+   "id": "Su7aokp3l2x",
+   "name": "Ball track wall",
+   "width": 1920,
+   "height": 1080,
+   "background": "#000000",
+   "layers": [
+    {
+     "id": "Lu7aokp3mij",
+     "type": "sandbox",
+     "name": "Ball track wall",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "sandbox": "SB-balltrack",
+      "interactive": true,
+      "ui": true,
+      "autoplay": true
+     }
+    },
+    {
+     "id": "Lu7aokp3ntt",
+     "type": "button",
+     "name": "Menu",
+     "x": 1670,
+     "y": 960,
+     "w": 220,
+     "h": 90,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "‹ Menu"
+      },
+      "font": "Noto Sans",
+      "size": 32,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#30363d",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su7aok324tj"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.3
+   }
+  }
+ ],
+ "variables": [],
+ "rules": [],
+ "timelines": [],
+ "installation": {
+  "template": "Kiosk",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "Ou7aok326er",
+    "name": "Touchscreen",
+    "node": "pc1",
+    "kind": "touch",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1920,
+     1080
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Du7aok325tw",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": true,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [],
+ "audience": {
+  "decks": []
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Du7aok325tw",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 180,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {},
+ "sandboxes": [
+  {
+   "id": "SB-marble",
+   "name": "Marble machine",
+   "world": {
+    "gravity": 9.81,
+    "gravityAngle": -90,
+    "air": 0.01,
+    "airDensity": 0.0012,
+    "wind": 0,
+    "attraction": 1,
+    "hz": 60,
+    "timeScale": 1,
+    "grid": true,
+    "sky": "dusk",
+    "waterSize": 0.1,
+    "viscosity": 0.3
+   },
+   "objects": [
+    {
+     "id": "SB-marble-ground",
+     "kind": "plane",
+     "name": "Ground",
+     "x": 0,
+     "y": 0,
+     "angle": 0,
+     "fixed": true,
+     "density": 2,
+     "friction": 0.6,
+     "restitution": 0.1,
+     "color": "#5b8c3a",
+     "layers": "ABCDEFGHIJ"
+    },
+    {
+     "id": "SB-marble-o2",
+     "x": -5.9000000000000155,
+     "y": 9.150000000000027,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.3,
+     "restitution": 0.2,
+     "color": "#8b5a2b",
+     "layers": "A",
+     "kind": "polygon",
+     "points": [
+      [
+       -3.5076513045523567,
+       0.39048985348152776
+      ],
+      [
+       3.492348695447644,
+       -0.5095101465184726
+      ],
+      [
+       3.507651304552387,
+       -0.3904898534815828
+      ],
+      [
+       -3.492348695447613,
+       0.5095101465184175
+      ]
+     ],
+     "fixed": true,
+     "name": "Track"
+    },
+    {
+     "id": "SB-marble-o3",
+     "x": -3.9500000000000184,
+     "y": 7.400000000000055,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.3,
+     "restitution": 0.2,
+     "color": "#8b5a2b",
+     "layers": "A",
+     "kind": "polygon",
+     "points": [
+      [
+       4.2402490243872455,
+       0.7592023519346363
+      ],
+      [
+       -4.259750975612754,
+       -0.6407976480653632
+      ],
+      [
+       -4.240249024387207,
+       -0.7592023519347473
+      ],
+      [
+       4.259750975612791,
+       0.6407976480652522
+      ]
+     ],
+     "fixed": true,
+     "name": "Track"
+    },
+    {
+     "id": "SB-marble-o4",
+     "x": 0.3999999999999991,
+     "y": 8.424999999999981,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.3,
+     "restitution": 0.2,
+     "color": "#8b5a2b",
+     "layers": "A",
+     "kind": "polygon",
+     "points": [
+      [
+       0.06000000000000094,
+       -0.37499999999998046
+      ],
+      [
+       0.06000000000000094,
+       0.37500000000001954
+      ],
+      [
+       -0.059999999999999054,
+       0.37500000000001954
+      ],
+      [
+       -0.059999999999999054,
+       -0.37499999999998046
+      ]
+     ],
+     "fixed": true,
+     "name": "Track"
+    },
+    {
+     "id": "SB-marble-o5",
+     "x": -6.549999999999989,
+     "y": 5.649999999999974,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.3,
+     "restitution": 0.2,
+     "color": "#8b5a2b",
+     "layers": "A",
+     "kind": "polygon",
+     "points": [
+      [
+       -3.6605194306520987,
+       0.5909293509536857
+      ],
+      [
+       3.639480569347901,
+       -0.7090706490463141
+      ],
+      [
+       3.6605194306520774,
+       -0.5909293509536333
+      ],
+      [
+       -3.6394805693479215,
+       0.7090706490463665
+      ]
+     ],
+     "fixed": true,
+     "name": "Track"
+    },
+    {
+     "id": "SB-marble-o6",
+     "x": -10.300000000000102,
+     "y": 6.600000000000079,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.3,
+     "restitution": 0.2,
+     "color": "#8b5a2b",
+     "layers": "A",
+     "kind": "polygon",
+     "points": [
+      [
+       0.06000000000010175,
+       -0.4000000000000785
+      ],
+      [
+       0.06000000000010175,
+       0.3999999999999213
+      ],
+      [
+       -0.059999999999899245,
+       0.3999999999999213
+      ],
+      [
+       -0.059999999999899245,
+       -0.4000000000000785
+      ]
+     ],
+     "fixed": true,
+     "name": "Track"
+    },
+    {
+     "id": "SB-marble-o7",
+     "x": -2.3000000000000047,
+     "y": 4.300000000000004,
+     "angle": 0,
+     "density": 1,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#f0883e",
+     "layers": "A",
+     "kind": "polygon",
+     "points": [
+      [
+       -0.7499999999999951,
+       -0.06000000000000405
+      ],
+      [
+       -0.18806525795721596,
+       -0.06000000000000405
+      ],
+      [
+       -0.1847759065022525,
+       -0.07653668647302236
+      ],
+      [
+       -0.17540862607833585,
+       -0.09055581233595955
+      ],
+      [
+       -0.5727564927610986,
+       -0.4879036790187219
+      ],
+      [
+       -0.48790367901871257,
+       -0.572756492761108
+      ],
+      [
+       -0.09055581233594978,
+       -0.17540862607834562
+      ],
+      [
+       -0.07653668647301304,
+       -0.18477590650226183
+      ],
+      [
+       -0.05999999999999517,
+       -0.18806525795722528
+      ],
+      [
+       -0.05999999999999517,
+       -0.7500000000000044
+      ],
+      [
+       0.06000000000000494,
+       -0.7500000000000044
+      ],
+      [
+       0.06000000000000494,
+       -0.18806525795722528
+      ],
+      [
+       0.07653668647302281,
+       -0.18477590650226183
+      ],
+      [
+       0.09055581233595955,
+       -0.17540862607834562
+      ],
+      [
+       0.4879036790187228,
+       -0.572756492761108
+      ],
+      [
+       0.5727564927611084,
+       -0.4879036790187219
+      ],
+      [
+       0.17540862607834606,
+       -0.09055581233595955
+      ],
+      [
+       0.18477590650226228,
+       -0.07653668647302236
+      ],
+      [
+       0.18806525795722573,
+       -0.06000000000000405
+      ],
+      [
+       0.7500000000000049,
+       -0.06000000000000405
+      ],
+      [
+       0.7500000000000049,
+       0.05999999999999517
+      ],
+      [
+       0.18806525795722573,
+       0.05999999999999517
+      ],
+      [
+       0.18477590650226228,
+       0.07653668647301348
+      ],
+      [
+       0.17540862607834606,
+       0.09055581233595067
+      ],
+      [
+       0.5727564927611084,
+       0.48790367901871345
+      ],
+      [
+       0.4879036790187228,
+       0.5727564927610986
+      ],
+      [
+       0.09055581233595955,
+       0.17540862607833674
+      ],
+      [
+       0.07653668647302281,
+       0.18477590650225295
+      ],
+      [
+       0.06000000000000494,
+       0.1880652579572164
+      ],
+      [
+       0.06000000000000494,
+       0.7499999999999956
+      ],
+      [
+       -0.05999999999999517,
+       0.7499999999999956
+      ],
+      [
+       -0.05999999999999517,
+       0.1880652579572164
+      ],
+      [
+       -0.07653668647301304,
+       0.18477590650225295
+      ],
+      [
+       -0.09055581233594978,
+       0.17540862607833674
+      ],
+      [
+       -0.48790367901871257,
+       0.5727564927610986
+      ],
+      [
+       -0.5727564927610986,
+       0.48790367901871345
+      ],
+      [
+       -0.17540862607833585,
+       0.09055581233595067
+      ],
+      [
+       -0.1847759065022525,
+       0.07653668647301348
+      ],
+      [
+       -0.18806525795721596,
+       0.05999999999999517
+      ],
+      [
+       -0.7499999999999951,
+       0.05999999999999517
+      ]
+     ],
+     "name": "Paddle wheel"
+    },
+    {
+     "id": "SB-marble-o9",
+     "x": -0.04999999999999804,
+     "y": 2.8999999999999964,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.3,
+     "restitution": 0.2,
+     "color": "#8b5a2b",
+     "layers": "A",
+     "kind": "polygon",
+     "points": [
+      [
+       -3.5567180520473207,
+       0.34037728808005197
+      ],
+      [
+       3.5432819479526794,
+       -0.45962271191994786
+      ],
+      [
+       3.5567180520473167,
+       -0.34037728808004486
+      ],
+      [
+       -3.5432819479526834,
+       0.45962271191995496
+      ]
+     ],
+     "fixed": true,
+     "name": "Track"
+    },
+    {
+     "id": "SB-marble-o10",
+     "x": 0.5,
+     "y": 3.2,
+     "angle": 0,
+     "density": 3,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#d29922",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.18,
+     "name": "Pendulum",
+     "sound": "chime"
+    },
+    {
+     "id": "SB-marble-o11",
+     "x": 0.5,
+     "y": 4,
+     "angle": -1.5707963267948966,
+     "density": 0.5,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "",
+     "kind": "box",
+     "w": 1.5999999999999996,
+     "h": 0.05
+    },
+    {
+     "id": "SB-marble-o14",
+     "x": 3,
+     "y": 1.3,
+     "angle": 0,
+     "density": 1,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#bc8cff",
+     "layers": "A",
+     "kind": "box",
+     "w": 2.6,
+     "h": 0.12,
+     "name": "Seesaw"
+    },
+    {
+     "id": "SB-marble-o16",
+     "x": 4.549999999999999,
+     "y": 0.6250000000000003,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.3,
+     "restitution": 0.2,
+     "color": "#8b5a2b",
+     "layers": "A",
+     "kind": "polygon",
+     "points": [
+      [
+       -0.5681922194366158,
+       0.11782445319920398
+      ],
+      [
+       0.5318077805633843,
+       -0.23217554680079605
+      ],
+      [
+       0.5681922194366171,
+       -0.11782445319920465
+      ],
+      [
+       -0.5318077805633825,
+       0.23217554680079544
+      ]
+     ],
+     "fixed": true,
+     "name": "Track"
+    },
+    {
+     "id": "SB-marble-o17",
+     "x": 6.15,
+     "y": 0.8249999999999985,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.3,
+     "restitution": 0.2,
+     "color": "#8b5a2b",
+     "layers": "A",
+     "kind": "polygon",
+     "points": [
+      [
+       0.4115889360201308,
+       0.42109327677584407
+      ],
+      [
+       -0.48841106397986866,
+       -0.32890672322415593
+      ],
+      [
+       -0.4115889360201317,
+       -0.4210932767758411
+      ],
+      [
+       0.4884110639798678,
+       0.3289067232241588
+      ]
+     ],
+     "fixed": true,
+     "name": "Track"
+    },
+    {
+     "id": "SB-marble-o18",
+     "x": 5.4,
+     "y": 0.2,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#161b22",
+     "layers": "A",
+     "kind": "box",
+     "w": 0.6,
+     "h": 0.4,
+     "fixed": true,
+     "sensor": true,
+     "killer": true,
+     "name": "Drain"
+    }
+   ],
+   "joints": [
+    {
+     "id": "SB-marble-j8",
+     "kind": "hinge",
+     "a": "SB-marble-o7",
+     "b": "",
+     "pa": [
+      4.884981308350689e-15,
+      -4.440892098500626e-15
+     ],
+     "pb": [
+      -2.3,
+      4.3
+     ]
+    },
+    {
+     "id": "SB-marble-j12",
+     "kind": "fixate",
+     "a": "SB-marble-o10",
+     "b": "SB-marble-o11",
+     "pa": [
+      0,
+      0
+     ],
+     "pb": [
+      0.7999999999999998,
+      -4.898587196589412e-17
+     ]
+    },
+    {
+     "id": "SB-marble-j13",
+     "kind": "hinge",
+     "a": "SB-marble-o11",
+     "b": "",
+     "pa": [
+      -0.7999999999999998,
+      4.898587196589412e-17
+     ],
+     "pb": [
+      0.5,
+      4.8
+     ]
+    },
+    {
+     "id": "SB-marble-j15",
+     "kind": "hinge",
+     "a": "SB-marble-o14",
+     "b": "",
+     "pa": [
+      0,
+      0
+     ],
+     "pb": [
+      3,
+      1.3
+     ],
+     "limits": [
+      -20,
+      20
+     ]
+    }
+   ],
+   "attachments": [
+    {
+     "id": "SB-marble-a1",
+     "on": "",
+     "at": [
+      -9,
+      10
+     ],
+     "angle": 0,
+     "kind": "emitter",
+     "rate": 0.8,
+     "speed": 1.2,
+     "template": {
+      "id": "ball",
+      "kind": "circle",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "radius": 0.15,
+      "density": 7.8,
+      "friction": 0.3,
+      "restitution": 0.3,
+      "color": "#d0d7de",
+      "layers": "A",
+      "name": "Ball"
+     },
+     "max": 30,
+     "life": 90
+    }
+   ],
+   "plots": [],
+   "view": {
+    "x": -1,
+    "y": 5,
+    "zoom": 68
+   },
+   "kiosk": {
+    "tools": [
+     "drag",
+     "move"
+    ],
+    "autoplay": true,
+    "resetAfter": 120,
+    "lesson": true,
+    "pan": false,
+    "controls": [
+     {
+      "id": "SB-marble-k19",
+      "kind": "switch",
+      "label": "Balls",
+      "target": "SB-marble-a1",
+      "value": 1,
+      "color": "#3fb950"
+     }
+    ],
+    "parts": []
+   },
+   "lesson": {
+    "title": "Where does the energy go?",
+    "steps": [
+     {
+      "title": "Watch",
+      "text": "Each ball starts high up with stored (potential) energy. Follow one all the way down."
+     },
+     {
+      "title": "Find the changes",
+      "text": "Which parts turn the ball’s motion into something else: the paddle wheel, the pendulum, the seesaw?"
+     },
+     {
+      "title": "Try",
+      "text": "Drag the pendulum or the seesaw while it runs. What changes?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "SB-gears",
+   "name": "Gear wall",
+   "world": {
+    "gravity": 9.81,
+    "gravityAngle": -90,
+    "air": 0.01,
+    "airDensity": 0.0012,
+    "wind": 0,
+    "attraction": 1,
+    "hz": 60,
+    "timeScale": 1,
+    "grid": true,
+    "sky": "plain",
+    "waterSize": 0.1,
+    "viscosity": 0.3,
+    "background": "#2d333b"
+   },
+   "objects": [
+    {
+     "id": "SB-gears-ground",
+     "kind": "plane",
+     "name": "Ground",
+     "x": 0,
+     "y": 0,
+     "angle": 0,
+     "fixed": true,
+     "density": 2,
+     "friction": 0.6,
+     "restitution": 0.1,
+     "color": "#5b8c3a",
+     "layers": "ABCDEFGHIJ"
+    },
+    {
+     "id": "SB-gears-o15",
+     "x": -3,
+     "y": 3.5,
+     "angle": 0,
+     "density": 1,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#f0883e",
+     "layers": "A",
+     "kind": "gear",
+     "radius": 0.55,
+     "teeth": 17,
+     "name": "Handle gear"
+    },
+    {
+     "id": "SB-gears-o17",
+     "x": 4,
+     "y": 0.6,
+     "angle": 0,
+     "density": 1,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#58a6ff",
+     "layers": "A",
+     "kind": "gear",
+     "radius": 0.55,
+     "teeth": 17
+    },
+    {
+     "id": "SB-gears-o18",
+     "x": 5.2,
+     "y": 0.6,
+     "angle": 0,
+     "density": 1,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#3fb950",
+     "layers": "A",
+     "kind": "gear",
+     "radius": 0.55,
+     "teeth": 17
+    },
+    {
+     "id": "SB-gears-o19",
+     "x": 6.4,
+     "y": 0.6,
+     "angle": 0,
+     "density": 1,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#d29922",
+     "layers": "A",
+     "kind": "gear",
+     "radius": 0.55,
+     "teeth": 17
+    },
+    {
+     "id": "SB-gears-o20",
+     "x": 4,
+     "y": 1.7999999999999998,
+     "angle": 0,
+     "density": 1,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#bc8cff",
+     "layers": "A",
+     "kind": "gear",
+     "radius": 0.55,
+     "teeth": 17
+    },
+    {
+     "id": "SB-gears-o21",
+     "x": 5.2,
+     "y": 1.7999999999999998,
+     "angle": 0,
+     "density": 1,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#f85149",
+     "layers": "A",
+     "kind": "gear",
+     "radius": 0.55,
+     "teeth": 17
+    },
+    {
+     "id": "SB-gears-o22",
+     "x": 6.4,
+     "y": 1.7999999999999998,
+     "angle": 0,
+     "density": 1,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#39c5cf",
+     "layers": "A",
+     "kind": "gear",
+     "radius": 0.55,
+     "teeth": 17
+    }
+   ],
+   "joints": [
+    {
+     "id": "SB-gears-j16",
+     "kind": "hinge",
+     "a": "SB-gears-o15",
+     "b": "",
+     "pa": [
+      0,
+      0
+     ],
+     "pb": [
+      -3,
+      3.5
+     ],
+     "motor": true,
+     "speed": 15,
+     "torque": 400
+    }
+   ],
+   "attachments": [
+    {
+     "id": "SB-gears-a1",
+     "on": "",
+     "at": [
+      -3,
+      2.5
+     ],
+     "angle": 0,
+     "kind": "peg",
+     "snap": 0.4
+    },
+    {
+     "id": "SB-gears-a2",
+     "on": "",
+     "at": [
+      -2,
+      2.5
+     ],
+     "angle": 0,
+     "kind": "peg",
+     "snap": 0.4
+    },
+    {
+     "id": "SB-gears-a3",
+     "on": "",
+     "at": [
+      -1,
+      2.5
+     ],
+     "angle": 0,
+     "kind": "peg",
+     "snap": 0.4
+    },
+    {
+     "id": "SB-gears-a4",
+     "on": "",
+     "at": [
+      0,
+      2.5
+     ],
+     "angle": 0,
+     "kind": "peg",
+     "snap": 0.4
+    },
+    {
+     "id": "SB-gears-a5",
+     "on": "",
+     "at": [
+      1,
+      2.5
+     ],
+     "angle": 0,
+     "kind": "peg",
+     "snap": 0.4
+    },
+    {
+     "id": "SB-gears-a6",
+     "on": "",
+     "at": [
+      2,
+      2.5
+     ],
+     "angle": 0,
+     "kind": "peg",
+     "snap": 0.4
+    },
+    {
+     "id": "SB-gears-a7",
+     "on": "",
+     "at": [
+      3,
+      2.5
+     ],
+     "angle": 0,
+     "kind": "peg",
+     "snap": 0.4
+    },
+    {
+     "id": "SB-gears-a8",
+     "on": "",
+     "at": [
+      -3,
+      3.5
+     ],
+     "angle": 0,
+     "kind": "peg",
+     "snap": 0.4
+    },
+    {
+     "id": "SB-gears-a9",
+     "on": "",
+     "at": [
+      -2,
+      3.5
+     ],
+     "angle": 0,
+     "kind": "peg",
+     "snap": 0.4
+    },
+    {
+     "id": "SB-gears-a10",
+     "on": "",
+     "at": [
+      -1,
+      3.5
+     ],
+     "angle": 0,
+     "kind": "peg",
+     "snap": 0.4
+    },
+    {
+     "id": "SB-gears-a11",
+     "on": "",
+     "at": [
+      0,
+      3.5
+     ],
+     "angle": 0,
+     "kind": "peg",
+     "snap": 0.4
+    },
+    {
+     "id": "SB-gears-a12",
+     "on": "",
+     "at": [
+      1,
+      3.5
+     ],
+     "angle": 0,
+     "kind": "peg",
+     "snap": 0.4
+    },
+    {
+     "id": "SB-gears-a13",
+     "on": "",
+     "at": [
+      2,
+      3.5
+     ],
+     "angle": 0,
+     "kind": "peg",
+     "snap": 0.4
+    },
+    {
+     "id": "SB-gears-a14",
+     "on": "",
+     "at": [
+      3,
+      3.5
+     ],
+     "angle": 0,
+     "kind": "peg",
+     "snap": 0.4
+    }
+   ],
+   "plots": [],
+   "view": {
+    "x": 1.5,
+    "y": 3,
+    "zoom": 95
+   },
+   "kiosk": {
+    "tools": [
+     "drag"
+    ],
+    "autoplay": true,
+    "resetAfter": 120,
+    "lesson": true,
+    "pan": false,
+    "controls": [
+     {
+      "id": "SB-gears-k23",
+      "kind": "slider",
+      "label": "Handle",
+      "target": "SB-gears-j16",
+      "what": "speed",
+      "min": -40,
+      "max": 40,
+      "value": 15,
+      "color": "#f0883e"
+     }
+    ],
+    "parts": []
+   },
+   "lesson": {
+    "title": "Make the last gear turn",
+    "steps": [
+     {
+      "title": "Hang gears",
+      "text": "Drag gears onto the pegs so their teeth touch. The orange gear turns by itself.",
+      "check": "world.objects().filter((o) => o.kind === \"gear\" && o.y > 2).length >= 3"
+     },
+     {
+      "title": "Which way?",
+      "text": "Each gear turns the other way from the one before. Which way does the third gear turn?"
+     },
+     {
+      "title": "Faster or slower?",
+      "text": "Move the Handle slider: gears the same size turn at the same speed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "SB-mechanisms",
+   "name": "Mechanisms",
+   "world": {
+    "gravity": 9.81,
+    "gravityAngle": -90,
+    "air": 0.01,
+    "airDensity": 0.0012,
+    "wind": 0,
+    "attraction": 1,
+    "hz": 60,
+    "timeScale": 1,
+    "grid": true,
+    "sky": "blueprint",
+    "waterSize": 0.1,
+    "viscosity": 0.3
+   },
+   "objects": [
+    {
+     "id": "SB-mechanisms-o1",
+     "x": -7.949999999999999,
+     "y": 3,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#f0883e",
+     "layers": "",
+     "kind": "box",
+     "w": 0.4999999999999991,
+     "h": 0.12
+    },
+    {
+     "id": "SB-mechanisms-o2",
+     "x": -7.0335,
+     "y": 3.7455,
+     "angle": 0.8412889023943779,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#58a6ff",
+     "layers": "",
+     "kind": "box",
+     "w": 1.9999924999859373,
+     "h": 0.1
+    },
+    {
+     "id": "SB-mechanisms-o3",
+     "x": -6.5335,
+     "y": 3.7455,
+     "angle": 1.3510624185972573,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#3fb950",
+     "layers": "",
+     "kind": "box",
+     "w": 1.5277336155233343,
+     "h": 0.1
+    },
+    {
+     "id": "SB-mechanisms-o9",
+     "x": -3.35,
+     "y": 3,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#f0883e",
+     "layers": "",
+     "kind": "box",
+     "w": 0.5,
+     "h": 0.12
+    },
+    {
+     "id": "SB-mechanisms-o10",
+     "x": -2.3,
+     "y": 3,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#58a6ff",
+     "layers": "",
+     "kind": "box",
+     "w": 1.6,
+     "h": 0.1
+    },
+    {
+     "id": "SB-mechanisms-o11",
+     "x": -1.5,
+     "y": 3,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.05,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "B",
+     "kind": "box",
+     "w": 0.5,
+     "h": 0.4,
+     "noRotate": true,
+     "name": "Piston"
+    },
+    {
+     "id": "SB-mechanisms-o12",
+     "x": -1.5,
+     "y": 3.25,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.05,
+     "restitution": 0.2,
+     "color": "#6e7681",
+     "layers": "B",
+     "kind": "box",
+     "w": 2.2,
+     "h": 0.1,
+     "fixed": true
+    },
+    {
+     "id": "SB-mechanisms-o13",
+     "x": -1.5,
+     "y": 2.75,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.05,
+     "restitution": 0.2,
+     "color": "#6e7681",
+     "layers": "B",
+     "kind": "box",
+     "w": 2.2,
+     "h": 0.1,
+     "fixed": true
+    },
+    {
+     "id": "SB-mechanisms-o17",
+     "x": 2.2,
+     "y": 2.4,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.1,
+     "restitution": 0.2,
+     "color": "#f0883e",
+     "layers": "C",
+     "kind": "polygon",
+     "points": [
+      [
+       0.7199999999999998,
+       0
+      ],
+      [
+       0.7087729005244543,
+       0.09331172257630715
+      ],
+      [
+       0.6760551665454404,
+       0.18114843591473884
+      ],
+      [
+       0.6246035558971617,
+       0.25871926395906586
+      ],
+      [
+       0.5585863854409627,
+       0.3224999999999998
+      ],
+      [
+       0.48301164706046507,
+       0.37062787229766325
+      ],
+      [
+       0.40305086527633227,
+       0.40305086527633227
+      ],
+      [
+       0.32336015677227836,
+       0.4214111608715432
+      ],
+      [
+       0.24750000000000005,
+       0.4286825748732972
+      ],
+      [
+       0.17753984893713648,
+       0.4286191111657054
+      ],
+      [
+       0.1139052755021348,
+       0.4251002754240978
+      ],
+      [
+       0.05548813655455165,
+       0.42147424144168966
+      ],
+      [
+       0,
+       0.41999999999999993
+      ],
+      [
+       -0.05482100073242169,
+       0.4164068417770004
+      ],
+      [
+       -0.10870399894305871,
+       0.4056888470414086
+      ],
+      [
+       -0.16072704159333773,
+       0.38802940365474026
+      ],
+      [
+       -0.20999999999999996,
+       0.3637306695894642
+      ],
+      [
+       -0.25567980018366265,
+       0.33320840292231857
+      ],
+      [
+       -0.2969848480983499,
+       0.2969848480983499
+      ],
+      [
+       -0.3332084029223188,
+       0.25567980018366265
+      ],
+      [
+       -0.3637306695894642,
+       0.20999999999999996
+      ],
+      [
+       -0.3880294036547405,
+       0.16072704159333773
+      ],
+      [
+       -0.4056888470414086,
+       0.10870399894305871
+      ],
+      [
+       -0.4164068417770004,
+       0.05482100073242169
+      ],
+      [
+       -0.41999999999999993,
+       0
+      ],
+      [
+       -0.4164068417770004,
+       -0.05482100073242169
+      ],
+      [
+       -0.4056888470414086,
+       -0.10870399894305871
+      ],
+      [
+       -0.3880294036547405,
+       -0.16072704159333773
+      ],
+      [
+       -0.3637306695894642,
+       -0.20999999999999996
+      ],
+      [
+       -0.3332084029223188,
+       -0.25567980018366265
+      ],
+      [
+       -0.2969848480983499,
+       -0.2969848480983499
+      ],
+      [
+       -0.25567980018366265,
+       -0.33320840292231857
+      ],
+      [
+       -0.2100000000000002,
+       -0.3637306695894642
+      ],
+      [
+       -0.16072704159333817,
+       -0.38802940365474026
+      ],
+      [
+       -0.10870399894305871,
+       -0.4056888470414086
+      ],
+      [
+       -0.05482100073242169,
+       -0.4164068417770004
+      ],
+      [
+       0,
+       -0.41999999999999993
+      ],
+      [
+       0.055488136554551204,
+       -0.42147424144168966
+      ],
+      [
+       0.1139052755021348,
+       -0.4251002754240978
+      ],
+      [
+       0.17753984893713648,
+       -0.42861911116570517
+      ],
+      [
+       0.24750000000000005,
+       -0.4286825748732972
+      ],
+      [
+       0.32336015677227836,
+       -0.4214111608715432
+      ],
+      [
+       0.4030508652763318,
+       -0.40305086527633227
+      ],
+      [
+       0.4830116470604646,
+       -0.37062787229766325
+      ],
+      [
+       0.5585863854409627,
+       -0.32250000000000023
+      ],
+      [
+       0.6246035558971617,
+       -0.2587192639590663
+      ],
+      [
+       0.6760551665454404,
+       -0.18114843591473884
+      ],
+      [
+       0.7087729005244543,
+       -0.09331172257630715
+      ]
+     ],
+     "name": "Cam"
+    },
+    {
+     "id": "SB-mechanisms-o19",
+     "x": 2.2,
+     "y": 3.85,
+     "angle": 0,
+     "density": 1,
+     "friction": 0.05,
+     "restitution": 0.2,
+     "color": "#58a6ff",
+     "layers": "C",
+     "kind": "box",
+     "w": 0.16,
+     "h": 1.6,
+     "noRotate": true,
+     "name": "Follower"
+    },
+    {
+     "id": "SB-mechanisms-o20",
+     "x": 2.2,
+     "y": 2.95,
+     "angle": 0,
+     "density": 1,
+     "friction": 0.05,
+     "restitution": 0.2,
+     "color": "#c9d1d9",
+     "layers": "C",
+     "kind": "circle",
+     "radius": 0.12
+    },
+    {
+     "id": "SB-mechanisms-o22",
+     "x": 1.98,
+     "y": 4.2,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.02,
+     "restitution": 0.2,
+     "color": "#6e7681",
+     "layers": "C",
+     "kind": "box",
+     "w": 0.12,
+     "h": 1.4,
+     "fixed": true
+    },
+    {
+     "id": "SB-mechanisms-o23",
+     "x": 2.42,
+     "y": 4.2,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.02,
+     "restitution": 0.2,
+     "color": "#6e7681",
+     "layers": "C",
+     "kind": "box",
+     "w": 0.12,
+     "h": 1.4,
+     "fixed": true
+    },
+    {
+     "id": "SB-mechanisms-o24",
+     "x": 6.800000000000001,
+     "y": 2.6000000000000023,
+     "angle": 0,
+     "density": 1,
+     "friction": 0.2,
+     "restitution": 0.2,
+     "color": "#bc8cff",
+     "layers": "D",
+     "kind": "polygon",
+     "points": [
+      [
+       -0.7070000000000007,
+       -2.220446049250313e-15
+      ],
+      [
+       -0.7009515169912852,
+       -0.09228201789957868
+      ],
+      [
+       -0.6829095591863723,
+       -0.18298506488748423
+      ],
+      [
+       -0.6531828294854805,
+       -0.2705571866821206
+      ],
+      [
+       -0.6122799604755986,
+       -0.35350000000000215
+      ],
+      [
+       -0.5609008115859044,
+       -0.4303943303091673
+      ],
+      [
+       -0.5560891414031222,
+       -0.43588098860141145
+      ],
+      [
+       -0.2510229073212251,
+       -0.13081475451951352
+      ],
+      [
+       -0.13081475451951263,
+       -0.2510229073212269
+      ],
+      [
+       -0.43588098860140967,
+       -0.5560891414031239
+      ],
+      [
+       -0.4303943303091664,
+       -0.5609008115859053
+      ],
+      [
+       -0.35350000000000037,
+       -0.6122799604756002
+      ],
+      [
+       -0.2705571866821197,
+       -0.6531828294854818
+      ],
+      [
+       -0.18298506488748334,
+       -0.6829095591863736
+      ],
+      [
+       -0.0922820178995769,
+       -0.7009515169912861
+      ],
+      [
+       -8.881784197001252e-16,
+       -0.7070000000000021
+      ],
+      [
+       0.09228201789957602,
+       -0.7009515169912861
+      ],
+      [
+       0.18298506488748156,
+       -0.6829095591863736
+      ],
+      [
+       0.2705571866821179,
+       -0.6531828294854818
+      ],
+      [
+       0.3534999999999995,
+       -0.6122799604756002
+      ],
+      [
+       0.43039433030916463,
+       -0.5609008115859053
+      ],
+      [
+       0.4358809886014079,
+       -0.5560891414031239
+      ],
+      [
+       0.13081475451951086,
+       -0.2510229073212269
+      ],
+      [
+       0.25102290732122334,
+       -0.13081475451951352
+      ],
+      [
+       0.5560891414031204,
+       -0.43588098860141145
+      ],
+      [
+       0.5609008115859027,
+       -0.4303943303091673
+      ],
+      [
+       0.6122799604755969,
+       -0.35350000000000215
+      ],
+      [
+       0.6531828294854787,
+       -0.2705571866821206
+      ],
+      [
+       0.6829095591863705,
+       -0.18298506488748423
+      ],
+      [
+       0.7009515169912834,
+       -0.09228201789957868
+      ],
+      [
+       0.706999999999999,
+       -2.220446049250313e-15
+      ],
+      [
+       0.7009515169912834,
+       0.09228201789957424
+      ],
+      [
+       0.6829095591863705,
+       0.1829850648874798
+      ],
+      [
+       0.6531828294854787,
+       0.27055718668211615
+      ],
+      [
+       0.6122799604755969,
+       0.3534999999999977
+      ],
+      [
+       0.5609008115859027,
+       0.4303943303091633
+      ],
+      [
+       0.5560891414031204,
+       0.435880988601407
+      ],
+      [
+       0.25102290732122334,
+       0.13081475451950908
+      ],
+      [
+       0.13081475451951086,
+       0.25102290732122245
+      ],
+      [
+       0.4358809886014079,
+       0.5560891414031195
+      ],
+      [
+       0.43039433030916463,
+       0.5609008115859009
+      ],
+      [
+       0.3534999999999995,
+       0.612279960475596
+      ],
+      [
+       0.2705571866821179,
+       0.6531828294854773
+      ],
+      [
+       0.18298506488748156,
+       0.6829095591863692
+      ],
+      [
+       0.09228201789957602,
+       0.7009515169912817
+      ],
+      [
+       -8.881784197001252e-16,
+       0.7069999999999976
+      ],
+      [
+       -0.0922820178995769,
+       0.7009515169912817
+      ],
+      [
+       -0.18298506488748334,
+       0.6829095591863692
+      ],
+      [
+       -0.2705571866821197,
+       0.6531828294854773
+      ],
+      [
+       -0.35350000000000037,
+       0.612279960475596
+      ],
+      [
+       -0.4303943303091664,
+       0.5609008115859009
+      ],
+      [
+       -0.43588098860140967,
+       0.5560891414031195
+      ],
+      [
+       -0.13081475451951263,
+       0.25102290732122245
+      ],
+      [
+       -0.2510229073212251,
+       0.13081475451950908
+      ],
+      [
+       -0.5560891414031222,
+       0.435880988601407
+      ],
+      [
+       -0.5609008115859044,
+       0.4303943303091633
+      ],
+      [
+       -0.6122799604755986,
+       0.3534999999999977
+      ],
+      [
+       -0.6531828294854805,
+       0.27055718668211615
+      ],
+      [
+       -0.6829095591863723,
+       0.1829850648874798
+      ],
+      [
+       -0.7009515169912852,
+       0.09228201789957424
+      ]
+     ],
+     "name": "Geneva wheel"
+    },
+    {
+     "id": "SB-mechanisms-o26",
+     "x": 5.4465,
+     "y": 2.6,
+     "angle": 3.141592653589793,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#f0883e",
+     "layers": "",
+     "kind": "box",
+     "w": 0.7069999999999999,
+     "h": 0.1
+    },
+    {
+     "id": "SB-mechanisms-o27",
+     "x": 5.093,
+     "y": 2.6,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#f0f6fc",
+     "layers": "D",
+     "kind": "circle",
+     "radius": 0.07
+    },
+    {
+     "id": "SB-mechanisms-o30",
+     "x": -6.5,
+     "y": 0.9,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#f0883e",
+     "layers": "",
+     "kind": "circle",
+     "radius": 0.3
+    },
+    {
+     "id": "SB-mechanisms-o31",
+     "x": -4,
+     "y": 0.9,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#58a6ff",
+     "layers": "",
+     "kind": "circle",
+     "radius": 0.6
+    }
+   ],
+   "joints": [
+    {
+     "id": "SB-mechanisms-j4",
+     "kind": "hinge",
+     "a": "SB-mechanisms-o1",
+     "b": "",
+     "pa": [
+      -0.25,
+      0
+     ],
+     "pb": [
+      -8.2,
+      3
+     ],
+     "motor": true,
+     "speed": 30,
+     "torque": 300
+    },
+    {
+     "id": "SB-mechanisms-j5",
+     "kind": "hinge",
+     "a": "SB-mechanisms-o2",
+     "b": "SB-mechanisms-o1",
+     "pa": [
+      -0.9999962499929688,
+      0
+     ],
+     "pb": [
+      0.2499999999999991,
+      0
+     ]
+    },
+    {
+     "id": "SB-mechanisms-j6",
+     "kind": "hinge",
+     "a": "SB-mechanisms-o3",
+     "b": "SB-mechanisms-o2",
+     "pa": [
+      0.7638668077616672,
+      -5.551115123125783e-17
+     ],
+     "pb": [
+      0.9999962499929688,
+      0
+     ]
+    },
+    {
+     "id": "SB-mechanisms-j7",
+     "kind": "hinge",
+     "a": "SB-mechanisms-o3",
+     "b": "",
+     "pa": [
+      -0.7638668077616672,
+      5.551115123125783e-17
+     ],
+     "pb": [
+      -6.7,
+      3
+     ]
+    },
+    {
+     "id": "SB-mechanisms-j14",
+     "kind": "hinge",
+     "a": "SB-mechanisms-o9",
+     "b": "",
+     "pa": [
+      -0.25,
+      0
+     ],
+     "pb": [
+      -3.6,
+      3
+     ],
+     "motor": true,
+     "speed": 40,
+     "torque": 300
+    },
+    {
+     "id": "SB-mechanisms-j15",
+     "kind": "hinge",
+     "a": "SB-mechanisms-o10",
+     "b": "SB-mechanisms-o9",
+     "pa": [
+      -0.8000000000000003,
+      0
+     ],
+     "pb": [
+      0.25,
+      0
+     ]
+    },
+    {
+     "id": "SB-mechanisms-j16",
+     "kind": "hinge",
+     "a": "SB-mechanisms-o11",
+     "b": "SB-mechanisms-o10",
+     "pa": [
+      0,
+      0
+     ],
+     "pb": [
+      0.7999999999999998,
+      0
+     ]
+    },
+    {
+     "id": "SB-mechanisms-j18",
+     "kind": "hinge",
+     "a": "SB-mechanisms-o17",
+     "b": "",
+     "pa": [
+      0,
+      0
+     ],
+     "pb": [
+      2.2,
+      2.4
+     ],
+     "motor": true,
+     "speed": 25,
+     "torque": 300
+    },
+    {
+     "id": "SB-mechanisms-j21",
+     "kind": "fixate",
+     "a": "SB-mechanisms-o20",
+     "b": "SB-mechanisms-o19",
+     "pa": [
+      0,
+      0.09999999999999964
+     ],
+     "pb": [
+      0,
+      -0.8000000000000003
+     ]
+    },
+    {
+     "id": "SB-mechanisms-j25",
+     "kind": "hinge",
+     "a": "SB-mechanisms-o24",
+     "b": "",
+     "pa": [
+      -8.881784197001252e-16,
+      -2.220446049250313e-15
+     ],
+     "pb": [
+      6.8,
+      2.6
+     ]
+    },
+    {
+     "id": "SB-mechanisms-j28",
+     "kind": "fixate",
+     "a": "SB-mechanisms-o27",
+     "b": "SB-mechanisms-o26",
+     "pa": [
+      0,
+      0
+     ],
+     "pb": [
+      0.35350000000000037,
+      4.329126434985898e-17
+     ]
+    },
+    {
+     "id": "SB-mechanisms-j29",
+     "kind": "hinge",
+     "a": "SB-mechanisms-o26",
+     "b": "",
+     "pa": [
+      -0.3534999999999995,
+      -4.329126434985887e-17
+     ],
+     "pb": [
+      5.8,
+      2.6
+     ],
+     "motor": true,
+     "speed": -20,
+     "torque": 400
+    },
+    {
+     "id": "SB-mechanisms-j32",
+     "kind": "hinge",
+     "a": "SB-mechanisms-o30",
+     "b": "",
+     "pa": [
+      0,
+      0
+     ],
+     "pb": [
+      -6.5,
+      0.9
+     ],
+     "motor": true,
+     "speed": 60,
+     "torque": 200
+    },
+    {
+     "id": "SB-mechanisms-j33",
+     "kind": "hinge",
+     "a": "SB-mechanisms-o31",
+     "b": "",
+     "pa": [
+      0,
+      0
+     ],
+     "pb": [
+      -4,
+      0.9
+     ]
+    },
+    {
+     "id": "SB-mechanisms-j34",
+     "kind": "belt",
+     "a": "SB-mechanisms-o30",
+     "b": "SB-mechanisms-o31",
+     "pa": [
+      0,
+      0
+     ],
+     "pb": [
+      0,
+      0
+     ],
+     "ja": "SB-mechanisms-j32",
+     "jb": "SB-mechanisms-j33",
+     "color": "#30363d"
+    }
+   ],
+   "attachments": [
+    {
+     "id": "SB-mechanisms-a8",
+     "on": "SB-mechanisms-o2",
+     "at": [
+      0.3,
+      0.3
+     ],
+     "angle": 0,
+     "kind": "tracer",
+     "color": "#ffd33d",
+     "size": 2,
+     "fade": 4
+    }
+   ],
+   "plots": [],
+   "view": {
+    "x": 0.5,
+    "y": 2.6,
+    "zoom": 70
+   },
+   "kiosk": {
+    "tools": [
+     "drag"
+    ],
+    "autoplay": true,
+    "resetAfter": 120,
+    "lesson": true,
+    "pan": false,
+    "controls": [],
+    "parts": []
+   },
+   "lesson": {
+    "title": "Turning into moving",
+    "steps": [
+     {
+      "title": "Four bars",
+      "text": "One crank goes round and round; the green bar only rocks. The yellow line is the path of a point on the blue bar."
+     },
+     {
+      "title": "Piston",
+      "text": "A crank and a rod turn round-and-round into back-and-forth, like an engine (in reverse)."
+     },
+     {
+      "title": "Cam",
+      "text": "The bump on the cam lifts the follower once a turn."
+     },
+     {
+      "title": "Geneva drive",
+      "text": "The pin turns the slotted wheel a quarter turn, then lets it rest: film projectors and clocks work like this."
+     },
+     {
+      "title": "Belt",
+      "text": "The big pulley turns half as fast as the small one, with twice the force."
+     }
+    ]
+   }
+  },
+  {
+   "id": "SB-air",
+   "name": "Air column",
+   "world": {
+    "gravity": 9.81,
+    "gravityAngle": -90,
+    "air": 0.01,
+    "airDensity": 0.0012,
+    "wind": 0,
+    "attraction": 1,
+    "hz": 60,
+    "timeScale": 1,
+    "grid": true,
+    "sky": "plain",
+    "waterSize": 0.1,
+    "viscosity": 0.3,
+    "background": "#1c2128"
+   },
+   "objects": [
+    {
+     "id": "SB-air-ground",
+     "kind": "plane",
+     "name": "Ground",
+     "x": 0,
+     "y": 0,
+     "angle": 0,
+     "fixed": true,
+     "density": 2,
+     "friction": 0.6,
+     "restitution": 0.1,
+     "color": "#5b8c3a",
+     "layers": "ABCDEFGHIJ"
+    },
+    {
+     "id": "SB-air-o1",
+     "x": -0.95,
+     "y": 3.2,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "A",
+     "kind": "box",
+     "w": 0.1,
+     "h": 6,
+     "fixed": true,
+     "opacity": 0.35,
+     "refraction": 1.5,
+     "name": "Tube wall"
+    },
+    {
+     "id": "SB-air-o2",
+     "x": 0.95,
+     "y": 3.2,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "A",
+     "kind": "box",
+     "w": 0.1,
+     "h": 6,
+     "fixed": true,
+     "opacity": 0.35,
+     "refraction": 1.5,
+     "name": "Tube wall"
+    },
+    {
+     "id": "SB-air-o4",
+     "x": 1.6,
+     "y": 0.4,
+     "angle": 0,
+     "density": 0.03,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#f778ba",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.22,
+     "name": "Balloon"
+    },
+    {
+     "id": "SB-air-o6",
+     "x": 2.2,
+     "y": 0.4,
+     "angle": 0,
+     "density": 0.05,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#d29922",
+     "layers": "A",
+     "kind": "box",
+     "w": 0.7,
+     "h": 0.03,
+     "name": "Scarf"
+    },
+    {
+     "id": "SB-air-o8",
+     "x": 2.8,
+     "y": 0.4,
+     "angle": 0,
+     "density": 0.08,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#f0f6fc",
+     "layers": "A",
+     "kind": "box",
+     "w": 0.42,
+     "h": 0.02,
+     "name": "Paper"
+    },
+    {
+     "id": "SB-air-o10",
+     "x": 1.6,
+     "y": 0.9,
+     "angle": 0,
+     "density": 0.12,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#3fb950",
+     "layers": "A",
+     "kind": "polygon",
+     "points": [
+      [
+       -0.2,
+       -0.15
+      ],
+      [
+       0.2,
+       -0.15
+      ],
+      [
+       0,
+       0.25
+      ]
+     ],
+     "name": "Cone"
+    },
+    {
+     "id": "SB-air-o12",
+     "x": 2.2,
+     "y": 0.9,
+     "angle": 0,
+     "density": 7.8,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.12,
+     "name": "Steel ball"
+    }
+   ],
+   "joints": [],
+   "attachments": [
+    {
+     "id": "SB-air-a3",
+     "on": "",
+     "at": [
+      0,
+      0.25
+     ],
+     "angle": 1.5707963267948966,
+     "kind": "fan",
+     "force": 6,
+     "reach": 6.5,
+     "spread": 1.8
+    }
+   ],
+   "plots": [],
+   "view": {
+    "x": 0,
+    "y": 3.4,
+    "zoom": 110
+   },
+   "kiosk": {
+    "tools": [
+     "drag"
+    ],
+    "autoplay": true,
+    "resetAfter": 120,
+    "lesson": true,
+    "pan": false,
+    "controls": [
+     {
+      "id": "SB-air-k14",
+      "kind": "switch",
+      "label": "Fan",
+      "target": "SB-air-a3",
+      "value": 1,
+      "color": "#58a6ff"
+     },
+     {
+      "id": "SB-air-k15",
+      "kind": "slider",
+      "label": "Air speed",
+      "target": "SB-air-a3",
+      "what": "force",
+      "min": 0,
+      "max": 12,
+      "value": 6
+     }
+    ],
+    "parts": [
+     {
+      "id": "SB-air-o5",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "density": 0.03,
+      "friction": 0.5,
+      "restitution": 0.2,
+      "color": "#f778ba",
+      "layers": "A",
+      "kind": "circle",
+      "radius": 0.22,
+      "name": "Balloon"
+     },
+     {
+      "id": "SB-air-o7",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "density": 0.05,
+      "friction": 0.5,
+      "restitution": 0.2,
+      "color": "#d29922",
+      "layers": "A",
+      "kind": "box",
+      "w": 0.7,
+      "h": 0.03,
+      "name": "Scarf"
+     },
+     {
+      "id": "SB-air-o9",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "density": 0.08,
+      "friction": 0.5,
+      "restitution": 0.2,
+      "color": "#f0f6fc",
+      "layers": "A",
+      "kind": "box",
+      "w": 0.42,
+      "h": 0.02,
+      "name": "Paper"
+     },
+     {
+      "id": "SB-air-o11",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "density": 0.12,
+      "friction": 0.5,
+      "restitution": 0.2,
+      "color": "#3fb950",
+      "layers": "A",
+      "kind": "polygon",
+      "points": [
+       [
+        -0.2,
+        -0.15
+       ],
+       [
+        0.2,
+        -0.15
+       ],
+       [
+        0,
+        0.25
+       ]
+      ],
+      "name": "Cone"
+     },
+     {
+      "id": "SB-air-o13",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "density": 7.8,
+      "friction": 0.5,
+      "restitution": 0.2,
+      "color": "#8b949e",
+      "layers": "A",
+      "kind": "circle",
+      "radius": 0.12,
+      "name": "Steel ball"
+     }
+    ]
+   },
+   "lesson": {
+    "title": "What will fly?",
+    "steps": [
+     {
+      "title": "Guess",
+      "text": "Which of the things on the right will the air lift? Drag one over the fan."
+     },
+     {
+      "title": "Change the air",
+      "text": "Slide the air speed down: which things fall first? Light, wide things catch the most air for their weight."
+     }
+    ]
+   }
+  },
+  {
+   "id": "SB-shake",
+   "name": "Shake table",
+   "world": {
+    "gravity": 9.81,
+    "gravityAngle": -90,
+    "air": 0.01,
+    "airDensity": 0.0012,
+    "wind": 0,
+    "attraction": 1,
+    "hz": 60,
+    "timeScale": 1,
+    "grid": true,
+    "sky": "day",
+    "waterSize": 0.1,
+    "viscosity": 0.3
+   },
+   "objects": [
+    {
+     "id": "SB-shake-ground",
+     "kind": "plane",
+     "name": "Ground",
+     "x": 0,
+     "y": 0,
+     "angle": 0,
+     "fixed": true,
+     "density": 2,
+     "friction": 0.6,
+     "restitution": 0.1,
+     "color": "#5b8c3a",
+     "layers": "ABCDEFGHIJ"
+    },
+    {
+     "id": "SB-shake-o1",
+     "x": 0,
+     "y": 0.45,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.9,
+     "restitution": 0.2,
+     "color": "#6e7681",
+     "layers": "A",
+     "kind": "box",
+     "w": 6,
+     "h": 0.3,
+     "name": "Shake table",
+     "drive": {
+      "kind": "shake",
+      "amplitude": 0.06,
+      "frequency": 2.5,
+      "axis": 0
+     }
+    },
+    {
+     "id": "SB-shake-o2",
+     "x": -1.8,
+     "y": 0.8,
+     "angle": 0,
+     "density": 1.5,
+     "friction": 0.8,
+     "restitution": 0.2,
+     "color": "#d29922",
+     "layers": "A",
+     "kind": "box",
+     "w": 0.4,
+     "h": 0.4
+    },
+    {
+     "id": "SB-shake-o3",
+     "x": -1.8,
+     "y": 1.2000000000000002,
+     "angle": 0,
+     "density": 1.5,
+     "friction": 0.8,
+     "restitution": 0.2,
+     "color": "#d29922",
+     "layers": "A",
+     "kind": "box",
+     "w": 0.4,
+     "h": 0.4
+    },
+    {
+     "id": "SB-shake-o4",
+     "x": -1.8,
+     "y": 1.6,
+     "angle": 0,
+     "density": 1.5,
+     "friction": 0.8,
+     "restitution": 0.2,
+     "color": "#d29922",
+     "layers": "A",
+     "kind": "box",
+     "w": 0.4,
+     "h": 0.4
+    },
+    {
+     "id": "SB-shake-o5",
+     "x": -1.8,
+     "y": 2,
+     "angle": 0,
+     "density": 1.5,
+     "friction": 0.8,
+     "restitution": 0.2,
+     "color": "#d29922",
+     "layers": "A",
+     "kind": "box",
+     "w": 0.4,
+     "h": 0.4
+    },
+    {
+     "id": "SB-shake-o6",
+     "x": -1.8,
+     "y": 2.4000000000000004,
+     "angle": 0,
+     "density": 1.5,
+     "friction": 0.8,
+     "restitution": 0.2,
+     "color": "#d29922",
+     "layers": "A",
+     "kind": "box",
+     "w": 0.4,
+     "h": 0.4
+    },
+    {
+     "id": "SB-shake-o7",
+     "x": -1.8,
+     "y": 2.8,
+     "angle": 0,
+     "density": 1.5,
+     "friction": 0.8,
+     "restitution": 0.2,
+     "color": "#d29922",
+     "layers": "A",
+     "kind": "box",
+     "w": 0.4,
+     "h": 0.4
+    },
+    {
+     "id": "SB-shake-o8",
+     "x": 0.8,
+     "y": 1.8,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.9,
+     "restitution": 0.2,
+     "color": "#58a6ff",
+     "layers": "A",
+     "kind": "box",
+     "w": 0.15,
+     "h": 2.4
+    },
+    {
+     "id": "SB-shake-o9",
+     "x": 2.2,
+     "y": 1.8,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.9,
+     "restitution": 0.2,
+     "color": "#58a6ff",
+     "layers": "A",
+     "kind": "box",
+     "w": 0.15,
+     "h": 2.4
+    },
+    {
+     "id": "SB-shake-o10",
+     "x": 1.5,
+     "y": 3.07,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.9,
+     "restitution": 0.2,
+     "color": "#3fb950",
+     "layers": "A",
+     "kind": "box",
+     "w": 1.7,
+     "h": 0.15
+    },
+    {
+     "id": "SB-shake-o11",
+     "x": 1.5,
+     "y": 1.8250000000000002,
+     "angle": 1.0468769791096977,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#f0883e",
+     "layers": "A",
+     "kind": "box",
+     "w": 2.598557292037256,
+     "h": 0.08
+    }
+   ],
+   "joints": [
+    {
+     "id": "SB-shake-j12",
+     "kind": "fixate",
+     "a": "SB-shake-o10",
+     "b": "SB-shake-o8",
+     "pa": [
+      -0.7,
+      -0.06999999999999984
+     ],
+     "pb": [
+      0,
+      1.2
+     ]
+    },
+    {
+     "id": "SB-shake-j13",
+     "kind": "fixate",
+     "a": "SB-shake-o10",
+     "b": "SB-shake-o9",
+     "pa": [
+      0.7000000000000002,
+      -0.06999999999999984
+     ],
+     "pb": [
+      0,
+      1.2
+     ]
+    },
+    {
+     "id": "SB-shake-j14",
+     "kind": "fixate",
+     "a": "SB-shake-o11",
+     "b": "SB-shake-o8",
+     "pa": [
+      -1.2992786460186285,
+      0
+     ],
+     "pb": [
+      0.04999999999999993,
+      -1.1
+     ]
+    },
+    {
+     "id": "SB-shake-j15",
+     "kind": "fixate",
+     "a": "SB-shake-o11",
+     "b": "SB-shake-o9",
+     "pa": [
+      1.299278646018628,
+      0
+     ],
+     "pb": [
+      -0.050000000000000266,
+      1.1500000000000001
+     ]
+    }
+   ],
+   "attachments": [],
+   "plots": [],
+   "view": {
+    "x": 0,
+    "y": 2,
+    "zoom": 100
+   },
+   "kiosk": {
+    "tools": [
+     "drag",
+     "move",
+     "rotate",
+     "fixate",
+     "eraser"
+    ],
+    "autoplay": true,
+    "resetAfter": 120,
+    "lesson": true,
+    "pan": false,
+    "controls": [
+     {
+      "id": "SB-shake-k20",
+      "kind": "button",
+      "label": "Earthquake!",
+      "target": "SB-shake-o1",
+      "color": "#f85149"
+     },
+     {
+      "id": "SB-shake-k21",
+      "kind": "slider",
+      "label": "Strength",
+      "target": "SB-shake-o1",
+      "what": "amplitude",
+      "min": 0.01,
+      "max": 0.15,
+      "value": 0.06
+     },
+     {
+      "id": "SB-shake-k22",
+      "kind": "slider",
+      "label": "Shakes a second",
+      "target": "SB-shake-o1",
+      "what": "frequency",
+      "min": 0.5,
+      "max": 5,
+      "value": 2.5
+     }
+    ],
+    "parts": [
+     {
+      "id": "SB-shake-o16",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "density": 1.5,
+      "friction": 0.8,
+      "restitution": 0.2,
+      "color": "#d29922",
+      "layers": "A",
+      "kind": "box",
+      "w": 0.4,
+      "h": 0.4,
+      "name": "Block"
+     },
+     {
+      "id": "SB-shake-o17",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "density": 2,
+      "friction": 0.9,
+      "restitution": 0.2,
+      "color": "#3fb950",
+      "layers": "A",
+      "kind": "box",
+      "w": 1.6,
+      "h": 0.15,
+      "name": "Beam"
+     },
+     {
+      "id": "SB-shake-o18",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "density": 2,
+      "friction": 0.9,
+      "restitution": 0.2,
+      "color": "#58a6ff",
+      "layers": "A",
+      "kind": "box",
+      "w": 0.15,
+      "h": 1.6,
+      "name": "Column"
+     },
+     {
+      "id": "SB-shake-o19",
+      "x": 0,
+      "y": -0.11666666666666667,
+      "angle": 0,
+      "density": 2,
+      "friction": 0.9,
+      "restitution": 0.2,
+      "color": "#f0883e",
+      "layers": "A",
+      "kind": "polygon",
+      "points": [
+       [
+        -0.4,
+        -0.2333333333333333
+       ],
+       [
+        0.4,
+        -0.2333333333333333
+       ],
+       [
+        0,
+        0.4666666666666667
+       ]
+      ],
+      "name": "Triangle"
+     }
+    ]
+   },
+   "lesson": {
+    "title": "Build to survive",
+    "steps": [
+     {
+      "title": "Shake",
+      "text": "Hold Earthquake! Which tower falls first?"
+     },
+     {
+      "title": "Brace it",
+      "text": "Glue blocks together with the fixate tool, add triangles. Does it stand up better?"
+     },
+     {
+      "title": "Fast or slow",
+      "text": "Tall towers sway slowly; short ones quickly. Change the shakes a second and see which one rocks most."
+     }
+    ]
+   }
+  },
+  {
+   "id": "SB-water",
+   "name": "Water table",
+   "world": {
+    "gravity": 9.81,
+    "gravityAngle": -90,
+    "air": 0.01,
+    "airDensity": 0.0012,
+    "wind": 0,
+    "attraction": 1,
+    "hz": 60,
+    "timeScale": 1,
+    "grid": true,
+    "sky": "day",
+    "waterSize": 0.12,
+    "viscosity": 0.2
+   },
+   "objects": [
+    {
+     "id": "SB-water-ground",
+     "kind": "plane",
+     "name": "Ground",
+     "x": 0,
+     "y": 0,
+     "angle": 0,
+     "fixed": true,
+     "density": 2,
+     "friction": 0.6,
+     "restitution": 0.1,
+     "color": "#5b8c3a",
+     "layers": "ABCDEFGHIJ"
+    },
+    {
+     "id": "SB-water-o1",
+     "x": -1.321694076934709e-16,
+     "y": 0.5116071428571436,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "A",
+     "kind": "polygon",
+     "points": [
+      [
+       -8.5,
+       -0.5116071428571436
+      ],
+      [
+       8.5,
+       -0.5116071428571436
+      ],
+      [
+       8.5,
+       2.4883928571428564
+      ],
+      [
+       8.2,
+       2.4883928571428564
+      ],
+      [
+       8.2,
+       -0.2116071428571436
+      ],
+      [
+       -8.2,
+       -0.2116071428571436
+      ],
+      [
+       -8.2,
+       2.4883928571428564
+      ],
+      [
+       -8.5,
+       2.4883928571428564
+      ]
+     ],
+     "fixed": true,
+     "name": "Basin"
+    },
+    {
+     "id": "SB-water-o3",
+     "x": -7.2,
+     "y": 6.8,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#6e7681",
+     "layers": "A",
+     "kind": "box",
+     "w": 0.8,
+     "h": 0.3,
+     "fixed": true,
+     "name": "Tap"
+    },
+    {
+     "id": "SB-water-o4",
+     "x": -6.39999999999996,
+     "y": 4.399999999999975,
+     "angle": 0,
+     "density": 0.5,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#f0883e",
+     "layers": "A",
+     "kind": "polygon",
+     "points": [
+      [
+       -0.9000000000000403,
+       -0.049999999999974065
+      ],
+      [
+       -0.21005438163105694,
+       -0.049999999999974065
+      ],
+      [
+       -0.20325349715252283,
+       -0.0841903551202936
+      ],
+      [
+       -0.15556349186108065,
+       -0.15556349186101492
+      ],
+      [
+       -0.14978055312111938,
+       -0.1594275279914532
+      ],
+      [
+       -0.49330127018926184,
+       -0.7544228634059693
+      ],
+      [
+       -0.40669872981081845,
+       -0.8044228634059691
+      ],
+      [
+       -0.06214515199300763,
+       -0.2076385606958837
+      ],
+      [
+       -3.9968028886505635e-14,
+       -0.219999999999974
+      ],
+      [
+       0.062145151992927694,
+       -0.2076385606958837
+      ],
+      [
+       0.4066987298107385,
+       -0.8044228634059691
+      ],
+      [
+       0.4933012701891819,
+       -0.7544228634059693
+      ],
+      [
+       0.14978055312103944,
+       -0.1594275279914532
+      ],
+      [
+       0.1555634918610007,
+       -0.15556349186101492
+      ],
+      [
+       0.2032534971524429,
+       -0.0841903551202936
+      ],
+      [
+       0.210054381630977,
+       -0.049999999999974065
+      ],
+      [
+       0.8999999999999604,
+       -0.049999999999974065
+      ],
+      [
+       0.8999999999999604,
+       0.05000000000002558
+      ],
+      [
+       0.210054381630977,
+       0.05000000000002558
+      ],
+      [
+       0.2032534971524429,
+       0.08419035512034512
+      ],
+      [
+       0.1555634918610007,
+       0.15556349186106644
+      ],
+      [
+       0.14978055312103944,
+       0.15942752799150472
+      ],
+      [
+       0.4933012701891819,
+       0.7544228634060204
+      ],
+      [
+       0.4066987298107385,
+       0.8044228634060211
+      ],
+      [
+       0.062145151992927694,
+       0.20763856069593611
+      ],
+      [
+       -3.9968028886505635e-14,
+       0.2200000000000255
+      ],
+      [
+       -0.06214515199300763,
+       0.20763856069593611
+      ],
+      [
+       -0.40669872981081845,
+       0.8044228634060211
+      ],
+      [
+       -0.49330127018926184,
+       0.7544228634060204
+      ],
+      [
+       -0.14978055312111938,
+       0.15942752799150472
+      ],
+      [
+       -0.15556349186108065,
+       0.15556349186106644
+      ],
+      [
+       -0.20325349715252283,
+       0.08419035512034512
+      ],
+      [
+       -0.21005438163105694,
+       0.05000000000002558
+      ],
+      [
+       -0.9000000000000403,
+       0.05000000000002558
+      ]
+     ],
+     "name": "Water wheel"
+    },
+    {
+     "id": "SB-water-o6",
+     "x": 7.5,
+     "y": 0.55,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#161b22",
+     "layers": "A",
+     "kind": "box",
+     "w": 1,
+     "h": 0.5,
+     "fixed": true,
+     "sensor": true,
+     "killer": true,
+     "name": "Drain"
+    },
+    {
+     "id": "SB-water-o7",
+     "x": 1.5,
+     "y": 2.6,
+     "angle": 0,
+     "density": 0.5,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#b07c46",
+     "layers": "A",
+     "kind": "box",
+     "w": 1.2,
+     "h": 0.35,
+     "name": "Boat"
+    },
+    {
+     "id": "SB-water-o8",
+     "x": 4,
+     "y": 2.6,
+     "angle": 0,
+     "density": 0.5,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#b07c46",
+     "layers": "A",
+     "kind": "box",
+     "w": 0.8,
+     "h": 0.3,
+     "name": "Boat"
+    }
+   ],
+   "joints": [
+    {
+     "id": "SB-water-j5",
+     "kind": "hinge",
+     "a": "SB-water-o4",
+     "b": "",
+     "pa": [
+      -3.9968028886505635e-14,
+      2.5757174171303632e-14
+     ],
+     "pb": [
+      -6.4,
+      4.4
+     ]
+    }
+   ],
+   "attachments": [
+    {
+     "id": "SB-water-a2",
+     "on": "",
+     "at": [
+      -7.2,
+      6.6
+     ],
+     "angle": -1.5707963267948966,
+     "kind": "emitter",
+     "rate": 22,
+     "speed": 1,
+     "max": 700
+    }
+   ],
+   "plots": [],
+   "view": {
+    "x": 0,
+    "y": 3,
+    "zoom": 62
+   },
+   "kiosk": {
+    "tools": [
+     "brush",
+     "eraser",
+     "drag",
+     "water"
+    ],
+    "autoplay": true,
+    "resetAfter": 120,
+    "lesson": true,
+    "pan": false,
+    "controls": [
+     {
+      "id": "SB-water-k9",
+      "kind": "switch",
+      "label": "Tap",
+      "target": "SB-water-a2",
+      "value": 1,
+      "color": "#58a6ff"
+     },
+     {
+      "id": "SB-water-k10",
+      "kind": "slider",
+      "label": "Flow",
+      "target": "SB-water-a2",
+      "what": "rate",
+      "min": 0,
+      "max": 50,
+      "value": 22
+     }
+    ],
+    "parts": []
+   },
+   "lesson": {
+    "title": "Steer the water",
+    "steps": [
+     {
+      "title": "Dams",
+      "text": "Paint a wall with the brush to hold the water back. Rub it out to let the water through."
+     },
+     {
+      "title": "Power",
+      "text": "Turn the flow up: the water wheel spins faster."
+     },
+     {
+      "title": "Float",
+      "text": "Which floats, a boat or a steel ball? Pour water round them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "SB-rocket",
+   "name": "Rocket launch",
+   "world": {
+    "gravity": 9.81,
+    "gravityAngle": -90,
+    "air": 0.01,
+    "airDensity": 0.0012,
+    "wind": 0,
+    "attraction": 1,
+    "hz": 60,
+    "timeScale": 1,
+    "grid": true,
+    "sky": "day",
+    "waterSize": 0.1,
+    "viscosity": 0.3
+   },
+   "objects": [
+    {
+     "id": "SB-rocket-ground",
+     "kind": "plane",
+     "name": "Ground",
+     "x": 0,
+     "y": 0,
+     "angle": 0,
+     "fixed": true,
+     "density": 2,
+     "friction": 0.6,
+     "restitution": 0.1,
+     "color": "#5b8c3a",
+     "layers": "ABCDEFGHIJ"
+    },
+    {
+     "id": "SB-rocket-o1",
+     "x": 0,
+     "y": 0.2,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#6e7681",
+     "layers": "AB",
+     "kind": "box",
+     "w": 2.4,
+     "h": 0.4,
+     "fixed": true,
+     "name": "Pad"
+    },
+    {
+     "id": "SB-rocket-o2",
+     "x": -0.32,
+     "y": 2.4,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "A",
+     "kind": "box",
+     "w": 0.08,
+     "h": 4,
+     "fixed": true,
+     "name": "Rail"
+    },
+    {
+     "id": "SB-rocket-o3",
+     "x": 0.32,
+     "y": 2.4,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "A",
+     "kind": "box",
+     "w": 0.08,
+     "h": 4,
+     "fixed": true,
+     "name": "Rail"
+    },
+    {
+     "id": "SB-rocket-o4",
+     "x": 0,
+     "y": 1.4369731800766283,
+     "angle": 0,
+     "density": 0.3,
+     "friction": 0.5,
+     "restitution": 0.05,
+     "color": "#f0f6fc",
+     "layers": "B",
+     "kind": "polygon",
+     "points": [
+      [
+       -0.55,
+       -0.8369731800766285
+      ],
+      [
+       0.55,
+       -0.8369731800766285
+      ],
+      [
+       0.25,
+       -0.33697318007662824
+      ],
+      [
+       0.25,
+       0.7630268199233718
+      ],
+      [
+       0,
+       1.3130268199233717
+      ],
+      [
+       -0.25,
+       0.7630268199233718
+      ],
+      [
+       -0.25,
+       -0.33697318007662824
+      ]
+     ],
+     "name": "Rocket"
+    }
+   ],
+   "joints": [],
+   "attachments": [
+    {
+     "id": "SB-rocket-a5",
+     "on": "SB-rocket-o4",
+     "at": [
+      0,
+      -0.8369731800766284
+     ],
+     "angle": 1.5707963267948966,
+     "kind": "thruster",
+     "force": 9
+    },
+    {
+     "id": "SB-rocket-a6",
+     "on": "SB-rocket-o4",
+     "at": [
+      0,
+      1.2630268199233718
+     ],
+     "angle": 0,
+     "kind": "tracer",
+     "color": "#f0883e",
+     "size": 2,
+     "fade": 8
+    }
+   ],
+   "plots": [],
+   "view": {
+    "x": 0,
+    "y": 12,
+    "zoom": 40
+   },
+   "kiosk": {
+    "tools": [
+     "drag"
+    ],
+    "autoplay": true,
+    "resetAfter": 120,
+    "lesson": true,
+    "pan": false,
+    "controls": [
+     {
+      "id": "SB-rocket-k7",
+      "kind": "button",
+      "label": "Launch",
+      "target": "SB-rocket-a5",
+      "color": "#f85149"
+     },
+     {
+      "id": "SB-rocket-k8",
+      "kind": "slider",
+      "label": "Thrust",
+      "target": "SB-rocket-a5",
+      "what": "force",
+      "min": 2,
+      "max": 20,
+      "value": 9
+     },
+     {
+      "id": "SB-rocket-k9",
+      "kind": "slider",
+      "label": "Wind",
+      "target": "world",
+      "what": "wind",
+      "min": -6,
+      "max": 6,
+      "value": 0
+     }
+    ],
+    "parts": []
+   },
+   "lesson": {
+    "title": "Up and back",
+    "steps": [
+     {
+      "title": "Launch",
+      "text": "Hold Launch: the rocket rises while it pushes harder than its weight."
+     },
+     {
+      "title": "Thrust",
+      "text": "With little thrust it cannot leave the pad. How much does it need?"
+     },
+     {
+      "title": "Wind",
+      "text": "Wind blows it off course: watch the trail."
+     }
+    ]
+   }
+  },
+  {
+   "id": "SB-flyers",
+   "name": "Flyer launcher",
+   "world": {
+    "gravity": 9.81,
+    "gravityAngle": -90,
+    "air": 0.01,
+    "airDensity": 0.0012,
+    "wind": 0,
+    "attraction": 1,
+    "hz": 60,
+    "timeScale": 1,
+    "grid": true,
+    "sky": "day",
+    "waterSize": 0.1,
+    "viscosity": 0.3
+   },
+   "objects": [
+    {
+     "id": "SB-flyers-ground",
+     "kind": "plane",
+     "name": "Ground",
+     "x": 0,
+     "y": 0,
+     "angle": 0,
+     "fixed": true,
+     "density": 2,
+     "friction": 0.6,
+     "restitution": 0.1,
+     "color": "#5b8c3a",
+     "layers": "ABCDEFGHIJ"
+    },
+    {
+     "id": "SB-flyers-o1",
+     "x": -8.5,
+     "y": 1.55,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "A",
+     "kind": "box",
+     "w": 3.2,
+     "h": 0.08,
+     "fixed": true,
+     "name": "Tube"
+    },
+    {
+     "id": "SB-flyers-o2",
+     "x": -8.5,
+     "y": 2.05,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "A",
+     "kind": "box",
+     "w": 3.2,
+     "h": 0.08,
+     "fixed": true,
+     "name": "Tube"
+    },
+    {
+     "id": "SB-flyers-o4",
+     "x": -9.2,
+     "y": 1.8,
+     "angle": 0,
+     "density": 1.6,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#58a6ff",
+     "layers": "A",
+     "kind": "polygon",
+     "points": [
+      [
+       -0.45,
+       -0.02
+      ],
+      [
+       0.35,
+       -0.02
+      ],
+      [
+       0.45,
+       0.02
+      ],
+      [
+       -0.45,
+       0.04
+      ]
+     ],
+     "aero": 1.2,
+     "name": "Glider"
+    },
+    {
+     "id": "SB-flyers-o8",
+     "x": -5,
+     "y": 0.15,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#f0f6fc",
+     "layers": "",
+     "kind": "box",
+     "w": 0.05,
+     "h": 0.3,
+     "fixed": true,
+     "text": "0 m",
+     "textSize": 0.35
+    },
+    {
+     "id": "SB-flyers-o9",
+     "x": 0,
+     "y": 0.15,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#f0f6fc",
+     "layers": "",
+     "kind": "box",
+     "w": 0.05,
+     "h": 0.3,
+     "fixed": true,
+     "text": "5 m",
+     "textSize": 0.35
+    },
+    {
+     "id": "SB-flyers-o10",
+     "x": 5,
+     "y": 0.15,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#f0f6fc",
+     "layers": "",
+     "kind": "box",
+     "w": 0.05,
+     "h": 0.3,
+     "fixed": true,
+     "text": "10 m",
+     "textSize": 0.35
+    },
+    {
+     "id": "SB-flyers-o11",
+     "x": 10,
+     "y": 0.15,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#f0f6fc",
+     "layers": "",
+     "kind": "box",
+     "w": 0.05,
+     "h": 0.3,
+     "fixed": true,
+     "text": "15 m",
+     "textSize": 0.35
+    },
+    {
+     "id": "SB-flyers-o12",
+     "x": 15,
+     "y": 0.15,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#f0f6fc",
+     "layers": "",
+     "kind": "box",
+     "w": 0.05,
+     "h": 0.3,
+     "fixed": true,
+     "text": "20 m",
+     "textSize": 0.35
+    }
+   ],
+   "joints": [],
+   "attachments": [
+    {
+     "id": "SB-flyers-a3",
+     "on": "",
+     "at": [
+      -10.2,
+      1.8
+     ],
+     "angle": 0,
+     "kind": "fan",
+     "force": 22,
+     "reach": 4,
+     "spread": 0.45
+    }
+   ],
+   "plots": [],
+   "view": {
+    "x": 3,
+    "y": 4,
+    "zoom": 46
+   },
+   "kiosk": {
+    "tools": [
+     "drag",
+     "move",
+     "rotate"
+    ],
+    "autoplay": true,
+    "resetAfter": 120,
+    "lesson": true,
+    "pan": false,
+    "controls": [
+     {
+      "id": "SB-flyers-k13",
+      "kind": "button",
+      "label": "Launch",
+      "target": "SB-flyers-a3",
+      "color": "#f85149"
+     },
+     {
+      "id": "SB-flyers-k14",
+      "kind": "slider",
+      "label": "Air",
+      "target": "SB-flyers-a3",
+      "what": "force",
+      "min": 5,
+      "max": 35,
+      "value": 22
+     }
+    ],
+    "parts": [
+     {
+      "id": "SB-flyers-o5",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "density": 1.6,
+      "friction": 0.5,
+      "restitution": 0.2,
+      "color": "#58a6ff",
+      "layers": "A",
+      "kind": "polygon",
+      "points": [
+       [
+        -0.45,
+        -0.02
+       ],
+       [
+        0.35,
+        -0.02
+       ],
+       [
+        0.45,
+        0.02
+       ],
+       [
+        -0.45,
+        0.04
+       ]
+      ],
+      "aero": 1.2,
+      "name": "Glider"
+     },
+     {
+      "id": "SB-flyers-o6",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "density": 2,
+      "friction": 0.5,
+      "restitution": 0.2,
+      "color": "#3fb950",
+      "layers": "A",
+      "kind": "polygon",
+      "points": [
+       [
+        -0.35,
+        -0.06
+       ],
+       [
+        0.35,
+        0
+       ],
+       [
+        -0.35,
+        0.06
+       ]
+      ],
+      "aero": 0.5,
+      "name": "Dart"
+     },
+     {
+      "id": "SB-flyers-o7",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "density": 3,
+      "friction": 0.5,
+      "restitution": 0.2,
+      "color": "#f85149",
+      "layers": "A",
+      "kind": "box",
+      "w": 0.3,
+      "h": 0.15,
+      "name": "Brick"
+     }
+    ]
+   },
+   "lesson": {
+    "title": "Fly further",
+    "steps": [
+     {
+      "title": "Launch",
+      "text": "Put a flyer in the tube and hold Launch."
+     },
+     {
+      "title": "Wings",
+      "text": "The glider’s long wing keeps it up; the brick has none. Which goes furthest?"
+     },
+     {
+      "title": "Aim",
+      "text": "Tilt the flyer a little up (rotate tool) before launching."
+     }
+    ]
+   }
+  },
+  {
+   "id": "SB-light",
+   "name": "Light and lenses",
+   "world": {
+    "gravity": 9.81,
+    "gravityAngle": -90,
+    "air": 0.01,
+    "airDensity": 0.0012,
+    "wind": 0,
+    "attraction": 1,
+    "hz": 60,
+    "timeScale": 1,
+    "grid": true,
+    "sky": "night",
+    "waterSize": 0.1,
+    "viscosity": 0.3,
+    "topDown": true,
+    "floorFriction": 3
+   },
+   "objects": [
+    {
+     "id": "SB-light-o3",
+     "x": -3.6000000000000005,
+     "y": 0.06666666666666667,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#9fd8ff",
+     "layers": "A",
+     "kind": "polygon",
+     "points": [
+      [
+       -0.9999999999999991,
+       -0.6666666666666666
+      ],
+      [
+       1.0000000000000004,
+       -0.6666666666666666
+      ],
+      [
+       4.440892098500626e-16,
+       1.3333333333333333
+      ]
+     ],
+     "opacity": 0.35,
+     "refraction": 1.5,
+     "name": "Prism"
+    },
+    {
+     "id": "SB-light-o4",
+     "x": 1.0000000000000004,
+     "y": -6.907446155472068e-17,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#9fd8ff",
+     "layers": "A",
+     "kind": "polygon",
+     "points": [
+      [
+       -4.440892098500626e-16,
+       -1.2
+      ],
+      [
+       0.05796028004501341,
+       -1.0570144099722942
+      ],
+      [
+       0.10850524568100894,
+       -0.9112423980244455
+      ],
+      [
+       0.1515016540695986,
+       -0.7630682373750622
+      ],
+      [
+       0.18683616131150238,
+       -0.612882533606563
+      ],
+      [
+       0.21441562123521418,
+       -0.4610811949801069
+      ],
+      [
+       0.23416733094193498,
+       -0.30806438877200104
+      ],
+      [
+       0.24603922245948917,
+       -0.15423548638281065
+      ],
+      [
+       0.24999999999999956,
+       6.907446155472068e-17
+      ],
+      [
+       0.24603922245948917,
+       0.15423548638281076
+      ],
+      [
+       0.23416733094193498,
+       0.30806438877200115
+      ],
+      [
+       0.21441562123521418,
+       0.461081194980107
+      ],
+      [
+       0.18683616131150282,
+       0.6128825336065632
+      ],
+      [
+       0.1515016540695986,
+       0.7630682373750624
+      ],
+      [
+       0.10850524568100894,
+       0.9112423980244458
+      ],
+      [
+       0.05796028004501341,
+       1.0570144099722942
+      ],
+      [
+       -4.440892098500626e-16,
+       1.2
+      ],
+      [
+       -4.440892098500626e-16,
+       1.2
+      ],
+      [
+       -0.0579602800450143,
+       1.0570144099722942
+      ],
+      [
+       -0.10850524568100983,
+       0.9112423980244457
+      ],
+      [
+       -0.15150165406959948,
+       0.7630682373750625
+      ],
+      [
+       -0.18683616131150327,
+       0.6128825336065632
+      ],
+      [
+       -0.21441562123521507,
+       0.461081194980107
+      ],
+      [
+       -0.23416733094193587,
+       0.30806438877200115
+      ],
+      [
+       -0.24603922245949006,
+       0.15423548638281076
+      ],
+      [
+       -0.25000000000000044,
+       6.907446155472068e-17
+      ],
+      [
+       -0.24603922245949006,
+       -0.15423548638281065
+      ],
+      [
+       -0.23416733094193587,
+       -0.30806438877200104
+      ],
+      [
+       -0.21441562123521507,
+       -0.4610811949801069
+      ],
+      [
+       -0.1868361613115037,
+       -0.612882533606563
+      ],
+      [
+       -0.15150165406959948,
+       -0.7630682373750621
+      ],
+      [
+       -0.10850524568100983,
+       -0.9112423980244456
+      ],
+      [
+       -0.0579602800450143,
+       -1.0570144099722942
+      ],
+      [
+       -4.440892098500626e-16,
+       -1.2
+      ]
+     ],
+     "opacity": 0.35,
+     "refraction": 1.5,
+     "name": "Lens"
+    },
+    {
+     "id": "SB-light-o5",
+     "x": 6,
+     "y": 1.8,
+     "angle": 0.5,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#d0d7de",
+     "layers": "A",
+     "kind": "box",
+     "w": 0.15,
+     "h": 2.2,
+     "reflective": true,
+     "name": "Mirror"
+    },
+    {
+     "id": "SB-light-o6",
+     "x": 0.5,
+     "y": -3.2,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#3d8fd6",
+     "layers": "A",
+     "kind": "box",
+     "w": 2.4,
+     "h": 1.4,
+     "opacity": 0.4,
+     "refraction": 1.33,
+     "name": "Water tank"
+    }
+   ],
+   "joints": [],
+   "attachments": [
+    {
+     "id": "SB-light-a1",
+     "on": "",
+     "at": [
+      -9,
+      1
+     ],
+     "angle": 0,
+     "kind": "laser",
+     "color": "#ff3030",
+     "width": 3,
+     "reach": 60
+    },
+    {
+     "id": "SB-light-a2",
+     "on": "",
+     "at": [
+      -9,
+      -1.2
+     ],
+     "angle": 0.08,
+     "kind": "laser",
+     "color": "#3fb950",
+     "width": 3,
+     "reach": 60
+    }
+   ],
+   "plots": [],
+   "view": {
+    "x": 0,
+    "y": 0,
+    "zoom": 70
+   },
+   "kiosk": {
+    "tools": [
+     "move",
+     "rotate"
+    ],
+    "autoplay": true,
+    "resetAfter": 120,
+    "lesson": true,
+    "pan": false,
+    "controls": [],
+    "parts": [
+     {
+      "id": "SB-light-o7",
+      "x": 0,
+      "y": -0.0333333333333333,
+      "angle": 0,
+      "density": 2,
+      "friction": 0.5,
+      "restitution": 0.2,
+      "color": "#9fd8ff",
+      "layers": "A",
+      "kind": "polygon",
+      "points": [
+       [
+        -1,
+        -0.5666666666666667
+       ],
+       [
+        1,
+        -0.5666666666666667
+       ],
+       [
+        0,
+        1.1333333333333333
+       ]
+      ],
+      "opacity": 0.35,
+      "refraction": 1.5,
+      "name": "Prism"
+     },
+     {
+      "id": "SB-light-o8",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "density": 2,
+      "friction": 0.5,
+      "restitution": 0.2,
+      "color": "#d0d7de",
+      "layers": "A",
+      "kind": "box",
+      "w": 0.15,
+      "h": 2,
+      "reflective": true,
+      "name": "Mirror"
+     },
+     {
+      "id": "SB-light-o9",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "density": 2,
+      "friction": 0.5,
+      "restitution": 0.2,
+      "color": "#9fd8ff",
+      "layers": "A",
+      "kind": "box",
+      "w": 1.6,
+      "h": 1,
+      "opacity": 0.35,
+      "refraction": 1.5,
+      "name": "Glass block"
+     }
+    ]
+   },
+   "lesson": {
+    "title": "Bend the light",
+    "steps": [
+     {
+      "title": "Prism",
+      "text": "Light slows down in glass and bends where it goes in and out."
+     },
+     {
+      "title": "Lens",
+      "text": "A curved lens bends light towards a point. Move the lens: where do the beams meet?"
+     },
+     {
+      "title": "Mirror",
+      "text": "Turn the mirror to send the beam back through the lens."
+     }
+    ]
+   }
+  },
+  {
+   "id": "SB-turntable",
+   "name": "Turntable",
+   "world": {
+    "gravity": 9.81,
+    "gravityAngle": -90,
+    "air": 0.01,
+    "airDensity": 0.0012,
+    "wind": 0,
+    "attraction": 1,
+    "hz": 60,
+    "timeScale": 1,
+    "grid": true,
+    "sky": "plain",
+    "waterSize": 0.1,
+    "viscosity": 0.3,
+    "topDown": true,
+    "floorFriction": 0.6,
+    "background": "#21262d"
+   },
+   "objects": [
+    {
+     "id": "SB-turntable-o1",
+     "x": 0,
+     "y": 0,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#30363d",
+     "layers": "",
+     "kind": "circle",
+     "radius": 3,
+     "platform": true,
+     "drive": {
+      "kind": "spin",
+      "speed": 8
+     },
+     "name": "Turntable"
+    },
+    {
+     "id": "SB-turntable-o2",
+     "x": 0,
+     "y": 6.5,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#6e7681",
+     "layers": "A",
+     "kind": "box",
+     "w": 14,
+     "h": 0.3,
+     "fixed": true,
+     "name": "Fence"
+    },
+    {
+     "id": "SB-turntable-o3",
+     "x": 0,
+     "y": -6.5,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#6e7681",
+     "layers": "A",
+     "kind": "box",
+     "w": 14,
+     "h": 0.3,
+     "fixed": true,
+     "name": "Fence"
+    },
+    {
+     "id": "SB-turntable-o4",
+     "x": 6.9,
+     "y": 0,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#6e7681",
+     "layers": "A",
+     "kind": "box",
+     "w": 0.3,
+     "h": 13,
+     "fixed": true,
+     "name": "Fence"
+    },
+    {
+     "id": "SB-turntable-o5",
+     "x": -6.9,
+     "y": 0,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#6e7681",
+     "layers": "A",
+     "kind": "box",
+     "w": 0.3,
+     "h": 13,
+     "fixed": true,
+     "name": "Fence"
+    },
+    {
+     "id": "SB-turntable-o6",
+     "x": 0.8,
+     "y": 0,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#58a6ff",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.25
+    },
+    {
+     "id": "SB-turntable-o7",
+     "x": 1.8,
+     "y": 0.4,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#3fb950",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.25
+    },
+    {
+     "id": "SB-turntable-o8",
+     "x": 2.6,
+     "y": -0.6,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#d29922",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.25
+    },
+    {
+     "id": "SB-turntable-o9",
+     "x": -1.4,
+     "y": 1,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#bc8cff",
+     "layers": "A",
+     "kind": "box",
+     "w": 0.45,
+     "h": 0.45
+    }
+   ],
+   "joints": [],
+   "attachments": [
+    {
+     "id": "SB-turntable-a10",
+     "on": "SB-turntable-o6",
+     "at": [
+      0,
+      0
+     ],
+     "angle": 0,
+     "kind": "tracer",
+     "color": "#58a6ff",
+     "fade": 6
+    },
+    {
+     "id": "SB-turntable-a11",
+     "on": "SB-turntable-o7",
+     "at": [
+      0,
+      0
+     ],
+     "angle": 0,
+     "kind": "tracer",
+     "color": "#3fb950",
+     "fade": 6
+    }
+   ],
+   "plots": [],
+   "view": {
+    "x": 0,
+    "y": 0,
+    "zoom": 70
+   },
+   "kiosk": {
+    "tools": [
+     "drag",
+     "move"
+    ],
+    "autoplay": true,
+    "resetAfter": 120,
+    "lesson": true,
+    "pan": false,
+    "controls": [
+     {
+      "id": "SB-turntable-k15",
+      "kind": "switch",
+      "label": "Spin",
+      "target": "SB-turntable-o1",
+      "value": 1,
+      "color": "#3fb950"
+     },
+     {
+      "id": "SB-turntable-k16",
+      "kind": "slider",
+      "label": "Speed (rev/min)",
+      "target": "SB-turntable-o1",
+      "what": "speed",
+      "min": 0,
+      "max": 60,
+      "value": 8
+     }
+    ],
+    "parts": [
+     {
+      "id": "SB-turntable-o12",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "density": 2,
+      "friction": 0.5,
+      "restitution": 0.2,
+      "color": "#58a6ff",
+      "layers": "A",
+      "kind": "circle",
+      "radius": 0.25,
+      "name": "Puck"
+     },
+     {
+      "id": "SB-turntable-o13",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "density": 8,
+      "friction": 0.5,
+      "restitution": 0.2,
+      "color": "#8b949e",
+      "layers": "A",
+      "kind": "circle",
+      "radius": 0.25,
+      "name": "Heavy puck"
+     },
+     {
+      "id": "SB-turntable-o14",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "density": 2,
+      "friction": 0.5,
+      "restitution": 0.2,
+      "color": "#bc8cff",
+      "layers": "A",
+      "kind": "box",
+      "w": 0.45,
+      "h": 0.45,
+      "name": "Cube"
+     }
+    ]
+   },
+   "lesson": {
+    "title": "Hold on!",
+    "steps": [
+     {
+      "title": "Spin up",
+      "text": "Turn the speed up slowly. Which pucks fly off first: near the middle or near the edge?"
+     },
+     {
+      "title": "Heavy or light",
+      "text": "A heavy puck and a light one at the same place: which slides first? (Neither, until the speed is the same.)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "SB-magnets",
+   "name": "Magnets",
+   "world": {
+    "gravity": 9.81,
+    "gravityAngle": -90,
+    "air": 0.01,
+    "airDensity": 0.0012,
+    "wind": 0,
+    "attraction": 1,
+    "hz": 60,
+    "timeScale": 1,
+    "grid": true,
+    "sky": "plain",
+    "waterSize": 0.1,
+    "viscosity": 0.3,
+    "topDown": true,
+    "floorFriction": 1,
+    "background": "#22272e"
+   },
+   "objects": [
+    {
+     "id": "SB-magnets-o1",
+     "x": -3,
+     "y": 1,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#da3633",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.5,
+     "fixed": true,
+     "attraction": 25,
+     "name": "Magnet",
+     "text": "N",
+     "textSize": 0.4
+    },
+    {
+     "id": "SB-magnets-o2",
+     "x": 0,
+     "y": -1.5,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#da3633",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.5,
+     "fixed": true,
+     "attraction": 25,
+     "name": "Magnet",
+     "text": "N",
+     "textSize": 0.4
+    },
+    {
+     "id": "SB-magnets-o3",
+     "x": 3,
+     "y": 1,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#da3633",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.5,
+     "fixed": true,
+     "attraction": 25,
+     "name": "Magnet",
+     "text": "N",
+     "textSize": 0.4
+    },
+    {
+     "id": "SB-magnets-o4",
+     "x": -6,
+     "y": 3.6,
+     "angle": 0,
+     "density": 7.8,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.15,
+     "attraction": 0.4,
+     "name": "Washer"
+    },
+    {
+     "id": "SB-magnets-o5",
+     "x": -5.5,
+     "y": 3.6,
+     "angle": 0,
+     "density": 7.8,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.15,
+     "attraction": 0.4,
+     "name": "Washer"
+    },
+    {
+     "id": "SB-magnets-o6",
+     "x": -5,
+     "y": 3.6,
+     "angle": 0,
+     "density": 7.8,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.15,
+     "attraction": 0.4,
+     "name": "Washer"
+    },
+    {
+     "id": "SB-magnets-o7",
+     "x": -4.5,
+     "y": 3.6,
+     "angle": 0,
+     "density": 7.8,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.15,
+     "attraction": 0.4,
+     "name": "Washer"
+    },
+    {
+     "id": "SB-magnets-o8",
+     "x": -4,
+     "y": 3.6,
+     "angle": 0,
+     "density": 7.8,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.15,
+     "attraction": 0.4,
+     "name": "Washer"
+    },
+    {
+     "id": "SB-magnets-o9",
+     "x": -3.5,
+     "y": 3.6,
+     "angle": 0,
+     "density": 7.8,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.15,
+     "attraction": 0.4,
+     "name": "Washer"
+    },
+    {
+     "id": "SB-magnets-o10",
+     "x": -6,
+     "y": 4.1,
+     "angle": 0,
+     "density": 7.8,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.15,
+     "attraction": 0.4,
+     "name": "Washer"
+    },
+    {
+     "id": "SB-magnets-o11",
+     "x": -5.5,
+     "y": 4.1,
+     "angle": 0,
+     "density": 7.8,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.15,
+     "attraction": 0.4,
+     "name": "Washer"
+    },
+    {
+     "id": "SB-magnets-o12",
+     "x": -5,
+     "y": 4.1,
+     "angle": 0,
+     "density": 7.8,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.15,
+     "attraction": 0.4,
+     "name": "Washer"
+    },
+    {
+     "id": "SB-magnets-o13",
+     "x": -4.5,
+     "y": 4.1,
+     "angle": 0,
+     "density": 7.8,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.15,
+     "attraction": 0.4,
+     "name": "Washer"
+    },
+    {
+     "id": "SB-magnets-o14",
+     "x": -4,
+     "y": 4.1,
+     "angle": 0,
+     "density": 7.8,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.15,
+     "attraction": 0.4,
+     "name": "Washer"
+    },
+    {
+     "id": "SB-magnets-o15",
+     "x": -3.5,
+     "y": 4.1,
+     "angle": 0,
+     "density": 7.8,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.15,
+     "attraction": 0.4,
+     "name": "Washer"
+    },
+    {
+     "id": "SB-magnets-o16",
+     "x": -6,
+     "y": 4.6,
+     "angle": 0,
+     "density": 7.8,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.15,
+     "attraction": 0.4,
+     "name": "Washer"
+    },
+    {
+     "id": "SB-magnets-o17",
+     "x": -5.5,
+     "y": 4.6,
+     "angle": 0,
+     "density": 7.8,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.15,
+     "attraction": 0.4,
+     "name": "Washer"
+    },
+    {
+     "id": "SB-magnets-o18",
+     "x": -5,
+     "y": 4.6,
+     "angle": 0,
+     "density": 7.8,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.15,
+     "attraction": 0.4,
+     "name": "Washer"
+    },
+    {
+     "id": "SB-magnets-o19",
+     "x": -4.5,
+     "y": 4.6,
+     "angle": 0,
+     "density": 7.8,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.15,
+     "attraction": 0.4,
+     "name": "Washer"
+    },
+    {
+     "id": "SB-magnets-o20",
+     "x": -4,
+     "y": 4.6,
+     "angle": 0,
+     "density": 7.8,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.15,
+     "attraction": 0.4,
+     "name": "Washer"
+    },
+    {
+     "id": "SB-magnets-o21",
+     "x": -3.5,
+     "y": 4.6,
+     "angle": 0,
+     "density": 7.8,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.15,
+     "attraction": 0.4,
+     "name": "Washer"
+    }
+   ],
+   "joints": [],
+   "attachments": [],
+   "plots": [],
+   "view": {
+    "x": 0,
+    "y": 0,
+    "zoom": 80
+   },
+   "kiosk": {
+    "tools": [
+     "drag"
+    ],
+    "autoplay": true,
+    "resetAfter": 120,
+    "lesson": true,
+    "pan": false,
+    "controls": [],
+    "parts": [
+     {
+      "id": "SB-magnets-o22",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "density": 7.8,
+      "friction": 0.5,
+      "restitution": 0.2,
+      "color": "#8b949e",
+      "layers": "A",
+      "kind": "circle",
+      "radius": 0.15,
+      "attraction": 0.4,
+      "name": "Washer"
+     },
+     {
+      "id": "SB-magnets-o23",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "density": 7.8,
+      "friction": 0.5,
+      "restitution": 0.2,
+      "color": "#6e7681",
+      "layers": "A",
+      "kind": "box",
+      "w": 0.8,
+      "h": 0.08,
+      "attraction": 0.4,
+      "name": "Nail"
+     }
+    ]
+   },
+   "lesson": {
+    "title": "Build on magnets",
+    "steps": [
+     {
+      "title": "Pull",
+      "text": "Drag washers near a magnet: close up the pull is strong; a little further away it is much weaker."
+     },
+     {
+      "title": "Stack",
+      "text": "How many washers can one magnet hold in a chain?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "SB-race",
+   "name": "Car race",
+   "world": {
+    "gravity": 9.81,
+    "gravityAngle": -90,
+    "air": 0.01,
+    "airDensity": 0.0012,
+    "wind": 0,
+    "attraction": 1,
+    "hz": 60,
+    "timeScale": 1,
+    "grid": true,
+    "sky": "day",
+    "waterSize": 0.1,
+    "viscosity": 0.3
+   },
+   "objects": [
+    {
+     "id": "SB-race-ground",
+     "kind": "plane",
+     "name": "Ground",
+     "x": 0,
+     "y": 0,
+     "angle": 0,
+     "fixed": true,
+     "density": 2,
+     "friction": 0.6,
+     "restitution": 0.1,
+     "color": "#5b8c3a",
+     "layers": "ABCDEFGHIJ"
+    },
+    {
+     "id": "SB-race-o1",
+     "x": -10.323529411764707,
+     "y": 2.1176470588235294,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.7,
+     "restitution": 0.2,
+     "color": "#8b5a2b",
+     "layers": "A",
+     "kind": "polygon",
+     "points": [
+      [
+       -2.6764705882352935,
+       -2.1176470588235294
+      ],
+      [
+       5.3235294117647065,
+       -2.1176470588235294
+      ],
+      [
+       -2.1764705882352935,
+       3.8823529411764706
+      ],
+      [
+       -2.6764705882352935,
+       3.8823529411764706
+      ]
+     ],
+     "fixed": true,
+     "name": "Ramp"
+    },
+    {
+     "id": "SB-race-o2",
+     "x": -10.6,
+     "y": 5.18,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#f85149",
+     "layers": "A",
+     "kind": "box",
+     "w": 0.15,
+     "h": 1.4,
+     "name": "Gate",
+     "drive": {
+      "kind": "slide",
+      "axis": 90,
+      "speed": 4
+     },
+     "scripts": {
+      "postStep": "if (!world.t0 && self.y > 6.08) world.t0 = world.time;"
+     }
+    },
+    {
+     "id": "SB-race-o3",
+     "x": -11.6,
+     "y": 6.029999999999999,
+     "angle": -0.6747409422235527,
+     "density": 1,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#58a6ff",
+     "layers": "A",
+     "kind": "box",
+     "w": 1.3,
+     "h": 0.25,
+     "name": "Car"
+    },
+    {
+     "id": "SB-race-o4",
+     "x": -12.05,
+     "y": 6.090000000000001,
+     "angle": 0,
+     "density": 1,
+     "friction": 0.9,
+     "restitution": 0.2,
+     "color": "#2d333b",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.25
+    },
+    {
+     "id": "SB-race-o5",
+     "x": -11.15,
+     "y": 5.370000000000001,
+     "angle": 0,
+     "density": 1,
+     "friction": 0.9,
+     "restitution": 0.2,
+     "color": "#2d333b",
+     "layers": "A",
+     "kind": "circle",
+     "radius": 0.25
+    },
+    {
+     "id": "SB-race-o8",
+     "x": 12,
+     "y": 1.5,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#f0f6fc",
+     "layers": "A",
+     "kind": "box",
+     "w": 0.2,
+     "h": 3,
+     "fixed": true,
+     "sensor": true,
+     "opacity": 0.5,
+     "name": "Finish",
+     "textSize": 0.4,
+     "scripts": {
+      "onCollide": "if (!self.done) { self.done = true; self.text = ((world.time - (world.t0 || 0))).toFixed(2) + \" s\"; }"
+     }
+    }
+   ],
+   "joints": [
+    {
+     "id": "SB-race-j6",
+     "kind": "hinge",
+     "a": "SB-race-o4",
+     "b": "SB-race-o3",
+     "pa": [
+      0,
+      0
+     ],
+     "pb": [
+      -0.3888726671026308,
+      -0.2342606428329087
+     ]
+    },
+    {
+     "id": "SB-race-j7",
+     "kind": "hinge",
+     "a": "SB-race-o5",
+     "b": "SB-race-o3",
+     "pa": [
+      0,
+      0
+     ],
+     "pb": [
+      0.7636896956352821,
+      -0.2342606428329082
+     ]
+    }
+   ],
+   "attachments": [],
+   "plots": [],
+   "view": {
+    "x": 1,
+    "y": 3,
+    "zoom": 52
+   },
+   "kiosk": {
+    "tools": [
+     "drag",
+     "move",
+     "rotate",
+     "hinge",
+     "fixate",
+     "eraser"
+    ],
+    "autoplay": true,
+    "resetAfter": 120,
+    "lesson": true,
+    "pan": false,
+    "controls": [
+     {
+      "id": "SB-race-k13",
+      "kind": "switch",
+      "label": "Open the gate",
+      "target": "SB-race-o2",
+      "color": "#3fb950"
+     }
+    ],
+    "parts": [
+     {
+      "id": "SB-race-o9",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "density": 1,
+      "friction": 0.5,
+      "restitution": 0.2,
+      "color": "#58a6ff",
+      "layers": "A",
+      "kind": "box",
+      "w": 1.3,
+      "h": 0.25,
+      "name": "Chassis"
+     },
+     {
+      "id": "SB-race-o10",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "density": 1,
+      "friction": 0.9,
+      "restitution": 0.2,
+      "color": "#2d333b",
+      "layers": "A",
+      "kind": "circle",
+      "radius": 0.2,
+      "name": "Small wheel"
+     },
+     {
+      "id": "SB-race-o11",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "density": 1,
+      "friction": 0.9,
+      "restitution": 0.2,
+      "color": "#2d333b",
+      "layers": "A",
+      "kind": "circle",
+      "radius": 0.35,
+      "name": "Big wheel"
+     },
+     {
+      "id": "SB-race-o12",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "density": 8,
+      "friction": 0.5,
+      "restitution": 0.2,
+      "color": "#8b949e",
+      "layers": "A",
+      "kind": "box",
+      "w": 0.3,
+      "h": 0.3,
+      "name": "Weight"
+     }
+    ]
+   },
+   "lesson": {
+    "title": "Fastest car",
+    "steps": [
+     {
+      "title": "Race",
+      "text": "Open the gate. The finish line shows the time."
+     },
+     {
+      "title": "Change it",
+      "text": "Build your own car: a chassis, wheels on axles (axle tool), and weights glued on. Big wheels or small? Heavy or light?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "SB-balltrack",
+   "name": "Ball track wall",
+   "world": {
+    "gravity": 9.81,
+    "gravityAngle": -90,
+    "air": 0.01,
+    "airDensity": 0.0012,
+    "wind": 0,
+    "attraction": 1,
+    "hz": 60,
+    "timeScale": 1,
+    "grid": true,
+    "sky": "plain",
+    "waterSize": 0.1,
+    "viscosity": 0.3,
+    "background": "#2d333b"
+   },
+   "objects": [
+    {
+     "id": "SB-balltrack-o2",
+     "x": -9.3,
+     "y": 9.6,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#6e7681",
+     "layers": "A",
+     "kind": "box",
+     "w": 0.4,
+     "h": 0.5,
+     "fixed": true,
+     "name": "Feeder"
+    },
+    {
+     "id": "SB-balltrack-o3",
+     "x": 6.000000000000003,
+     "y": 0.9499999999999997,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#8b949e",
+     "layers": "A",
+     "kind": "polygon",
+     "points": [
+      [
+       -1.5000000000000027,
+       -0.44999999999999973
+      ],
+      [
+       1.4999999999999973,
+       -0.44999999999999973
+      ],
+      [
+       1.4999999999999973,
+       1.1500000000000004
+      ],
+      [
+       1.3999999999999977,
+       1.1500000000000004
+      ],
+      [
+       1.3999999999999977,
+       -0.34999999999999976
+      ],
+      [
+       -1.400000000000003,
+       -0.34999999999999976
+      ],
+      [
+       -1.400000000000003,
+       1.1500000000000004
+      ],
+      [
+       -1.5000000000000027,
+       1.1500000000000004
+      ]
+     ],
+     "fixed": true,
+     "name": "Bucket"
+    },
+    {
+     "id": "SB-balltrack-o4",
+     "x": 6,
+     "y": 0.9,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#3fb950",
+     "layers": "A",
+     "kind": "box",
+     "w": 2.6,
+     "h": 0.5,
+     "fixed": true,
+     "sensor": true,
+     "opacity": 0.25,
+     "name": "Catch",
+     "textSize": 0.45,
+     "scripts": {
+      "onCollide": "if (e.other.name === \"Ball\") { self.count = (self.count || 0) + 1; self.text = String(self.count); }"
+     }
+    },
+    {
+     "id": "SB-balltrack-o5",
+     "x": 0,
+     "y": -0.5,
+     "angle": 0,
+     "density": 2,
+     "friction": 0.5,
+     "restitution": 0.2,
+     "color": "#161b22",
+     "layers": "A",
+     "kind": "box",
+     "w": 30,
+     "h": 0.4,
+     "fixed": true,
+     "sensor": true,
+     "killer": true,
+     "name": "Floor drain"
+    }
+   ],
+   "joints": [],
+   "attachments": [
+    {
+     "id": "SB-balltrack-a1",
+     "on": "",
+     "at": [
+      -9,
+      9.6
+     ],
+     "angle": 0,
+     "kind": "emitter",
+     "rate": 2,
+     "speed": 1.4,
+     "template": {
+      "id": "ball",
+      "kind": "circle",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "radius": 0.15,
+      "density": 2,
+      "friction": 0.3,
+      "restitution": 0.3,
+      "color": "#ffd33d",
+      "layers": "A",
+      "name": "Ball"
+     },
+     "max": 15,
+     "life": 60
+    },
+    {
+     "id": "SB-balltrack-a6",
+     "on": "",
+     "at": [
+      -4,
+      6
+     ],
+     "angle": 0,
+     "kind": "peg",
+     "snap": 0.45
+    },
+    {
+     "id": "SB-balltrack-a7",
+     "on": "",
+     "at": [
+      0,
+      4
+     ],
+     "angle": 0,
+     "kind": "peg",
+     "snap": 0.45
+    },
+    {
+     "id": "SB-balltrack-a8",
+     "on": "",
+     "at": [
+      3,
+      7
+     ],
+     "angle": 0,
+     "kind": "peg",
+     "snap": 0.45
+    }
+   ],
+   "plots": [],
+   "view": {
+    "x": 0,
+    "y": 5,
+    "zoom": 66
+   },
+   "kiosk": {
+    "tools": [
+     "move",
+     "rotate",
+     "eraser"
+    ],
+    "autoplay": true,
+    "resetAfter": 120,
+    "lesson": true,
+    "pan": false,
+    "controls": [
+     {
+      "id": "SB-balltrack-k15",
+      "kind": "button",
+      "label": "Drop balls",
+      "target": "SB-balltrack-a1",
+      "color": "#ffd33d"
+     }
+    ],
+    "parts": [
+     {
+      "id": "SB-balltrack-o9",
+      "x": 1.5,
+      "y": -0.19999999999999998,
+      "angle": 0,
+      "density": 2,
+      "friction": 0.3,
+      "restitution": 0.2,
+      "color": "#b07c46",
+      "layers": "A",
+      "kind": "polygon",
+      "points": [
+       [
+        -1.507929823205461,
+        0.1405263259590419
+       ],
+       [
+        1.492070176794539,
+        -0.2594736740409581
+       ],
+       [
+        1.507929823205461,
+        -0.140526325959042
+       ],
+       [
+        -1.492070176794539,
+        0.25947367404095806
+       ]
+      ],
+      "fixed": true,
+      "name": "Long ramp"
+     },
+     {
+      "id": "SB-balltrack-o10",
+      "x": 0.75,
+      "y": -0.125,
+      "angle": 0,
+      "density": 2,
+      "friction": 0.3,
+      "restitution": 0.2,
+      "color": "#b07c46",
+      "layers": "A",
+      "kind": "polygon",
+      "points": [
+       [
+        -0.7598639392383214,
+        0.06581636457007137
+       ],
+       [
+        0.7401360607616785,
+        -0.18418363542992866
+       ],
+       [
+        0.7598639392383215,
+        -0.06581636457007137
+       ],
+       [
+        -0.7401360607616786,
+        0.18418363542992863
+       ]
+      ],
+      "fixed": true,
+      "name": "Short ramp"
+     },
+     {
+      "id": "SB-balltrack-o11",
+      "x": 0.5477801236082811,
+      "y": -0.9522198763917191,
+      "angle": 0,
+      "density": 2,
+      "friction": 0.3,
+      "restitution": 0.2,
+      "color": "#b07c46",
+      "layers": "A",
+      "kind": "polygon",
+      "points": [
+       [
+        -0.6074912072086129,
+        0.9463388479719455
+       ],
+       [
+        -0.5778051610373206,
+        0.647878974046559
+       ],
+       [
+        -0.4890321943258884,
+        0.35523372190217906
+       ],
+       [
+        -0.34487271880025167,
+        0.08553031288113977
+       ],
+       [
+        -0.15086670225929533,
+        -0.15086670225929488
+       ],
+       [
+        0.08553031288113933,
+        -0.3448727188002514
+       ],
+       [
+        0.3552337219021787,
+        -0.4890321943258882
+       ],
+       [
+        0.6478789740465587,
+        -0.5778051610373203
+       ],
+       [
+        0.946338847971945,
+        -0.6074912072086127
+       ],
+       [
+        0.9581009048114923,
+        -0.48806904000794904
+       ],
+       [
+        0.6712898126884943,
+        -0.4601109273889328
+       ],
+       [
+        0.40115573378598957,
+        -0.37816665042453357
+       ],
+       [
+        0.1521987408434915,
+        -0.24509636532394596
+       ],
+       [
+        -0.06601388851690959,
+        -0.06601388851690926
+       ],
+       [
+        -0.24509636532394624,
+        0.15219874084349194
+       ],
+       [
+        -0.378166650424534,
+        0.4011557337859899
+       ],
+       [
+        -0.4601109273889329,
+        0.6712898126884944
+       ],
+       [
+        -0.48806904000794926,
+        0.9581009048114928
+       ]
+      ],
+      "fixed": true,
+      "name": "Curve"
+     },
+     {
+      "id": "SB-balltrack-o12",
+      "x": 0,
+      "y": 0.2102564102564103,
+      "angle": 0,
+      "density": 2,
+      "friction": 0.5,
+      "restitution": 0.2,
+      "color": "#8b949e",
+      "layers": "A",
+      "kind": "polygon",
+      "points": [
+       [
+        -0.15,
+        -0.31025641025641026
+       ],
+       [
+        0.15,
+        -0.31025641025641026
+       ],
+       [
+        0.9,
+        0.3897435897435897
+       ],
+       [
+        0.8,
+        0.3897435897435897
+       ],
+       [
+        0.1,
+        -0.2102564102564103
+       ],
+       [
+        -0.1,
+        -0.2102564102564103
+       ],
+       [
+        -0.8,
+        0.3897435897435897
+       ],
+       [
+        -0.9,
+        0.3897435897435897
+       ]
+      ],
+      "fixed": true,
+      "name": "Funnel"
+     },
+     {
+      "id": "SB-balltrack-o13",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "density": 2,
+      "friction": 0.5,
+      "restitution": 0.9,
+      "color": "#f85149",
+      "layers": "A",
+      "kind": "circle",
+      "radius": 0.2,
+      "fixed": true,
+      "name": "Bumper"
+     },
+     {
+      "id": "SB-balltrack-o14",
+      "x": 1.0194923967403027e-17,
+      "y": 1.0559028394810279e-17,
+      "angle": 0,
+      "density": 0.5,
+      "friction": 0.5,
+      "restitution": 0.2,
+      "color": "#bc8cff",
+      "layers": "A",
+      "kind": "polygon",
+      "points": [
+       [
+        -0.6,
+        -0.040000000000000015
+       ],
+       [
+        -0.1092820323027551,
+        -0.040000000000000015
+       ],
+       [
+        -0.10392304845413265,
+        -0.060000000000000026
+       ],
+       [
+        -0.06000000000000006,
+        -0.10392304845413262
+       ],
+       [
+        -0.040000000000000015,
+        -0.10928203230275506
+       ],
+       [
+        -0.04000000000000004,
+        -0.6
+       ],
+       [
+        0.03999999999999996,
+        -0.6
+       ],
+       [
+        0.03999999999999999,
+        -0.10928203230275506
+       ],
+       [
+        0.060000000000000005,
+        -0.10392304845413262
+       ],
+       [
+        0.10392304845413258,
+        -0.06000000000000007
+       ],
+       [
+        0.10928203230275506,
+        -0.040000000000000015
+       ],
+       [
+        0.6,
+        -0.040000000000000015
+       ],
+       [
+        0.6,
+        0.03999999999999999
+       ],
+       [
+        0.10928203230275506,
+        0.03999999999999999
+       ],
+       [
+        0.10392304845413262,
+        0.05999999999999998
+       ],
+       [
+        0.060000000000000005,
+        0.10392304845413261
+       ],
+       [
+        0.03999999999999999,
+        0.10928203230275507
+       ],
+       [
+        0.04000000000000003,
+        0.6
+       ],
+       [
+        -0.03999999999999997,
+        0.6
+       ],
+       [
+        -0.040000000000000015,
+        0.10928203230275507
+       ],
+       [
+        -0.05999999999999998,
+        0.10392304845413261
+       ],
+       [
+        -0.10392304845413265,
+        0.05999999999999998
+       ],
+       [
+        -0.1092820323027551,
+        0.03999999999999999
+       ],
+       [
+        -0.6,
+        0.03999999999999999
+       ]
+      ],
+      "name": "Spinner (hang it on a peg)"
+     }
+    ]
+   },
+   "lesson": {
+    "title": "Get the balls in the bucket",
+    "steps": [
+     {
+      "title": "Build",
+      "text": "Drag ramps from the tray onto the wall; turn them with the rotate tool."
+     },
+     {
+      "title": "Test",
+      "text": "Hold Drop balls. How many land in the bucket?",
+      "check": "world.find(\"Catch\") && world.find(\"Catch\").count >= 5"
+     }
+    ]
+   }
+  }
+ ]
+}

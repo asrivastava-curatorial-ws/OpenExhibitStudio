@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="color-scheme" content="dark" />
+    <title>Virtual tour</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #000; overflow: hidden; touch-action: none; font-family: 'Noto Sans', system-ui, sans-serif; }
+      #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+      #msg { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #8b949e; font: 16px system-ui, sans-serif; text-align: center; }
+      #vr { position: fixed; right: 16px; bottom: 16px; display: none; padding: 10px 16px; border-radius: 8px; border: 1px solid #58a6ff; background: #0d1117cc; color: #f0f6fc; font: 600 15px system-ui, sans-serif; }
+    </style>
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="msg">Loading the tour…</div>
+    <button id="vr">Enter VR</button>
+    <script type="module" src="/src/pages/tour.tsx"></script>
+  </body>
+</html>

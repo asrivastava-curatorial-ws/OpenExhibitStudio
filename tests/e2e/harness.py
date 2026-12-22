@@ -1,5 +1,5 @@
 """Starts an OpenExhibit core headless and opens pages in Chrome (Playwright)."""
-import os, re, subprocess, sys, time, json, urllib.request, tempfile, shutil
+import os, re, subprocess, sys, time, json, urllib.request, urllib.error, tempfile, shutil, queue, threading
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -21,11 +21,16 @@ class Core:
         self.proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=self.log, text=True, env=e)
         self.base = None
         self.token = None
+        # The core's first lines, read on a thread so a core that hangs fails the flow in 30 s.
+        lines = queue.Queue()
+        threading.Thread(target=lambda: [lines.put(l) for l in iter(self.proc.stdout.readline, "")], daemon=True).start()
         deadline = time.time() + 30
         while time.time() < deadline:
-            line = self.proc.stdout.readline()
-            if not line:
-                time.sleep(0.05)
+            try:
+                line = lines.get(timeout=0.5)
+            except queue.Empty:
+                if self.proc.poll() is not None:
+                    break
                 continue
             m = re.search(r"on port (\d+)", line)
             if m:
@@ -35,6 +40,7 @@ class Core:
                 self.token = m.group(1)
                 break
         if not self.token:
+            self.proc.kill()
             raise RuntimeError("core did not start; see " + str(Path(self.data) / "core.log"))
 
     def url(self, page):
@@ -45,8 +51,12 @@ class Core:
         data = None if body is None else json.dumps(body).encode()
         req = urllib.request.Request(self.base + path, data=data, method=method or ("POST" if body is not None else "GET"),
                                      headers={"content-type": "application/json", "x-oex-token": self.token})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return json.loads(r.read() or b"null")
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.loads(r.read() or b"null")
+        except urllib.error.HTTPError as e:
+            # Say what the core said, not just the status.
+            raise RuntimeError(f"{path}: HTTP {e.code}: {e.read().decode(errors='replace')[:500]}") from None
 
     def stop(self):
         self.proc.terminate()

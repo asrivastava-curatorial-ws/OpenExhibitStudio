@@ -88,5 +88,90 @@
   "name": "21-every-slide",
   "title": "Live audience: every slide type",
   "summary": "A deck with every live-audience slide type and a board on the exhibit screen."
+ },
+ {
+  "name": "22-hands-on-physics",
+  "title": "Hands-on physics",
+  "summary": "Thirteen hands-on physics sandboxes for a touch kiosk: marble machine, gear wall, mechanisms, air column, shake table, water table, rockets, flyers, lenses, turntable, magnets, car race, ball-track wall."
+ },
+ {
+  "name": "23-virtual-museum",
+  "title": "Virtual museum tour",
+  "summary": "A 360° virtual tour of a small museum for a touch screen: three rooms linked by doorways, information on the exhibits, a floor plan with a radar, sounds from a direction, touring on its own when nobody is there."
+ },
+ {
+  "name": "24-planetarium",
+  "title": "Planetarium",
+  "summary": "A planetarium: a touch kiosk with tonight’s sky (tap stars and planets for information; buttons for lines, names and time) and a fulldome show — sunset, the stars coming out, Orion and its nebula, Sirius, the Moon and the turning sky — as a dome master."
+ },
+ {
+  "name": "25-talking-guide",
+  "title": "Talking guide",
+  "summary": "An animatronic talking head (seven servos on an Arduino-type board): it looks around on its own, greets visitors with a lip-synced voice and can be surprised — touch-screen buttons, a figure on screen that moves like the real one, and a standalone export that runs with a button and an MP3 player."
+ },
+ {
+  "name": "26-monsoon-show",
+  "title": "Monsoon panorama show",
+  "summary": "A multi-projector show: a drifting monsoon sky video across three edge-blended projectors, clouds and titles moving over it on timeline layers, rain, and an auxiliary lightning timeline that control cues (or the L key) start — every computer plays it in step."
+ },
+ {
+  "name": "27-ar-panels",
+  "title": "AR panels",
+  "summary": "Augmented reality: two painted panels that visitors’ phones recognise — a moving monsoon sky with a caption and a link on one, a turning wind turbine with the sound of wind on the other — and a kiosk camera that does the same as a magic window. Export the web site from the AR workspace for phones."
+ },
+ {
+  "name": "28-science-passport",
+  "title": "Science passport",
+  "summary": "Visitor passports over three kiosks: printed QR cards, NFC cards or phones collect a stamp at each station (Space, Energy, Life), a quiz adds points, badges come by rules, a leaderboard shows the top explorers and the take-home page shows the visit — no personal data."
+ },
+ {
+  "name": "29-island-of-makers",
+  "title": "The island of makers",
+  "summary": "A story world for a touch kiosk, wholly made up: the island of Sereth — its lens-makers, lighthouse, tide clock and the first airship across the sea. People, places, inventions, events and ideas with linked pages, a map, a timeline, a family tree and the connections between them; visitors tap anything to read about it."
+ },
+ {
+  "name": "30-simulation-station",
+  "title": "Simulation station",
+  "summary": "A simulation station: an oscillation lab (a mass on a spring and a pendulum, with plots and guided experiments) and planet orbits in 3D (Kepler’s laws, with a console), both simulation packs in the Simulatorium format; finished experiments and discoveries reach the exhibit’s rules."
+ },
+ {
+  "name": "31-gallery-graphics",
+  "title": "Gallery graphics",
+  "summary": "Gallery graphics from the Design workspace on a kiosk: an exhibit panel, three object labels filled from a spreadsheet (print merge), a floor map, and a welcome sign whose “Visitors today” follows an exhibit variable (one more with each new visit). Open Design to edit them, print them with bleed and marks, or export PDF and SVG."
+ },
+ {
+  "name": "32-mechanism-wall",
+  "title": "Mechanism wall",
+  "summary": "Hands-on mechanisms designed in Mechanics: a gear pair on a plywood frame (parameters, filleted corners, axle and countersunk holes), a crank and slider (a pump) and a four-bar linkage (a waving arm), each an assembly that moves: linked gears, linkages solved round their loops. The motions play on a kiosk as 3D models; a drawing of the frame has views, dimensions, a title block and the parts list."
+ },
+ {
+  "name": "33-science-fair",
+  "title": "Science fair",
+  "summary": "A science fair planned in the Planner: a 48 × 30 m hall with exits, columns and zones, 32 booths in back-to-back rows (allotted, reserved, held, free) with invented exhibitors, a hands-on zone of catalogue exhibits with their services, a demo stage and a suggested route, all checked (aisles, exits, turning space, services); a flowchart of a visit, the team as an org chart, the build-up as a Gantt chart; a stand finder kiosk."
+ },
+ {
+  "name": "34-machine-hall",
+  "title": "Machine hall",
+  "summary": "Hands-on machines built in Circuits, each on an Arduino Uno: a spinning table (a button and a dial run a motor through a MOSFET), a wind tunnel (breaking a beam starts two fans), a touch wall, a heartbeat drum (a pulse sensor makes a solenoid strike), an air rocket (a pump fills, a valve launches) and a buzz seat (a dial sets a vibration motor, shown on a 4-digit display). Each tells the exhibit what happened, and a scoreboard kiosk counts it all. Open Circuits and press ▶ Simulate to try them without hardware."
+ },
+ {
+  "name": "35-sketch-lab",
+  "title": "Sketch lab",
+  "summary": "Three creative-coding sketches for a multi-touch screen: kaleidoscope light painting (strokes mirrored in 4 to 12 slices, glowing and fading), a colour-mixing light wall (drag red, green and blue pools together) and tone figures (two tones, left and right, draw a Lissajous figure that stands still at simple ratios). Open Sketch to change the code."
+ },
+ {
+  "name": "36-camera-stations",
+  "title": "Camera stations",
+  "summary": "Four camera stations as p5 sketches: a stop-motion studio (onion skin, playback speeds, a hardware button can take pictures), a jump replay (countdown, quarter-speed replay with a clock, mark feet off and down to get the time in the air and the height), a photo mosaic (each visitor’s photo becomes a tile of one big picture) and a stride meter (walking speed, steps and stride from movement between two bands). Pictures stay in memory only."
+ },
+ {
+  "name": "37-draw-on-objects",
+  "title": "Paint the white shapes",
+  "summary": "Paint the white shapes: visitors draw on a touch screen, and a projector paints their drawings onto three plain white objects — a fish, a vase and a teapot. Each drawing pad shows the object’s outline; the projector’s masks keep the light on the objects only (move the masks to fit your own objects in Mapping), and each object shows its newest paintings in turn."
+ },
+ {
+  "name": "38-lobby-film",
+  "title": "Lantern Coast lobby film",
+  "summary": "A lobby film made in the Film workspace from four painted views of an invented coast, titles and a soundtrack — no video files: slow pans (dynamic zoom), a grade on each view, dissolves, an opening title, a lower third, subtitles and rolling credits, a warm look on an adjustment clip, music faded in and out, chapter markers. A Film layer plays the timeline on a loop; open Film to edit it, or Deliver to render it as a file."
  }
 ]

@@ -1,0 +1,16 @@
+{
+  "simulatorium": 1,
+  "id": "planet-orbits",
+  "name": "Planet orbits",
+  "version": "1.0.0",
+  "author": "OpenExhibit examples",
+  "license": "GPL-3.0-or-later",
+  "category": "space",
+  "blurb": "Throw a planet around a star and discover Kepler's laws: ellipses, equal areas, and the rhythm of the years.",
+  "entry": "main.js",
+  "plate": "plate.svg",
+  "science": "science.md",
+  "uses": ["three"],
+  "minutes": 5,
+  "tags": ["3D", "Guided", "Console"]
+}

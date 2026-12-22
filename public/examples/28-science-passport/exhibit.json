@@ -1,0 +1,755 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "Xu7a0re0d7t",
+ "title": "Science passport",
+ "languages": [
+  "en"
+ ],
+ "assets": {},
+ "screens": [
+  {
+   "id": "Du7a0re0fzx",
+   "name": "Kiosk 1",
+   "width": 1920,
+   "height": 1080,
+   "start": "Su7a0re0e4q",
+   "idleSeconds": 0,
+   "wrap": false
+  },
+  {
+   "id": "Du7a0re0icj",
+   "name": "Kiosk 2",
+   "width": 1920,
+   "height": 1080,
+   "start": "Su7a0re0hji",
+   "idleSeconds": 0,
+   "wrap": false
+  },
+  {
+   "id": "Du7a0re0lpd",
+   "name": "Kiosk 3",
+   "width": 1920,
+   "height": 1080,
+   "start": "Su7a0re0k3u",
+   "idleSeconds": 0,
+   "wrap": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "Su7a0re0e4q",
+   "name": "Space station",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Lu7a0re0qrc",
+     "type": "passport",
+     "name": "Passport PS-space",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 800,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "station": "PS-space",
+      "mode": "checkin",
+      "useCamera": false,
+      "camera": "",
+      "keys": true,
+      "showQr": true,
+      "prompt": "",
+      "showFor": 6,
+      "background": "#0d1117"
+     }
+    },
+    {
+     "id": "Lu7a0re0rmk",
+     "type": "text",
+     "name": "Quiz: is the Sun a star?",
+     "x": 0,
+     "y": 750,
+     "w": 1920,
+     "h": 70,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Quiz: is the Sun a star? (scan your passport first)"
+      },
+      "font": "Noto Sans",
+      "size": 36,
+      "weight": "600",
+      "color": "#e6edf3",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Lu7a0re0pce",
+     "type": "text",
+     "name": "{answer}",
+     "x": 0,
+     "y": 820,
+     "w": 1920,
+     "h": 70,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "{answer}"
+      },
+      "font": "Noto Sans",
+      "size": 34,
+      "weight": "600",
+      "color": "#e3b341",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Lu7a0re0n3w",
+     "type": "button",
+     "name": "Yes",
+     "x": 620,
+     "y": 910,
+     "w": 300,
+     "h": 110,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Yes"
+      },
+      "font": "Noto Sans",
+      "size": 44,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#238636",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "passport",
+       "op": "add",
+       "field": "quiz",
+       "value": {
+        "value": 1
+       }
+      },
+      {
+       "type": "passport",
+       "op": "points",
+       "value": {
+        "value": 5
+       }
+      },
+      {
+       "type": "set",
+       "var": "answer",
+       "value": {
+        "value": "Right! The Sun is our nearest star."
+       }
+      }
+     ]
+    },
+    {
+     "id": "Lu7a0re0o1l",
+     "type": "button",
+     "name": "No",
+     "x": 1000,
+     "y": 910,
+     "w": 300,
+     "h": 110,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "No"
+      },
+      "font": "Noto Sans",
+      "size": 44,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#30363d",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "set",
+       "var": "answer",
+       "value": {
+        "value": "Not quite: the Sun is a star, the nearest one."
+       }
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  },
+  {
+   "id": "Su7a0re0hji",
+   "name": "Energy station",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Lu7a0re0sdv",
+     "type": "passport",
+     "name": "Passport PS-energy",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "station": "PS-energy",
+      "mode": "checkin",
+      "useCamera": true,
+      "camera": "",
+      "keys": true,
+      "showQr": true,
+      "prompt": "",
+      "showFor": 6,
+      "background": "#0d1117"
+     }
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  },
+  {
+   "id": "Su7a0re0k3u",
+   "name": "Life station and leaders",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Lu7a0re0tcf",
+     "type": "passport",
+     "name": "Passport PS-life",
+     "x": 0,
+     "y": 0,
+     "w": 960,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "station": "PS-life",
+      "mode": "checkin",
+      "useCamera": false,
+      "camera": "",
+      "keys": true,
+      "showQr": true,
+      "prompt": "",
+      "showFor": 6,
+      "background": "#0d1117"
+     }
+    },
+    {
+     "id": "Lu7a0re0uc4",
+     "type": "passport",
+     "name": "Passport ",
+     "x": 960,
+     "y": 0,
+     "w": 960,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "station": "",
+      "mode": "leaders",
+      "useCamera": true,
+      "camera": "",
+      "keys": true,
+      "showQr": true,
+      "prompt": "Top explorers today",
+      "showFor": 6,
+      "background": "#0d1117"
+     }
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  }
+ ],
+ "variables": [
+  {
+   "name": "answer",
+   "value": ""
+  }
+ ],
+ "rules": [
+  {
+   "id": "Ru7a0re0vdz",
+   "name": "New passport scan clears the answer",
+   "enabled": true,
+   "when": {
+    "type": "passport",
+    "what": "checkin",
+    "station": "PS-space"
+   },
+   "if": [],
+   "do": [
+    {
+     "type": "set",
+     "var": "answer",
+     "value": {
+      "value": ""
+     }
+    }
+   ]
+  }
+ ],
+ "timelines": [],
+ "installation": {
+  "template": "Multiple kiosks",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "Ou7a0re0gjx",
+    "name": "Kiosk 1",
+    "node": "pc1",
+    "kind": "touch",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1920,
+     1080
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Du7a0re0fzx",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": true,
+    "audio": true
+   },
+   {
+    "id": "Ou7a0re0jol",
+    "name": "Kiosk 2",
+    "node": "pc1",
+    "kind": "touch",
+    "display": {
+     "monitor": "",
+     "index": 1,
+     "region": []
+    },
+    "resolution": [
+     1920,
+     1080
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Du7a0re0icj",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": true,
+    "audio": true
+   },
+   {
+    "id": "Ou7a0re0mr0",
+    "name": "Kiosk 3",
+    "node": "pc1",
+    "kind": "touch",
+    "display": {
+     "monitor": "",
+     "index": 2,
+     "region": []
+    },
+    "resolution": [
+     1920,
+     1080
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Du7a0re0lpd",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": true,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [],
+ "audience": {
+  "decks": []
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Du7a0re0fzx",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 0,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {},
+ "passport": {
+  "enabled": true,
+  "name": "Science passport",
+  "carriers": {
+   "card": true,
+   "nfc": true,
+   "phone": true
+  },
+  "anyCard": true,
+  "stations": [
+   {
+    "id": "PS-space",
+    "name": "Space",
+    "icon": "🚀",
+    "points": 10
+   },
+   {
+    "id": "PS-energy",
+    "name": "Energy",
+    "icon": "⚡",
+    "points": 10
+   },
+   {
+    "id": "PS-life",
+    "name": "Life",
+    "icon": "🧬",
+    "points": 10
+   }
+  ],
+  "badges": [
+   {
+    "id": "PB-explorer",
+    "name": "Explorer",
+    "icon": "🧭",
+    "about": "A stamp at every station",
+    "rule": {
+     "kind": "stamps",
+     "count": 3
+    }
+   },
+   {
+    "id": "PB-curious",
+    "name": "Curious mind",
+    "icon": "💡",
+    "about": "A quiz answered right",
+    "rule": {
+     "kind": "field",
+     "field": "quiz",
+     "atLeast": 1
+    }
+   }
+  ],
+  "fields": [
+   {
+    "name": "quiz",
+    "label": "Quiz answers right",
+    "kind": "number"
+   }
+  ],
+  "takeHome": {
+   "title": "My science passport",
+   "intro": "Stamps, badges and scores from your visit to the science centre.",
+   "accent": "#1f6feb",
+   "photos": true
+  },
+  "leaderboard": {
+   "enabled": true,
+   "size": 8
+  }
+ }
+}

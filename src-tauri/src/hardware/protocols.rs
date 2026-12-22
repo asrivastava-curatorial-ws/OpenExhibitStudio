@@ -153,6 +153,11 @@ pub fn parse_artnet(p: &[u8]) -> Option<(u16, Vec<u8>)> {
 }
 
 pub fn sacn_packet(universe: u16, sequence: u8, cid: &[u8; 16], source: &str, data: &[u8; 512]) -> Vec<u8> {
+    sacn_packet_priority(universe, sequence, cid, source, 100, data)
+}
+
+/// An sACN data packet with a priority (0–200; receivers take the highest source).
+pub fn sacn_packet_priority(universe: u16, sequence: u8, cid: &[u8; 16], source: &str, priority: u8, data: &[u8; 512]) -> Vec<u8> {
     let mut p = vec![0u8; 126 + 512];
     // Root layer
     p[0..2].copy_from_slice(&0x0010u16.to_be_bytes());
@@ -167,7 +172,7 @@ pub fn sacn_packet(universe: u16, sequence: u8, cid: &[u8; 16], source: &str, da
     p[40..44].copy_from_slice(&0x0000_0002u32.to_be_bytes());
     let name = source.as_bytes();
     p[44..44 + name.len().min(63)].copy_from_slice(&name[..name.len().min(63)]);
-    p[108] = 100; // priority
+    p[108] = priority.min(200);
     p[111] = sequence;
     p[113..115].copy_from_slice(&universe.to_be_bytes());
     // DMP layer
@@ -180,6 +185,11 @@ pub fn sacn_packet(universe: u16, sequence: u8, cid: &[u8; 16], source: &str, da
     p[125] = 0; // start code
     p[126..].copy_from_slice(data);
     p
+}
+
+/// The source id (CID) of an sACN packet.
+pub fn sacn_cid(p: &[u8]) -> Option<[u8; 16]> {
+    p.get(22..38)?.try_into().ok()
 }
 
 pub fn parse_sacn(p: &[u8]) -> Option<(u16, Vec<u8>)> {

@@ -1,0 +1,11 @@
+{
+  "id": "news-ticker",
+  "name": "News ticker",
+  "version": "1.0.0",
+  "description": "A scrolling line of text: your own words, or a list from outside data (headlines, today's events).",
+  "author": "OpenExhibit",
+  "license": "GPL-3.0-or-later",
+  "api": 1,
+  "main": "main.js",
+  "permissions": []
+}

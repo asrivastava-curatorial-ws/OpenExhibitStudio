@@ -6,7 +6,8 @@ import { AudSocket, secondsLeft } from './socket';
 import { SLIDE_TYPE, scored } from './common';
 import { paintBoard } from '../engine/board';
 import { Tabs, confirmBox, errorToast, toast } from '../ui/kit';
-import { api, dialog, inApp, openWindow } from '../shared/api';
+import { api, dialog, inApp, openWindow, printHtml } from '../shared/api';
+import { reportHtml } from './report';
 
 export function Presenter(p: { onStopped?: () => void; compact?: boolean }) {
   const [view, setView] = useState<any>(null);
@@ -35,7 +36,7 @@ export function Presenter(p: { onStopped?: () => void; compact?: boolean }) {
       const dpr = Math.min(2, devicePixelRatio || 1);
       if (c.width !== Math.round(w * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
       const ctx = c.getContext('2d')!;
-      paintBoard(ctx, c.width, c.height, viewRef.current, { now: s.clock.now() });
+      paintBoard(ctx, c.width, c.height, viewRef.current, { now: s.clock.now(), music: false });
     };
     paint();
     const t = setInterval(() => tick((x) => x + 1), 250);
@@ -81,6 +82,7 @@ export function Presenter(p: { onStopped?: () => void; compact?: boolean }) {
         <button class="small" onClick={() => openWindow('/board', { title: 'Live audience board', width: 1280, height: 720, label: 'oex-board' }).catch(errorToast)}>Open board window</button>
         <ExportButton kind="answers" code={view.code} label="Answers CSV" />
         <ExportButton kind="summary" code={view.code} label="Summary CSV" />
+        <button class="small" title="A printable report of the session (print it to PDF)" onClick={async () => { try { printHtml(reportHtml(await api('/api/aud/report')), `${view.title} — report`); } catch (e) { errorToast(e); } }}>Report…</button>
         <button class="small" onClick={() => cmd('lock')}>{view.locked ? 'Open joining' : 'Close joining'}</button>
         <button class="small danger" onClick={async () => { if (await confirmBox('Stop the live session?', 'Phones see “session ended”. Results stay in the session file and can be resumed or exported later.', 'Stop', true)) { cmd('stop'); p.onStopped?.(); } }}>Stop session</button>
       </div>

@@ -27,7 +27,7 @@ export function HardwareWorkspace() {
                 <div>{x.name}</div>
                 <div class="small muted">{TRANSPORTS[x.transport]?.label.split(' (')[0]} · {d.installation.nodes.find((n) => n.id === x.node)?.name ?? x.node}</div>
               </div>
-              <StatusPill status={statusOf(x.id)} />
+              <StatusPill status={statusOf(x.id)} compact />
             </div>
           ))}
         </div>
@@ -116,6 +116,7 @@ function DeviceEditor(p: { device: Device; onDeleted: () => void }) {
           <p class="hint">Ports, addresses and passwords are never stored in the exhibit: each computer keeps its own.</p>
         </details>
       </Section>
+      {dev.transport === '5dx' && <TheatrePanel device={dev} armed={!!hw.armed} />}
       <Section title="Channels" actions={<button class="small" onClick={() => set((x) => void x.channels.push({ name: `channel${x.channels.length + 1}`, direction: 'in', min: 0, max: 1, address: '' }))}>＋ Channel</button>}>
         <p class="hint" style={{ marginTop: 0 }}>Address: {info.address}</p>
         <table class="small" style={{ width: '100%', borderCollapse: 'collapse' }}>
@@ -227,4 +228,73 @@ function Firmware() {
       </details>
     </Section>
   );
+}
+
+/** A 5Dx 4D theatre: what its Control Server says (version, programmes, the show now, devices) and a remote to try it
+ *  (through the exhibit's actions, so outputs must be armed). */
+function TheatrePanel(p: { device: Device; armed: boolean }) {
+  const [info, setInfo] = useState<any>(null);
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [code, setCode] = useState(1);
+  const look = async () => {
+    setBusy(true);
+    setError('');
+    try {
+      const r = await api<any>('/api/hw/theatre', { device: p.device.id });
+      setInfo(r);
+      const list = programmesOf(r);
+      if (list.length && !list.some((x) => x.programme_id === code)) setCode(list[0].programme_id);
+    } catch (e) {
+      setInfo(null);
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  const send = (command: string, extra: Record<string, unknown> = {}) =>
+    api('/api/session/actions', { actions: [{ type: 'theatre', device: p.device.id, command, ...extra }] }).then(() => setTimeout(look, 800)).catch(errorToast);
+  const list = info ? programmesOf(info) : [];
+  const show = info?.state;
+  const t = show?.timeline ?? {};
+  return (
+    <Section title="4D theatre">
+      <div class="row" style={{ gap: '6px', flexWrap: 'wrap' }}>
+        <button class="small" disabled={busy} onClick={look}>{busy ? 'Asking…' : info ? 'Ask again' : 'Ask the Control Server'}</button>
+        {info && <span class="small muted">{info.health?.product ?? '5Dx Control Server'} {info.health?.version ?? ''} · protocol {info.health?.protocol ?? '?'} · {info.url}</span>}
+      </div>
+      {error && <p class="small" style={{ color: 'var(--red)' }}>{error}</p>}
+      {info && (
+        <>
+          <p class="small" style={{ margin: '8px 0' }}>
+            Now: <b>{t.state ?? 'IDLE'}</b>{show?.programme_name ? <> · {t.programme_id} {show.programme_name} · {Math.round(show.position_s ?? 0)} / {Math.round(t.duration_s ?? 0)} s</> : null}
+            {show?.black_screen ? ' · screens black' : ''} · {info.health?.devices_connected ?? 0} devices connected
+          </p>
+          <table class="small" style={{ width: '100%', borderCollapse: 'collapse' }}>
+            <thead><tr class="muted" style={{ textAlign: 'left' }}><th>Code</th><th>Programme</th><th>Length</th><th>Picture</th><th /></tr></thead>
+            <tbody>
+              {list.map((q) => (
+                <tr key={q.programme_id}>
+                  <td class="mono">{q.programme_id}</td><td>{q.name}</td><td>{q.duration_s ? `${Math.round(q.duration_s)} s` : ''}</td><td>{[q.projection, q.stereo].filter(Boolean).join(' ')}</td>
+                  <td><button class="small" disabled={!p.armed} title={p.armed ? 'Play it now' : 'Arm the outputs first'} onClick={() => send('play', { code: { value: q.programme_id } })}>▶ Play</button></td>
+                </tr>
+              ))}
+              {!list.length && <tr><td colSpan={5} class="muted">No published programmes on the server yet (add videos with their .motion files in 5Dx Editor).</td></tr>}
+            </tbody>
+          </table>
+          <div class="row" style={{ gap: '6px', marginTop: '8px', flexWrap: 'wrap' }}>
+            {(['pause', 'resume', 'stop', 'restart', 'sync'] as const).map((c) => <button key={c} class="small" disabled={!p.armed} onClick={() => send(c)}>{c[0].toUpperCase() + c.slice(1)}</button>)}
+            <button class="small" disabled={!p.armed} onClick={() => send('black', { on: !show?.black_screen })}>{show?.black_screen ? 'Screens on' : 'Black screens'}</button>
+            {!p.armed && <span class="small muted">Arm the outputs (above) to control the theatre from here.</span>}
+          </div>
+        </>
+      )}
+      <p class="hint">In Interactions use “4D theatre” actions, and in Cues the 4D theatre cue; the show’s state comes in on this device’s input channels (state, programme, position …).</p>
+    </Section>
+  );
+}
+
+function programmesOf(r: any): { programme_id: number; name: string; duration_s?: number; projection?: string; stereo?: string }[] {
+  const raw = Array.isArray(r?.programmes) ? r.programmes : r?.programmes?.programmes ?? r?.programmes?.items ?? [];
+  return raw.filter((x: any) => typeof x?.programme_id === 'number');
 }

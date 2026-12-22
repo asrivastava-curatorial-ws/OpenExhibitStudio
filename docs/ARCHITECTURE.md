@@ -17,6 +17,11 @@ Preact, three.js) that the core serves to its own windows, to phones and to othe
              │   hardware/   transports (serial, MQTT, OSC, DMX, Modbus, MIDI, HID, TCP/UDP…)     │
              │   audience/   live sessions: rooms, scoring, sockets for host, board and phones   │
              │   booth.rs    captures, QR download codes, expiry                                  │
+             │   2.0: live.rs (parameter bus, mixer state) · control.rs (MIDI, OSC, keys)         │
+             │        calib.rs · lighting.rs (DMX) · timecode.rs · video/ (OMT, NDI, Spout,       │
+             │        Syphon, v4l2, WebRTC) · circuits/ (VM, boards, REPL) · expeyes.rs          │
+             │        data.rs (sources, webhooks, MQTT, SMTP) · hub.rs · bridges.rs · palette.rs  │
+             │        plugins.rs (plug-in packages)                                              │
              └───────────────▲────────────────────────▲─────────────────────────▲─────────────────┘
                              │ HTTP + WebSocket        │                         │
         studio.html / runner.html                  join.html (phones)      other Runners
@@ -66,6 +71,9 @@ Preact with signals. `state.ts` holds the document, undo/redo (coalesced edits),
 saving and Try it. Workspaces: `screens.tsx` (canvas editor + inspector), `interactions.tsx`,
 `timeline.tsx`, `media.tsx`, `installation.tsx` (+ `stage3d.tsx`), `hardware.tsx`,
 `audience.tsx`, `booth.tsx`, `book.tsx`, `publish.tsx`, `home.tsx`; `check.ts` lists problems.
+2.0 workspaces live in folders (`mixer/`, `nodes/`, `projection/`, `circuits/`, `animate/`,
+`model/`, `diorama/`) or files (`data.tsx`, `hub.tsx`, `dmx.tsx`, `plugins.tsx`); the large
+ones load on first use.
 `src/ui/` holds widgets shared with the Runner (`calibrate.tsx` warp/blend/colour panel,
 `align.tsx` camera alignment, `devices.tsx`).
 
@@ -100,6 +108,61 @@ offset, smoothing, debounce), raises `input` events, and routes outputs (only wh
 computer the device belongs to. `protocols.rs` holds the pure wire formats (OES1, text lines,
 Firmata, Art-Net, sACN); `transports.rs` the I/O. Vision devices run in a Runner window and send
 their values over `/ws/live`.
+
+## Live visuals (2.0)
+
+* **Parameter bus**: `live.rs` holds the live state of compositions (`mix`) and every live
+  parameter as `<id>.<prop>`; pages send changes over `/ws/live` (`p`, `act`) and receive deltas.
+  `control.rs` turns MIDI (all ports), OSC (UDP 7000, `/oex/...` addresses), keys and channels
+  into parameter changes and actions, with learn.
+* **Mixer** (`src/engine/live`): `mixer.ts` renders a composition with WebGL2 (`gl.ts`): clips
+  (`sources.ts`, timing in `timing.ts`), effects and sources as GLSL (`effects*.ts`,
+  `generators*.ts`, ISF and Shadertoy in `shaders.ts`), blend modes and transitions
+  (`blend.ts`), audio analysis (`audio.ts`). The *Mixer* layer puts a composition on a screen.
+* **Nodes** (`src/engine/nodes`): typed operators (TOP, CHOP, SOP, MAT, COMP, DAT) cooked by
+  `runtime.ts` on demand, with JavaScript scripts and expressions; the *Nodes* layer shows a
+  network. `bridges.rs` gives operators OSC, MIDI, UDP, TCP and serial ports through the core.
+* **Projection**: `slices.ts` (map-object slices), `calib.ts` (structured-light decoding,
+  content areas, blend maps, gains) and `calibstore.ts`; `calib.rs` stores calibrations per site.
+* **Out of the page**: `streams.ts`/`streamhost.ts` read pixels back and send them to the core
+  (`/ws/video/push`, binary frames), where `video/` sends them on (OMT, NDI, Spout, Syphon, v4l2)
+  or relays WebRTC offers; `dmx.ts` samples pictures into DMX frames that `lighting.rs` sends
+  (Art-Net, sACN). `timecode.rs` keeps the show's timecode (internal, MTC, LTC decoded in a page
+  by `ltc.ts`).
+* The Runner's first window of the leader (the *primary*) runs scripts, services and audio
+  analysis once for the installation.
+
+## Electronics (2.0)
+
+`src/circuits`: boards and parts, `netlist.ts` (nets from wires) and `checks.ts`, `lower.ts`
+(blocks, flows and sequences into one program AST), `codegen.ts` (Arduino C++, MicroPython),
+`compile.ts`. The core's `circuits/vm.rs` runs the program as bytecode against a backend: the
+simulator's virtual pins, a board over USB with the live-test firmware (`board.rs`), a
+MicroPython board (`repl.rs`), the Raspberry Pi's GPIO or an ExpEYES (`expeyes.rs`, a port of the
+eyes17 protocol). Uploading runs the Arduino CLI.
+
+## Outside data, hub and plug-ins (2.0)
+
+* `data.rs` polls sources (HTTP, files, MQTT) and receives webhooks (`/hook/<name>`), parses
+  JSON, CSV, XML, RSS and text, writes variables and raises `data`/`hook` events; it sends
+  webhooks, MQTT messages and e-mail (its own SMTP client over rustls). Connections and secrets
+  live in `<data>/connections.json`.
+* `hub.rs` keeps the museum hub (`hub.json`): component status (Runner API, PJLink, TCP),
+  actions (wake-on-LAN, PJLink power, Runner commands), schedule, issues, visitor counters.
+* `plugins.rs` installs, lists, creates, packages and serves plug-in packages
+  (`/plugins/<id>/…`, the exhibit's copy first). `src/engine/plugins.ts` (`pluginHost`) loads
+  their modules in Studio and the Runner and keeps the registries (layers, effects, sources,
+  node operators, actions, services, Studio workspaces and commands).
+
+## Making things (2.0)
+
+* `src/engine/anim`: the vector animation model, renderer and player (`player.ts`, `render.ts`),
+  SWF reading (`swf.ts`, `lzma.ts`), editing operations (`edit.ts`) and a stand-alone player for
+  HTML export. SWF and Shockwave files play through Ruffle and dirplayer-rs (`public/players`).
+* `src/engine/models.ts` loads 3D models; the Model workspace (`src/studio/model`) edits them
+  (three-bvh-csg for booleans) and writes GLB, STL and 3MF.
+* `src/studio/diorama`: solids (`geo.ts`), the parts catalogue, kit layout, terrain, the 3D
+  build, print packs and guides.
 
 ## Testing
 

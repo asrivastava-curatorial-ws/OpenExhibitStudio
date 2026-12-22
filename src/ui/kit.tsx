@@ -2,7 +2,7 @@
 
 import { signal } from '@preact/signals';
 import type { ComponentChildren } from 'preact';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useRef, useState, useLayoutEffect } from 'preact/hooks';
 
 // ---------------------------------------------------------------- toasts
 
@@ -48,40 +48,80 @@ export function Field(p: { label: string; hint?: string; inline?: boolean; child
   );
 }
 
-/** Text input that commits on Enter or blur (and while typing when `live`). */
-export function Text(p: { value: string; onChange: (v: string) => void; placeholder?: string; live?: boolean; multiline?: boolean; mono?: boolean; disabled?: boolean }) {
-  const [v, setV] = useState(p.value ?? '');
-  useEffect(() => setV(p.value ?? ''), [p.value]);
-  const commit = () => v !== p.value && p.onChange(v);
+/**
+ * Keeps an input's text in step with a value without ever taking away what is being typed: the
+ * page never writes the field while the person has typed something not yet committed (a redraw
+ * between a keystroke and its state update would otherwise put the old text back).
+ */
+function useTyped<E extends HTMLInputElement | HTMLTextAreaElement>(shown: string) {
+  const ref = useRef<E>(null);
+  const dirty = useRef(false);
+  const latest = useRef(shown);
+  latest.current = shown;
+  useEffect(() => {
+    const el = ref.current;
+    if (el && !(dirty.current && document.activeElement === el) && el.value !== shown) el.value = shown;
+  }, [shown]);
+  /** After a commit or a blur: show the value as it now is (once the page has redrawn). */
+  const settle = (el: E) =>
+    setTimeout(() => {
+      if (!dirty.current && document.activeElement !== el && el.value !== latest.current) el.value = latest.current;
+    }, 0);
+  return { ref, dirty, settle };
+}
+
+/**
+ * Text input that commits on Enter or blur (and while typing when `live`). What is being typed is
+ * kept while the page redraws.
+ */
+export function Text(p: { value: string; onChange: (v: string) => void; placeholder?: string; live?: boolean; multiline?: boolean; mono?: boolean; disabled?: boolean; class?: string; title?: string; style?: Record<string, string> }) {
+  const shown = p.value ?? '';
+  const t = useTyped<HTMLInputElement & HTMLTextAreaElement>(shown);
+  const commit = (el: HTMLInputElement | HTMLTextAreaElement) => {
+    if (!t.dirty.current) return;
+    t.dirty.current = false;
+    if (el.value !== p.value) p.onChange(el.value);
+    t.settle(el as any);
+  };
   const common = {
-    value: v,
+    ref: t.ref,
+    defaultValue: shown,
     placeholder: p.placeholder,
     disabled: p.disabled,
-    style: p.mono ? { fontFamily: 'var(--mono)' } : { fontFamily: 'var(--content), var(--mono)' },
+    class: p.class,
+    title: p.title,
+    style: { ...(p.mono ? { fontFamily: 'var(--mono)' } : { fontFamily: 'var(--content), var(--mono)' }), ...p.style },
     onInput: (e: any) => {
-      setV(e.currentTarget.value);
+      t.dirty.current = true;
       if (p.live) p.onChange(e.currentTarget.value);
     },
-    onBlur: commit,
+    onBlur: (e: any) => {
+      commit(e.currentTarget);
+      t.settle(e.currentTarget);
+    },
   };
   if (p.multiline) return <textarea {...common} rows={3} />;
-  return <input type="text" {...common} onKeyDown={(e) => e.key === 'Enter' && commit()} />;
+  return <input type="text" {...common} onKeyDown={(e) => e.key === 'Enter' && commit(e.currentTarget)} />;
 }
 
 export function Num(p: { value: number; onChange: (v: number) => void; min?: number; max?: number; step?: number; disabled?: boolean; width?: number }) {
-  const [v, setV] = useState(String(p.value ?? 0));
-  useEffect(() => setV(String(roundTo(p.value ?? 0))), [p.value]);
-  const commit = () => {
-    let n = parseFloat(v);
-    if (!Number.isFinite(n)) return setV(String(p.value));
-    if (p.min !== undefined) n = Math.max(p.min, n);
-    if (p.max !== undefined) n = Math.min(p.max, n);
-    if (n !== p.value) p.onChange(n);
+  const shown = String(roundTo(p.value ?? 0));
+  const t = useTyped<HTMLInputElement>(shown);
+  const commit = (el: HTMLInputElement) => {
+    if (!t.dirty.current) return;
+    t.dirty.current = false;
+    let n = parseFloat(el.value);
+    if (Number.isFinite(n)) {
+      if (p.min !== undefined) n = Math.max(p.min, n);
+      if (p.max !== undefined) n = Math.min(p.max, n);
+      if (n !== p.value) p.onChange(n);
+    }
+    t.settle(el);
   };
   return (
     <input
-      type="number" value={v} min={p.min} max={p.max} step={p.step ?? 'any'} disabled={p.disabled} style={p.width ? { width: `${p.width}px` } : undefined}
-      onInput={(e) => setV(e.currentTarget.value)} onBlur={commit} onKeyDown={(e) => e.key === 'Enter' && commit()}
+      ref={t.ref} type="number" defaultValue={shown} min={p.min} max={p.max} step={p.step ?? 'any'} disabled={p.disabled} style={p.width ? { width: `${p.width}px` } : undefined}
+      onInput={() => (t.dirty.current = true)} onBlur={(e) => { commit(e.currentTarget); t.settle(e.currentTarget); }} onKeyDown={(e) => e.key === 'Enter' && commit(e.currentTarget)}
       onWheel={(e) => (e.currentTarget as HTMLInputElement).blur()}
     />
   );
@@ -167,6 +207,8 @@ interface Ask {
   input?: string;
   ok: string;
   danger?: boolean;
+  /** Choices shown as buttons (value, label); choosing one answers. */
+  choices?: [string, string][];
   resolve: (v: string | null) => void;
 }
 const asking = signal<Ask | null>(null);
@@ -179,11 +221,17 @@ export function promptBox(title: string, value = '', text = '', ok = 'OK'): Prom
   return new Promise((r) => (asking.value = { title, text, input: value, ok, resolve: r }));
 }
 
+/** Asks to choose one of a few answers (value, label); null when cancelled. */
+export function chooseBox(title: string, choices: [string, string][], text = ''): Promise<string | null> {
+  return new Promise((r) => (asking.value = { title, text, ok: '', choices, resolve: r }));
+}
+
 export function Dialogs() {
   const a = asking.value;
   const ref = useRef<HTMLInputElement>(null);
   const [v, setV] = useState('');
-  useEffect(() => {
+  // Before anything can be typed (an effect after paint could overwrite the first keys).
+  useLayoutEffect(() => {
     if (a?.input !== undefined) {
       setV(a.input);
       setTimeout(() => ref.current?.select(), 30);
@@ -197,9 +245,10 @@ export function Dialogs() {
   return (
     <Modal title={a.title} onClose={() => close(null)} actions={<>
       <button onClick={() => close(null)}>Cancel</button>
-      <button class={a.danger ? 'danger' : 'primary'} onClick={() => close(a.input !== undefined ? v : '')}>{a.ok}</button>
+      {!a.choices && <button class={a.danger ? 'danger' : 'primary'} onClick={() => close(a.input !== undefined ? v : '')}>{a.ok}</button>}
     </>}>
       {a.text && <p class="muted">{a.text}</p>}
+      {a.choices && <div class="col" style={{ gap: '6px' }}>{a.choices.map(([val, label]) => <button key={val} class="choice" onClick={() => close(val)}>{label}</button>)}</div>}
       {a.input !== undefined && <input ref={ref} type="text" value={v} onInput={(e) => setV(e.currentTarget.value)} onKeyDown={(e) => e.key === 'Enter' && close(v)} />}
     </Modal>
   );

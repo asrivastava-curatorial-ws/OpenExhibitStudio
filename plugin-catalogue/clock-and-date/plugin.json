@@ -1,0 +1,11 @@
+{
+  "id": "clock-and-date",
+  "name": "Clock and date",
+  "version": "1.0.0",
+  "description": "A clock layer, digital or analogue, with the date written in the visitor's language.",
+  "author": "OpenExhibit",
+  "license": "GPL-3.0-or-later",
+  "api": 1,
+  "main": "main.js",
+  "permissions": []
+}

@@ -2,6 +2,7 @@
 // following the show clock (from when their scene opened, or a timeline's position).
 
 import * as THREE from 'three';
+import { HapPlayer } from '../live/hap';
 import { LayerView, type Frame, type PointerEv } from './base';
 import { fitUv } from '../assets';
 
@@ -59,6 +60,8 @@ export class VideoLayer extends LayerView {
   private src = '';
   private tex: THREE.VideoTexture | null = null;
   private lastSync = 0;
+  /** HAP movies play from their frames instead of a video element. */
+  private hap: HapPlayer | null = null;
   hit() {
     return !!this.layer.actions?.length;
   }
@@ -67,7 +70,9 @@ export class VideoLayer extends LayerView {
     if (p.asset !== this.src) {
       this.release();
       this.src = p.asset;
-      if (p.asset) {
+      if (p.asset && this.host.assets.asset(p.asset)?.codec === 'hap') {
+        this.hap = new HapPlayer(this.host.assets.url(p.asset));
+      } else if (p.asset) {
         this.video = this.host.assets.video(p.asset, p.loop !== false);
         this.tex = new THREE.VideoTexture(this.video);
         this.tex.flipY = false;
@@ -76,11 +81,18 @@ export class VideoLayer extends LayerView {
         (this.material as THREE.MeshBasicMaterial).needsUpdate = true;
       }
     }
+    if (this.hap) {
+      this.updateHap(f);
+      return;
+    }
     const v = this.video;
     if (!v || !this.tex) return;
-    const fit = fitUv(p.fit, v.videoWidth, v.videoHeight, this.w, this.h);
-    this.tex.repeat.set(...fit.repeat);
-    this.tex.offset.set(...fit.offset);
+    // A stereo 3D video on an ordinary screen: one eye (the left of side-by-side, the top of over-under).
+    const stereo = !p.stereo || p.stereo === 'auto' ? this.host.assets.asset(p.asset)?.stereo ?? '' : p.stereo === 'none' ? '' : p.stereo;
+    const eye = stereoEye(stereo, v.videoWidth, v.videoHeight);
+    const fit = fitUv(p.fit, eye.w, eye.h, this.w, this.h);
+    this.tex.repeat.set(fit.repeat[0] * eye.repeat[0], fit.repeat[1] * eye.repeat[1]);
+    this.tex.offset.set(eye.offset[0] + fit.offset[0] * eye.repeat[0], eye.offset[1] + fit.offset[1] * eye.repeat[1]);
     this.scaleFit = fit.scale;
     if (f.editing) {
       if (!v.paused) v.pause();
@@ -96,10 +108,31 @@ export class VideoLayer extends LayerView {
       syncMedia(v, pos, playing);
     }
   }
+  private updateHap(f: Frame) {
+    const h = this.hap!;
+    const p = this.layer.props;
+    const dur = h.duration || Infinity;
+    const { pos, playing } = f.editing ? { pos: Math.min(1, (h.duration || 2) / 2), playing: false } : mediaTime(this.layer.id, p, f, this.host, dur);
+    const tex = h.render(this.host.renderer, pos, playing ? 1 : 0);
+    if (!tex) return;
+    const m = this.material as THREE.MeshBasicMaterial;
+    if (m.map !== tex) {
+      m.map = tex;
+      m.needsUpdate = true;
+    }
+    // Render targets are bottom-up.
+    this.flipY = true;
+    const fit = fitUv(p.fit, h.width, h.height, this.w, this.h);
+    tex.repeat.set(...fit.repeat);
+    tex.offset.set(...fit.offset);
+    this.scaleFit = fit.scale;
+  }
   pointer(e: PointerEv) {
     if (e.type === 'up' && this.layer.actions?.length) this.host.emit('press', this.layer.id);
   }
   private release() {
+    this.hap?.dispose();
+    this.hap = null;
     if (this.video) {
       this.video.pause();
       this.video.removeAttribute('src');
@@ -190,6 +223,15 @@ export function openCamera(device: string): CameraStream {
   return s;
 }
 
+/** The person mask of an open camera (made on first use); call every frame to keep it current. */
+export function cameraMask(device: string): HTMLCanvasElement | null {
+  const s = streams.get(device);
+  if (!s) return null;
+  if (!s.segmenter) s.segmenter = new Segmenter(s.video);
+  void s.segmenter.tick();
+  return s.segmenter.ready ? s.segmenter.mask : null;
+}
+
 /** The video element of a camera that is already open (no new reference). */
 export function peekCamera(device: string): HTMLVideoElement | undefined {
   return streams.get(device)?.video;
@@ -214,7 +256,7 @@ export async function listCameras(): Promise<{ id: string; label: string }[]> {
 }
 
 /** Offline person cut-out (MediaPipe selfie segmentation, bundled with the app). */
-class Segmenter {
+export class Segmenter {
   mask = document.createElement('canvas');
   texture = new THREE.CanvasTexture(this.mask);
   private seg: any = null;
@@ -286,10 +328,10 @@ uniform bool showMatte;
 uniform float opacity;
 varying vec2 vUv;
 
-// Textures arrive in linear light; keying works on the camera's encoded (sRGB) values.
-vec3 toSRGB(vec3 c) { return mix(c * 12.92, 1.055 * pow(max(c, 0.0), vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
-vec3 toLinear(vec3 c) { return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)); }
-vec3 cam3(vec2 uv) { return toSRGB(texture2D(cam, uv).rgb); }
+// Video frames arrive as the camera's encoded (sRGB) values (three.js does not decode video in
+// shaders of our own): keying works on them, and the result is made linear like other layers.
+vec3 toLinear(vec3 c) { return mix(c / 12.92, pow((max(c, 0.0) + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)); }
+vec3 cam3(vec2 uv) { return texture2D(cam, uv).rgb; }
 
 vec2 cbcr(vec3 c) {
   float y = dot(c, vec3(0.2126, 0.7152, 0.0722));
@@ -491,4 +533,21 @@ export function pickColor(video: HTMLVideoElement, u: number, v: number): string
 export function hexRgb(hex: string): [number, number, number] {
   const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(hex) || ['', '00', 'b1', '40'];
   return [parseInt(m[1], 16) / 255, parseInt(m[2], 16) / 255, parseInt(m[3], 16) / 255];
+}
+
+/** The part of a stereo picture that is one eye, and that eye's picture size (half layouts are squeezed). */
+export function stereoEye(stereo: string, w: number, h: number): { repeat: [number, number]; offset: [number, number]; w: number; h: number } {
+  switch (stereo) {
+    case 'sbs':
+    case 'vr180':
+      return { repeat: [0.5, 1], offset: [0, 0], w: w / 2, h };
+    case 'sbs-half':
+      return { repeat: [0.5, 1], offset: [0, 0], w, h };
+    case 'ou':
+      return { repeat: [1, 0.5], offset: [0, 0.5], w, h: h / 2 };
+    case 'ou-half':
+      return { repeat: [1, 0.5], offset: [0, 0.5], w, h };
+    default:
+      return { repeat: [1, 1], offset: [0, 0], w, h };
+  }
 }

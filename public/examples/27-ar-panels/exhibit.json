@@ -1,0 +1,386 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "Xu7a0rf0zt1",
+ "title": "AR panels",
+ "languages": [
+  "en"
+ ],
+ "assets": {
+  "A-panel1": {
+   "id": "A-panel1",
+   "name": "panel-monsoon.jpg",
+   "path": "assets/panel-monsoon.jpg",
+   "kind": "image",
+   "sha256": "327d9b7d80e5979e831c855b3b60295f05dad17601616fb755348951ae4eed8b",
+   "size": 222408,
+   "width": 1200,
+   "height": 900
+  },
+  "A-panel2": {
+   "id": "A-panel2",
+   "name": "panel-wind.jpg",
+   "path": "assets/panel-wind.jpg",
+   "kind": "image",
+   "sha256": "582403a522b94c3d55d754f5bf2466f794fcff723e74ec0f591205a39914507a",
+   "size": 243120,
+   "width": 1200,
+   "height": 900
+  },
+  "A-turbine": {
+   "id": "A-turbine",
+   "name": "turbine.glb",
+   "path": "assets/turbine.glb",
+   "kind": "model",
+   "sha256": "286658fc32c8c8aa8d8ed6c24ccc4dd9e829532cb16ac66839f97c5535c9d7b1",
+   "size": 6272
+  },
+  "A-wind": {
+   "id": "A-wind",
+   "name": "wind.wav",
+   "path": "assets/wind.wav",
+   "kind": "audio",
+   "sha256": "92bbcd439c8be796aeab007103b9af8c667b6f0b988861b1fd0d390d3b4c3b32",
+   "size": 529244,
+   "duration": 12
+  },
+  "A-clouds": {
+   "id": "A-clouds",
+   "name": "clouds.mp4",
+   "path": "assets/clouds.mp4",
+   "kind": "video",
+   "sha256": "56cb2b1809a49bdb595315b715e0ddbeeacf04cd0e61914caa24398000e754e3",
+   "size": 35220,
+   "width": 640,
+   "height": 288,
+   "duration": 10
+  }
+ },
+ "screens": [
+  {
+   "id": "Du7a0rf11xb",
+   "name": "Kiosk",
+   "width": 1920,
+   "height": 1080,
+   "start": "Su7a0rf10mm",
+   "idleSeconds": 0,
+   "wrap": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "Su7a0rf10mm",
+   "name": "Magic window",
+   "width": 1920,
+   "height": 1080,
+   "background": "#000000",
+   "layers": [
+    {
+     "id": "Lu7ac5r13e9",
+     "type": "ar",
+     "name": "Camera with AR",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "ar": "AR-panels",
+      "camera": "",
+      "mirror": false,
+      "hint": true,
+      "hintText": "Hold a panel card up to the camera"
+     }
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  }
+ ],
+ "variables": [],
+ "rules": [],
+ "timelines": [],
+ "installation": {
+  "template": "Kiosk",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "Ou7a0rf12cg",
+    "name": "Touchscreen",
+    "node": "pc1",
+    "kind": "touch",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1920,
+     1080
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Du7a0rf11xb",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": true,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [],
+ "audience": {
+  "decks": []
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Du7a0rf11xb",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 0,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {},
+ "arExperiences": [
+  {
+   "id": "AR-panels",
+   "name": "Panels",
+   "title": "Weather panels in AR",
+   "intro": "Point your phone at a panel with the AR sign: the monsoon sky moves, and a wind turbine turns.",
+   "accent": "#1f6feb",
+   "maxTrack": 1,
+   "smoothing": 0.5,
+   "fov": 65,
+   "targets": [
+    {
+     "id": "ART-monsoon",
+     "name": "Monsoon panel",
+     "image": "A-panel1",
+     "widthCm": 60,
+     "items": [
+      {
+       "x": 0,
+       "y": 0.13,
+       "z": 0.002,
+       "w": 0.94,
+       "h": 0.42,
+       "rotation": 0,
+       "tilt": 0,
+       "opacity": 1,
+       "appear": "fade",
+       "id": "ARI-video",
+       "name": "Moving sky",
+       "kind": "video",
+       "asset": "A-clouds",
+       "loop": true,
+       "volume": 0,
+       "key": {
+        "mode": "none",
+        "color": "#00ff00",
+        "tolerance": 0.12,
+        "softness": 0.08
+       }
+      },
+      {
+       "x": 0,
+       "y": -0.19,
+       "z": 0.002,
+       "w": 0.86,
+       "h": 0.12,
+       "rotation": 0,
+       "tilt": 0,
+       "opacity": 1,
+       "appear": "rise",
+       "id": "ARI-caption",
+       "name": "Caption",
+       "kind": "text",
+       "text": "Monsoon winds carry ocean moisture inland",
+       "color": "#ffffff",
+       "background": "#0d1117cc"
+      },
+      {
+       "x": 0,
+       "y": -0.31,
+       "z": 0.004,
+       "w": 0.34,
+       "h": 0.08,
+       "rotation": 0,
+       "tilt": 0,
+       "opacity": 1,
+       "appear": "grow",
+       "id": "ARI-link",
+       "name": "More",
+       "kind": "button",
+       "text": "Read more",
+       "color": "#ffffff",
+       "background": "#1f6feb",
+       "does": "link",
+       "link": "https://en.wikipedia.org/wiki/Monsoon_of_South_Asia"
+      }
+     ]
+    },
+    {
+     "id": "ART-wind",
+     "name": "Wind panel",
+     "image": "A-panel2",
+     "widthCm": 60,
+     "items": [
+      {
+       "x": 0,
+       "y": -0.25,
+       "z": 0,
+       "w": 0.5,
+       "h": 0.5,
+       "rotation": 0,
+       "tilt": 0,
+       "opacity": 1,
+       "appear": "grow",
+       "id": "ARI-turbine",
+       "name": "Turbine",
+       "kind": "model",
+       "asset": "A-turbine",
+       "animation": "Spin"
+      },
+      {
+       "x": 0,
+       "y": 0,
+       "z": 0.002,
+       "w": 0.6,
+       "h": 0.3,
+       "rotation": 0,
+       "tilt": 0,
+       "opacity": 1,
+       "appear": "fade",
+       "id": "ARI-wind",
+       "name": "Wind",
+       "kind": "audio",
+       "asset": "A-wind",
+       "loop": true,
+       "volume": 0.8
+      },
+      {
+       "x": 0.28,
+       "y": 0.27,
+       "z": 0.01,
+       "w": 0.36,
+       "h": 0.1,
+       "rotation": 0,
+       "tilt": 0,
+       "opacity": 1,
+       "appear": "grow",
+       "id": "ARI-label",
+       "name": "Label",
+       "kind": "text",
+       "text": "Wind power",
+       "color": "#1d1d1d",
+       "background": "#ffffffdd"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

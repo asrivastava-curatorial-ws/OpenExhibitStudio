@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "OpenExhibit Studio",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "identifier": "io.github.asrivastava-curatorial-ws.openexhibit",
   "build": {
     "beforeBuildCommand": "npm run build",
@@ -17,17 +17,22 @@
     "targets": ["deb", "appimage", "nsis"],
     "category": "Education",
     "shortDescription": "Author and run museum exhibits",
-    "longDescription": "OpenExhibit Studio authors and runs museum and science-centre exhibits: touchscreen kiosks, multi-projector mapping and edge blending, AhaSlides-style live audience quizzes and polls, a green-screen studio, Arduino/ESP32 and show-control hardware, flipbooks and science widgets. Everything runs offline on your own computers.",
+    "longDescription": "OpenExhibit Studio authors and runs museum and science-centre exhibits: touchscreen kiosks, multi-projector mapping and edge blending with camera calibration, live visuals with a VJ mixer and node networks, electronics-only exhibits on Arduino, ESP32, Raspberry Pi and ExpEYES, dioramas, 3D model editing, vector animation, AhaSlides-style live audience quizzes and polls, a green-screen studio, show-control hardware, outside data and a museum hub. Everything runs offline on your own computers.",
     "publisher": "Abhisht Srivastava",
-    "copyright": "© 2026 Abhisht Srivastava. MIT licence.",
+    "copyright": "© 2026 Abhisht Srivastava. GPL-3.0-or-later.",
     "homepage": "https://github.com/asrivastava-curatorial-ws/openexhibitstudio",
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.png", "icons/icon.ico"],
     "fileAssociations": [
       { "ext": ["oex"], "name": "OpenExhibit package", "description": "OpenExhibit exhibit package", "mimeType": "application/x-openexhibit", "role": "Viewer" }
     ],
     "linux": {
-      "deb": { "depends": ["libwebkit2gtk-4.1-0", "gstreamer1.0-plugins-good", "gstreamer1.0-libav"], "desktopTemplate": "packaging/studio.desktop", "files": { "/usr/share/mime/packages/openexhibit.xml": "packaging/openexhibit-mime.xml" } },
+      "deb": { "depends": ["libwebkit2gtk-4.1-0", "gstreamer1.0-plugins-good", "gstreamer1.0-libav", "ffmpeg"], "desktopTemplate": "packaging/studio.desktop", "files": { "/usr/share/mime/packages/openexhibit.xml": "packaging/openexhibit-mime.xml" } },
       "appimage": { "bundleMediaFramework": true }
+    },
+    "macOS": {
+      "minimumSystemVersion": "11.0",
+      "signingIdentity": "-",
+      "hardenedRuntime": false
     },
     "windows": {
       "nsis": { "installMode": "currentUser", "installerHooks": "packaging/installer-hooks.nsh" }

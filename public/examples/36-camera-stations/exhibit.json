@@ -1,0 +1,917 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "Xuu4wu41ath",
+ "title": "Camera stations",
+ "languages": [
+  "en"
+ ],
+ "assets": {},
+ "screens": [
+  {
+   "id": "Duu4wu41c1z",
+   "name": "Kiosk",
+   "width": 1920,
+   "height": 1080,
+   "start": "Suu4wu41bqr",
+   "idleSeconds": 0,
+   "wrap": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "Suu4wu41bqr",
+   "name": "Menu",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Luu4wu41e76",
+     "type": "text",
+     "name": "Camera stations",
+     "x": 120,
+     "y": 70,
+     "w": 1680,
+     "h": 120,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Camera stations"
+      },
+      "font": "Noto Sans",
+      "size": 80,
+      "weight": "700",
+      "color": "#e6edf3",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4wu41f1f",
+     "type": "text",
+     "name": "A camera and a screen, f",
+     "x": 160,
+     "y": 190,
+     "w": 1600,
+     "h": 70,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "A camera and a screen, four ways: choose one."
+      },
+      "font": "Noto Sans",
+      "size": 32,
+      "weight": "400",
+      "color": "#8b949e",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4wu41k4f",
+     "type": "button",
+     "name": "Stop-motion studio",
+     "x": 120,
+     "y": 330,
+     "w": 820,
+     "h": 300,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": ""
+      },
+      "font": "Noto Sans",
+      "size": 36,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#161b22",
+      "pressed": "#21262d",
+      "radius": 22,
+      "image": "",
+      "border": "#f0883e"
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Suu4wu41h4o"
+      }
+     ]
+    },
+    {
+     "id": "Luu4wu41l1k",
+     "type": "text",
+     "name": "Stop-motion studio",
+     "x": 150,
+     "y": 360,
+     "w": 760,
+     "h": 120,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Stop-motion studio"
+      },
+      "font": "Noto Sans",
+      "size": 50,
+      "weight": "700",
+      "color": "#f0883e",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4wu41mn0",
+     "type": "text",
+     "name": "Make a little film one p",
+     "x": 160,
+     "y": 465,
+     "w": 740,
+     "h": 135,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Make a little film one picture at a time, and play it back."
+      },
+      "font": "Noto Sans",
+      "size": 28,
+      "weight": "400",
+      "color": "#8b949e",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4wu41ros",
+     "type": "button",
+     "name": "Jump replay",
+     "x": 980,
+     "y": 330,
+     "w": 820,
+     "h": 300,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": ""
+      },
+      "font": "Noto Sans",
+      "size": 36,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#161b22",
+      "pressed": "#21262d",
+      "radius": 22,
+      "image": "",
+      "border": "#58a6ff"
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Suu4wu41o48"
+      }
+     ]
+    },
+    {
+     "id": "Luu4wu41s4p",
+     "type": "text",
+     "name": "Jump replay",
+     "x": 1010,
+     "y": 360,
+     "w": 760,
+     "h": 120,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Jump replay"
+      },
+      "font": "Noto Sans",
+      "size": 50,
+      "weight": "700",
+      "color": "#58a6ff",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4wu41t2i",
+     "type": "text",
+     "name": "Jump, then watch it four",
+     "x": 1020,
+     "y": 465,
+     "w": 740,
+     "h": 135,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Jump, then watch it four times slower: how long were you in the air?"
+      },
+      "font": "Noto Sans",
+      "size": 28,
+      "weight": "400",
+      "color": "#8b949e",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4wu51yel",
+     "type": "button",
+     "name": "Photo mosaic",
+     "x": 120,
+     "y": 670,
+     "w": 820,
+     "h": 300,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": ""
+      },
+      "font": "Noto Sans",
+      "size": 36,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#161b22",
+      "pressed": "#21262d",
+      "radius": 22,
+      "image": "",
+      "border": "#e3b341"
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Suu4wu51vge"
+      }
+     ]
+    },
+    {
+     "id": "Luu4wu51zwd",
+     "type": "text",
+     "name": "Photo mosaic",
+     "x": 150,
+     "y": 700,
+     "w": 760,
+     "h": 120,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Photo mosaic"
+      },
+      "font": "Noto Sans",
+      "size": 50,
+      "weight": "700",
+      "color": "#e3b341",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4wu5203h",
+     "type": "text",
+     "name": "Add your photo: everyone",
+     "x": 160,
+     "y": 805,
+     "w": 740,
+     "h": 135,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Add your photo: everyone’s photos make one big picture."
+      },
+      "font": "Noto Sans",
+      "size": 28,
+      "weight": "400",
+      "color": "#8b949e",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4wu52550",
+     "type": "button",
+     "name": "Stride meter",
+     "x": 980,
+     "y": 670,
+     "w": 820,
+     "h": 300,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": ""
+      },
+      "font": "Noto Sans",
+      "size": 36,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#161b22",
+      "pressed": "#21262d",
+      "radius": 22,
+      "image": "",
+      "border": "#3fb950"
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Suu4wu5226i"
+      }
+     ]
+    },
+    {
+     "id": "Luu4wu5269k",
+     "type": "text",
+     "name": "Stride meter",
+     "x": 1010,
+     "y": 700,
+     "w": 760,
+     "h": 120,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Stride meter"
+      },
+      "font": "Noto Sans",
+      "size": 50,
+      "weight": "700",
+      "color": "#3fb950",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4wu527bm",
+     "type": "text",
+     "name": "Walk past the camera: yo",
+     "x": 1020,
+     "y": 805,
+     "w": 740,
+     "h": 135,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Walk past the camera: your speed, steps and stride."
+      },
+      "font": "Noto Sans",
+      "size": 28,
+      "weight": "400",
+      "color": "#8b949e",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  },
+  {
+   "id": "Suu4wu41h4o",
+   "name": "Stop-motion studio",
+   "width": 1920,
+   "height": 1080,
+   "background": "#000000",
+   "layers": [
+    {
+     "id": "Luu4wu41ivf",
+     "type": "sketch",
+     "name": "Stop-motion studio",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "sketch": "Kuu4wu41gqc",
+      "fit": "contain",
+      "background": true,
+      "interactive": true
+     }
+    },
+    {
+     "id": "Luu4wu41j53",
+     "type": "button",
+     "name": "Back",
+     "x": 1400,
+     "y": 970,
+     "w": 460,
+     "h": 80,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "‹ All of them"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#30363d",
+      "pressed": "#484f58",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Suu4wu41bqr"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.3
+   }
+  },
+  {
+   "id": "Suu4wu41o48",
+   "name": "Jump replay",
+   "width": 1920,
+   "height": 1080,
+   "background": "#000000",
+   "layers": [
+    {
+     "id": "Luu4wu41pzi",
+     "type": "sketch",
+     "name": "Jump replay",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "sketch": "Kuu4wu41nbi",
+      "fit": "contain",
+      "background": true,
+      "interactive": true
+     }
+    },
+    {
+     "id": "Luu4wu41qpz",
+     "type": "button",
+     "name": "Back",
+     "x": 1400,
+     "y": 970,
+     "w": 460,
+     "h": 80,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "‹ All of them"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#30363d",
+      "pressed": "#484f58",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Suu4wu41bqr"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.3
+   }
+  },
+  {
+   "id": "Suu4wu51vge",
+   "name": "Photo mosaic",
+   "width": 1920,
+   "height": 1080,
+   "background": "#000000",
+   "layers": [
+    {
+     "id": "Luu4wu51wv9",
+     "type": "sketch",
+     "name": "Photo mosaic",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "sketch": "Kuu4wu41uu7",
+      "fit": "contain",
+      "background": true,
+      "interactive": true
+     }
+    },
+    {
+     "id": "Luu4wu51xij",
+     "type": "button",
+     "name": "Back",
+     "x": 1400,
+     "y": 970,
+     "w": 460,
+     "h": 80,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "‹ All of them"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#30363d",
+      "pressed": "#484f58",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Suu4wu41bqr"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.3
+   }
+  },
+  {
+   "id": "Suu4wu5226i",
+   "name": "Stride meter",
+   "width": 1920,
+   "height": 1080,
+   "background": "#000000",
+   "layers": [
+    {
+     "id": "Luu4wu523as",
+     "type": "sketch",
+     "name": "Stride meter",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "sketch": "Kuu4wu521h0",
+      "fit": "contain",
+      "background": true,
+      "interactive": true
+     }
+    },
+    {
+     "id": "Luu4wu52424",
+     "type": "button",
+     "name": "Back",
+     "x": 1400,
+     "y": 970,
+     "w": 460,
+     "h": 80,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "‹ All of them"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#30363d",
+      "pressed": "#484f58",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Suu4wu41bqr"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.3
+   }
+  }
+ ],
+ "variables": [
+  {
+   "name": "take",
+   "value": 0
+  },
+  {
+   "name": "frames",
+   "value": 0
+  },
+  {
+   "name": "airtime",
+   "value": 0
+  },
+  {
+   "name": "photos",
+   "value": 0
+  },
+  {
+   "name": "walkway_m",
+   "value": 3
+  },
+  {
+   "name": "walk_speed",
+   "value": 0
+  }
+ ],
+ "rules": [],
+ "timelines": [],
+ "installation": {
+  "template": "Kiosk",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "Ouu4wu41dup",
+    "name": "Touchscreen",
+    "node": "pc1",
+    "kind": "touch",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1920,
+     1080
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Duu4wu41c1z",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": true,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [],
+ "audience": {
+  "decks": []
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Duu4wu41c1z",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 240,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {},
+ "sketches": [
+  {
+   "id": "Kuu4wu41gqc",
+   "name": "Stop-motion studio",
+   "files": [
+    {
+     "name": "sketch.js",
+     "text": "// Stop-motion studio: make a little film one picture at a time. Put a model in front of the camera,\n// tap \"Take\" (or press the space bar, or a hardware button whose rule adds 1 to the variable \"take\"),\n// move the model a little, take again… The last picture shows faintly over the camera (onion skin),\n// so the next move is easy to judge. \"Play\" loops the film at the speed chosen; \"New film\" starts\n// again. Pictures stay only in this computer's memory and go when the film is cleared or the exhibit\n// stops.\n\nlet cam;\nconst frames = [];\nconst MAX = 200;\nlet playing = false;\nlet shown = 0;\nlet fps = 8;\nlet flash = 0;\nlet lastTick = 0;\n\nconst VIEW = [60, 60, 1200, 900];          // camera (and film) on screen\nconst BUTTONS = {\n  take: [1400, 60, 460, 200],\n  play: [1400, 290, 460, 120],\n  speed: [1400, 440, 460, 120],\n  clear: [1400, 590, 460, 100],\n};\n\nfunction setup() {\n  createCanvas(1920, 1080);\n  textFont('Noto Sans');\n  cam = createCapture(VIDEO);\n  cam.size(640, 480);\n  cam.hide();\n  exhibit.on('take', () => take());\n}\n\nfunction take() {\n  if (playing || cam.elt.readyState < 2) return;\n  if (frames.length >= MAX) frames.shift();\n  frames.push(cam.get());\n  shown = frames.length - 1;\n  flash = 1;\n  exhibit.set('frames', frames.length);\n}\n\nfunction button([x, y, w, h], label, on, sub) {\n  noStroke();\n  fill(on ? color(31, 111, 235) : color(22, 27, 34));\n  rect(x, y, w, h, 18);\n  fill(230);\n  textAlign(CENTER, CENTER);\n  textSize(sub ? 40 : 46);\n  text(label, x + w / 2, y + h / 2 - (sub ? 14 : 0));\n  if (sub) {\n    textSize(22);\n    fill(160);\n    text(sub, x + w / 2, y + h / 2 + 28);\n  }\n}\n\nfunction draw() {\n  background(13, 17, 23);\n  const [x, y, w, h] = VIEW;\n  if (playing && frames.length) {\n    if (millis() - lastTick > 1000 / fps) {\n      shown = (shown + 1) % frames.length;\n      lastTick = millis();\n    }\n    image(frames[shown], x, y, w, h);\n  } else if (!waitingForCamera(x, y, w, h)) {\n    image(cam, x, y, w, h);\n    if (frames.length) {\n      tint(255, 90);\n      image(frames[frames.length - 1], x, y, w, h);\n      noTint();\n    }\n  }\n  if (flash > 0) {\n    fill(255, 255 * flash);\n    rect(x, y, w, h);\n    flash -= 0.12;\n  }\n  // The film so far, as a strip under the picture.\n  const n = min(frames.length, 11);\n  for (let i = 0; i < n; i++) {\n    const k = frames.length - n + i;\n    image(frames[k], 60 + i * 110, 980, 100, 75);\n    if (playing && k === shown) {\n      noFill();\n      stroke(88, 166, 255);\n      strokeWeight(4);\n      rect(60 + i * 110, 980, 100, 75);\n      noStroke();\n    }\n  }\n  button(BUTTONS.take, playing ? 'Take' : '● Take', false, `${frames.length} picture${frames.length === 1 ? '' : 's'}`);\n  button(BUTTONS.play, playing ? '■ Stop' : '▶ Play', playing);\n  button(BUTTONS.speed, `${fps} pictures a second`, false);\n  button(BUTTONS.clear, 'New film', false);\n  fill(139, 148, 158);\n  textSize(24);\n  textAlign(LEFT, TOP);\n  text('Move your model a little between pictures.\\nSmall moves make smooth films.', 1400, 740);\n}\n\nfunction hit([x, y, w, h]) {\n  return mouseX >= x && mouseX <= x + w && mouseY >= y && mouseY <= y + h;\n}\n\nfunction mousePressed() {\n  if (hit(BUTTONS.take)) take();\n  else if (hit(BUTTONS.play) && frames.length) {\n    playing = !playing;\n    shown = 0;\n    lastTick = millis();\n  } else if (hit(BUTTONS.speed)) fps = fps === 4 ? 8 : fps === 8 ? 12 : 4;\n  else if (hit(BUTTONS.clear)) {\n    frames.length = 0;\n    playing = false;\n    exhibit.set('frames', 0);\n  }\n}\n\nfunction keyPressed() {\n  if (key === ' ') take();\n}\n\n/** Covers the camera's place with a note until the camera shows a picture. */\nfunction waitingForCamera(x, y, w, h) {\n  if (cam.elt.readyState >= 2) return false;\n  noStroke();\n  fill(22, 27, 34);\n  rect(x, y, w, h);\n  fill(139, 148, 158);\n  textAlign(CENTER, CENTER);\n  textSize(30);\n  text(millis() > 12000 ? 'No camera: check that one is connected' : 'Starting the camera…', x + w / 2, y + h / 2);\n  return true;\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "Kuu4wu41nbi",
+   "name": "Jump replay",
+   "files": [
+    {
+     "name": "sketch.js",
+     "text": "// Jump replay: tap \"Jump!\", jump when the countdown ends, then watch it again four times slower with a\n// clock in hundredths of a second. Step through with ◀ ▶ (or the arrow keys) and tap \"Feet off\" and\n// \"Feet down\" at the right pictures: the screen gives your time in the air, and how high that means\n// you jumped (height = g t² / 8). The camera should see the jumper from head to feet.\n\nlet cam;\nlet state = 'live';         // live, count, record, replay\nlet t0 = 0;\nlet clip = [];              // { img, at } pictures of the jump\nlet pos = 0;                // replay position (index, fractional)\nlet paused = false;\nlet off = -1, down = -1;    // marked pictures\nconst SECONDS = 2.5;\nconst VIEW = [60, 60, 1280, 960];\nconst B = {\n  go: [1400, 60, 460, 170],\n  back: [1400, 260, 220, 110], fwd: [1640, 260, 220, 110],\n  pause: [1400, 390, 460, 100],\n  off: [1400, 520, 220, 110], down: [1640, 520, 220, 110],\n};\n\nfunction setup() {\n  createCanvas(1920, 1080);\n  textFont('Noto Sans');\n  cam = createCapture(VIDEO);\n  cam.size(400, 300);\n  cam.hide();\n}\n\nfunction button([x, y, w, h], label, on) {\n  noStroke();\n  fill(on ? color(31, 111, 235) : color(22, 27, 34));\n  rect(x, y, w, h, 18);\n  fill(230);\n  textAlign(CENTER, CENTER);\n  textSize(36);\n  text(label, x + w / 2, y + h / 2);\n}\n\nfunction airtime() {\n  if (off < 0 || down <= off) return null;\n  return (clip[down].at - clip[off].at) / 1000;\n}\n\nfunction draw() {\n  background(13, 17, 23);\n  const [x, y, w, h] = VIEW;\n  const now = millis();\n  if (state === 'live' && waitingForCamera(x, y, w, h)) {\n    // nothing to replay yet\n  } else if (state === 'count') {\n    image(cam, x, y, w, h);\n    const left = 3 - floor((now - t0) / 1000);\n    fill(255);\n    textAlign(CENTER, CENTER);\n    textSize(260);\n    text(left > 0 ? left : 'JUMP!', x + w / 2, y + h / 2);\n    if (left <= 0) {\n      state = 'record';\n      clip = [];\n      t0 = now;\n    }\n  } else if (state === 'record') {\n    if (cam.elt.readyState >= 2) clip.push({ img: cam.get(), at: now - t0 });\n    image(cam, x, y, w, h);\n    fill(248, 81, 73);\n    circle(x + 40, y + 40, 30);\n    if (now - t0 > SECONDS * 1000) {\n      state = 'replay';\n      pos = 0;\n      paused = false;\n      off = down = -1;\n    }\n  } else if (state === 'replay' && clip.length) {\n    // Four times slower than life: advance by real time / 4 between pictures.\n    if (!paused) {\n      const step = (deltaTime / 4) / (clip[clip.length - 1].at / clip.length || 33);\n      pos = (pos + step) % clip.length;\n    }\n    const k = floor(pos);\n    image(clip[k].img, x, y, w, h);\n    fill(0, 160);\n    rect(x, y + h - 110, w, 110);\n    fill(255);\n    textAlign(LEFT, CENTER);\n    textSize(64);\n    text(`${(clip[k].at / 1000).toFixed(2)} s`, x + 30, y + h - 55);\n    textSize(28);\n    textAlign(RIGHT, CENTER);\n    text(`picture ${k + 1} of ${clip.length} · ¼ speed`, x + w - 30, y + h - 55);\n  } else {\n    image(cam, x, y, w, h);\n  }\n  button(B.go, state === 'replay' ? 'Jump again' : 'Jump!', state === 'count' || state === 'record');\n  if (state === 'replay') {\n    button(B.back, '◀', false);\n    button(B.fwd, '▶', false);\n    button(B.pause, paused ? 'Play' : 'Pause', paused);\n    button(B.off, 'Feet off', off >= 0);\n    button(B.down, 'Feet down', down >= 0);\n    const t = airtime();\n    fill(230);\n    textAlign(LEFT, TOP);\n    textSize(30);\n    if (t) {\n      const height = (9.81 * t * t) / 8;\n      text(`In the air: ${t.toFixed(2)} s`, 1400, 680);\n      text(`So you rose about ${(height * 100).toFixed(0)} cm`, 1400, 730);\n      exhibit.set('airtime', Number(t.toFixed(2)));\n    } else {\n      fill(139, 148, 158);\n      textSize(24);\n      text(off >= 0 && down >= 0 ? '\"Feet down\" has to come after\\n\"Feet off\": step on and mark it again.' : 'Pause at the picture where your feet\\nleave the floor: \"Feet off\".\\nThen where they touch it: \"Feet down\".', 1400, 680);\n    }\n  } else {\n    fill(139, 148, 158);\n    textAlign(LEFT, TOP);\n    textSize(26);\n    text('Stand where the camera sees you\\nfrom head to feet, tap Jump!\\nand jump when it says so.', 1400, 280);\n  }\n}\n\nfunction hit([x, y, w, h]) {\n  return mouseX >= x && mouseX <= x + w && mouseY >= y && mouseY <= y + h;\n}\n\nfunction stepBy(n) {\n  paused = true;\n  pos = (floor(pos) + n + clip.length) % clip.length;\n}\n\nfunction mousePressed() {\n  if (hit(B.go) && state !== 'count' && state !== 'record' && cam.elt.readyState >= 2) {\n    state = 'count';\n    t0 = millis();\n  } else if (state === 'replay') {\n    if (hit(B.back)) stepBy(-1);\n    else if (hit(B.fwd)) stepBy(1);\n    else if (hit(B.pause)) paused = !paused;\n    else if (hit(B.off)) off = floor(pos);\n    else if (hit(B.down)) down = floor(pos);\n  }\n}\n\nfunction keyPressed() {\n  if (state !== 'replay') return;\n  if (keyCode === LEFT_ARROW) stepBy(-1);\n  if (keyCode === RIGHT_ARROW) stepBy(1);\n}\n\n/** Covers the camera's place with a note until the camera shows a picture. */\nfunction waitingForCamera(x, y, w, h) {\n  if (cam.elt.readyState >= 2) return false;\n  noStroke();\n  fill(22, 27, 34);\n  rect(x, y, w, h);\n  fill(139, 148, 158);\n  textAlign(CENTER, CENTER);\n  textSize(30);\n  text(millis() > 12000 ? 'No camera: check that one is connected' : 'Starting the camera…', x + w / 2, y + h / 2);\n  return true;\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "Kuu4wu41uu7",
+   "name": "Photo mosaic",
+   "files": [
+    {
+     "name": "sketch.js",
+     "text": "// Photo mosaic: every visitor adds a photo, and together the photos make a big picture — here a sun\n// setting over the sea, drawn by the code (to use a picture of the exhibit instead, set TARGET to its\n// file name). Each photo goes to the free tile whose colour it is closest to, and is tinted toward that\n// colour, so the picture comes out as more photos arrive. Photos stay only in this computer's memory:\n// they go when the exhibit stops.\n\nconst TARGET = '';            // a picture of the exhibit, or '' for the sunset drawn below\nconst COLS = 32, ROWS = 18, TILE = 60;\nlet cam, target, goal = [], tiles = [], count = 0, flash = 0, countdown = 0, t0 = 0;\nconst B = { add: [1400, 680, 460, 160] };\nconst CAM_Y = 300;\n\nfunction preload() {\n  if (TARGET) target = loadImage(TARGET);\n}\n\nfunction sunset() {\n  const g = createGraphics(COLS, ROWS);\n  for (let y = 0; y < ROWS; y++) {\n    for (let x = 0; x < COLS; x++) {\n      const sky = y < ROWS * 0.55;\n      const d = dist(x, y, COLS / 2, ROWS * 0.5);\n      let c;\n      if (sky) c = d < 3.2 ? color(255, 214, 120) : lerpColor(color(255, 140, 70), color(70, 40, 110), y / (ROWS * 0.55));\n      else c = lerpColor(color(250, 120, 60), color(20, 40, 90), (y - ROWS * 0.55) / (ROWS * 0.45) + ((x * 7 + y * 3) % 5) * 0.03);\n      g.set(x, y, c);\n    }\n  }\n  g.updatePixels();\n  return g;\n}\n\nfunction setup() {\n  createCanvas(1920, 1080);\n  textFont('Noto Sans');\n  cam = createCapture(VIDEO);\n  cam.size(320, 240);\n  cam.hide();\n  const small = target ? (target.resize(COLS, ROWS), target) : sunset();\n  small.loadPixels();\n  for (let i = 0; i < COLS * ROWS; i++) {\n    goal.push([small.pixels[i * 4], small.pixels[i * 4 + 1], small.pixels[i * 4 + 2]]);\n    tiles.push(null);\n  }\n}\n\n/** The average colour of a picture. */\nfunction average(img) {\n  img.loadPixels();\n  let r = 0, g = 0, b = 0, n = 0;\n  for (let i = 0; i < img.pixels.length; i += 16) {\n    r += img.pixels[i]; g += img.pixels[i + 1]; b += img.pixels[i + 2]; n++;\n  }\n  return [r / n, g / n, b / n];\n}\n\nfunction addPhoto() {\n  if (cam.elt.readyState < 2) return;\n  const snap = cam.get(40, 0, 240, 240);    // the middle square\n  snap.resize(TILE, TILE);\n  const [r, g, b] = average(snap);\n  // The free tile nearest in colour (when all are taken, the oldest photo makes way).\n  let best = -1, bestD = Infinity;\n  for (let i = 0; i < tiles.length; i++) {\n    if (tiles[i]) continue;\n    const [gr, gg, gb] = goal[i];\n    const d = (r - gr) ** 2 + (g - gg) ** 2 + (b - gb) ** 2;\n    if (d < bestD) { bestD = d; best = i; }\n  }\n  if (best < 0) {\n    best = tiles.reduce((o, t, i) => (t.n < tiles[o].n ? i : o), 0);\n  }\n  tiles[best] = { img: snap, n: count++ };\n  flash = 1;\n  exhibit.set('photos', count);\n}\n\nfunction draw() {\n  background(0);\n  // The mosaic fills the screen; the camera and the button sit over its lower right corner.\n  for (let i = 0; i < tiles.length; i++) {\n    const x = (i % COLS) * TILE, y = floor(i / COLS) * TILE;\n    const [r, g, b] = goal[i];\n    const s = TILE - 2;       // a thin gap between tiles\n    if (tiles[i]) {\n      image(tiles[i].img, x, y, s, s);\n      fill(r, g, b, 150);    // tinted toward the picture's colour\n      noStroke();\n      rect(x, y, s, s);\n    } else {\n      fill(r * 0.35, g * 0.35, b * 0.35);\n      noStroke();\n      rect(x, y, s, s);\n    }\n  }\n  const [bx, by, bw, bh] = B.add;\n  fill(13, 17, 23, 230);\n  rect(bx - 20, CAM_Y - 20, bw + 40, by + bh - CAM_Y + 40, 20);\n  if (!waitingForCamera(bx, CAM_Y, bw, (bw * 3) / 4)) image(cam, bx, CAM_Y, bw, (bw * 3) / 4);\n  if (countdown) {\n    const left = 3 - floor((millis() - t0) / 1000);\n    fill(255);\n    textAlign(CENTER, CENTER);\n    textSize(160);\n    if (left > 0) text(left, bx + bw / 2, CAM_Y + (bw * 3) / 8);\n    else {\n      countdown = 0;\n      addPhoto();\n    }\n  }\n  if (flash > 0) {\n    fill(255, 255 * flash);\n    rect(bx, CAM_Y, bw, (bw * 3) / 4);\n    flash -= 0.1;\n  }\n  fill(countdown ? color(31, 111, 235) : color(35, 134, 54));\n  rect(bx, by, bw, bh, 18);\n  fill(255);\n  textAlign(CENTER, CENTER);\n  textSize(40);\n  text('Add my photo', bx + bw / 2, by + bh / 2 - 16);\n  textSize(22);\n  text(`${count} photo${count === 1 ? '' : 's'} so far`, bx + bw / 2, by + bh / 2 + 36);\n}\n\nfunction mousePressed() {\n  const [x, y, w, h] = B.add;\n  if (mouseX >= x && mouseX <= x + w && mouseY >= y && mouseY <= y + h && !countdown) {\n    countdown = 1;\n    t0 = millis();\n  }\n}\n\n/** Covers the camera's place with a note until the camera shows a picture. */\nfunction waitingForCamera(x, y, w, h) {\n  if (cam.elt.readyState >= 2) return false;\n  noStroke();\n  fill(22, 27, 34);\n  rect(x, y, w, h);\n  fill(139, 148, 158);\n  textAlign(CENTER, CENTER);\n  textSize(30);\n  text(millis() > 12000 ? 'No camera: check that one is connected' : 'Starting the camera…', x + w / 2, y + h / 2);\n  return true;\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "Kuu4wu521h0",
+   "name": "Stride meter",
+   "files": [
+    {
+     "name": "sketch.js",
+     "text": "// Stride meter: point the camera across a walkway so that walkers cross the picture from one side to the\n// other. Two bands near the edges notice movement; they are a known distance apart along the floor (the\n// variable \"walkway_m\", 3 metres when it is not set). The time between the two gives the walking\n// speed; the bumps in movement near the floor between them count the steps, and so the stride.\n// Compare with a stroll, a brisk walk and a run.\n\nlet cam, prev = null;\nconst W = 160, H = 120;                 // the picture is looked at this small\nlet state = 'wait', from = '', t0 = 0, result = null, showUntil = 0;\nlet steps = 0, low = true, energy = 0;\nconst BAND = 0.14;                     // width of each band, as a share of the picture\nconst VIEW = [60, 60, 1280, 960];\nconst PACES = [['a stroll', 1.0], ['a brisk walk', 1.7], ['a jog', 2.8], ['a sprint', 7.0]];\n\nfunction setup() {\n  createCanvas(1920, 1080);\n  textFont('Noto Sans');\n  cam = createCapture(VIDEO);\n  cam.size(W, H);\n  cam.hide();\n}\n\nfunction metres() {\n  const m = Number(exhibit.get('walkway_m'));\n  return m > 0.5 && m < 30 ? m : 3;\n}\n\n/** Movement in parts of the picture since the frame before: left band, right band, low middle. */\nfunction movement() {\n  cam.loadPixels();\n  const px = cam.pixels;\n  if (!px || px.length < W * H * 4) return null;\n  const grey = new Float32Array(W * H);\n  for (let i = 0; i < W * H; i++) grey[i] = px[i * 4] * 0.3 + px[i * 4 + 1] * 0.59 + px[i * 4 + 2] * 0.11;\n  let left = 0, right = 0, floorMid = 0;\n  if (prev) {\n    for (let y = 0; y < H; y++) {\n      for (let x = 0; x < W; x++) {\n        const i = y * W + x;\n        if (abs(grey[i] - prev[i]) < 28) continue;\n        if (x < W * BAND) left++;\n        else if (x > W * (1 - BAND)) right++;\n        else if (y > H * 0.7) floorMid++;\n      }\n    }\n  }\n  prev = grey;\n  const band = W * BAND * H;\n  return { left: left / band, right: right / band, low: floorMid / (W * (1 - 2 * BAND) * H * 0.3) };\n}\n\nfunction draw() {\n  background(13, 17, 23);\n  const [x, y, w, h] = VIEW;\n  const ready = !waitingForCamera(x, y, w, h);\n  if (ready) {\n    image(cam, x, y, w, h);\n    noStroke();\n    fill(88, 166, 255, 60);\n    rect(x, y, w * BAND, h);\n    rect(x + w * (1 - BAND), y, w * BAND, h);\n  }\n  const m = ready ? movement() : null;\n  const now = millis();\n  if (m) {\n    const on = 0.06;\n    if (state === 'wait' && now > showUntil) {\n      if (m.left > on || m.right > on) {\n        state = 'walk';\n        from = m.left > m.right ? 'left' : 'right';\n        t0 = now;\n        steps = 0;\n        low = true;\n        energy = 0;\n      }\n    } else if (state === 'walk') {\n      // Steps: the movement near the floor rises and falls once a step.\n      energy = energy * 0.8 + m.low * 0.2;\n      if (low && energy > 0.05) { steps++; low = false; }\n      if (!low && energy < 0.025) low = true;\n      const arrived = from === 'left' ? m.right > on : m.left > on;\n      const secs = (now - t0) / 1000;\n      if (arrived && secs > 0.4) {\n        const speed = metres() / secs;\n        result = { speed, secs, steps: max(1, steps), stride: metres() / max(1, steps) };\n        exhibit.set('walk_speed', Number(speed.toFixed(2)));\n        state = 'wait';\n        showUntil = now + 8000;\n      } else if (secs > 20) state = 'wait';\n    }\n  }\n  // Result and the scale of paces.\n  textAlign(LEFT, TOP);\n  fill(230);\n  textSize(34);\n  if (state === 'walk') text(`Walking… ${((now - t0) / 1000).toFixed(1)} s`, 1400, 80);\n  else if (result && now < showUntil) {\n    textSize(64);\n    text(`${result.speed.toFixed(2)} m/s`, 1400, 70);\n    textSize(30);\n    text(`${(result.speed * 3.6).toFixed(1)} km/h`, 1400, 150);\n    text(`about ${result.steps} steps`, 1400, 200);\n    text(`a stride of about ${result.stride.toFixed(2)} m`, 1400, 245);\n  } else {\n    fill(139, 148, 158);\n    textSize(26);\n    text(`Walk across, from one blue band\\nto the other (${metres()} m apart).`, 1400, 80);\n  }\n  const top = 360, bar = 420;\n  textSize(24);\n  for (const [i, [name, v]] of PACES.entries()) {\n    const yy = top + i * 70;\n    fill(48, 54, 61);\n    rect(1400, yy + 30, bar, 18, 9);\n    fill(88, 166, 255);\n    rect(1400, yy + 30, min(bar, (bar * v) / 7), 18, 9);\n    fill(200);\n    text(`${name} · ${v} m/s`, 1400, yy);\n  }\n  if (result && now < showUntil) {\n    const xx = 1400 + min(bar, (bar * result.speed) / 7);\n    fill(63, 185, 80);\n    triangle(xx - 12, top - 20, xx + 12, top - 20, xx, top);\n    fill(63, 185, 80);\n    text('you', xx - 20, top - 52);\n  }\n}\n\n/** Covers the camera's place with a note until the camera shows a picture. */\nfunction waitingForCamera(x, y, w, h) {\n  if (cam.elt.readyState >= 2) return false;\n  noStroke();\n  fill(22, 27, 34);\n  rect(x, y, w, h);\n  fill(139, 148, 158);\n  textAlign(CENTER, CENTER);\n  textSize(30);\n  text(millis() > 12000 ? 'No camera: check that one is connected' : 'Starting the camera…', x + w / 2, y + h / 2);\n  return true;\n}\n"
+    }
+   ]
+  }
+ ]
+}

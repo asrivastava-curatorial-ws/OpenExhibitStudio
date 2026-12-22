@@ -1,0 +1,52 @@
+/* Model workspace: outliner left, 3D view in the middle, properties right */
+.md-ws { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.md-top { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-bottom: 1px solid var(--border); background: var(--bg2); flex-wrap: wrap; }
+.md-top .sep { width: 1px; height: 20px; background: var(--border); margin: 0 4px; }
+.md-top select { width: auto; }
+.md-name { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-right: 4px; }
+.md-seg { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.md-seg button { border: none; border-radius: 0; min-height: 0; padding: 3px 9px; font-size: 12px; background: var(--bg); }
+.md-seg button + button { border-left: 1px solid var(--border); }
+.md-seg button.active, .md-top button.small.active { background: var(--accent-bg); color: #fff; }
+.md-menuwrap { position: relative; }
+.md-menu { position: absolute; top: 100%; left: 0; z-index: 60; min-width: 220px; max-height: 70vh; overflow: auto; background: var(--bg2); border: 1px solid var(--border2); border-radius: 6px; padding: 4px; box-shadow: 0 8px 24px rgba(1, 4, 9, 0.6); }
+.md-menu button { display: block; width: 100%; text-align: left; background: none; border: none; padding: 4px 10px; min-height: 0; font-size: 12px; color: var(--fg2); }
+.md-menu button:hover { background: var(--accent-bg); color: #fff; }
+.md-menu hr { border: none; border-top: 1px solid var(--border); margin: 3px 0; }
+.md-main { flex: 1; display: flex; min-height: 0; }
+.md-center { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.md-view { flex: 1; position: relative; min-height: 120px; overflow: hidden; background: #1c2128; }
+.md-view canvas { display: block; touch-action: none; }
+.md-status { height: 24px; flex: none; display: flex; align-items: center; gap: 4px; padding: 0 10px; font-size: 11.5px; color: var(--fg2); border-top: 1px solid var(--border); background: var(--bg2); white-space: nowrap; overflow: hidden; }
+.md-outliner { width: 220px; flex: none; display: flex; flex-direction: column; border-right: 1px solid var(--border); background: var(--bg2); }
+.md-panel-head { padding: 6px 10px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 1px solid var(--border); }
+.md-tree { flex: 1; overflow: auto; padding: 4px 0; }
+.md-row { display: flex; align-items: center; gap: 4px; height: 24px; padding-right: 4px; font-size: 12.5px; cursor: pointer; user-select: none; }
+.md-row:hover { background: var(--bg3); }
+.md-row.on { background: var(--accent-bg); color: #fff; }
+.md-row input { height: 20px; padding: 0 4px; font-size: 12px; flex: 1; }
+.md-row .icon { width: 22px; height: 20px; min-height: 0; padding: 0; font-size: 11px; }
+.md-icon { width: 14px; text-align: center; color: var(--orange); font-size: 10px; }
+.md-row.on .md-icon { color: #fff; }
+.md-oname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.md-props { width: 300px; flex: none; overflow: auto; padding: 8px 10px; border-left: 1px solid var(--border); background: var(--bg2); }
+.md-btns { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 8px; }
+.md-vec { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.md-axis { display: flex; align-items: center; gap: 0; border-radius: 4px; overflow: hidden; border: 1px solid var(--border); }
+.md-axis span { width: 16px; text-align: center; font-size: 11px; font-weight: 600; color: #fff; align-self: stretch; display: flex; align-items: center; justify-content: center; }
+.md-axis.a0 span { background: #da3633; }
+.md-axis.a1 span { background: #238636; }
+.md-axis.a2 span { background: #1f6feb; }
+.md-axis input { border: none; border-radius: 0; width: 100%; min-width: 0; padding: 2px 4px; }
+.md-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.md-cards .card { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; }
+.md-busy { position: fixed; right: 18px; bottom: 18px; z-index: 50; background: var(--bg3); border: 1px solid var(--border2); border-radius: 6px; padding: 8px 14px; font-size: 13px; }
+.md-mod { border: 1px solid #30363d; border-radius: 6px; padding: 4px 6px 2px; margin-bottom: 6px; background: #0d1117; }
+.md-mod-head { display: flex; align-items: center; gap: 3px; margin-bottom: 2px; }
+.md-mod-head label { margin-bottom: 0 !important; font-weight: 600; flex: 1; min-width: 0; font-size: 11px; }
+.md-mod-head button { padding: 1px 5px; flex: none; }
+.md-inline { display: flex; gap: 6px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 6px; }
+.md-inline .field { flex: 0 0 76px; margin-bottom: 0; }
+.md-inline .field input { width: 100%; }
+.md-inline > button { margin-bottom: 1px; }
+.md-props button.tiny { padding: 1px 6px; font-size: 11px; line-height: 16px; min-height: 0; }

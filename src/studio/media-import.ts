@@ -1,6 +1,7 @@
 // Bringing media into the exhibit: from paths (native dialog), from dropped files, and from PDFs
 // (each page becomes a picture, rendered offline with pdf.js).
 
+import { probeHap } from '../engine/live/hap';
 import type { Asset } from '../shared/model';
 import { newId } from '../shared/model';
 import { api, assetUrl, dialog, MEDIA_FILTERS, upload } from '../shared/api';
@@ -12,7 +13,7 @@ export function registerUploaded(raw: any[]): Asset[] {
   return register(raw);
 }
 
-function register(raw: any[]): Asset[] {
+export function register(raw: any[]): Asset[] {
   const added: Asset[] = [];
   for (const a of raw) {
     if (a.error) {
@@ -24,7 +25,8 @@ function register(raw: any[]): Asset[] {
       added.push(existing);
       continue;
     }
-    added.push({ id: newId('A'), name: a.name, path: a.path, kind: a.kind, sha256: a.sha256, size: a.size });
+    const extra = Object.fromEntries(['up', 'stereo', 'frames', 'fps', 'source', 'width', 'height', 'duration', 'licence', 'licenceUrl', 'creator', 'credit', 'sourceUrl', 'sim', 'media', 'codec'].filter((k) => a[k] !== undefined && a[k] !== '').map((k) => [k, a[k]]));
+    added.push({ id: newId('A'), name: a.name, path: a.path, kind: a.kind, sha256: a.sha256, size: a.size, ...extra });
   }
   if (added.length) {
     update((d) => {
@@ -50,14 +52,24 @@ export function probe(a: Asset): Promise<Asset> {
       img.onload = () => done({ width: img.naturalWidth, height: img.naturalHeight });
       img.onerror = () => resolve(a);
       img.src = url;
+    } else if (a.kind === 'video' && /\.(mov|mp4|m4v|qt)$/i.test(a.path)) {
+      // HAP movies play from their frames (the browser's video element cannot decode them).
+      probeHap(url).then((ix) => {
+        if (ix) done({ codec: 'hap', duration: ix.duration, width: ix.width, height: ix.height });
+        else probeElement(a, url, done, resolve);
+      });
     } else if (a.kind === 'video' || a.kind === 'audio') {
-      const el = document.createElement(a.kind === 'video' ? 'video' : 'audio');
-      el.preload = 'metadata';
-      el.onloadedmetadata = () => done({ duration: el.duration, ...(a.kind === 'video' ? { width: (el as HTMLVideoElement).videoWidth, height: (el as HTMLVideoElement).videoHeight } : {}) });
-      el.onerror = () => resolve(a);
-      el.src = url;
+      probeElement(a, url, done, resolve);
     } else resolve(a);
   });
+}
+
+function probeElement(a: Asset, url: string, done: (patch: Partial<Asset>) => void, resolve: (a: Asset) => void) {
+  const el = document.createElement(a.kind === 'video' ? 'video' : 'audio');
+  el.preload = 'metadata';
+  el.onloadedmetadata = () => done({ duration: el.duration, ...(a.kind === 'video' ? { width: (el as HTMLVideoElement).videoWidth, height: (el as HTMLVideoElement).videoHeight } : {}) });
+  el.onerror = () => resolve(a);
+  el.src = url;
 }
 
 export async function importPaths(paths: string[]): Promise<Asset[]> {
@@ -65,6 +77,22 @@ export async function importPaths(paths: string[]): Promise<Asset[]> {
   try {
     const r = await api('/api/project/assets', { paths });
     return register(r.assets);
+  } catch (e) {
+    errorToast(e);
+    return [];
+  }
+}
+
+/** OpenLift Studio's results of a job (its folder or job.json): splats, 4D splats, meshes, stereo videos. */
+export async function importOpenLift(path?: string): Promise<Asset[]> {
+  const chosen = path ?? (await dialog({ kind: 'folder', title: 'Choose an OpenLift Studio job folder (it holds job.json)' }))[0];
+  if (!chosen) return [];
+  try {
+    const r = await api<any>('/api/project/openlift', { path: chosen });
+    const added = register(r.assets ?? []);
+    if (r.missing?.length) toast(`${r.missing.length} result file(s) of the job were not found`, 'warn');
+    toast(added.length ? `Added ${added.length} file(s) from “${r.job?.title || 'OpenLift'}”: ${added.map((a) => a.name).join(', ')}` : 'The job has no splats, meshes or stereo videos to add', added.length ? 'ok' : 'warn', 6000);
+    return added;
   } catch (e) {
     errorToast(e);
     return [];

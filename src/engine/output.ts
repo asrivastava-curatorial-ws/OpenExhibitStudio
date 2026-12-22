@@ -1,11 +1,15 @@
 // The final pass of one output: warp mesh → blend weight (computed per pixel against every other
-// output lighting the same content) → colour correction → black-level lift → masks.
+// output lighting the same content) → colour correction → black-level lift → masks. A camera
+// calibration map replaces the warp and the computed blend with measured ones; structured-light
+// patterns for calibrating are drawn here too, pixel-exact on the output's raster.
 // The blend maths is the same as engine/math.ts, which is unit-tested.
 
 import * as THREE from 'three';
-import type { Output, Surface, Installation } from '../shared/model';
+import type { Mask, Output, Surface, Installation } from '../shared/model';
 import { blendUnits, orient, squareToQuad, unitKey, warpPoint, coverage } from './math';
 import { viewProjection, surfaceMatrix, surfaceShapeCode } from './surfaces';
+import { calibMap, calibGeneration } from './calibstore';
+import type { OutputMap, SlPattern } from './calib';
 
 export const MAX_UNITS = 16;
 
@@ -13,24 +17,32 @@ const VERT = /* glsl */ `
 in vec2 position;
 in vec2 aP;
 in vec2 aR;
+in vec4 aW;
 out vec2 vP;
 out vec2 vR;
-void main() { vP = aP; vR = aR; gl_Position = vec4(position, 0.0, 1.0); }`;
+out vec4 vW;
+void main() { vP = aP; vR = aR; vW = aW; gl_Position = vec4(position, 0.0, 1.0); }`;
 
 const FRAG = /* glsl */ `
 precision highp float;
 #define MAXU ${MAX_UNITS}
 in vec2 vP;
 in vec2 vR;
+in vec4 vW;                  // measured map: blend weight, black shortfall, brightness gain, seen
 out vec4 outColor;
 uniform sampler2D content;
 uniform sampler2D positions;
 uniform sampler2D maskTex;
 uniform sampler2D patternTex;
-uniform int mode;            // 0 screen content, 1 surface (3D), 2 raster pattern
+uniform int mode;            // 0 screen content, 1 surface (3D), 2 raster pattern, 3 structured light
+uniform ivec4 sl;            // structured light: kind (1 white, 2 black, 3 Gray code, 4 colour, 5 crosshair, 6 dots), axis, bit, inverted
+uniform vec2 slAt;           // crosshair position (raster pixels)
+uniform float slStripe;
+uniform vec3 slColor;
+uniform vec2 raster;
 uniform vec4 view;
 uniform bool wrapU;
-uniform int blendMode;       // 0 off, 1 auto, 2 manual
+uniform int blendMode;       // 0 off, 1 auto, 2 manual, 3 measured (camera calibration map)
 uniform int unitCount;
 uniform int ownUnit;
 uniform vec4 unitViews[MAXU];
@@ -90,6 +102,33 @@ void main() {
   vec3 c;
   float m = 1.0;
   float lift = 0.0;
+  if (mode == 3) {
+    if (sl.x == 4) { outColor = vec4(slColor, 1.0); return; }
+    if (sl.x == 5) {
+      // Aiming: a crosshair and ring on a faint grid.
+      vec2 p = vR * raster, d = abs(p - slAt);
+      float lines = step(min(d.x, d.y), 1.5);
+      float ring = step(abs(length(p - slAt) - 26.0), 1.5);
+      vec2 g = mod(p, 120.0);
+      float grid = (g.x < 1.0 || g.y < 1.0) ? 0.14 : 0.0;
+      outColor = vec4(max(vec3(grid), slColor * max(lines, ring)), 1.0);
+      return;
+    }
+    if (sl.x == 6) {
+      // Checking: a dot of radius slStripe in the middle of every slAt-sized cell.
+      vec2 p = vR * raster, q = p - (floor(p / slAt) + 0.5) * slAt;
+      outColor = vec4(vec3(dot(q, q) <= slStripe * slStripe ? 1.0 : 0.0), 1.0);
+      return;
+    }
+    float v = sl.x == 1 ? 1.0 : 0.0;
+    if (sl.x == 3) {
+      int s = int(floor((sl.y == 0 ? vR.x * raster.x : vR.y * raster.y) / slStripe));
+      v = float(((s ^ (s >> 1)) >> sl.z) & 1);
+      if (sl.w == 1) v = 1.0 - v;
+    }
+    outColor = vec4(vec3(v), 1.0);
+    return;
+  }
   if (mode == 2) {
     outColor = vec4(texture(patternTex, vec2(vR.x, 1.0 - vR.y)).rgb, 1.0);
     return;
@@ -98,7 +137,16 @@ void main() {
   float total = 0.0;
   int n = 0;
   float soft = 0.0;
-  if (mode == 0) {
+  float inside = 1.0;
+  if (mode == 0 && blendMode == 3) {
+    // Calibrated: the map gives the content position; edges of the content area stay crisp.
+    float u = wrapU ? fract(vP.x) : vP.x;
+    c = texture(content, vec2(u, 1.0 - vP.y)).rgb;
+    vec2 fw = max(fwidth(vP), vec2(1e-6));
+    float ex = wrapU ? 1.0 : clamp(min(vP.x, 1.0 - vP.x) / fw.x + 0.5, 0.0, 1.0);
+    float ey = clamp(min(vP.y, 1.0 - vP.y) / fw.y + 0.5, 0.0, 1.0);
+    inside = ex * ey;
+  } else if (mode == 0) {
     float u = view.x + vP.x * view.z;
     if (wrapU) u = fract(u);
     float v = view.y + vP.y * view.w;
@@ -142,7 +190,9 @@ void main() {
       soft += k == ownUnit ? 1.0 : smoothstep(0.0, 0.01, dmin);
     }
   }
-  if (blendMode == 1 && n > 1) {
+  if (blendMode == 3) {
+    m = clamp(vW.x, 0.0, 1.0);
+  } else if (blendMode == 1 && n > 1) {
     float s = 0.0, own = 0.0;
     for (int k = 0; k < MAXU; k++) {
       if (k >= unitCount) break;
@@ -163,13 +213,15 @@ void main() {
   // Light weight → pixel gain for this projector's gamma.
   m = m > 0.0 ? pow(m, 1.0 / max(bgamma, 0.1)) : 0.0;
   if (blendMode == 1) lift = blackLift * max(0.0, maxOverlap - soft) * weight;
+  if (blendMode == 3) lift = blackLift * vW.y * vW.w * inside;
   vec3 d = toSRGB(max(c, 0.0));
   d = (d - 0.5) * cc.y + 0.5 + cc.x;
   float luma = dot(d, vec3(0.2126, 0.7152, 0.0722));
   d = mix(vec3(luma), d, cc.z);
   d = pow(max(d, 0.0), vec3(1.0 / max(cc.w, 0.05)));
   d *= gain;
-  d = d * m + lift;
+  if (blendMode == 3) d *= vW.z;
+  d = d * m * inside + lift;
   if (showBlend > 0.5) d = vec3(m);
   if (hasMask) d *= texture(maskTex, vec2(vR.x, 1.0 - vR.y)).r;
   outColor = vec4(clamp(d, 0.0, 1.0), 1.0);
@@ -186,6 +238,11 @@ export class OutputView {
   private maskCanvas = document.createElement('canvas');
   private maskTex = new THREE.CanvasTexture(this.maskCanvas);
   showBlend = false;
+  /** Structured light shown instead of content (calibration), or null. */
+  sl: SlPattern | null = null;
+  private baseMode = 0;
+  /** The calibration map in use, if any. */
+  map: OutputMap | null = null;
 
   constructor(public output: Output) {
     this.material = new THREE.RawShaderMaterial({
@@ -193,6 +250,7 @@ export class OutputView {
       uniforms: {
         content: { value: null }, positions: { value: null }, maskTex: { value: this.maskTex }, patternTex: { value: null },
         mode: { value: 0 }, view: { value: new THREE.Vector4(0, 0, 1, 1) }, wrapU: { value: false }, blendMode: { value: 0 },
+        sl: { value: new THREE.Vector4(0, 0, 0, 0) }, slAt: { value: new THREE.Vector2() }, slStripe: { value: 8 }, slColor: { value: new THREE.Vector3(1, 1, 1) }, raster: { value: new THREE.Vector2(1920, 1080) },
         unitCount: { value: 0 }, ownUnit: { value: 0 },
         unitViews: { value: Array.from({ length: MAX_UNITS }, () => new THREE.Vector4()) },
         unitVP: { value: Array.from({ length: MAX_UNITS }, () => new THREE.Matrix4()) },
@@ -214,7 +272,10 @@ export class OutputView {
   configure(o: Output, inst: Installation, wrap: boolean) {
     this.output = o;
     const u = this.material.uniforms;
-    this.buildGeometry(o);
+    u.raster.value.set(o.resolution[0], o.resolution[1]);
+    this.map = o.source.type === 'screen' ? calibMap(o) : null;
+    if (this.map) this.buildMapGeometry(this.map, o);
+    else this.buildGeometry(o);
     this.buildMask(o);
     u.wrapU.value = wrap;
     u.blendMode.value = o.blend.mode === 'auto' ? 1 : o.blend.mode === 'manual' ? 2 : 0;
@@ -249,6 +310,53 @@ export class OutputView {
     } else {
       u.mode.value = 2;
     }
+    if (this.map) {
+      u.mode.value = 0;
+      u.view.value.set(0, 0, 1, 1);
+      u.wrapU.value = this.map.wrap;
+      u.blendMode.value = 3;
+    }
+    this.baseMode = u.mode.value;
+  }
+
+  /** Geometry of a calibration map: one vertex per node at its raster position, moved by the
+   * output's corner pin and grid (fine adjustment on top of the measurement). */
+  private buildMapGeometry(m: OutputMap, o: Output) {
+    const key = `map:${calibGeneration()}:${m.cols}:${m.rows}:${m.uv[0]}:${m.uv[m.uv.length - 1]}:${JSON.stringify(o.warp)}`;
+    if (key === this.geoKey) return;
+    this.geoKey = key;
+    const N = m.cols * m.rows;
+    const pos = new Float32Array(N * 2), ar = new Float32Array(N * 2);
+    const h = squareToQuad(o.warp.corners);
+    for (let j = 0; j < m.rows; j++)
+      for (let i = 0; i < m.cols; i++) {
+        const k = (j * m.cols + i) * 2;
+        const [rx, ry] = warpPoint(o.warp, h, i / (m.cols - 1), j / (m.rows - 1));
+        pos[k] = rx * 2 - 1;
+        pos[k + 1] = 1 - ry * 2;
+        ar[k] = rx;
+        ar[k + 1] = ry;
+      }
+    const idx: number[] = [];
+    for (let j = 0; j < m.rows - 1; j++)
+      for (let i = 0; i < m.cols - 1; i++) {
+        const a = j * m.cols + i, b = a + 1, c = a + m.cols, d = c + 1;
+        idx.push(a, c, b, b, c, d);
+      }
+    this.setGeometry(pos, Float32Array.from(m.uv), ar, Float32Array.from(m.w), idx);
+  }
+
+  private setGeometry(pos: Float32Array, ap: Float32Array, ar: Float32Array, aw: Float32Array, idx: number[]) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 2));
+    g.setAttribute('aP', new THREE.BufferAttribute(ap, 2));
+    g.setAttribute('aR', new THREE.BufferAttribute(ar, 2));
+    g.setAttribute('aW', new THREE.BufferAttribute(aw, 4));
+    g.setIndex(idx);
+    // Positions are 2D clip coordinates; give three.js a bounding sphere instead of computing one.
+    g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6);
+    this.mesh.geometry.dispose();
+    this.mesh.geometry = g;
   }
 
   private setSurface(s: Surface | undefined) {
@@ -290,15 +398,9 @@ export class OutputView {
         const a = j * (sx + 1) + i, b = a + 1, c = a + sx + 1, d = c + 1;
         idx.push(a, c, b, b, c, d);
       }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(pos, 2));
-    g.setAttribute('aP', new THREE.BufferAttribute(ap, 2));
-    g.setAttribute('aR', new THREE.BufferAttribute(ar, 2));
-    g.setIndex(idx);
-    // Positions are 2D clip coordinates; give three.js a bounding sphere instead of computing one.
-    g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6);
-    this.mesh.geometry.dispose();
-    this.mesh.geometry = g;
+    const aw = new Float32Array((pos.length / 2) * 4);
+    for (let k = 0; k < aw.length; k += 4) { aw[k] = 1; aw[k + 2] = 1; aw[k + 3] = 1; }
+    this.setGeometry(pos, ap, ar, aw, idx);
   }
 
   /** Masks are polygons in raster space, drawn (feathered) into a small texture. */
@@ -315,22 +417,43 @@ export class OutputView {
     const ctx = this.maskCanvas.getContext('2d')!;
     ctx.fillStyle = '#fff';
     ctx.fillRect(0, 0, W, H);
-    for (const m of o.masks) {
-      if (m.points.length < 3) continue;
-      const layer = document.createElement('canvas');
-      layer.width = W;
-      layer.height = H;
-      const lc = layer.getContext('2d')!;
-      lc.fillStyle = m.invert ? '#000' : '#fff';
-      lc.fillRect(0, 0, W, H);
+    const shape = (lc: CanvasRenderingContext2D, m: Mask) => {
       lc.filter = m.feather > 0 ? `blur(${Math.max(0.5, m.feather * W)}px)` : 'none';
       lc.beginPath();
       m.points.forEach(([x, y], i) => (i ? lc.lineTo(x * W, y * H) : lc.moveTo(x * W, y * H)));
       lc.closePath();
-      lc.fillStyle = m.invert ? '#fff' : '#000';
       lc.fill();
+    };
+    const layer = () => {
+      const c = document.createElement('canvas');
+      c.width = W;
+      c.height = H;
+      return c;
+    };
+    // "Keep inside" masks keep what is inside any of them (several objects lit by one projector)…
+    const keep = o.masks.filter((m) => m.invert && m.points.length >= 3);
+    if (keep.length) {
+      const c = layer();
+      const lc = c.getContext('2d')!;
+      lc.fillStyle = '#000';
+      lc.fillRect(0, 0, W, H);
+      lc.fillStyle = '#fff';
+      for (const m of keep) shape(lc, m);
       ctx.globalCompositeOperation = 'multiply';
-      ctx.drawImage(layer, 0, 0);
+      ctx.drawImage(c, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    // … and the others black out what is inside them.
+    for (const m of o.masks) {
+      if (m.invert || m.points.length < 3) continue;
+      const c = layer();
+      const lc = c.getContext('2d')!;
+      lc.fillStyle = '#fff';
+      lc.fillRect(0, 0, W, H);
+      lc.fillStyle = '#000';
+      shape(lc, m);
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.drawImage(c, 0, 0);
       ctx.globalCompositeOperation = 'source-over';
     }
     this.maskTex.needsUpdate = true;
@@ -341,7 +464,15 @@ export class OutputView {
     u.content.value = content;
     u.positions.value = positions ?? null;
     u.patternTex.value = pattern ?? null;
-    if (pattern) u.mode.value = 2;
+    const sl = this.sl;
+    u.mode.value = sl ? 3 : pattern ? 2 : this.baseMode;
+    if (sl) {
+      const kinds = { white: 1, black: 2, gray: 3, color: 4, cross: 5, dots: 6 } as const;
+      u.sl.value.set(kinds[sl.kind], sl.axis ?? 0, sl.bit ?? 0, sl.inv ? 1 : 0);
+      u.slAt.value.set(...(sl.kind === 'dots' ? sl.spacing ?? [64, 64] : sl.at ?? [0, 0]));
+      u.slStripe.value = sl.kind === 'dots' ? sl.radius ?? 6 : sl.stripe ?? 8;
+      u.slColor.value.set(...(sl.color ?? [1, 1, 1]));
+    }
     u.showBlend.value = this.showBlend ? 1 : 0;
     const gy = canvasH - (y + h);
     renderer.setViewport(x, gy, w, h);

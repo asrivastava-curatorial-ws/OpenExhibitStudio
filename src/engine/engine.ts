@@ -2,7 +2,7 @@
 // mapping. Runner windows, Studio's previews and Studio's scene editor all use it.
 
 import * as THREE from 'three';
-import type { Exhibit, Output, Pattern, Scene, Surface } from '../shared/model';
+import { normalize, type Exhibit, type Output, type Pattern, type Scene, type Surface } from '../shared/model';
 import type { Live, SessionState } from '../shared/api';
 import { api, Clock } from '../shared/api';
 import { effectiveInstallation, audioOutputs, screenOf, unwarped, type SiteProfile } from '../shared/installation';
@@ -15,6 +15,29 @@ import { contentPattern, rasterPattern } from './patterns';
 import { rasterToContent } from './math';
 import type { Frame, Host, TextTarget } from './layers';
 import { Keyboard } from './keyboard';
+import { SliceRenderer, sliceOutput } from './slices';
+import { calibMap, calibGeneration } from './calibstore';
+import type { SlPattern } from './calib';
+import './nodes';
+import { syncShaders } from './live/shaders';
+import { pluginHost } from './plugins';
+import { LiveRenderer, type LiveHost, type FilmTextureArgs } from './live/registry';
+import { show } from './live/gl';
+import { CueAudio, cueIndex, cueOverlays as overlaysOf, type CuesState } from './cues';
+import { stageLayers as stageLayersOf, type ShowTransport } from './show/show';
+import type { Layer, ShowCue } from '../shared/model';
+import type { SourceFrame } from './live/sources';
+
+/** What a monitor in a Studio workspace shows (mixer, nodes, mapping). */
+export type LiveSource =
+  | { comp: string }
+  | { scene: string }
+  | { network: string; op?: string }
+  | { preview: { comp: string; clip: string; at: number } }
+  | { screen: string }
+  | { output: string }
+  | { film: FilmTextureArgs }
+  | { frame: () => SourceFrame | null };
 
 export type Layout =
   /** Runner window: outputs at fixed rectangles (CSS pixels of the window). */
@@ -22,16 +45,21 @@ export type Layout =
   /** Studio: every (or some) output tiled, letterboxed, with labels. */
   | { kind: 'grid'; outputs: string[] | 'all' }
   /** Studio scene editor: one scene, zoomed and panned. */
-  | { kind: 'scene'; scene: string; zoom: number; pan: [number, number] };
+  | { kind: 'scene'; scene: string; zoom: number; pan: [number, number] }
+  /** Studio show stage: a screen with its scene and the show timelines at Studio's own transports (sound when asked). */
+  | { kind: 'show'; screen: string; zoom: number; pan: [number, number]; transports: () => Record<string, ShowTransport>; audio?: boolean }
+  /** Studio workspaces: live pictures drawn under transparent page elements (monitors, node viewers). */
+  | { kind: 'views'; views: { el: HTMLElement; source: LiveSource; checker?: boolean; fill?: boolean }[]; background?: number };
 
 interface Drawn {
   view: OutputView;
   rig?: ProjectorRig;
+  slices?: SliceRenderer;
   rect: [number, number, number, number];
   key: string;
 }
 
-export class Engine implements Host {
+export class Engine implements LiveHost {
   renderer: THREE.WebGLRenderer;
   assets: Assets;
   doc: Exhibit | null = null;
@@ -48,10 +76,14 @@ export class Engine implements Host {
   /** Patterns shown instead of content (setup): per screen and per output ('*' = all). */
   contentPatterns: Record<string, Pattern | null> = {};
   rasterPatterns: Record<string, Pattern | null> = {};
+  /** Structured light for camera calibration, by output id ('*' = every output). */
+  slPatterns: Record<string, SlPattern | null> = {};
   blendView = new Set<string>();
   onFrame: ((fps: number) => void) | null = null;
   /** Called after each frame with the canvas (Studio overlays). */
   afterFrame: (() => void) | null = null;
+  /** Also called after each frame (streams sent to other programs …). */
+  frameHooks = new Set<() => void>();
   screens = new Map<string, ScreenView>();
   private drawn = new Map<string, Drawn>();
   private editView: SceneView | null = null;
@@ -70,18 +102,30 @@ export class Engine implements Host {
   private encodeScene = new THREE.Scene();
   private encodeMat: THREE.ShaderMaterial;
   private sounds = new Map<string, HTMLAudioElement>();
+  /** Show-control cues: their sound, and every cue by id (for their pictures and text). */
+  private cueAudio = new CueAudio({
+    url: (a) => (this.assets.asset(a) ? this.assets.url(a) : null),
+    audible: (s) => this.audible(s),
+    defaultScreen: () => this.doc?.screens[0]?.id ?? '',
+  });
+  private cueIdx: { doc: Exhibit | null; map: Map<string, ShowCue> } = { doc: null, map: new Map() };
+  /** Compositions, networks, animations and players drawn by this page. */
+  liveRenderer: LiveRenderer;
+  private paramSource: (() => Record<string, any>) | undefined;
 
   /** Keys go to the exhibit from the whole window (Runner) or only while the canvas has focus (Studio). */
   private keysFromCanvas = false;
 
-  constructor(public canvas: HTMLCanvasElement, public live: Live | null, opts: { editing?: boolean; keysFromCanvas?: boolean } = {}) {
+  constructor(public canvas: HTMLCanvasElement, public live: Live | null, opts: { editing?: boolean; keysFromCanvas?: boolean; params?: () => Record<string, any> } = {}) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
     this.renderer.autoClear = false;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.floatOk = !!this.renderer.extensions.get('EXT_color_buffer_float');
     this.editing = !!opts.editing;
     this.keysFromCanvas = !!opts.keysFromCanvas;
+    this.paramSource = opts.params;
     this.clock = live?.clock ?? new Clock();
+    this.liveRenderer = new LiveRenderer(this);
     this.assets = new Assets(() => this.doc);
     this.overlayRoot = document.createElement('div');
     this.overlayRoot.style.cssText = 'position:absolute;inset:0;pointer-events:none;overflow:hidden';
@@ -130,6 +174,9 @@ export class Engine implements Host {
   }
 
   setExhibit(doc: Exhibit | null, site: SiteProfile) {
+    if (doc) normalize(doc);
+    syncShaders(doc);
+    pluginHost.setExhibit(doc);
     const docChanged = doc !== this.doc;
     this.doc = doc;
     this.site = site ?? {};
@@ -158,8 +205,77 @@ export class Engine implements Host {
 
   // ------------------------------------------------------------ Host (for layers)
 
+  liveParams(): Record<string, any> {
+    return this.live?.params ?? this.paramSource?.() ?? {};
+  }
+
+  clockNow(): number {
+    return this.clock.now();
+  }
+
+  liveComposition(id: string) {
+    return this.liveRenderer.composition(id);
+  }
+
+  liveSource(src: LiveSource): SourceFrame | null {
+    const L = this.liveRenderer;
+    if ('comp' in src) return L.compTexture(src.comp);
+    if ('scene' in src) return L.sceneTexture(src.scene);
+    if ('network' in src) return L.networkTexture(src.network, src.op ?? '');
+    if ('preview' in src) return L.previewTexture(src.preview.comp, src.preview.clip, src.preview.at);
+    if ('screen' in src) return this.screenFrame(src.screen);
+    if ('output' in src) return this.outputFrame(src.output);
+    if ('film' in src) return L.filmTexture(src.film);
+    return src.frame();
+  }
+
   exhibit(): Exhibit | null {
     return this.doc;
+  }
+
+  /** Which page's scripts talk to the exhibit (the Runner sets this to its first window on the main computer). */
+  scriptsPrimary: () => boolean = () => true;
+
+  primary(): boolean {
+    return !this.editing && this.scriptsPrimary();
+  }
+
+  private cueMap(): Map<string, ShowCue> {
+    if (this.cueIdx.doc !== this.doc) this.cueIdx = { doc: this.doc, map: cueIndex(this.doc) };
+    return this.cueIdx.map;
+  }
+
+  stageLayers(screen: string, t: number): Layer[] {
+    const tr = this.layout.kind === 'show' ? this.layout.transports() : this.editing ? undefined : this.state.timelines;
+    if (!tr) return [];
+    return stageLayersOf(this.doc, tr, screen, t, (id) => this.assets.asset(id));
+  }
+
+  cueOverlays(screen: string, t: number): Layer[] {
+    if (this.editing) return [];
+    return overlaysOf((this.state as any).cues as CuesState | undefined, this.cueMap(), this.doc, screen, t);
+  }
+
+  /** A script cue: runs in the exhibit's main page, with `exhibit` (get, set, emit, act). */
+  private runScript(code: string, name: string) {
+    if (!this.primary() || !code.trim()) return;
+    const exhibit = {
+      get: (n: string) => this.state.vars?.[n],
+      set: (n: string, v: unknown) => this.act([{ type: 'set', var: n, value: { value: v } }]),
+      emit: (n: string, v: unknown = null) => this.act([{ type: 'emit', event: n, value: { value: v } }]),
+      act: (actions: unknown[]) => this.act(actions),
+      vars: this.state.vars,
+    };
+    try {
+      new Function('exhibit', `"use strict";\n${code}\n//# sourceURL=cue-script.js`)(exhibit);
+    } catch (e) {
+      console.warn(`[cue ${name}]`, e);
+    }
+  }
+
+  act(actions: unknown[]) {
+    if (this.editing || !actions.length) return;
+    this.live?.act(actions as any[]);
   }
 
   emit(kind: string, source: string, value: unknown = null) {
@@ -174,7 +290,7 @@ export class Engine implements Host {
   }
 
   audible(screen: string): boolean {
-    if (this.editing) return false;
+    if (this.editing) return this.layout.kind === 'show' && !!this.layout.audio && this.layout.screen === screen;
     const out = audioOutputs(this.inst)[screen];
     if (!out) return false;
     if (this.layout.kind === 'grid') return true;
@@ -228,6 +344,13 @@ export class Engine implements Host {
   }
 
   plugin(id: string): Promise<any> {
+    // A layer type from a plug-in package: `pkg:<plugin>/<type>`.
+    if (id.startsWith('pkg:')) {
+      return pluginHost.layer(id.slice(4)).then((x) => {
+        if (!x) throw new Error(`the plug-in layer ${id.slice(4)} is not installed`);
+        return { create: x.def.create, defaults: x.def.defaults ?? {}, base: x.base };
+      });
+    }
     const p = this.doc?.plugins.find((x) => x.id === id);
     const url = this.assets.url(p?.asset);
     if (!url) return Promise.reject(new Error('plug-in has no module file'));
@@ -240,13 +363,20 @@ export class Engine implements Host {
     switch (m.cmd) {
       case 'pattern': {
         const target = m.target || '*';
+        if (m.pattern === 'sl') {
+          // Calibration patterns: '*' sets the picture of every output not named on its own.
+          if (target === '*') this.slPatterns = {};
+          this.slPatterns[target] = m.sl ?? null;
+          break;
+        }
         if (m.scope === 'raster') this.rasterPatterns[target] = m.pattern || null;
         else this.contentPatterns[target] = m.pattern || null;
         if (!m.pattern) {
           if (target === '*') {
             this.rasterPatterns = {};
             this.contentPatterns = {};
-          }
+            this.slPatterns = {};
+          } else delete this.slPatterns[target];
         }
         break;
       }
@@ -259,15 +389,29 @@ export class Engine implements Host {
         else this.blendView.delete(m.target || '*');
         break;
       case 'sound':
-        this.playSound(m.asset, m.screen, m.volume ?? 1);
+        this.playSound(m.asset, m.screen, m.volume ?? 1, Number(m.offset) || 0);
+        break;
+      case 'sound-stop': {
+        clearTimeout(this.soundTimers.get(m.asset));
+        this.sounds.get(m.asset)?.pause();
+        break;
+      }
+      case 'plugin':
+        if (!this.editing) pluginHost.command(m);
         break;
       case 'booth':
         this.boothCommand(m);
         break;
+      case 'script':
+        this.runScript(String(m.code ?? ''), String(m.cue ?? ''));
+        break;
     }
   }
 
-  private playSound(asset: string, screen: string, volume: number) {
+  private soundTimers = new Map<string, ReturnType<typeof setTimeout>>();
+
+  /** Plays a sound on the screen's speakers; `offset` s later (or, when negative, from that far into it). */
+  private playSound(asset: string, screen: string, volume: number, offset = 0) {
     const s = screen || this.doc?.screens[0]?.id || '';
     if (!this.audible(s)) return;
     let a = this.sounds.get(asset);
@@ -275,9 +419,17 @@ export class Engine implements Host {
       a = this.assets.audio(asset);
       this.sounds.set(asset, a);
     }
-    a.volume = Math.max(0, Math.min(1, volume));
-    a.currentTime = 0;
-    a.play().catch(() => {});
+    const el = a;
+    clearTimeout(this.soundTimers.get(asset));
+    el.volume = Math.max(0, Math.min(1, volume));
+    const go = () => {
+      el.currentTime = Math.max(0, -offset);
+      el.play().catch(() => {});
+    };
+    if (offset > 0) {
+      el.pause();
+      this.soundTimers.set(asset, setTimeout(go, offset * 1000));
+    } else go();
   }
 
   // ------------------------------------------------------------ green-screen booth
@@ -448,83 +600,254 @@ export class Engine implements Host {
     this.last = now;
     this.fps = this.fps * 0.95 + (1 / Math.max(dt, 1e-3)) * 0.05;
     const t = this.clock.now();
+    if (!this.editing) this.cueAudio.update((this.state as any).cues as CuesState | undefined, this.cueMap(), t);
     const { w, h, dpr } = this.resize();
     const r = this.renderer;
     r.setRenderTarget(null);
     r.setViewport(0, 0, w, h);
-    r.setClearColor(this.layout.kind === 'window' ? 0x000000 : 0x010409, 1);
+    r.setClearColor(this.layout.kind === 'window' ? 0x000000 : this.layout.kind === 'views' ? (this.layout.background ?? 0x0d1117) : 0x010409, 1);
     r.clear();
+    this.liveRenderer.begin(t, dt);
+    if (this.layout.kind === 'views') {
+      this.renderViews(h, dpr);
+      this.afterFrame?.();
+      for (const f of this.frameHooks) f();
+      this.onFrame?.(this.fps);
+      return;
+    }
     if (!this.doc) return;
     if (this.layout.kind === 'scene') {
       this.renderEditor(t, dt, w, h, dpr);
       this.afterFrame?.();
+      for (const f of this.frameHooks) f();
+      return;
+    }
+    if (this.layout.kind === 'show') {
+      this.renderStage(t, dt, h, dpr);
+      this.afterFrame?.();
+      for (const f of this.frameHooks) f();
       return;
     }
     const outs = this.outputsToDraw(w, h, dpr);
     const base = this.frameBase(t, dt);
-    // Screens first (each once), then outputs.
-    const needed = new Set(outs.map(({ o }) => screenOf(this.inst, o)).filter(Boolean));
-    for (const sid of needed) {
-      const def = this.doc.screens.find((s) => s.id === sid);
-      if (!def) continue;
-      let sv = this.screens.get(sid);
-      if (!sv) {
-        sv = new ScreenView(def, this);
-        this.screens.set(sid, sv);
-      }
-      const pat = this.contentPatterns[sid] ?? this.contentPatterns['*'];
-      sv.pattern = pat ? this.pattern(`c:${sid}:${pat}`, () => contentPattern(pat, def.width, def.height)) : null;
-      const st = this.state.screens?.[sid];
-      const sceneId = st?.scene || def.start;
-      const scene = this.doc.scenes.find((s) => s.id === sceneId);
-      sv.render(r, scene, st?.since ?? 0, base, this.doc);
+    // Screens first (each once, including those slices take content from), then outputs.
+    const needed = new Set<string>();
+    for (const { o } of outs) {
+      const sid = screenOf(this.inst, o);
+      if (sid) needed.add(sid);
+      for (const s of o.slices ?? []) if (s.enabled && s.screen) needed.add(s.screen);
     }
+    for (const sid of needed) this.renderScreen(sid, base);
     const keep = new Set<string>();
     for (const { o, rect } of outs) {
       keep.add(o.id);
-      let d = this.drawn.get(o.id);
-      if (!d) {
-        d = { view: new OutputView(o), rect, key: '' };
-        this.drawn.set(o.id, d);
-      }
-      d.rect = rect;
-      const key = JSON.stringify(o) + this.inst.outputs.length + JSON.stringify(this.inst.surfaces);
-      const sid = screenOf(this.inst, o);
-      const screenDef = this.doc.screens.find((s) => s.id === sid);
-      if (key !== d.key) {
-        d.key = key;
-        d.view.configure(o, this.inst, !!screenDef?.wrap);
-      }
-      d.view.showBlend = this.blendView.has(o.id) || this.blendView.has('*');
-      const rp = this.rasterPatterns[o.id] ?? this.rasterPatterns['*'];
-      const ptex = rp ? this.pattern(`r:${o.id}:${rp}:${o.name}`, () => rasterPattern(rp, o)) : null;
-      const sv = this.screens.get(sid);
-      let content: THREE.Texture | null = sv?.rt.texture ?? null;
-      let positions: THREE.Texture | null = null;
-      if (o.source.type === 'surface' && content && !ptex) {
-        const surf = this.inst.surfaces.find((s) => s.id === (o.source as any).surface);
-        if (surf) {
-          d.rig ??= new ProjectorRig(2, 2, this.floatOk);
-          d.rig.setSurface(surf, this.inst.viewer, this.mesh(surf));
-          const scale = this.layout.kind === 'grid' ? Math.min(1, 1280 / o.resolution[0]) : 1;
-          d.rig.render(r, o.source.projector, Math.round(o.resolution[0] * scale), Math.round(o.resolution[1] * scale), content);
-          content = d.rig.target.textures[0];
-          positions = d.rig.target.textures[1];
-        }
-      }
-      r.setRenderTarget(null);
-      d.view.render(r, rect[0], rect[1], rect[2], rect[3], h, content, positions, ptex);
+      this.drawOutput(o, null, rect, h);
     }
     for (const [id, d] of this.drawn) {
-      if (!keep.has(id)) {
+      if (!keep.has(id) && !id.startsWith('studio:')) {
         d.view.dispose();
         d.rig?.dispose();
+        d.slices?.dispose();
         this.drawn.delete(id);
       }
     }
     this.placeOverlays(dpr);
     this.afterFrame?.();
+      for (const f of this.frameHooks) f();
     this.onFrame?.(this.fps);
+  }
+
+  private pixelRT: THREE.WebGLRenderTarget | null = null;
+
+  /** Pixels (sRGB, rows top first) of a live source scaled to w × h; null until it has a picture. */
+  livePixels(src: LiveSource, w: number, h: number, upsideDown = false): Uint8ClampedArray<ArrayBuffer> | null {
+    const f = this.liveSource(src);
+    if (!f) return null;
+    if (!this.pixelRT || this.pixelRT.width !== w || this.pixelRT.height !== h) {
+      this.pixelRT?.dispose();
+      this.pixelRT = new THREE.WebGLRenderTarget(w, h, { depthBuffer: false });
+    }
+    this.encodeMat.uniforms.src.value = f.tex;
+    this.encodeMat.uniforms.flipY.value = (f.flip ? 0 : 1) ^ (upsideDown ? 1 : 0);
+    const prev = this.renderer.getRenderTarget();
+    this.renderer.setRenderTarget(this.pixelRT);
+    this.renderer.render(this.encodeScene, new THREE.Camera());
+    const buf = new Uint8Array(w * h * 4);
+    this.renderer.readRenderTargetPixels(this.pixelRT, 0, 0, w, h, buf);
+    this.renderer.setRenderTarget(prev);
+    return new Uint8ClampedArray(buf.buffer as ArrayBuffer);
+  }
+
+  /** A still of a live source as a JPEG data URL (thumbnails); null until it has a picture. */
+  snapshot(src: LiveSource, w = 160, h = 90): string | null {
+    const px = this.livePixels(src, w, h);
+    if (!px) return null;
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    c.getContext('2d')!.putImageData(new ImageData(px, w, h), 0, 0);
+    return c.toDataURL('image/jpeg', 0.8);
+  }
+
+  /** Records a live source as a video file (WebM or MP4) until `stop` resolves. */
+  async recordLive(src: LiveSource, w: number, h: number, stop: Promise<void>): Promise<{ blob: Blob; type: string }> {
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const ctx = c.getContext('2d')!;
+    const types = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4;codecs=avc1.42E01E', 'video/mp4'];
+    const type = types.find((t) => (window as any).MediaRecorder?.isTypeSupported?.(t));
+    if (!type) throw new Error('this computer cannot record video');
+    const stream = (c as any).captureStream(30) as MediaStream;
+    const rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 12_000_000 });
+    const chunks: Blob[] = [];
+    rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+    const done = new Promise<void>((r) => (rec.onstop = () => r()));
+    rec.start(500);
+    let stopped = false;
+    stop.then(() => (stopped = true));
+    await new Promise<void>((resolve) => {
+      const step = () => {
+        const px = this.livePixels(src, w, h);
+        if (px) ctx.putImageData(new ImageData(px, w, h), 0, 0);
+        if (!stopped) requestAnimationFrame(step);
+        else resolve();
+      };
+      step();
+    });
+    rec.stop();
+    await done;
+    stream.getTracks().forEach((t) => t.stop());
+    return { blob: new Blob(chunks, { type: type.split(';')[0] }), type: type.split(';')[0] };
+  }
+
+  /** Draws each view's source under its page element (letterboxed, clipped to the canvas). */
+  private renderViews(canvasH: number, dpr: number) {
+    const L = this.layout as Extract<Layout, { kind: 'views' }>;
+    const base = this.canvas.getBoundingClientRect();
+    for (const v of L.views) {
+      if (!v.el.isConnected) continue;
+      const rc = v.el.getBoundingClientRect();
+      // Visible part of the element inside its scrolling parents.
+      let clip = rc;
+      for (let p = v.el.parentElement; p && p !== document.body; p = p.parentElement) {
+        const st = getComputedStyle(p);
+        if (st.overflow !== 'visible' || st.overflowY !== 'visible' || st.overflowX !== 'visible') {
+          const pr = p.getBoundingClientRect();
+          const l = Math.max(clip.left, pr.left), tp = Math.max(clip.top, pr.top), rr = Math.min(clip.right, pr.right), bb = Math.min(clip.bottom, pr.bottom);
+          clip = new DOMRect(l, tp, Math.max(0, rr - l), Math.max(0, bb - tp));
+        }
+      }
+      if (clip.width < 2 || clip.height < 2) continue;
+      const f = this.liveSource(v.source);
+      if (!f) continue;
+      const x = Math.round((rc.left - base.left) * dpr), y = Math.round((rc.top - base.top) * dpr);
+      const w = Math.round(rc.width * dpr), h = Math.round(rc.height * dpr);
+      const r = this.renderer;
+      const sx = Math.round((clip.left - base.left) * dpr), sy = Math.round((clip.top - base.top) * dpr);
+      const sw = Math.round(clip.width * dpr), sh = Math.round(clip.height * dpr);
+      r.setScissor(sx, canvasH - (sy + sh), sw, sh);
+      r.setScissorTest(true);
+      show(r, f.tex, x, y, w, h, canvasH, { flip: f.flip, checker: v.checker, aspect: v.fill ? undefined : f.w / Math.max(1, f.h), scissor: [sx, canvasH - (sy + sh), sw, sh], raw: (f as any).raw });
+      r.setScissorTest(false);
+    }
+  }
+
+  private screenFrameNo = new Map<string, number>();
+
+  /** Renders a screen's content (once per frame). */
+  private renderScreen(sid: string, base: Omit<Frame, 'scene' | 'since' | 'screen'>): ScreenView | null {
+    const def = this.doc?.screens.find((s) => s.id === sid);
+    if (!def) return null;
+    let sv = this.screens.get(sid);
+    if (!sv) {
+      sv = new ScreenView(def, this);
+      this.screens.set(sid, sv);
+    }
+    if (this.screenFrameNo.get(sid) === this.liveRenderer.frame) return sv;
+    this.screenFrameNo.set(sid, this.liveRenderer.frame);
+    const pat = this.contentPatterns[sid] ?? this.contentPatterns['*'];
+    sv.pattern = pat ? this.pattern(`c:${sid}:${pat}`, () => contentPattern(pat, def.width, def.height)) : null;
+    const st = (this.editing ? undefined : this.state.screens?.[sid]);
+    const sceneId = st?.scene || def.start;
+    const scene = this.doc!.scenes.find((s) => s.id === sceneId);
+    const b = this.editing ? { ...base, state: this.editorState(), vars: this.editorState().vars } : base;
+    sv.render(this.renderer, scene, st?.since ?? 0, b, this.doc);
+    return sv;
+  }
+
+  /** Draws one output (warp, slices, 3D surface, blend, colour) into `target` (null = this canvas) at `rect`. */
+  private drawOutput(o: Output, target: THREE.WebGLRenderTarget | null, rect: [number, number, number, number], canvasH: number, key = o.id) {
+    const r = this.renderer;
+    let d = this.drawn.get(key);
+    if (!d) {
+      d = { view: new OutputView(o), rect, key: '' };
+      this.drawn.set(key, d);
+    }
+    d.rect = rect;
+    const calibrated = o.source.type === 'screen' && !!calibMap(o);
+    const sliced = !!o.slices?.length && !calibrated;
+    const cfgKey = JSON.stringify(o) + this.inst.outputs.length + JSON.stringify(this.inst.surfaces) + calibGeneration();
+    const sid = screenOf(this.inst, o);
+    const screenDef = this.doc!.screens.find((s) => s.id === sid);
+    if (cfgKey !== d.key) {
+      d.key = cfgKey;
+      d.view.configure(sliced ? sliceOutput(o) : o, this.inst, sliced ? false : !!screenDef?.wrap);
+    }
+    d.view.showBlend = this.blendView.has(o.id) || this.blendView.has('*');
+    d.view.sl = this.slPatterns[o.id] ?? this.slPatterns['*'] ?? null;
+    const rp = this.rasterPatterns[o.id] ?? this.rasterPatterns['*'];
+    const ptex = rp ? this.pattern(`r:${o.id}:${rp}:${o.name}`, () => rasterPattern(rp, o)) : null;
+    const sv = this.screens.get(sid);
+    let content: THREE.Texture | null = sv?.rt.texture ?? null;
+    let positions: THREE.Texture | null = null;
+    if (sliced && !ptex) {
+      d.slices ??= new SliceRenderer(o.resolution[0], o.resolution[1]);
+      content = d.slices.render(r, o, (id) => {
+        const v = this.screens.get(id);
+        return v ? { tex: v.rt.texture, wrap: !!v.def.wrap } : null;
+      }, sid);
+    } else if (o.source.type === 'surface' && content && !ptex) {
+      const surf = this.inst.surfaces.find((s) => s.id === (o.source as any).surface);
+      if (surf) {
+        d.rig ??= new ProjectorRig(2, 2, this.floatOk);
+        d.rig.setSurface(surf, this.inst.viewer, this.mesh(surf));
+        const scale = this.layout.kind === 'grid' || target ? Math.min(1, 1280 / o.resolution[0]) : 1;
+        d.rig.render(r, o.source.projector, Math.round(o.resolution[0] * scale), Math.round(o.resolution[1] * scale), content);
+        content = d.rig.target.textures[0];
+        positions = d.rig.target.textures[1];
+      }
+    }
+    r.setRenderTarget(target);
+    d.view.render(r, rect[0], rect[1], rect[2], rect[3], canvasH, content, positions, ptex);
+    r.setRenderTarget(null);
+  }
+
+  /** A screen's content for workspace views (Studio's mapping editor). */
+  screenFrame(id: string): SourceFrame | null {
+    const sv = this.renderScreen(id, this.frameBase(this.clock.now(), 0));
+    return sv ? { tex: sv.rt.texture, flip: false, w: sv.def.width, h: sv.def.height } : null;
+  }
+
+  private outputTargets = new Map<string, THREE.WebGLRenderTarget>();
+
+  /** An output's final picture (sRGB, as its display shows it) for workspace views. */
+  outputFrame(id: string): (SourceFrame & { raw: true }) | null {
+    const o = this.inst.outputs.find((x) => x.id === id);
+    if (!o || !this.doc) return null;
+    const base = this.frameBase(this.clock.now(), 0);
+    const sid = screenOf(this.inst, o);
+    if (sid) this.renderScreen(sid, base);
+    for (const s of o.slices ?? []) if (s.enabled && s.screen) this.renderScreen(s.screen, base);
+    const [w, h] = o.resolution;
+    let rt = this.outputTargets.get(id);
+    if (!rt || rt.width !== w || rt.height !== h) {
+      rt?.dispose();
+      rt = new THREE.WebGLRenderTarget(w, h, { depthBuffer: false });
+      this.outputTargets.set(id, rt);
+    }
+    this.drawOutput(o, rt, [0, 0, w, h], h, `studio:${id}`);
+    return { tex: rt.texture, flip: false, w, h, raw: true };
   }
 
   private pattern(key: string, make: () => THREE.Texture): THREE.Texture {
@@ -571,6 +894,25 @@ export class Engine implements Host {
   gridLayout(): { o: Output; rect: [number, number, number, number] }[] {
     const { w, h } = { w: this.canvas.width, h: this.canvas.height };
     return this.outputsToDraw(w, h, 1);
+  }
+
+  /** Studio's show stage: the screen as the outputs get it, zoomed and panned. */
+  private renderStage(t: number, dt: number, h: number, dpr: number) {
+    const L = this.layout as Extract<Layout, { kind: 'show' }>;
+    const sv = this.renderScreen(L.screen, this.frameBase(t, dt));
+    if (!sv) return;
+    const s = L.zoom * dpr;
+    const x = Math.round(L.pan[0] * dpr), y = Math.round(L.pan[1] * dpr);
+    const vw = Math.round(sv.def.width * s), vh = Math.round(sv.def.height * s);
+    const r = this.renderer;
+    r.setRenderTarget(null);
+    this.encodeMat.uniforms.src.value = sv.rt.texture;
+    this.encodeMat.uniforms.flipY.value = 0;
+    r.setViewport(x, h - y - vh, vw, vh);
+    r.setScissor(x, h - y - vh, vw, vh);
+    r.setScissorTest(true);
+    r.render(this.encodeScene, new THREE.Camera());
+    r.setScissorTest(false);
   }
 
   private renderEditor(t: number, dt: number, w: number, h: number, dpr: number) {
@@ -631,6 +973,13 @@ export class Engine implements Host {
       if (this.keyboardUi.isOpen() || (!this.keysFromCanvas && (e.target as HTMLElement)?.closest?.('input,textarea,select,[data-ui]'))) return;
       if (e.repeat || ['F10', 'F11', 'F12', 'F5', 'F2'].includes(e.key)) return;
       this.live?.event('key', e.key.length === 1 ? e.key.toLowerCase() : e.key, '', 1);
+    });
+    // Key releases only feed control mappings (piano clips, momentary parameters).
+    (this.keysFromCanvas ? c : window).addEventListener('keyup', (e: Event) => {
+      if (!(e instanceof KeyboardEvent)) return;
+      if (this.keyboardUi.isOpen() || (!this.keysFromCanvas && (e.target as HTMLElement)?.closest?.('input,textarea,select,[data-ui]'))) return;
+      if (['F10', 'F11', 'F12', 'F5', 'F2'].includes(e.key)) return;
+      this.live?.event('keyup', e.key.length === 1 ? e.key.toLowerCase() : e.key, '', 0);
     });
   }
 
@@ -711,14 +1060,18 @@ export class Engine implements Host {
   }
 
   dispose() {
+    this.cueAudio.dispose();
     for (const off of this.offs.splice(0)) off();
     this.stop();
     for (const s of this.screens.values()) s.dispose();
     for (const d of this.drawn.values()) {
       d.view.dispose();
       d.rig?.dispose();
+      d.slices?.dispose();
     }
+    for (const rt of this.outputTargets.values()) rt.dispose();
     this.editView?.dispose();
+    this.liveRenderer.dispose();
     this.overlayRoot.remove();
     this.keyboardUi.close();
     this.renderer.dispose();

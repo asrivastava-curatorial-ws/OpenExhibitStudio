@@ -24,7 +24,9 @@ pub fn routes() -> Router<CoreRef> {
         .route("/api/project/autosave", post(autosave))
         .route("/api/project/recovery", post(recovery))
         .route("/api/project/assets", post(import_assets))
-        .route("/api/project/upload", post(upload))
+        .route("/api/project/openlift", post(import_openlift))
+        .route("/api/project/upload", post(upload).layer(axum::extract::DefaultBodyLimit::max(1 << 30)))
+        .route("/api/save-file", post(save_file).layer(axum::extract::DefaultBodyLimit::max(512 << 20)))
         .route("/api/project/export", post(export))
         .route("/api/project/recent", get(recent))
         .route("/api/project/legacy", post(legacy))
@@ -35,6 +37,12 @@ pub fn routes() -> Router<CoreRef> {
         .route("/api/session/reset", post(session_reset))
         .route("/api/session/actions", post(session_actions))
         .route("/api/session/upload", post(session_upload))
+        .route("/api/live", get(live_get))
+        .route("/api/live/params", post(live_params))
+        .route("/api/live/model", post(live_model))
+        .route("/api/timecode", get(timecode_get).post(timecode_op))
+        .route("/api/timecode/ltc", post(timecode_ltc))
+        .route("/api/live/act", post(live_act))
         .route("/api/site", get(site_get))
         .route("/api/site/output", post(site_output))
         .route("/api/site/profile", post(site_profile))
@@ -89,11 +97,39 @@ pub fn activate(core: &CoreRef, loaded: Loaded) {
     }
     *core.exhibit.write() = Some(loaded);
     core.site.write().load_profile(&id);
+    if other {
+        core.live.reset(core);
+    }
     core.session_load(&doc, false);
     core.hw.configure(core, &doc);
     core.broadcast(crate::server::hello(core));
     crate::windows::rebuild(core);
     core.cluster.exhibit_changed(core);
+}
+
+/// Loads the open exhibit again from its folder: a fresh start of the show (the museum hub's "restart").
+pub fn reload_current(core: &CoreRef) -> anyhow::Result<()> {
+    let l = current(core)?;
+    let mut fresh = exhibit::load_folder(&l.dir)?;
+    fresh.read_only = l.read_only;
+    fresh.package = l.package.clone();
+    // A different id would count as another exhibit; reloading keeps the same one.
+    core.session_load(&fresh.doc, false);
+    *core.exhibit.write() = Some(fresh);
+    core.broadcast(crate::server::hello(core));
+    crate::windows::rebuild(core);
+    Ok(())
+}
+
+/// Opens or closes this computer's output windows (desktop app only).
+pub fn set_displays(core: &CoreRef, on: bool) -> anyhow::Result<()> {
+    if core.app.get().is_none() {
+        anyhow::bail!("this computer runs without windows");
+    }
+    core.displays.store(on, std::sync::atomic::Ordering::Relaxed);
+    crate::windows::rebuild(core);
+    core.broadcast(crate::server::hello(core));
+    Ok(())
 }
 
 async fn open(State(core): State<CoreRef>, Json(b): Json<Value>) -> ApiResult {
@@ -202,6 +238,10 @@ async fn save(State(core): State<CoreRef>, Json(b): Json<Value>) -> ApiResult {
         }
         std::fs::create_dir_all(dir.join("assets"))?;
         copy_assets(&l.dir, &dir, &doc)?;
+        // Plug-in packages the exhibit carries.
+        if l.dir.join("plugins").is_dir() {
+            copy_tree(&l.dir.join("plugins"), &dir.join("plugins"))?;
+        }
         exhibit::save(&dir, &doc)?;
         let loaded = exhibit::load_folder(&dir)?;
         let summary = loaded.summary();
@@ -256,10 +296,28 @@ async fn import_assets(State(core): State<CoreRef>, Json(b): Json<Value>) -> Api
     Ok(Json(json!({ "assets": out })))
 }
 
+/// OpenLift Studio's results (a job folder or its job.json) as assets.
+async fn import_openlift(State(core): State<CoreRef>, Json(b): Json<Value>) -> ApiResult {
+    let l = current(&core)?;
+    let job = PathBuf::from(util::s(&b, "path"));
+    Ok(Json(exhibit::import_openlift(&l.dir, &job)?))
+}
+
 async fn upload(State(core): State<CoreRef>, q: Q, body: Bytes) -> ApiResult {
     let l = current(&core)?;
     let name = q.get("name").cloned().unwrap_or_else(|| "upload.bin".into());
     Ok(Json(exhibit::store_upload(&l.dir, &name, &body)?))
+}
+
+/// Writes a file the person chose in a save dialog (exported pages, documents): pages cannot write anywhere else.
+async fn save_file(State(core): State<CoreRef>, q: Q, body: Bytes) -> ApiResult {
+    let path = q.get("path").cloned().unwrap_or_default();
+    if path.is_empty() || !crate::windows::chosen_for_saving(&path) {
+        return Err(anyhow::anyhow!("choose where to save the file first").into());
+    }
+    tokio::fs::write(&path, &body).await.with_context(|| format!("could not write {path}"))?;
+    core.note("info", format!("Saved {path}"));
+    Ok(Json(json!({ "path": path, "size": body.len() })))
 }
 
 async fn export(State(core): State<CoreRef>, Json(b): Json<Value>) -> ApiResult {
@@ -343,6 +401,44 @@ async fn session_actions(State(core): State<CoreRef>, Json(b): Json<Value>) -> A
     core.perform(&actions);
     Ok(Json(json!({ "ok": true })))
 }
+async fn live_get(State(core): State<CoreRef>) -> ApiResult {
+    Ok(Json(json!({ "params": core.live.snapshot(), "controls": core.controls.status(), "now": core.now() })))
+}
+
+/// `{ set: { "<id>.<property>": value | null } }` from operator tools and other programs.
+async fn live_params(State(core): State<CoreRef>, Json(b): Json<Value>) -> ApiResult {
+    core.live.set(&core, b.get("set").and_then(Value::as_object).cloned().unwrap_or_default());
+    Ok(Json(json!({ "ok": true })))
+}
+
+async fn timecode_get(State(core): State<CoreRef>) -> ApiResult {
+    Ok(Json(core.timecode.status(&core)))
+}
+
+/// The internal timecode: `{ op: "play" | "pause" | "toggle" | "stop" | "locate", at? }`.
+async fn timecode_op(State(core): State<CoreRef>, Json(b): Json<Value>) -> ApiResult {
+    core.timecode.internal(&core, util::s(&b, "op"), b.get("at").and_then(Value::as_f64));
+    Ok(Json(core.timecode.status(&core)))
+}
+
+/// LTC decoded by a page: `{ tc, at, fps, df }` (position in seconds at show time `at`).
+async fn timecode_ltc(State(core): State<CoreRef>, Json(b): Json<Value>) -> ApiResult {
+    core.timecode.ltc(&core, util::f(&b, "tc", f64::NAN), util::f(&b, "at", f64::NAN), util::f(&b, "fps", 25.0), util::b(&b, "df", false));
+    Ok(Json(json!({ "ok": true })))
+}
+
+/// Studio sends compositions and control mappings as they are edited (no session restart).
+async fn live_model(State(core): State<CoreRef>, Json(b): Json<Value>) -> ApiResult {
+    core.live.set_model(crate::live::Model::from_doc(&b));
+    Ok(Json(json!({ "ok": true })))
+}
+
+/// Mixer and other actions with a value, from any computer (followers pass them to the leader).
+async fn live_act(State(core): State<CoreRef>, Json(b): Json<Value>) -> ApiResult {
+    core.perform_event(util::arr(&b, "actions"), Event::new("api", util::s(&b, "source"), "", b.get("value").cloned().unwrap_or(Value::Null)));
+    Ok(Json(json!({ "ok": true })))
+}
+
 async fn session_reset(State(core): State<CoreRef>) -> ApiResult {
     core.reset_visit(false);
     Ok(Json(json!({ "ok": true })))

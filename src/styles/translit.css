@@ -1,0 +1,9 @@
+/* The Indian-language typing helper beside Studio's language fields. */
+.tl-btn { font-family: var(--content), var(--mono); font-size: 14px; line-height: 1; min-width: 30px; }
+.tl-btn.on { border-color: var(--accent); color: var(--accent); }
+.tl-panel { gap: 6px; padding: 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg2, #161b22); }
+.tl-panel .tl-typed { font-family: var(--mono); }
+.tl-preview { font-family: var(--content), 'Noto Sans', sans-serif; font-size: 20px; line-height: 1.4; padding: 4px 8px; min-height: 34px; border-radius: 4px; background: var(--bg, #0d1117); word-break: break-word; }
+.tl-preview.small { font-size: 15px; min-height: 0; }
+.tl-panel details { line-height: 1.6; }
+.tl-panel summary { cursor: pointer; }

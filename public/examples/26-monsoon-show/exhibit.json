@@ -1,0 +1,880 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "Xu79zuh04v5",
+ "title": "Monsoon panorama show",
+ "languages": [
+  "en"
+ ],
+ "assets": {
+  "A-sky": {
+   "id": "A-sky",
+   "name": "monsoon-sky.mp4",
+   "path": "assets/monsoon-sky.mp4",
+   "kind": "video",
+   "sha256": "f170e07aabf56d50bc055c7740a509c11df971c82b120a00bd081e1ca7ef3580",
+   "size": 469692,
+   "width": 2592,
+   "height": 540,
+   "duration": 20
+  },
+  "A-clouds": {
+   "id": "A-clouds",
+   "name": "clouds.png",
+   "path": "assets/clouds.png",
+   "kind": "image",
+   "sha256": "fb10c6b81992b9e8787f341396601abe04a49fa7bd6234ad0a86c4dc19f3e987",
+   "size": 892594,
+   "width": 1600,
+   "height": 500
+  },
+  "A-rain": {
+   "id": "A-rain",
+   "name": "rain.wav",
+   "path": "assets/rain.wav",
+   "kind": "audio",
+   "sha256": "a2c5ee448d07670bc1b3cfd05db1104326385ea263f2dbd8c495d7b13441e6f2",
+   "size": 859994,
+   "duration": 19.5
+  },
+  "A-thunder": {
+   "id": "A-thunder",
+   "name": "thunder.wav",
+   "path": "assets/thunder.wav",
+   "kind": "audio",
+   "sha256": "2204f73bbf4a305f8f3bc6caa8bff5ece5088aff64bc9d813e540303db358a69",
+   "size": 220544,
+   "duration": 5
+  }
+ },
+ "screens": [
+  {
+   "id": "Du79zuh06i6",
+   "name": "Panorama",
+   "width": 5184,
+   "height": 1080,
+   "start": "Su79zuh05bw",
+   "idleSeconds": 0,
+   "wrap": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "Su79zuh05bw",
+   "name": "Panorama",
+   "width": 5184,
+   "height": 1080,
+   "background": "#000000",
+   "layers": [],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  }
+ ],
+ "variables": [],
+ "rules": [],
+ "timelines": [
+  {
+   "id": "T-monsoon",
+   "name": "Monsoon",
+   "duration": 60,
+   "loop": true,
+   "stage": "Du79zuh06i6",
+   "tracks": [],
+   "markers": [
+    {
+     "at": 0,
+     "name": "Calm"
+    },
+    {
+     "at": 20,
+     "name": "Storm"
+    },
+    {
+     "at": 50,
+     "name": "Clearing"
+    }
+   ],
+   "cues": [
+    {
+     "id": "C-storm1",
+     "at": 20,
+     "actions": [
+      {
+       "type": "play",
+       "timeline": "T-lightning"
+      }
+     ],
+     "label": "Lightning"
+    },
+    {
+     "id": "C-storm2",
+     "at": 34,
+     "actions": [
+      {
+       "type": "play",
+       "timeline": "T-lightning"
+      }
+     ],
+     "label": "Lightning"
+    },
+    {
+     "id": "C-storm3",
+     "at": 46.5,
+     "actions": [
+      {
+       "type": "play",
+       "timeline": "T-lightning"
+      }
+     ],
+     "label": "Lightning"
+    }
+   ],
+   "layers": [
+    {
+     "id": "TL-titles",
+     "name": "Titles",
+     "cues": [
+      {
+       "id": "MC-title",
+       "name": "Monsoon",
+       "start": 2,
+       "duration": 12,
+       "source": {
+        "kind": "layer",
+        "type": "text",
+        "props": {
+         "text": {
+          "en": "MONSOON"
+         },
+         "font": "Noto Sans",
+         "size": 220,
+         "weight": "700",
+         "color": "#f0f6fc",
+         "align": "center",
+         "valign": "middle",
+         "lineHeight": 1.1,
+         "background": "",
+         "padding": 0
+        }
+       },
+       "x": 2592,
+       "y": 453.59999999999997,
+       "w": 2000,
+       "h": 280,
+       "rotation": 0,
+       "scale": 1,
+       "opacity": 1,
+       "volume": 1,
+       "fadeIn": 1.5,
+       "fadeOut": 1.5,
+       "inPoint": 0,
+       "rate": 1,
+       "loop": false,
+       "blend": "normal",
+       "tweens": [
+        {
+         "prop": "scale",
+         "keys": [
+          {
+           "at": 0,
+           "value": 0.94,
+           "ease": "linear"
+          },
+          {
+           "at": 12,
+           "value": 1.04,
+           "ease": "linear"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "TL-subtitles",
+     "name": "Subtitles",
+     "cues": [
+      {
+       "id": "MC-sub",
+       "name": "Subtitle",
+       "start": 4,
+       "duration": 10,
+       "source": {
+        "kind": "layer",
+        "type": "text",
+        "props": {
+         "text": {
+          "en": "How the rains reach Bengaluru"
+         },
+         "font": "Noto Sans",
+         "size": 72,
+         "weight": "400",
+         "color": "#c9d1d9",
+         "align": "center",
+         "valign": "middle",
+         "lineHeight": 1.1,
+         "background": "",
+         "padding": 0
+        }
+       },
+       "x": 2592,
+       "y": 648,
+       "w": 2400,
+       "h": 110,
+       "rotation": 0,
+       "scale": 1,
+       "opacity": 1,
+       "volume": 1,
+       "fadeIn": 1.5,
+       "fadeOut": 1.5,
+       "inPoint": 0,
+       "rate": 1,
+       "loop": false,
+       "blend": "normal",
+       "tweens": []
+      }
+     ]
+    },
+    {
+     "id": "TL-near",
+     "name": "Clouds near",
+     "cues": [
+      {
+       "id": "MC-near",
+       "name": "Clouds near",
+       "start": 0,
+       "duration": 60,
+       "source": {
+        "kind": "asset",
+        "asset": "A-clouds"
+       },
+       "x": 2592,
+       "y": 330,
+       "w": 1600,
+       "h": 500,
+       "rotation": 0,
+       "scale": 1.5,
+       "opacity": 0.85,
+       "volume": 1,
+       "fadeIn": 3,
+       "fadeOut": 3,
+       "inPoint": 0,
+       "rate": 1,
+       "loop": false,
+       "blend": "normal",
+       "tweens": [
+        {
+         "prop": "x",
+         "keys": [
+          {
+           "at": 0,
+           "value": -1300,
+           "ease": "linear"
+          },
+          {
+           "at": 60,
+           "value": 6484,
+           "ease": "linear"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "TL-far",
+     "name": "Clouds far",
+     "cues": [
+      {
+       "id": "MC-far",
+       "name": "Clouds far",
+       "start": 10,
+       "duration": 50,
+       "source": {
+        "kind": "asset",
+        "asset": "A-clouds"
+       },
+       "x": 2592,
+       "y": 190,
+       "w": 1600,
+       "h": 500,
+       "rotation": 0,
+       "scale": 1,
+       "opacity": 0.5,
+       "volume": 1,
+       "fadeIn": 4,
+       "fadeOut": 3,
+       "inPoint": 0,
+       "rate": 1,
+       "loop": false,
+       "blend": "normal",
+       "tweens": [
+        {
+         "prop": "x",
+         "keys": [
+          {
+           "at": 0,
+           "value": 6084,
+           "ease": "linear"
+          },
+          {
+           "at": 50,
+           "value": -900,
+           "ease": "linear"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "TL-sky",
+     "name": "Sky",
+     "cues": [
+      {
+       "id": "MC-sky",
+       "name": "Sky",
+       "start": 0,
+       "duration": 60,
+       "source": {
+        "kind": "asset",
+        "asset": "A-sky"
+       },
+       "x": 2592,
+       "y": 540,
+       "w": 5184,
+       "h": 1080,
+       "rotation": 0,
+       "scale": 1,
+       "opacity": 1,
+       "volume": 1,
+       "fadeIn": 3,
+       "fadeOut": 3,
+       "inPoint": 0,
+       "rate": 1,
+       "loop": true,
+       "blend": "normal",
+       "tweens": []
+      }
+     ]
+    },
+    {
+     "id": "TL-sound",
+     "name": "Sound",
+     "cues": [
+      {
+       "id": "MC-rain",
+       "name": "Rain",
+       "start": 0,
+       "duration": 60,
+       "source": {
+        "kind": "asset",
+        "asset": "A-rain"
+       },
+       "x": 2592,
+       "y": 540,
+       "w": 1296,
+       "h": 135,
+       "rotation": 0,
+       "scale": 1,
+       "opacity": 1,
+       "volume": 1,
+       "fadeIn": 0,
+       "fadeOut": 0,
+       "inPoint": 0,
+       "rate": 1,
+       "loop": true,
+       "blend": "normal",
+       "tweens": [
+        {
+         "prop": "volume",
+         "keys": [
+          {
+           "at": 0,
+           "value": 0,
+           "ease": "smooth"
+          },
+          {
+           "at": 8,
+           "value": 0.8,
+           "ease": "smooth"
+          },
+          {
+           "at": 52,
+           "value": 0.8,
+           "ease": "smooth"
+          },
+          {
+           "at": 60,
+           "value": 0,
+           "ease": "smooth"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T-lightning",
+   "name": "Lightning",
+   "duration": 5,
+   "loop": false,
+   "aux": true,
+   "stage": "Du79zuh06i6",
+   "tracks": [],
+   "markers": [],
+   "cues": [],
+   "start": {
+    "type": "key",
+    "key": "l"
+   },
+   "layers": [
+    {
+     "id": "TL-flash",
+     "name": "Flash",
+     "cues": [
+      {
+       "id": "MC-flash",
+       "name": "Flash",
+       "start": 0,
+       "duration": 0.7,
+       "source": {
+        "kind": "layer",
+        "type": "shape",
+        "props": {
+         "shape": "rect",
+         "fill": "#e8f0ff",
+         "stroke": "",
+         "strokeWidth": 0,
+         "radius": 0
+        }
+       },
+       "x": 2592,
+       "y": 540,
+       "w": 5184,
+       "h": 1080,
+       "rotation": 0,
+       "scale": 1,
+       "opacity": 1,
+       "volume": 1,
+       "fadeIn": 0,
+       "fadeOut": 0,
+       "inPoint": 0,
+       "rate": 1,
+       "loop": false,
+       "blend": "add",
+       "tweens": [
+        {
+         "prop": "opacity",
+         "keys": [
+          {
+           "at": 0,
+           "value": 0,
+           "ease": "linear"
+          },
+          {
+           "at": 0.04,
+           "value": 0.85,
+           "ease": "linear"
+          },
+          {
+           "at": 0.12,
+           "value": 0.15,
+           "ease": "linear"
+          },
+          {
+           "at": 0.2,
+           "value": 0.7,
+           "ease": "linear"
+          },
+          {
+           "at": 0.7,
+           "value": 0,
+           "ease": "linear"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "TL-thunder",
+     "name": "Thunder",
+     "cues": [
+      {
+       "id": "MC-thunder",
+       "name": "Thunder",
+       "start": 0.25,
+       "duration": 4.75,
+       "source": {
+        "kind": "asset",
+        "asset": "A-thunder"
+       },
+       "x": 2592,
+       "y": 540,
+       "w": 1296,
+       "h": 135,
+       "rotation": 0,
+       "scale": 1,
+       "opacity": 1,
+       "volume": 1,
+       "fadeIn": 0,
+       "fadeOut": 0,
+       "inPoint": 0,
+       "rate": 1,
+       "loop": false,
+       "blend": "normal",
+       "tweens": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "installation": {
+  "template": "Linear panorama",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "Ou79zuh07e3",
+    "name": "Projector 1",
+    "node": "pc1",
+    "kind": "projector",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1920,
+     1080
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Du79zuh06i6",
+     "view": [
+      0,
+      0,
+      0.37037037037037035,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "auto",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": false,
+    "audio": true
+   },
+   {
+    "id": "Ou79zuh08yo",
+    "name": "Projector 2",
+    "node": "pc1",
+    "kind": "projector",
+    "display": {
+     "monitor": "",
+     "index": 1,
+     "region": []
+    },
+    "resolution": [
+     1920,
+     1080
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Du79zuh06i6",
+     "view": [
+      0.31481481481481477,
+      0,
+      0.37037037037037035,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "auto",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": false,
+    "audio": true
+   },
+   {
+    "id": "Ou79zuh097d",
+    "name": "Projector 3",
+    "node": "pc1",
+    "kind": "projector",
+    "display": {
+     "monitor": "",
+     "index": 2,
+     "region": []
+    },
+    "resolution": [
+     1920,
+     1080
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Du79zuh06i6",
+     "view": [
+      0.6296296296296295,
+      0,
+      0.37037037037037035,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "auto",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": false,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [],
+ "audience": {
+  "decks": []
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Du79zuh06i6",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 0,
+  "autoplay": "T-monsoon",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {}
+}

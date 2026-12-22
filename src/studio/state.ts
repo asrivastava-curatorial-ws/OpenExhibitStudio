@@ -1,12 +1,18 @@
 // Studio state: the exhibit being edited, undo/redo, selection, saving, recovery and Try it.
 
-import { computed, signal } from '@preact/signals';
-import type { Asset, Exhibit, Layer, Scene } from '../shared/model';
+import { pluginHost } from '../engine/plugins';
+import { computed, effect, signal } from '@preact/signals';
+import { normalize, type Asset, type Exhibit, type Layer, type Scene } from '../shared/model';
 import type { SiteProfile } from '../shared/installation';
 import { api, debounce, Live } from '../shared/api';
 import { toast, errorToast } from '../ui/kit';
+import { syncShaders } from '../engine/live/shaders';
 
-export type Workspace = 'home' | 'screens' | 'interactions' | 'timeline' | 'media' | 'installation' | 'projection' | 'hardware' | 'audience' | 'booth' | 'book' | 'publish';
+export type Workspace =
+  | 'home' | 'screens' | 'interactions' | 'timeline' | 'media' | 'installation' | 'projection' | 'hardware' | 'audience' | 'booth' | 'book' | 'publish'
+  | 'mixer' | 'mapping' | 'nodes' | 'circuits' | 'animate' | 'model' | 'diorama' | 'data' | 'hub' | 'plugins' | 'sketch' | 'hologram' | 'cues' | 'sandbox' | 'tours' | 'sky' | 'motion' | 'show' | 'ar' | 'passport' | 'story' | 'design' | 'mechanics' | 'planner' | 'film'
+  /** A workspace a plug-in adds: `plugin:<plugin id>/<workspace id>`. */
+  | `plugin:${string}`;
 
 export const doc = signal<Exhibit | null>(null);
 export const project = signal<{ dir: string; title: string; revision: string; readOnly: boolean } | null>(null);
@@ -44,6 +50,9 @@ live.on('hello', (m) => {
 });
 live.on('site', (m) => (siteProfile.value = m.site ?? {}));
 live.on('exhibit', (m) => m.site && (siteProfile.value = m.site));
+
+// Imported shaders become mixer effects and sources as soon as they are in the document.
+effect(() => syncShaders(doc.value));
 
 export const scene = computed<Scene | null>(() => doc.value?.scenes.find((s) => s.id === sceneId.value) ?? doc.value?.scenes[0] ?? null);
 export const selectedLayers = computed<Layer[]>(() => (scene.value?.layers ?? []).filter((l) => selection.value.includes(l.id)));
@@ -103,21 +112,48 @@ export const canRedo = computed(() => (historyRev.value, redoStack.length > 0));
 
 // ---------------------------------------------------------------- persistence
 
+/** Fill in derived data (compiled circuit programs…) just before the document is written. */
+export const beforeSave: ((d: Exhibit) => void)[] = [];
+
+function prepared(): Exhibit | null {
+  const d = doc.value;
+  if (d) for (const f of beforeSave) f(d);
+  return d;
+}
+
 const autosave = debounce(() => {
-  if (doc.value && dirty.value && !project.value?.readOnly) api('/api/project/autosave', { doc: doc.value }).catch(() => {});
+  if (doc.value && dirty.value && !project.value?.readOnly) api('/api/project/autosave', { doc: prepared() }).catch(() => {});
 }, 2000);
 
 const pushTry = debounce(() => {
   if (trying.value && doc.value) api('/api/session/load', { doc: doc.value, keep: true }).catch(errorToast);
 }, 250);
 
+/** Outside data sources run from the document being edited, so their values show while editing. */
+let lastSources = '';
+const pushData = debounce(() => {
+  const sources = doc.value?.data?.sources ?? [];
+  const text = JSON.stringify(sources);
+  if (text === lastSources) return;
+  lastSources = text;
+  api('/api/data/sources', { sources }).catch(() => {});
+}, 600);
+
+/** The core runs mixer actions, autopilot and control mappings from the document being edited. */
+const pushLive = debounce(() => {
+  const d = doc.value;
+  if (d) api('/api/live/model', { compositions: d.compositions ?? [], controls: d.controls ?? [], assets: d.assets, settings: d.settings }).catch(() => {});
+}, 300);
+
 function afterChange() {
   autosave();
   pushTry();
+  pushLive();
+  pushData();
 }
 
 export function setDoc(d: Exhibit, summary: any) {
-  doc.value = d;
+  doc.value = normalize(d);
   project.value = { dir: summary.dir, title: summary.title, revision: summary.revision, readOnly: !!summary.readOnly };
   dirty.value = false;
   undoStack.length = 0;
@@ -136,7 +172,7 @@ export async function save(): Promise<boolean> {
     return saveAs();
   }
   try {
-    const r = await api('/api/project/save', { doc: doc.value });
+    const r = await api('/api/project/save', { doc: prepared() });
     dirty.value = false;
     if (project.value) project.value = { ...project.value, revision: r.revision };
     toast('Saved', 'ok', 1500);
@@ -152,7 +188,7 @@ export async function saveAs(): Promise<boolean> {
   const [dir] = await dialog({ kind: 'folder', title: 'Choose an empty folder for the exhibit' });
   if (!dir || !doc.value) return false;
   try {
-    const r = await api('/api/project/save', { doc: doc.value, dir });
+    const r = await api('/api/project/save', { doc: prepared(), dir });
     project.value = { dir: r.summary.dir, title: r.summary.title, revision: r.summary.revision, readOnly: false };
     dirty.value = false;
     toast(`Saved in ${r.summary.dir}`, 'ok');
@@ -191,16 +227,29 @@ export async function setTrying(on: boolean) {
     try {
       await api('/api/session/load', { doc: doc.value, keep: false });
       trying.value = true;
+      // Plug-in services start with each run (the run's variables are new).
+      pluginHost.restartServices();
     } catch (e) {
       errorToast(e);
     }
-  } else trying.value = false;
+  } else {
+    trying.value = false;
+    pluginHost.syncServices();
+  }
 }
 
 // ---------------------------------------------------------------- helpers
 
 export function assetsOf(kind?: string): Asset[] {
-  return Object.values(doc.value?.assets ?? {}).filter((a) => !kind || a.kind === kind).sort((a, b) => a.name.localeCompare(b.name));
+  return Object.values(doc.value?.assets ?? {}).filter((a) => !kind || assetIs(a, kind)).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** Files added before 2.0 knew SWF and Shockwave movies are kind 'other': their extension says what they are. */
+export function assetIs(a: Asset, kind: string): boolean {
+  if (a.kind === kind) return true;
+  if (kind === 'flash') return /\.(swf|spl)$/i.test(a.name);
+  if (kind === 'shockwave') return /\.(dcr|dir|dxr)$/i.test(a.name);
+  return false;
 }
 
 export function allVariables(): string[] {

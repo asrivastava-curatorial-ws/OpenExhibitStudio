@@ -1,0 +1,2983 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "Xu8nfhw04du",
+ "title": "The island of makers",
+ "languages": [
+  "en"
+ ],
+ "assets": {
+  "sereth-map": {
+   "id": "sereth-map",
+   "name": "sereth-map.jpg",
+   "path": "assets/sereth-map.jpg",
+   "kind": "image",
+   "sha256": "92bc24c7ba8bb1f1c4ffdc35f254ed489e817da4e6d0d61caa24242fb99a67a1",
+   "size": 385815,
+   "width": 1800,
+   "height": 1200
+  }
+ },
+ "screens": [
+  {
+   "id": "Du8nfhw06gc",
+   "name": "Kiosk",
+   "width": 1920,
+   "height": 1080,
+   "start": "Su8nfhw052u",
+   "idleSeconds": 180,
+   "wrap": false,
+   "idleScene": "Su8nfhw052u"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "Su8nfhw052u",
+   "name": "Map",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Lu8nfhy0c6j",
+     "type": "story",
+     "name": "Story: Map",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 980,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "story": "ST-sereth",
+      "mode": "map",
+      "view": "SM-sereth",
+      "start": "",
+      "idle": 90,
+      "background": "#0d1117",
+      "accent": "#58a6ff"
+     }
+    },
+    {
+     "id": "Lu8nfhy0dfp",
+     "type": "button",
+     "name": "🗺 Map",
+     "x": 40,
+     "y": 990,
+     "w": 353.6,
+     "h": 76,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "🗺 Map"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#1f6feb",
+      "pressed": "#388bfd",
+      "radius": 38,
+      "image": "",
+      "border": ""
+     },
+     "actions": []
+    },
+    {
+     "id": "Lu8nfhy0e3o",
+     "type": "button",
+     "name": "⏤ Timeline",
+     "x": 411.6,
+     "y": 990,
+     "w": 353.6,
+     "h": 76,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "⏤ Timeline"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#21262d",
+      "pressed": "#388bfd",
+      "radius": 38,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su8nfhy08tg"
+      }
+     ]
+    },
+    {
+     "id": "Lu8nfhy0ftr",
+     "type": "button",
+     "name": "🌳 Family",
+     "x": 783.2,
+     "y": 990,
+     "w": 353.6,
+     "h": 76,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "🌳 Family"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#21262d",
+      "pressed": "#388bfd",
+      "radius": 38,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su8nfhy09ru"
+      }
+     ]
+    },
+    {
+     "id": "Lu8nfhy0g48",
+     "type": "button",
+     "name": "🕸 Connections",
+     "x": 1154.8000000000002,
+     "y": 990,
+     "w": 353.6,
+     "h": 76,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "🕸 Connections"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#21262d",
+      "pressed": "#388bfd",
+      "radius": 38,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su8nfhy0aio"
+      }
+     ]
+    },
+    {
+     "id": "Lu8nfhy0h24",
+     "type": "button",
+     "name": "📚 Encyclopedia",
+     "x": 1526.4,
+     "y": 990,
+     "w": 353.6,
+     "h": 76,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "📚 Encyclopedia"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#21262d",
+      "pressed": "#388bfd",
+      "radius": 38,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su8nfhy0bcy"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.25
+   }
+  },
+  {
+   "id": "Su8nfhy08tg",
+   "name": "Timeline",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Lu8nfhy0iac",
+     "type": "story",
+     "name": "Story: Timeline",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 980,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "story": "ST-sereth",
+      "mode": "timeline",
+      "view": "STL-sereth",
+      "start": "",
+      "idle": 90,
+      "background": "#0d1117",
+      "accent": "#58a6ff"
+     }
+    },
+    {
+     "id": "Lu8nfhy0jjp",
+     "type": "button",
+     "name": "🗺 Map",
+     "x": 40,
+     "y": 990,
+     "w": 353.6,
+     "h": 76,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "🗺 Map"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#21262d",
+      "pressed": "#388bfd",
+      "radius": 38,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su8nfhw052u"
+      }
+     ]
+    },
+    {
+     "id": "Lu8nfhy0kzw",
+     "type": "button",
+     "name": "⏤ Timeline",
+     "x": 411.6,
+     "y": 990,
+     "w": 353.6,
+     "h": 76,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "⏤ Timeline"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#1f6feb",
+      "pressed": "#388bfd",
+      "radius": 38,
+      "image": "",
+      "border": ""
+     },
+     "actions": []
+    },
+    {
+     "id": "Lu8nfhy0lmq",
+     "type": "button",
+     "name": "🌳 Family",
+     "x": 783.2,
+     "y": 990,
+     "w": 353.6,
+     "h": 76,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "🌳 Family"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#21262d",
+      "pressed": "#388bfd",
+      "radius": 38,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su8nfhy09ru"
+      }
+     ]
+    },
+    {
+     "id": "Lu8nfhy0mse",
+     "type": "button",
+     "name": "🕸 Connections",
+     "x": 1154.8000000000002,
+     "y": 990,
+     "w": 353.6,
+     "h": 76,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "🕸 Connections"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#21262d",
+      "pressed": "#388bfd",
+      "radius": 38,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su8nfhy0aio"
+      }
+     ]
+    },
+    {
+     "id": "Lu8nfhy0nyn",
+     "type": "button",
+     "name": "📚 Encyclopedia",
+     "x": 1526.4,
+     "y": 990,
+     "w": 353.6,
+     "h": 76,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "📚 Encyclopedia"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#21262d",
+      "pressed": "#388bfd",
+      "radius": 38,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su8nfhy0bcy"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.25
+   }
+  },
+  {
+   "id": "Su8nfhy09ru",
+   "name": "Family",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Lu8nfhy0oo7",
+     "type": "story",
+     "name": "Story: Family",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 980,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "story": "ST-sereth",
+      "mode": "tree",
+      "view": "STT-valen",
+      "start": "",
+      "idle": 90,
+      "background": "#0d1117",
+      "accent": "#58a6ff"
+     }
+    },
+    {
+     "id": "Lu8nfhy0pqt",
+     "type": "button",
+     "name": "🗺 Map",
+     "x": 40,
+     "y": 990,
+     "w": 353.6,
+     "h": 76,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "🗺 Map"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#21262d",
+      "pressed": "#388bfd",
+      "radius": 38,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su8nfhw052u"
+      }
+     ]
+    },
+    {
+     "id": "Lu8nfhy0qz0",
+     "type": "button",
+     "name": "⏤ Timeline",
+     "x": 411.6,
+     "y": 990,
+     "w": 353.6,
+     "h": 76,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "⏤ Timeline"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#21262d",
+      "pressed": "#388bfd",
+      "radius": 38,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su8nfhy08tg"
+      }
+     ]
+    },
+    {
+     "id": "Lu8nfhy0rat",
+     "type": "button",
+     "name": "🌳 Family",
+     "x": 783.2,
+     "y": 990,
+     "w": 353.6,
+     "h": 76,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "🌳 Family"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#1f6feb",
+      "pressed": "#388bfd",
+      "radius": 38,
+      "image": "",
+      "border": ""
+     },
+     "actions": []
+    },
+    {
+     "id": "Lu8nfhy0s9i",
+     "type": "button",
+     "name": "🕸 Connections",
+     "x": 1154.8000000000002,
+     "y": 990,
+     "w": 353.6,
+     "h": 76,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "🕸 Connections"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#21262d",
+      "pressed": "#388bfd",
+      "radius": 38,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su8nfhy0aio"
+      }
+     ]
+    },
+    {
+     "id": "Lu8nfhy0tx7",
+     "type": "button",
+     "name": "📚 Encyclopedia",
+     "x": 1526.4,
+     "y": 990,
+     "w": 353.6,
+     "h": 76,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "📚 Encyclopedia"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#21262d",
+      "pressed": "#388bfd",
+      "radius": 38,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su8nfhy0bcy"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.25
+   }
+  },
+  {
+   "id": "Su8nfhy0aio",
+   "name": "Connections",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Lu8nfhy0u6f",
+     "type": "story",
+     "name": "Story: Connections",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 980,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "story": "ST-sereth",
+      "mode": "graph",
+      "view": "STG-makers",
+      "start": "",
+      "idle": 90,
+      "background": "#0d1117",
+      "accent": "#58a6ff"
+     }
+    },
+    {
+     "id": "Lu8nfhy0v2e",
+     "type": "button",
+     "name": "🗺 Map",
+     "x": 40,
+     "y": 990,
+     "w": 353.6,
+     "h": 76,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "🗺 Map"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#21262d",
+      "pressed": "#388bfd",
+      "radius": 38,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su8nfhw052u"
+      }
+     ]
+    },
+    {
+     "id": "Lu8nfhy0wd1",
+     "type": "button",
+     "name": "⏤ Timeline",
+     "x": 411.6,
+     "y": 990,
+     "w": 353.6,
+     "h": 76,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "⏤ Timeline"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#21262d",
+      "pressed": "#388bfd",
+      "radius": 38,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su8nfhy08tg"
+      }
+     ]
+    },
+    {
+     "id": "Lu8nfhy0xdr",
+     "type": "button",
+     "name": "🌳 Family",
+     "x": 783.2,
+     "y": 990,
+     "w": 353.6,
+     "h": 76,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "🌳 Family"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#21262d",
+      "pressed": "#388bfd",
+      "radius": 38,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su8nfhy09ru"
+      }
+     ]
+    },
+    {
+     "id": "Lu8nfhy0yix",
+     "type": "button",
+     "name": "🕸 Connections",
+     "x": 1154.8000000000002,
+     "y": 990,
+     "w": 353.6,
+     "h": 76,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "🕸 Connections"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#1f6feb",
+      "pressed": "#388bfd",
+      "radius": 38,
+      "image": "",
+      "border": ""
+     },
+     "actions": []
+    },
+    {
+     "id": "Lu8nfhy0zih",
+     "type": "button",
+     "name": "📚 Encyclopedia",
+     "x": 1526.4,
+     "y": 990,
+     "w": 353.6,
+     "h": 76,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "📚 Encyclopedia"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#21262d",
+      "pressed": "#388bfd",
+      "radius": 38,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su8nfhy0bcy"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.25
+   }
+  },
+  {
+   "id": "Su8nfhy0bcy",
+   "name": "Encyclopedia",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Lu8nfhy1027",
+     "type": "story",
+     "name": "Story: Encyclopedia",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 980,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "story": "ST-sereth",
+      "mode": "wiki",
+      "view": "",
+      "start": "",
+      "idle": 90,
+      "background": "#0d1117",
+      "accent": "#58a6ff"
+     }
+    },
+    {
+     "id": "Lu8nfhy119",
+     "type": "button",
+     "name": "🗺 Map",
+     "x": 40,
+     "y": 990,
+     "w": 353.6,
+     "h": 76,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "🗺 Map"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#21262d",
+      "pressed": "#388bfd",
+      "radius": 38,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su8nfhw052u"
+      }
+     ]
+    },
+    {
+     "id": "Lu8nfhy128",
+     "type": "button",
+     "name": "⏤ Timeline",
+     "x": 411.6,
+     "y": 990,
+     "w": 353.6,
+     "h": 76,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "⏤ Timeline"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#21262d",
+      "pressed": "#388bfd",
+      "radius": 38,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su8nfhy08tg"
+      }
+     ]
+    },
+    {
+     "id": "Lu8nfhy1337",
+     "type": "button",
+     "name": "🌳 Family",
+     "x": 783.2,
+     "y": 990,
+     "w": 353.6,
+     "h": 76,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "🌳 Family"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#21262d",
+      "pressed": "#388bfd",
+      "radius": 38,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su8nfhy09ru"
+      }
+     ]
+    },
+    {
+     "id": "Lu8nfhy14tg",
+     "type": "button",
+     "name": "🕸 Connections",
+     "x": 1154.8000000000002,
+     "y": 990,
+     "w": 353.6,
+     "h": 76,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "🕸 Connections"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#21262d",
+      "pressed": "#388bfd",
+      "radius": 38,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Su8nfhy0aio"
+      }
+     ]
+    },
+    {
+     "id": "Lu8nfhy15c0",
+     "type": "button",
+     "name": "📚 Encyclopedia",
+     "x": 1526.4,
+     "y": 990,
+     "w": 353.6,
+     "h": 76,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "📚 Encyclopedia"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#1f6feb",
+      "pressed": "#388bfd",
+      "radius": 38,
+      "image": "",
+      "border": ""
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.25
+   }
+  }
+ ],
+ "variables": [],
+ "rules": [],
+ "timelines": [],
+ "installation": {
+  "template": "Kiosk",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "Ou8nfhw07v4",
+    "name": "Touchscreen",
+    "node": "pc1",
+    "kind": "touch",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1920,
+     1080
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Du8nfhw06gc",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": true,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [],
+ "audience": {
+  "decks": []
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Du8nfhw06gc",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 0,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {},
+ "stories": [
+  {
+   "id": "ST-sereth",
+   "name": "The island of makers",
+   "kinds": [
+    {
+     "id": "person",
+     "name": "Person",
+     "icon": "👤",
+     "color": "#58a6ff",
+     "fields": [
+      {
+       "key": "role",
+       "label": "Known for"
+      },
+      {
+       "key": "home",
+       "label": "Lived in"
+      }
+     ]
+    },
+    {
+     "id": "place",
+     "name": "Place",
+     "icon": "📍",
+     "color": "#3fb950",
+     "fields": [
+      {
+       "key": "region",
+       "label": "Where"
+      },
+      {
+       "key": "known",
+       "label": "Known for"
+      }
+     ]
+    },
+    {
+     "id": "object",
+     "name": "Invention or work",
+     "icon": "⚙",
+     "color": "#d29922",
+     "fields": [
+      {
+       "key": "made",
+       "label": "Made of"
+      },
+      {
+       "key": "where",
+       "label": "Kept at"
+      }
+     ]
+    },
+    {
+     "id": "event",
+     "name": "Event",
+     "icon": "⚑",
+     "color": "#f85149",
+     "fields": [
+      {
+       "key": "where",
+       "label": "Where"
+      },
+      {
+       "key": "outcome",
+       "label": "What came of it"
+      }
+     ]
+    },
+    {
+     "id": "group",
+     "name": "Group",
+     "icon": "👥",
+     "color": "#bc8cff",
+     "fields": [
+      {
+       "key": "type",
+       "label": "Kind of group"
+      },
+      {
+       "key": "seat",
+       "label": "Meets at"
+      }
+     ]
+    },
+    {
+     "id": "idea",
+     "name": "Idea",
+     "icon": "✦",
+     "color": "#39c5cf",
+     "fields": [
+      {
+       "key": "field",
+       "label": "Field"
+      }
+     ]
+    }
+   ],
+   "entries": [
+    {
+     "tags": [
+      "optics",
+      "Valen family"
+     ],
+     "fields": {
+      "role": "Lens-grinder; founded the Valen workshop",
+      "home": "Port Lumen"
+     },
+     "summary": "The lens-grinder who taught Sereth to see far.",
+     "body": "Orin Valen ground his first lens from sea-glass found on the beaches of [[Glass Isle]]. His workshop in [[Port Lumen]] made spectacles and magnifiers, and in 140 the [[Starfinder]], the island’s first good telescope.\n\nHe learned glass from [[Sefa Ironleaf]], helped found the [[Lens Guild]] and married the astronomer [[Mira Valen]]. Their children [[Tamsin Valen]] and [[Edrik Valen]] both became makers.\n\n# A saying of his\n- “A lens is only sand that has learned patience.”",
+     "id": "SE-orin",
+     "kind": "person",
+     "name": "Orin Valen",
+     "start": {
+      "y": 102
+     },
+     "end": {
+      "y": 171
+     },
+     "partners": [
+      "SE-mira"
+     ]
+    },
+    {
+     "tags": [
+      "astronomy",
+      "Valen family"
+     ],
+     "fields": {
+      "role": "Astronomer; charted the Ninefold Comet",
+      "home": "Mount Varrow"
+     },
+     "summary": "Astronomer of the Varrow Observatory.",
+     "body": "Mira Valen spent forty winters on [[Mount Varrow]], where she ran the [[Varrow Observatory]]. With her husband’s [[Starfinder]] she followed the [[Ninefold Comet]] across the sky in 148, drew its path night by night in the [[Atlas of the Ninefold Sky]] and worked out that it would come back in 223. It did.\n\nShe taught her daughter [[Tamsin Valen]] how glass bends light — the idea behind the [[Ring lens]].",
+     "id": "SE-mira",
+     "kind": "person",
+     "name": "Mira Valen",
+     "start": {
+      "y": 105
+     },
+     "end": {
+      "y": 180
+     }
+    },
+    {
+     "tags": [
+      "optics",
+      "Valen family"
+     ],
+     "fields": {
+      "role": "Engineer; built the Great Lantern",
+      "home": "Port Lumen"
+     },
+     "summary": "The engineer who lit the Great Lantern.",
+     "body": "After the [[Long Fog]], when ships ran aground on the [[Gull Rocks]], Tamsin Valen promised a light that no fog could hide. She designed the [[Ring lens]] and built the [[Great Lantern]] on the eastern headland of [[Lumen Bay]]; she lit it herself in 175.\n\nShe married the shipwright [[Hal Breck]]. Their son [[Lio Valen]] grew up climbing the Lantern’s stairs.",
+     "id": "SE-tamsin",
+     "kind": "person",
+     "name": "Tamsin Valen",
+     "start": {
+      "y": 128
+     },
+     "end": {
+      "y": 199
+     },
+     "parents": [
+      "SE-orin",
+      "SE-mira"
+     ],
+     "partners": [
+      "SE-hal"
+     ]
+    },
+    {
+     "tags": [
+      "clocks",
+      "Valen family"
+     ],
+     "fields": {
+      "role": "Clockmaker; made the Tide Clock",
+      "home": "Port Lumen"
+     },
+     "summary": "The clockmaker who put the tides into gears.",
+     "body": "The younger child of [[Orin Valen]] and [[Mira Valen]] loved gears more than glass. His [[Tide Clock]] of 170 tells the sailors of [[Port Lumen]] when the tide will turn, worked out from the Moon — see [[Tide-reckoning]].\n\nHis daughter [[Nessa Valen]] built the windmills of [[Saltwind Downs]].",
+     "id": "SE-edrik",
+     "kind": "person",
+     "name": "Edrik Valen",
+     "start": {
+      "y": 131
+     },
+     "end": {
+      "y": 190
+     },
+     "parents": [
+      "SE-orin",
+      "SE-mira"
+     ]
+    },
+    {
+     "tags": [
+      "ships"
+     ],
+     "fields": {
+      "role": "Shipwright",
+      "home": "Port Lumen"
+     },
+     "summary": "Shipwright of Port Lumen.",
+     "body": "Hal Breck built fishing boats in [[Port Lumen]] — and the long spiral stairs of the [[Great Lantern]]. He married [[Tamsin Valen]].",
+     "id": "SE-hal",
+     "kind": "person",
+     "name": "Hal Breck",
+     "start": {
+      "y": 125
+     },
+     "end": {
+      "y": 188
+     }
+    },
+    {
+     "tags": [
+      "flight",
+      "Valen family"
+     ],
+     "fields": {
+      "role": "Airship pilot",
+      "home": "Saltwind Downs"
+     },
+     "summary": "The pilot of the first crossing of the Grey Expanse.",
+     "body": "The son of [[Tamsin Valen]] and [[Hal Breck]]. With the engineer [[Corvin Thale]] he built the airship [[Kestrel]], and in 207 flew the first [[Crossing of the Grey Expanse]] to [[Eastreach]] — turning once to see the beam of his mother’s [[Great Lantern]] behind him.",
+     "id": "SE-lio",
+     "kind": "person",
+     "name": "Lio Valen",
+     "start": {
+      "y": 156
+     },
+     "end": {
+      "y": 231
+     },
+     "parents": [
+      "SE-tamsin",
+      "SE-hal"
+     ]
+    },
+    {
+     "tags": [
+      "wind",
+      "Valen family"
+     ],
+     "fields": {
+      "role": "Engineer of the Saltwind Mills",
+      "home": "Saltwind Downs"
+     },
+     "summary": "The engineer who harnessed the wind.",
+     "body": "The daughter of [[Edrik Valen]]. On the windy [[Saltwind Downs]] she raised the [[Saltwind Mills]], which pump fresh water to [[Port Lumen]] and grind the island’s grain. Later she led the [[Lens Guild]].",
+     "id": "SE-nessa",
+     "kind": "person",
+     "name": "Nessa Valen",
+     "start": {
+      "y": 160
+     },
+     "end": {
+      "y": 240
+     },
+     "parents": [
+      "SE-edrik"
+     ]
+    },
+    {
+     "tags": [
+      "flight"
+     ],
+     "fields": {
+      "role": "Engine-builder; built the Kestrel",
+      "home": "Glasshollow"
+     },
+     "summary": "The engine-builder of the Kestrel.",
+     "body": "An engine-builder from [[Glasshollow]] who made light, strong frames of bamboo and glassweave. With [[Lio Valen]] he built the [[Kestrel]] and flew with him across the [[Grey Expanse]].",
+     "id": "SE-corvin",
+     "kind": "person",
+     "name": "Corvin Thale",
+     "start": {
+      "y": 150
+     },
+     "end": {
+      "y": 222
+     }
+    },
+    {
+     "tags": [
+      "glass"
+     ],
+     "fields": {
+      "role": "Master of the glassworks",
+      "home": "Glasshollow"
+     },
+     "summary": "Master of the glassworks at Glasshollow.",
+     "body": "Sefa Ironleaf ran the furnaces of [[Glasshollow]], whose clear glass went into the [[Starfinder]]. She taught [[Orin Valen]] and helped found the [[Lens Guild]].",
+     "id": "SE-sefa",
+     "kind": "person",
+     "name": "Sefa Ironleaf",
+     "start": {
+      "y": 88,
+      "approx": true
+     },
+     "end": {
+      "y": 160
+     }
+    },
+    {
+     "tags": [
+      "books"
+     ],
+     "fields": {
+      "role": "Traveller and writer",
+      "home": "Eastreach"
+     },
+     "summary": "The writer who made Sereth famous across the sea.",
+     "body": "A writer from [[Eastreach]] who came over on the [[Kestrel]]’s second voyage and stayed a year. Her [[Letters from Sereth]] describe the [[Great Lantern]], the [[Tide Clock]] and the people she met.",
+     "id": "SE-ysolde",
+     "kind": "person",
+     "name": "Ysolde Marr",
+     "start": {
+      "y": 170
+     },
+     "end": {
+      "y": 245
+     }
+    },
+    {
+     "tags": [],
+     "fields": {
+      "region": "The Grey Expanse",
+      "known": "Lenses, lights and clocks"
+     },
+     "summary": "An island of makers in the Grey Expanse.",
+     "body": "Sereth is an island of farms, workshops and windy hills, known for its lenses, lights and clocks. Its chief town is [[Port Lumen]] on [[Lumen Bay]]; its highest point is [[Mount Varrow]].\n\nAcross the [[Grey Expanse]] lies [[Eastreach]], reached at last by air in 207.",
+     "id": "SE-sereth",
+     "kind": "place",
+     "name": "Sereth"
+    },
+    {
+     "tags": [],
+     "fields": {
+      "region": "Sereth",
+      "known": "Harbour and workshops"
+     },
+     "summary": "The harbour town at the head of Lumen Bay.",
+     "body": "Where the River Lume meets the sea. Here are the workshop of [[Orin Valen]], the hall of the [[Lens Guild]] and the [[Tide Clock]]. Every spring the town floats lanterns on the bay for the [[Festival of Lanterns]].",
+     "id": "SE-port",
+     "kind": "place",
+     "name": "Port Lumen"
+    },
+    {
+     "tags": [],
+     "fields": {
+      "region": "Sereth",
+      "known": "A sheltered harbour"
+     },
+     "summary": "A wide bay on the south coast.",
+     "body": "Sheltered by two headlands; the [[Great Lantern]] stands on the eastern one. Beyond the bay lie the [[Gull Rocks]].",
+     "id": "SE-bay",
+     "kind": "place",
+     "name": "Lumen Bay"
+    },
+    {
+     "tags": [],
+     "fields": {
+      "region": "Sereth",
+      "known": "The highest point of the island"
+     },
+     "summary": "The mountain of clear nights.",
+     "body": "Dry air and clear nights made its summit the place for the [[Varrow Observatory]]. Two rivers start on its slopes: the Lume, flowing south to [[Port Lumen]], and the Wend, flowing west past [[Glasshollow]].",
+     "id": "SE-varrow",
+     "kind": "place",
+     "name": "Mount Varrow"
+    },
+    {
+     "tags": [],
+     "fields": {
+      "region": "Mount Varrow",
+      "known": "Star-watching"
+     },
+     "summary": "The observatory on the summit of Mount Varrow.",
+     "body": "Run for forty winters by [[Mira Valen]]. The [[Starfinder]] still stands in its dome.",
+     "id": "SE-observatory",
+     "kind": "place",
+     "name": "Varrow Observatory",
+     "start": {
+      "y": 132
+     }
+    },
+    {
+     "tags": [],
+     "fields": {
+      "region": "Sereth",
+      "known": "Glassworks"
+     },
+     "summary": "The glassmakers’ village in the valley of the Wend.",
+     "body": "Fine white sand from the river and beech wood for the furnaces made it the home of glass. [[Sefa Ironleaf]] worked here; [[Corvin Thale]] was born here.",
+     "id": "SE-glasshollow",
+     "kind": "place",
+     "name": "Glasshollow"
+    },
+    {
+     "tags": [],
+     "fields": {
+      "region": "West of Sereth",
+      "known": "Sea-glass beaches"
+     },
+     "summary": "A small island whose beaches glitter with sea-glass.",
+     "body": "West of [[Sereth]]. [[Orin Valen]] ground his first lens from a piece of its sea-glass.",
+     "id": "SE-glassisle",
+     "kind": "place",
+     "name": "Glass Isle"
+    },
+    {
+     "tags": [],
+     "fields": {
+      "region": "Sereth",
+      "known": "Windmills and the airfield"
+     },
+     "summary": "Grassy hills where the wind never stops.",
+     "body": "Home of the [[Saltwind Mills]], and the field from which the [[Kestrel]] took off in 207.",
+     "id": "SE-saltwind",
+     "kind": "place",
+     "name": "Saltwind Downs"
+    },
+    {
+     "tags": [],
+     "fields": {
+      "region": "Off the south coast",
+      "known": "Hidden reefs"
+     },
+     "summary": "Low rocks hidden at high tide.",
+     "body": "South-east of [[Lumen Bay]]. During the [[Long Fog]] several ships ran aground here; none has since, thanks to the [[Great Lantern]].",
+     "id": "SE-gull",
+     "kind": "place",
+     "name": "Gull Rocks"
+    },
+    {
+     "tags": [],
+     "fields": {
+      "region": "Across the Grey Expanse",
+      "known": "A long, hilly land"
+     },
+     "summary": "The land across the Grey Expanse.",
+     "body": "For centuries the [[Grey Expanse]] was too stormy for the small boats of [[Sereth]]. The [[Kestrel]] reached Eastreach by air in 207. [[Ysolde Marr]] came from here.",
+     "id": "SE-eastreach",
+     "kind": "place",
+     "name": "Eastreach"
+    },
+    {
+     "tags": [],
+     "fields": {
+      "region": "The sea",
+      "known": "Fogs and strong winds"
+     },
+     "summary": "The wide, grey sea between Sereth and Eastreach.",
+     "body": "Known for sudden fogs — like the [[Long Fog]] — and for winds that turned the sails of the [[Saltwind Mills]] and carried the [[Kestrel]] east.",
+     "id": "SE-expanse",
+     "kind": "place",
+     "name": "Grey Expanse",
+     "aliases": [
+      "The Grey Expanse"
+     ]
+    },
+    {
+     "tags": [
+      "optics"
+     ],
+     "fields": {
+      "made": "Brass and Glasshollow glass",
+      "where": "Varrow Observatory"
+     },
+     "summary": "The first good telescope of Sereth.",
+     "body": "Made by [[Orin Valen]] in 140 with glass from the furnaces of [[Sefa Ironleaf]]. Its two lenses gather the faint light of stars and magnify it. [[Mira Valen]] followed the [[Ninefold Comet]] with it.",
+     "id": "SE-starfinder",
+     "kind": "object",
+     "name": "Starfinder",
+     "aliases": [
+      "The Starfinder"
+     ],
+     "start": {
+      "y": 140
+     }
+    },
+    {
+     "tags": [
+      "optics",
+      "light"
+     ],
+     "fields": {
+      "made": "Stone, brass and a ring lens",
+      "where": "The eastern headland of Lumen Bay"
+     },
+     "summary": "The lighthouse of Sereth, lit in 175.",
+     "body": "Built by [[Tamsin Valen]] after the [[Long Fog]]. Its [[Ring lens]] gathers the light of one lamp into a beam that sailors see far out on the [[Grey Expanse]]; the lens turns, so the beam sweeps round once a minute. The stairs are by [[Hal Breck]]; the [[Lamplighters]] keep it.\n\nOn the night of the [[Festival of Lanterns]] the whole town answers it with lamps of its own.",
+     "id": "SE-lantern",
+     "kind": "object",
+     "name": "Great Lantern",
+     "aliases": [
+      "The Great Lantern"
+     ],
+     "start": {
+      "y": 168
+     },
+     "end": {
+      "y": 175
+     }
+    },
+    {
+     "tags": [
+      "clocks"
+     ],
+     "fields": {
+      "made": "Bronze gears and an iron frame",
+      "where": "The harbour square, Port Lumen"
+     },
+     "summary": "A clock that also tells the tide.",
+     "body": "By [[Edrik Valen]]. Beside the hours, a second dial shows high and low tide, turned by gears that follow the Moon — [[Tide-reckoning]] in bronze.",
+     "id": "SE-tideclock",
+     "kind": "object",
+     "name": "Tide Clock",
+     "aliases": [
+      "The Tide Clock"
+     ],
+     "start": {
+      "y": 170
+     }
+    },
+    {
+     "tags": [
+      "astronomy",
+      "books"
+     ],
+     "fields": {
+      "made": "A printed book",
+      "where": "The Lens Guild library"
+     },
+     "summary": "Mira Valen’s star atlas.",
+     "body": "Forty maps of the stars by [[Mira Valen]], with the path of the [[Ninefold Comet]] drawn night by night.",
+     "id": "SE-atlas",
+     "kind": "object",
+     "name": "Atlas of the Ninefold Sky",
+     "start": {
+      "y": 150
+     }
+    },
+    {
+     "tags": [
+      "flight"
+     ],
+     "fields": {
+      "made": "Bamboo, glassweave and a gas bag",
+      "where": "Saltwind Downs"
+     },
+     "summary": "The airship that first crossed the Grey Expanse.",
+     "body": "Built by [[Lio Valen]] and [[Corvin Thale]]. A long bag of gas lighter than air lifts it ([[Lighter-than-air flight]]); a small steam engine turns its propeller. It made the [[Crossing of the Grey Expanse]] in 207.",
+     "id": "SE-kestrel",
+     "kind": "object",
+     "name": "Kestrel",
+     "aliases": [
+      "The Kestrel"
+     ],
+     "start": {
+      "y": 205
+     }
+    },
+    {
+     "tags": [
+      "wind"
+     ],
+     "fields": {
+      "made": "Timber and canvas sails",
+      "where": "Saltwind Downs"
+     },
+     "summary": "Twelve windmills on the downs.",
+     "body": "By [[Nessa Valen]]. They pump fresh water to [[Port Lumen]] and grind the island’s grain.",
+     "id": "SE-mills",
+     "kind": "object",
+     "name": "Saltwind Mills",
+     "aliases": [
+      "The Saltwind Mills"
+     ],
+     "start": {
+      "y": 210
+     }
+    },
+    {
+     "tags": [
+      "books"
+     ],
+     "fields": {
+      "made": "A book of letters",
+      "where": "Libraries on both shores"
+     },
+     "summary": "Ysolde Marr’s letters home.",
+     "body": "Letters by [[Ysolde Marr]] to her family in [[Eastreach]], about the [[Great Lantern]], the [[Tide Clock]] and the people of [[Sereth]].",
+     "id": "SE-letters",
+     "kind": "object",
+     "name": "Letters from Sereth",
+     "start": {
+      "y": 212
+     }
+    },
+    {
+     "tags": [
+      "astronomy"
+     ],
+     "fields": {
+      "where": "The night sky",
+      "outcome": "Charted by Mira Valen"
+     },
+     "summary": "A bright comet with nine tails, seen for forty nights.",
+     "body": "[[Mira Valen]] followed it with the [[Starfinder]] and worked out from its path that it would return after 75 years — in 223. It came back as she said.",
+     "id": "SE-comet",
+     "kind": "event",
+     "name": "Ninefold Comet",
+     "aliases": [
+      "The Ninefold Comet"
+     ],
+     "start": {
+      "y": 148
+     }
+    },
+    {
+     "tags": [],
+     "fields": {
+      "where": "Lumen Bay and the Gull Rocks",
+      "outcome": "The Great Lantern was built"
+     },
+     "summary": "Two winters of thick fog on the south coast.",
+     "body": "Ships ran aground on the [[Gull Rocks]] and the harbour of [[Port Lumen]] fell quiet. The fog moved [[Tamsin Valen]] to build the [[Great Lantern]].",
+     "id": "SE-fog",
+     "kind": "event",
+     "name": "Long Fog",
+     "aliases": [
+      "The Long Fog"
+     ],
+     "start": {
+      "y": 164
+     },
+     "end": {
+      "y": 166
+     }
+    },
+    {
+     "tags": [],
+     "fields": {
+      "where": "Lumen Bay",
+      "outcome": "A safe harbour, day and night"
+     },
+     "summary": "The night the Lantern was first lit.",
+     "body": "On the first night of spring 175 [[Tamsin Valen]] lit the lamp of the [[Great Lantern]]. The town answered with paper lamps — the first [[Festival of Lanterns]].",
+     "id": "SE-lighting",
+     "kind": "event",
+     "name": "Lighting of the Great Lantern",
+     "start": {
+      "y": 175
+     }
+    },
+    {
+     "tags": [
+      "flight"
+     ],
+     "fields": {
+      "where": "From Saltwind Downs to Eastreach",
+      "outcome": "Sereth and Eastreach meet"
+     },
+     "summary": "The first flight across the sea.",
+     "body": "[[Lio Valen]] and [[Corvin Thale]] flew the [[Kestrel]] from [[Saltwind Downs]] over the [[Grey Expanse]] to [[Eastreach]] in a day and a night.",
+     "id": "SE-crossing",
+     "kind": "event",
+     "name": "Crossing of the Grey Expanse",
+     "start": {
+      "y": 207
+     }
+    },
+    {
+     "tags": [],
+     "fields": {
+      "where": "Lumen Bay, every spring",
+      "outcome": "A yearly festival"
+     },
+     "summary": "Lanterns on the bay every spring.",
+     "body": "Since the [[Lighting of the Great Lantern]], the people of [[Port Lumen]] float paper lanterns on [[Lumen Bay]] each spring.",
+     "id": "SE-festival",
+     "kind": "event",
+     "name": "Festival of Lanterns",
+     "start": {
+      "y": 175
+     }
+    },
+    {
+     "tags": [],
+     "fields": {
+      "type": "A guild of makers",
+      "seat": "The Guild Hall, Port Lumen"
+     },
+     "summary": "The makers’ guild of Sereth.",
+     "body": "Founded in 120 by [[Orin Valen]], [[Sefa Ironleaf]] and other makers to share their skills and train apprentices. Its library keeps the [[Atlas of the Ninefold Sky]]. [[Nessa Valen]] later led it.",
+     "id": "SE-guild",
+     "kind": "group",
+     "name": "Lens Guild",
+     "aliases": [
+      "The Lens Guild"
+     ],
+     "start": {
+      "y": 120
+     }
+    },
+    {
+     "tags": [],
+     "fields": {
+      "type": "Keepers of the Lantern",
+      "seat": "The Great Lantern"
+     },
+     "summary": "The keepers of the Great Lantern.",
+     "body": "Every day they trim the lamp, wind the clockwork that turns the lens and polish the [[Ring lens]] of the [[Great Lantern]].",
+     "id": "SE-lamplighters",
+     "kind": "group",
+     "name": "Lamplighters",
+     "aliases": [
+      "The Lamplighters"
+     ],
+     "start": {
+      "y": 175
+     }
+    },
+    {
+     "tags": [
+      "optics"
+     ],
+     "fields": {
+      "field": "Optics"
+     },
+     "summary": "A lens made of rings of glass.",
+     "body": "Instead of one thick lens, rings of glass each bend the light a little. The lens is thinner and lighter, and gathers more of a lamp’s light into one beam. [[Tamsin Valen]] designed it for the [[Great Lantern]], from what [[Mira Valen]] had taught her.",
+     "id": "SE-ringlens",
+     "kind": "idea",
+     "name": "Ring lens"
+    },
+    {
+     "tags": [
+      "clocks"
+     ],
+     "fields": {
+      "field": "The Moon and the sea"
+     },
+     "summary": "Working out the tides from the Moon.",
+     "body": "The Moon pulls on the sea, so high tide comes about fifty minutes later each day, as the Moon rises later. [[Edrik Valen]] built this into the gears of the [[Tide Clock]].",
+     "id": "SE-tides",
+     "kind": "idea",
+     "name": "Tide-reckoning"
+    },
+    {
+     "tags": [
+      "flight"
+     ],
+     "fields": {
+      "field": "Flight"
+     },
+     "summary": "Lifting a craft with a bag of light gas.",
+     "body": "A bag of a gas lighter than air is pushed up by the air around it, as a bubble rises in water. The idea behind the [[Kestrel]].",
+     "id": "SE-flight",
+     "kind": "idea",
+     "name": "Lighter-than-air flight"
+    }
+   ],
+   "relations": [
+    {
+     "id": "SR-sefa-orin",
+     "from": "SE-sefa",
+     "to": "SE-orin",
+     "label": "teacher of",
+     "back": "pupil of"
+    },
+    {
+     "id": "SR-orin-starfinder",
+     "from": "SE-orin",
+     "to": "SE-starfinder",
+     "label": "made",
+     "back": "made by"
+    },
+    {
+     "id": "SR-orin-guild",
+     "from": "SE-orin",
+     "to": "SE-guild",
+     "label": "founded",
+     "back": "founded by"
+    },
+    {
+     "id": "SR-sefa-guild",
+     "from": "SE-sefa",
+     "to": "SE-guild",
+     "label": "founded",
+     "back": "founded by"
+    },
+    {
+     "id": "SR-sefa-glasshollow",
+     "from": "SE-sefa",
+     "to": "SE-glasshollow",
+     "label": "worked at",
+     "back": "workplace of"
+    },
+    {
+     "id": "SR-mira-comet",
+     "from": "SE-mira",
+     "to": "SE-comet",
+     "label": "charted",
+     "back": "charted by"
+    },
+    {
+     "id": "SR-mira-atlas",
+     "from": "SE-mira",
+     "to": "SE-atlas",
+     "label": "wrote",
+     "back": "written by"
+    },
+    {
+     "id": "SR-mira-observatory",
+     "from": "SE-mira",
+     "to": "SE-observatory",
+     "label": "ran",
+     "back": "run by"
+    },
+    {
+     "id": "SR-mira-starfinder",
+     "from": "SE-mira",
+     "to": "SE-starfinder",
+     "label": "used",
+     "back": "used by"
+    },
+    {
+     "id": "SR-mira-tamsin",
+     "from": "SE-mira",
+     "to": "SE-tamsin",
+     "label": "taught optics to",
+     "back": "learned optics from"
+    },
+    {
+     "id": "SR-tamsin-ringlens",
+     "from": "SE-tamsin",
+     "to": "SE-ringlens",
+     "label": "designed",
+     "back": "designed by"
+    },
+    {
+     "id": "SR-tamsin-lantern",
+     "from": "SE-tamsin",
+     "to": "SE-lantern",
+     "label": "built",
+     "back": "built by"
+    },
+    {
+     "id": "SR-hal-lantern",
+     "from": "SE-hal",
+     "to": "SE-lantern",
+     "label": "built the stairs of",
+     "back": "stairs by"
+    },
+    {
+     "id": "SR-fog-lantern",
+     "from": "SE-fog",
+     "to": "SE-lantern",
+     "label": "led to",
+     "back": "built because of"
+    },
+    {
+     "id": "SR-lantern-ringlens",
+     "from": "SE-lantern",
+     "to": "SE-ringlens",
+     "label": "uses",
+     "back": "used in"
+    },
+    {
+     "id": "SR-lantern-bay",
+     "from": "SE-lantern",
+     "to": "SE-bay",
+     "label": "stands on",
+     "back": "watched over by"
+    },
+    {
+     "id": "SR-tamsin-lighting",
+     "from": "SE-tamsin",
+     "to": "SE-lighting",
+     "label": "lit the lamp at",
+     "back": "lamp lit by"
+    },
+    {
+     "id": "SR-lighting-festival",
+     "from": "SE-lighting",
+     "to": "SE-festival",
+     "label": "began",
+     "back": "began with"
+    },
+    {
+     "id": "SR-lamplighters-lantern",
+     "from": "SE-lamplighters",
+     "to": "SE-lantern",
+     "label": "keep",
+     "back": "kept by"
+    },
+    {
+     "id": "SR-edrik-tideclock",
+     "from": "SE-edrik",
+     "to": "SE-tideclock",
+     "label": "made",
+     "back": "made by"
+    },
+    {
+     "id": "SR-tideclock-tides",
+     "from": "SE-tideclock",
+     "to": "SE-tides",
+     "label": "works by",
+     "back": "used in"
+    },
+    {
+     "id": "SR-nessa-mills",
+     "from": "SE-nessa",
+     "to": "SE-mills",
+     "label": "built",
+     "back": "built by"
+    },
+    {
+     "id": "SR-nessa-guild",
+     "from": "SE-nessa",
+     "to": "SE-guild",
+     "label": "led",
+     "back": "led by"
+    },
+    {
+     "id": "SR-lio-kestrel",
+     "from": "SE-lio",
+     "to": "SE-kestrel",
+     "label": "flew",
+     "back": "flown by"
+    },
+    {
+     "id": "SR-corvin-kestrel",
+     "from": "SE-corvin",
+     "to": "SE-kestrel",
+     "label": "built",
+     "back": "built by"
+    },
+    {
+     "id": "SR-lio-corvin",
+     "from": "SE-lio",
+     "to": "SE-corvin",
+     "label": "flew with",
+     "back": "flew with"
+    },
+    {
+     "id": "SR-crossing-kestrel",
+     "from": "SE-crossing",
+     "to": "SE-kestrel",
+     "label": "flown in",
+     "back": "flew the"
+    },
+    {
+     "id": "SR-kestrel-flight",
+     "from": "SE-kestrel",
+     "to": "SE-flight",
+     "label": "flies by",
+     "back": "used in"
+    },
+    {
+     "id": "SR-ysolde-letters",
+     "from": "SE-ysolde",
+     "to": "SE-letters",
+     "label": "wrote",
+     "back": "written by"
+    },
+    {
+     "id": "SR-ysolde-eastreach",
+     "from": "SE-ysolde",
+     "to": "SE-eastreach",
+     "label": "came from",
+     "back": "home of"
+    },
+    {
+     "id": "SR-corvin-glasshollow",
+     "from": "SE-corvin",
+     "to": "SE-glasshollow",
+     "label": "came from",
+     "back": "home of"
+    },
+    {
+     "id": "SR-starfinder-observatory",
+     "from": "SE-starfinder",
+     "to": "SE-observatory",
+     "label": "stands in",
+     "back": "home of"
+    },
+    {
+     "id": "SR-observatory-varrow",
+     "from": "SE-observatory",
+     "to": "SE-varrow",
+     "label": "stands on",
+     "back": "site of"
+    },
+    {
+     "id": "SR-port-bay",
+     "from": "SE-port",
+     "to": "SE-bay",
+     "label": "lies on",
+     "back": "harbour town"
+    },
+    {
+     "id": "SR-gull-bay",
+     "from": "SE-gull",
+     "to": "SE-bay",
+     "label": "lie off",
+     "back": "rocks off"
+    }
+   ],
+   "maps": [
+    {
+     "id": "SM-sereth",
+     "name": "Sereth and the Grey Expanse",
+     "image": "sereth-map",
+     "layers": [
+      {
+       "id": "SL-places",
+       "name": "Places",
+       "visible": true
+      },
+      {
+       "id": "SL-story",
+       "name": "Story",
+       "visible": true
+      },
+      {
+       "id": "SL-names",
+       "name": "Names",
+       "visible": true
+      }
+     ],
+     "items": [
+      {
+       "id": "SMI-saltwind",
+       "layer": "SL-places",
+       "kind": "zone",
+       "points": [
+        [
+         1049,
+         564
+        ],
+        [
+         1043,
+         607
+        ],
+        [
+         1005,
+         643
+        ],
+        [
+         945,
+         647
+        ],
+        [
+         899,
+         621
+        ],
+        [
+         856,
+         588
+        ],
+        [
+         863,
+         541
+        ],
+        [
+         899,
+         507
+        ],
+        [
+         948,
+         498
+        ],
+        [
+         1003,
+         488
+        ],
+        [
+         1033,
+         526
+        ]
+       ],
+       "name": "Saltwind Downs",
+       "entry": "SE-saltwind",
+       "color": "#3fb950"
+      },
+      {
+       "id": "SMI-fog",
+       "layer": "SL-story",
+       "kind": "zone",
+       "points": [
+        [
+         1430,
+         1080
+        ],
+        [
+         1438,
+         1146
+        ],
+        [
+         1371,
+         1184
+        ],
+        [
+         1296,
+         1212
+        ],
+        [
+         1233,
+         1167
+        ],
+        [
+         1156,
+         1145
+        ],
+        [
+         1157,
+         1080
+        ],
+        [
+         1187,
+         1030
+        ],
+        [
+         1233,
+         993
+        ],
+        [
+         1296,
+         946
+        ],
+        [
+         1379,
+         964
+        ],
+        [
+         1423,
+         1021
+        ]
+       ],
+       "name": "The Long Fog, 164–166",
+       "entry": "SE-fog",
+       "color": "#8b949e"
+      },
+      {
+       "id": "SMI-crossing",
+       "layer": "SL-story",
+       "kind": "path",
+       "points": [
+        [
+         1000,
+         554
+        ],
+        [
+         1120,
+         494
+        ],
+        [
+         1330,
+         444
+        ],
+        [
+         1572,
+         494
+        ]
+       ],
+       "name": "Crossing, 207",
+       "entry": "SE-crossing",
+       "color": "#58a6ff"
+      },
+      {
+       "id": "SMI-port",
+       "layer": "SL-places",
+       "kind": "marker",
+       "points": [
+        [
+         772,
+         824
+        ]
+       ],
+       "name": "",
+       "entry": "SE-port",
+       "color": "#3fb950",
+       "icon": "⚓"
+      },
+      {
+       "id": "SMI-lantern",
+       "layer": "SL-places",
+       "kind": "marker",
+       "points": [
+        [
+         887,
+         882
+        ]
+       ],
+       "name": "",
+       "entry": "SE-lantern",
+       "color": "#d29922",
+       "icon": "🗼"
+      },
+      {
+       "id": "SMI-varrow",
+       "layer": "SL-places",
+       "kind": "marker",
+       "points": [
+        [
+         599,
+         360
+        ]
+       ],
+       "name": "",
+       "entry": "SE-varrow",
+       "color": "#3fb950",
+       "icon": "⛰"
+      },
+      {
+       "id": "SMI-observatory",
+       "layer": "SL-places",
+       "kind": "marker",
+       "points": [
+        [
+         642,
+         402
+        ]
+       ],
+       "name": "",
+       "entry": "SE-observatory",
+       "color": "#d29922",
+       "icon": "🔭"
+      },
+      {
+       "id": "SMI-glasshollow",
+       "layer": "SL-places",
+       "kind": "marker",
+       "points": [
+        [
+         414,
+         618
+        ]
+       ],
+       "name": "",
+       "entry": "SE-glasshollow",
+       "color": "#3fb950",
+       "icon": "🏺"
+      },
+      {
+       "id": "SMI-mills",
+       "layer": "SL-places",
+       "kind": "marker",
+       "points": [
+        [
+         950,
+         574
+        ]
+       ],
+       "name": "",
+       "entry": "SE-mills",
+       "color": "#d29922",
+       "icon": "🌬"
+      },
+      {
+       "id": "SMI-glassisle",
+       "layer": "SL-places",
+       "kind": "marker",
+       "points": [
+        [
+         192,
+         348
+        ]
+       ],
+       "name": "",
+       "entry": "SE-glassisle",
+       "color": "#3fb950",
+       "icon": "💎"
+      },
+      {
+       "id": "SMI-gull",
+       "layer": "SL-places",
+       "kind": "marker",
+       "points": [
+        [
+         1032,
+         1086
+        ]
+       ],
+       "name": "",
+       "entry": "SE-gull",
+       "color": "#f85149",
+       "icon": "⚠"
+      },
+      {
+       "id": "SMI-eastreach",
+       "layer": "SL-places",
+       "kind": "marker",
+       "points": [
+        [
+         1632,
+         504
+        ]
+       ],
+       "name": "",
+       "entry": "SE-eastreach",
+       "color": "#3fb950",
+       "icon": "🏞"
+      },
+      {
+       "id": "SMI-tideclock",
+       "layer": "SL-places",
+       "kind": "marker",
+       "points": [
+        [
+         702,
+         794
+        ]
+       ],
+       "name": "",
+       "entry": "SE-tideclock",
+       "color": "#d29922",
+       "icon": "🕰"
+      },
+      {
+       "id": "SMI-l-sereth",
+       "layer": "SL-names",
+       "kind": "label",
+       "points": [
+        [
+         470,
+         790
+        ]
+       ],
+       "name": "Sereth",
+       "color": "#5b4630",
+       "size": 46
+      },
+      {
+       "id": "SMI-l-expanse",
+       "layer": "SL-names",
+       "kind": "label",
+       "points": [
+        [
+         1296,
+         300
+        ]
+       ],
+       "name": "The Grey Expanse",
+       "color": "#d7e3e6",
+       "size": 34
+      },
+      {
+       "id": "SMI-l-eastreach",
+       "layer": "SL-names",
+       "kind": "label",
+       "points": [
+        [
+         1662,
+         304
+        ]
+       ],
+       "name": "Eastreach",
+       "color": "#5b4630",
+       "size": 40
+      },
+      {
+       "id": "SMI-l-bay",
+       "layer": "SL-names",
+       "kind": "label",
+       "points": [
+        [
+         782,
+         904
+        ]
+       ],
+       "name": "Lumen Bay",
+       "color": "#d7e3e6",
+       "size": 22
+      },
+      {
+       "id": "SMI-l-twins",
+       "layer": "SL-names",
+       "kind": "label",
+       "points": [
+        [
+         399,
+         1140
+        ]
+       ],
+       "name": "The Twins",
+       "color": "#d7e3e6",
+       "size": 18
+      }
+     ]
+    }
+   ],
+   "timelines": [
+    {
+     "id": "STL-sereth",
+     "name": "Sereth, years 90–245",
+     "lanes": [
+      {
+       "id": "L-lives",
+       "name": "Lives",
+       "color": "#58a6ff"
+      },
+      {
+       "id": "L-makings",
+       "name": "Inventions and works",
+       "color": "#d29922"
+      },
+      {
+       "id": "L-events",
+       "name": "Events",
+       "color": "#f85149"
+      }
+     ],
+     "items": [
+      {
+       "id": "STI-sefa",
+       "lane": "L-lives",
+       "entry": "SE-sefa",
+       "title": "",
+       "start": {
+        "y": 88,
+        "approx": true
+       },
+       "end": {
+        "y": 160
+       }
+      },
+      {
+       "id": "STI-orin",
+       "lane": "L-lives",
+       "entry": "SE-orin",
+       "title": "",
+       "start": {
+        "y": 102
+       },
+       "end": {
+        "y": 171
+       }
+      },
+      {
+       "id": "STI-mira",
+       "lane": "L-lives",
+       "entry": "SE-mira",
+       "title": "",
+       "start": {
+        "y": 105
+       },
+       "end": {
+        "y": 180
+       }
+      },
+      {
+       "id": "STI-hal",
+       "lane": "L-lives",
+       "entry": "SE-hal",
+       "title": "",
+       "start": {
+        "y": 125
+       },
+       "end": {
+        "y": 188
+       }
+      },
+      {
+       "id": "STI-tamsin",
+       "lane": "L-lives",
+       "entry": "SE-tamsin",
+       "title": "",
+       "start": {
+        "y": 128
+       },
+       "end": {
+        "y": 199
+       }
+      },
+      {
+       "id": "STI-edrik",
+       "lane": "L-lives",
+       "entry": "SE-edrik",
+       "title": "",
+       "start": {
+        "y": 131
+       },
+       "end": {
+        "y": 190
+       }
+      },
+      {
+       "id": "STI-corvin",
+       "lane": "L-lives",
+       "entry": "SE-corvin",
+       "title": "",
+       "start": {
+        "y": 150
+       },
+       "end": {
+        "y": 222
+       }
+      },
+      {
+       "id": "STI-lio",
+       "lane": "L-lives",
+       "entry": "SE-lio",
+       "title": "",
+       "start": {
+        "y": 156
+       },
+       "end": {
+        "y": 231
+       }
+      },
+      {
+       "id": "STI-nessa",
+       "lane": "L-lives",
+       "entry": "SE-nessa",
+       "title": "",
+       "start": {
+        "y": 160
+       },
+       "end": {
+        "y": 240
+       }
+      },
+      {
+       "id": "STI-ysolde",
+       "lane": "L-lives",
+       "entry": "SE-ysolde",
+       "title": "",
+       "start": {
+        "y": 170
+       },
+       "end": {
+        "y": 245
+       }
+      },
+      {
+       "id": "STI-starfinder",
+       "lane": "L-makings",
+       "entry": "SE-starfinder",
+       "title": "",
+       "start": {
+        "y": 140
+       }
+      },
+      {
+       "id": "STI-atlas",
+       "lane": "L-makings",
+       "entry": "SE-atlas",
+       "title": "",
+       "start": {
+        "y": 150
+       }
+      },
+      {
+       "id": "STI-lantern",
+       "lane": "L-makings",
+       "entry": "SE-lantern",
+       "title": "",
+       "start": {
+        "y": 168
+       },
+       "end": {
+        "y": 175
+       }
+      },
+      {
+       "id": "STI-tideclock",
+       "lane": "L-makings",
+       "entry": "SE-tideclock",
+       "title": "",
+       "start": {
+        "y": 170
+       }
+      },
+      {
+       "id": "STI-kestrel",
+       "lane": "L-makings",
+       "entry": "SE-kestrel",
+       "title": "",
+       "start": {
+        "y": 205
+       }
+      },
+      {
+       "id": "STI-mills",
+       "lane": "L-makings",
+       "entry": "SE-mills",
+       "title": "",
+       "start": {
+        "y": 210
+       }
+      },
+      {
+       "id": "STI-letters",
+       "lane": "L-makings",
+       "entry": "SE-letters",
+       "title": "",
+       "start": {
+        "y": 212
+       }
+      },
+      {
+       "id": "STI-guild",
+       "lane": "L-events",
+       "entry": "SE-guild",
+       "title": "The Lens Guild is founded",
+       "start": {
+        "y": 120
+       }
+      },
+      {
+       "id": "STI-comet",
+       "lane": "L-events",
+       "entry": "SE-comet",
+       "title": "",
+       "start": {
+        "y": 148
+       }
+      },
+      {
+       "id": "STI-fog",
+       "lane": "L-events",
+       "entry": "SE-fog",
+       "title": "",
+       "start": {
+        "y": 164
+       },
+       "end": {
+        "y": 166
+       }
+      },
+      {
+       "id": "STI-lighting",
+       "lane": "L-events",
+       "entry": "SE-lighting",
+       "title": "The Lantern is lit",
+       "start": {
+        "y": 175
+       }
+      },
+      {
+       "id": "STI-crossing",
+       "lane": "L-events",
+       "entry": "SE-crossing",
+       "title": "",
+       "start": {
+        "y": 207
+       }
+      },
+      {
+       "id": "STI-return",
+       "lane": "L-events",
+       "entry": "SE-comet",
+       "title": "The comet returns",
+       "start": {
+        "y": 223
+       }
+      }
+     ]
+    }
+   ],
+   "trees": [
+    {
+     "id": "STT-valen",
+     "name": "The Valen family",
+     "root": "SE-orin",
+     "depth": 0
+    }
+   ],
+   "graphs": [
+    {
+     "id": "STG-makers",
+     "name": "Makers and their works",
+     "entries": [],
+     "kinds": [
+      "person",
+      "object",
+      "idea"
+     ],
+     "positions": {}
+    },
+    {
+     "id": "STG-all",
+     "name": "Everything connected",
+     "entries": [],
+     "kinds": [],
+     "positions": {}
+    }
+   ],
+   "canvases": [
+    {
+     "id": "STC-plan",
+     "name": "Gallery plan",
+     "cards": [
+      {
+       "id": "C1",
+       "x": 40,
+       "y": 40,
+       "w": 220,
+       "h": 110,
+       "text": "Room 1 — Seeing far: lenses, the Starfinder, the comet",
+       "color": "#58a6ff"
+      },
+      {
+       "id": "C2",
+       "x": 300,
+       "y": 40,
+       "w": 220,
+       "h": 110,
+       "text": "Room 2 — The Lantern: fog, rings of glass, light",
+       "color": "#d29922"
+      },
+      {
+       "id": "C3",
+       "x": 560,
+       "y": 40,
+       "w": 220,
+       "h": 110,
+       "text": "Room 3 — Time and tide: the Tide Clock",
+       "color": "#39c5cf"
+      },
+      {
+       "id": "C4",
+       "x": 820,
+       "y": 40,
+       "w": 220,
+       "h": 110,
+       "text": "Room 4 — Wind and wings: the mills and the Kestrel",
+       "color": "#3fb950"
+      },
+      {
+       "id": "C5",
+       "x": 40,
+       "y": 200,
+       "w": 200,
+       "h": 110,
+       "entry": "SE-starfinder",
+       "color": "#d29922"
+      },
+      {
+       "id": "C6",
+       "x": 300,
+       "y": 200,
+       "w": 200,
+       "h": 110,
+       "entry": "SE-lantern",
+       "color": "#d29922"
+      },
+      {
+       "id": "C7",
+       "x": 300,
+       "y": 340,
+       "w": 200,
+       "h": 110,
+       "entry": "SE-ringlens",
+       "color": "#39c5cf"
+      },
+      {
+       "id": "C8",
+       "x": 560,
+       "y": 200,
+       "w": 200,
+       "h": 110,
+       "entry": "SE-tideclock",
+       "color": "#d29922"
+      },
+      {
+       "id": "C9",
+       "x": 820,
+       "y": 200,
+       "w": 200,
+       "h": 110,
+       "entry": "SE-kestrel",
+       "color": "#d29922"
+      },
+      {
+       "id": "C10",
+       "x": 820,
+       "y": 340,
+       "w": 200,
+       "h": 110,
+       "entry": "SE-mills",
+       "color": "#d29922"
+      },
+      {
+       "id": "C11",
+       "x": 40,
+       "y": 480,
+       "w": 420,
+       "h": 90,
+       "text": "Hands-on: grind a lens, light a model lantern through a ring lens, set the tide dial.",
+       "color": "#8b949e"
+      }
+     ],
+     "links": [
+      {
+       "from": "C1",
+       "to": "C5"
+      },
+      {
+       "from": "C2",
+       "to": "C6"
+      },
+      {
+       "from": "C6",
+       "to": "C7"
+      },
+      {
+       "from": "C3",
+       "to": "C8"
+      },
+      {
+       "from": "C4",
+       "to": "C9"
+      },
+      {
+       "from": "C4",
+       "to": "C10"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

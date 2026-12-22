@@ -1,0 +1,3009 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "Xuji5or047d",
+ "title": "Mechanism wall",
+ "languages": [
+  "en"
+ ],
+ "assets": {
+  "A-gear-wall": {
+   "id": "A-gear-wall",
+   "name": "gear-wall.glb",
+   "path": "assets/gear-wall.glb",
+   "kind": "model",
+   "sha256": "cc287439698c252d395b2ae9b768caa5ddca67d1d4cfdb2da4a27f836d3213fe",
+   "size": 306860
+  },
+  "A-pump": {
+   "id": "A-pump",
+   "name": "crank-and-slider.glb",
+   "path": "assets/crank-and-slider.glb",
+   "kind": "model",
+   "sha256": "2ef802581b7735341179a2e3bf85d41fbbde96ee86ceaa73e60b6b9ce720785f",
+   "size": 61008
+  },
+  "A-linkage": {
+   "id": "A-linkage",
+   "name": "waving-arm.glb",
+   "path": "assets/waving-arm.glb",
+   "kind": "model",
+   "sha256": "946c81cb7daf82ecbefc6df02a6873ba974a06f58c20b54eafdbc7f225798d81",
+   "size": 77492
+  }
+ },
+ "screens": [
+  {
+   "id": "Duji5or06qz",
+   "name": "Kiosk",
+   "width": 1920,
+   "height": 1080,
+   "start": "Suji5or05v5",
+   "idleSeconds": 0,
+   "wrap": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "Suji5or05v5",
+   "name": "Mechanisms",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Luji82v14mz",
+     "type": "text",
+     "name": "How machines move",
+     "x": 160,
+     "y": 160,
+     "w": 1600,
+     "h": 160,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "How machines move"
+      },
+      "font": "Noto Sans",
+      "size": 96,
+      "weight": 700,
+      "color": "#e6edf3",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luji82v15ku",
+     "type": "text",
+     "name": "Three mechanisms from ou",
+     "x": 160,
+     "y": 340,
+     "w": 1600,
+     "h": 80,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Three mechanisms from our workshop wall. Choose one to see it move."
+      },
+      "font": "Noto Sans",
+      "size": 44,
+      "weight": 400,
+      "color": "#8b949e",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luji82v162l",
+     "type": "button",
+     "name": "Gears",
+     "x": 160,
+     "y": 560,
+     "w": 500,
+     "h": 220,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Gears"
+      },
+      "font": "Noto Sans",
+      "size": 40,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#1f6feb",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Suji82v0prz"
+      }
+     ]
+    },
+    {
+     "id": "Luji82v17bf",
+     "type": "button",
+     "name": "Crank and slider",
+     "x": 710,
+     "y": 560,
+     "w": 500,
+     "h": 220,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Crank and slider"
+      },
+      "font": "Noto Sans",
+      "size": 40,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#8957e5",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Suji82v0u5t"
+      }
+     ]
+    },
+    {
+     "id": "Luji82v18fg",
+     "type": "button",
+     "name": "Linkage",
+     "x": 1260,
+     "y": 560,
+     "w": 500,
+     "h": 220,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Linkage"
+      },
+      "font": "Noto Sans",
+      "size": 40,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#bf4b8a",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Suji82v0zl7"
+      }
+     ]
+    },
+    {
+     "id": "Luji82v196a",
+     "type": "text",
+     "name": "On each one, drag the mo",
+     "x": 160,
+     "y": 860,
+     "w": 1600,
+     "h": 70,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "On each one, drag the model to look round it."
+      },
+      "font": "Noto Sans",
+      "size": 36,
+      "weight": 400,
+      "color": "#8b949e",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  },
+  {
+   "id": "Suji82v0prz",
+   "name": "Turn the crank",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Luji82v0qwh",
+     "type": "model",
+     "name": "gear-wall.glb",
+     "x": 60,
+     "y": 60,
+     "w": 1100,
+     "h": 900,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "asset": "A-gear-wall",
+      "interactive": true,
+      "autoRotate": 0,
+      "background": "",
+      "exposure": 1,
+      "animation": "Motion",
+      "pitch": 12,
+      "zoom": 1.1
+     },
+     "actions": []
+    },
+    {
+     "id": "Luji82v0rg2",
+     "type": "text",
+     "name": "Turn the crank",
+     "x": 1200,
+     "y": 100,
+     "w": 660,
+     "h": 200,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Turn the crank"
+      },
+      "font": "Noto Sans",
+      "size": 72,
+      "weight": 700,
+      "color": "#e6edf3",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luji82v0sxt",
+     "type": "text",
+     "name": "The small orange gear ha",
+     "x": 1200,
+     "y": 340,
+     "w": 660,
+     "h": 560,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "The small orange gear has 20 teeth, the big blue one 40. Each turn of the crank moves 20 teeth past the meeting point, so the big gear turns only half a turn, and the other way round.\n\nGears trade speed for force: the big gear turns slower but more strongly."
+      },
+      "font": "Noto Sans",
+      "size": 34,
+      "weight": 400,
+      "color": "#c9d1d9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luji82v0ttq",
+     "type": "button",
+     "name": "‹ All mechanisms",
+     "x": 1200,
+     "y": 920,
+     "w": 420,
+     "h": 96,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "‹ All mechanisms"
+      },
+      "font": "Noto Sans",
+      "size": 40,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#30363d",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Suji5or05v5"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  },
+  {
+   "id": "Suji82v0u5t",
+   "name": "Round becomes to and fro",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Luji82v0vzo",
+     "type": "model",
+     "name": "crank-and-slider.glb",
+     "x": 60,
+     "y": 60,
+     "w": 1100,
+     "h": 900,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "asset": "A-pump",
+      "interactive": true,
+      "autoRotate": 0,
+      "background": "",
+      "exposure": 1,
+      "animation": "Motion",
+      "pitch": 12,
+      "zoom": 1.1
+     },
+     "actions": []
+    },
+    {
+     "id": "Luji82v0w4x",
+     "type": "text",
+     "name": "Round becomes to and fro",
+     "x": 1200,
+     "y": 100,
+     "w": 660,
+     "h": 200,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Round becomes to and fro"
+      },
+      "font": "Noto Sans",
+      "size": 72,
+      "weight": 700,
+      "color": "#e6edf3",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luji82v0xmc",
+     "type": "text",
+     "name": "The crank goes round; th",
+     "x": 1200,
+     "y": 340,
+     "w": 660,
+     "h": 560,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "The crank goes round; the rod pushes and pulls the piston between its rails. Each turn moves the piston twice the crank’s radius: 30 mm forward and 30 mm back.\n\nPumps work this way. Engines use it the other way round: the piston pushes, the crank turns."
+      },
+      "font": "Noto Sans",
+      "size": 34,
+      "weight": 400,
+      "color": "#c9d1d9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luji82v0yc3",
+     "type": "button",
+     "name": "‹ All mechanisms",
+     "x": 1200,
+     "y": 920,
+     "w": 420,
+     "h": 96,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "‹ All mechanisms"
+      },
+      "font": "Noto Sans",
+      "size": 40,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#30363d",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Suji5or05v5"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  },
+  {
+   "id": "Suji82v0zl7",
+   "name": "A hand that waves",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Luji82v10gi",
+     "type": "model",
+     "name": "waving-arm.glb",
+     "x": 60,
+     "y": 60,
+     "w": 1100,
+     "h": 900,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "asset": "A-linkage",
+      "interactive": true,
+      "autoRotate": 0,
+      "background": "",
+      "exposure": 1,
+      "animation": "Motion",
+      "pitch": 12,
+      "zoom": 1.1
+     },
+     "actions": []
+    },
+    {
+     "id": "Luji82v11p3",
+     "type": "text",
+     "name": "A hand that waves",
+     "x": 1200,
+     "y": 100,
+     "w": 660,
+     "h": 200,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "A hand that waves"
+      },
+      "font": "Noto Sans",
+      "size": 72,
+      "weight": 700,
+      "color": "#e6edf3",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luji82v12x4",
+     "type": "text",
+     "name": "Four bars and four pins:",
+     "x": 1200,
+     "y": 340,
+     "w": 660,
+     "h": 560,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Four bars and four pins: the frame, a crank that goes all the way round, a coupler, and the arm, which can only rock.\n\nThe hand stops and turns back twice a turn, where the crank and the coupler line up. Moving the pins changes the wave: designers try many lengths before they cut any wood."
+      },
+      "font": "Noto Sans",
+      "size": 34,
+      "weight": 400,
+      "color": "#c9d1d9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luji82v13ea",
+     "type": "button",
+     "name": "‹ All mechanisms",
+     "x": 1200,
+     "y": 920,
+     "w": 420,
+     "h": 96,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "‹ All mechanisms"
+      },
+      "font": "Noto Sans",
+      "size": 40,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#30363d",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Suji5or05v5"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  }
+ ],
+ "variables": [],
+ "rules": [],
+ "timelines": [],
+ "installation": {
+  "template": "Kiosk",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "Ouji5or079b",
+    "name": "Touchscreen",
+    "node": "pc1",
+    "kind": "touch",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1920,
+     1080
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Duji5or06qz",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": true,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [],
+ "audience": {
+  "decks": []
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Duji5or06qz",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 90,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {},
+ "mechanics": [
+  {
+   "id": "MP-frame",
+   "kind": "part",
+   "name": "Frame plate",
+   "unit": "mm",
+   "params": [
+    {
+     "name": "width",
+     "expr": "160 mm"
+    },
+    {
+     "name": "height",
+     "expr": "90 mm"
+    },
+    {
+     "name": "thick",
+     "expr": "6 mm"
+    },
+    {
+     "name": "centres",
+     "expr": "60 mm",
+     "comment": "m × (20 + 40) ÷ 2"
+    }
+   ],
+   "material": {
+    "name": "Plywood",
+    "density": 600,
+    "color": "#c8a06a"
+   },
+   "features": [
+    {
+     "id": "S1",
+     "name": "Plate",
+     "type": "sketch",
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "geom": [
+      {
+       "id": "a",
+       "type": "point",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "b",
+       "type": "point",
+       "x": 160,
+       "y": 0
+      },
+      {
+       "id": "c",
+       "type": "point",
+       "x": 160,
+       "y": 90
+      },
+      {
+       "id": "d",
+       "type": "point",
+       "x": 0,
+       "y": 90
+      },
+      {
+       "id": "l1",
+       "type": "line",
+       "a": "a",
+       "b": "b"
+      },
+      {
+       "id": "l2",
+       "type": "line",
+       "a": "b",
+       "b": "c"
+      },
+      {
+       "id": "l3",
+       "type": "line",
+       "a": "c",
+       "b": "d"
+      },
+      {
+       "id": "l4",
+       "type": "line",
+       "a": "d",
+       "b": "a"
+      }
+     ],
+     "cons": [
+      {
+       "id": "k1",
+       "type": "horizontal",
+       "refs": [
+        "l1"
+       ]
+      },
+      {
+       "id": "k2",
+       "type": "horizontal",
+       "refs": [
+        "l3"
+       ]
+      },
+      {
+       "id": "k3",
+       "type": "vertical",
+       "refs": [
+        "l2"
+       ]
+      },
+      {
+       "id": "k4",
+       "type": "vertical",
+       "refs": [
+        "l4"
+       ]
+      },
+      {
+       "id": "k5",
+       "type": "coincident",
+       "refs": [
+        "a",
+        "O"
+       ]
+      },
+      {
+       "id": "dw",
+       "type": "distance",
+       "refs": [
+        "l1"
+       ],
+       "value": "width",
+       "at": [
+        0,
+        -12
+       ]
+      },
+      {
+       "id": "dh",
+       "type": "distance",
+       "refs": [
+        "l2"
+       ],
+       "value": "height",
+       "at": [
+        12,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "id": "E1",
+     "name": "Plate",
+     "type": "extrude",
+     "sketch": "S1",
+     "extent": {
+      "kind": "distance",
+      "value": "thick"
+     },
+     "op": "new"
+    },
+    {
+     "id": "F1",
+     "name": "Round corners",
+     "type": "fillet",
+     "radius": "8",
+     "edges": [
+      {
+       "at": [
+        0,
+        0,
+        3
+       ],
+       "rel": [
+        0,
+        0,
+        0.5
+       ],
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "kind": "LINE"
+      },
+      {
+       "at": [
+        160,
+        0,
+        3
+       ],
+       "rel": [
+        1,
+        0,
+        0.5
+       ],
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "kind": "LINE"
+      },
+      {
+       "at": [
+        160,
+        90,
+        3
+       ],
+       "rel": [
+        1,
+        1,
+        0.5
+       ],
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "kind": "LINE"
+      },
+      {
+       "at": [
+        0,
+        90,
+        3
+       ],
+       "rel": [
+        0,
+        1,
+        0.5
+       ],
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "kind": "LINE"
+      }
+     ]
+    },
+    {
+     "id": "S2",
+     "name": "Axles",
+     "type": "sketch",
+     "plane": {
+      "kind": "face",
+      "face": {
+       "at": [
+        80,
+        45,
+        6
+       ],
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "kind": "PLANE"
+      }
+     },
+     "geom": [
+      {
+       "id": "h1",
+       "type": "point",
+       "x": 40,
+       "y": 45
+      },
+      {
+       "id": "h2",
+       "type": "point",
+       "x": 100,
+       "y": 45
+      }
+     ],
+     "cons": []
+    },
+    {
+     "id": "H1",
+     "name": "Axle holes",
+     "type": "hole",
+     "sketch": "S2",
+     "diameter": "6.2",
+     "depth": "through",
+     "kind": "simple"
+    },
+    {
+     "id": "S3",
+     "name": "Mounting",
+     "type": "sketch",
+     "plane": {
+      "kind": "face",
+      "face": {
+       "at": [
+        80,
+        45,
+        6
+       ],
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "kind": "PLANE"
+      }
+     },
+     "geom": [
+      {
+       "id": "m1",
+       "type": "point",
+       "x": 12,
+       "y": 12
+      },
+      {
+       "id": "m2",
+       "type": "point",
+       "x": 148,
+       "y": 12
+      },
+      {
+       "id": "m3",
+       "type": "point",
+       "x": 148,
+       "y": 78
+      },
+      {
+       "id": "m4",
+       "type": "point",
+       "x": 12,
+       "y": 78
+      }
+     ],
+     "cons": []
+    },
+    {
+     "id": "H2",
+     "name": "Mounting holes",
+     "type": "hole",
+     "sketch": "S3",
+     "diameter": "5",
+     "depth": "through",
+     "kind": "countersink",
+     "cbDiameter": "10",
+     "csAngle": "90"
+    }
+   ],
+   "partNo": "GW-01",
+   "description": "Back plate, 6 mm birch plywood"
+  },
+  {
+   "id": "MP-g20",
+   "kind": "part",
+   "name": "Gear 20",
+   "unit": "mm",
+   "params": [
+    {
+     "name": "m",
+     "expr": "2"
+    },
+    {
+     "name": "z",
+     "expr": "20"
+    }
+   ],
+   "material": {
+    "name": "Acrylic",
+    "density": 1180,
+    "color": "#f0883e"
+   },
+   "features": [
+    {
+     "id": "G",
+     "name": "20 teeth",
+     "type": "standard",
+     "part": "gear",
+     "params": {
+      "module": "m",
+      "teeth": "z",
+      "thickness": "8",
+      "bore": "6.2",
+      "angle": "20"
+     },
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "at": [
+      "0",
+      "0"
+     ],
+     "op": "new"
+    }
+   ],
+   "partNo": "GW-20",
+   "description": "Spur gear, module 2, 20 teeth, 8 mm acrylic"
+  },
+  {
+   "id": "MP-g40",
+   "kind": "part",
+   "name": "Gear 40",
+   "unit": "mm",
+   "params": [
+    {
+     "name": "m",
+     "expr": "2"
+    },
+    {
+     "name": "z",
+     "expr": "40"
+    }
+   ],
+   "material": {
+    "name": "Acrylic",
+    "density": 1180,
+    "color": "#58a6ff"
+   },
+   "features": [
+    {
+     "id": "G",
+     "name": "40 teeth",
+     "type": "standard",
+     "part": "gear",
+     "params": {
+      "module": "m",
+      "teeth": "z",
+      "thickness": "8",
+      "bore": "6.2",
+      "angle": "20"
+     },
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "at": [
+      "0",
+      "0"
+     ],
+     "op": "new"
+    }
+   ],
+   "partNo": "GW-40",
+   "description": "Spur gear, module 2, 40 teeth, 8 mm acrylic"
+  },
+  {
+   "id": "MP-handle",
+   "kind": "part",
+   "name": "Crank handle",
+   "unit": "mm",
+   "params": [],
+   "material": {
+    "name": "PLA",
+    "density": 1240,
+    "color": "#3fb950"
+   },
+   "features": [
+    {
+     "id": "B",
+     "name": "Arm",
+     "type": "primitive",
+     "shape": "box",
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "at": [
+      "12",
+      "0"
+     ],
+     "size": {
+      "width": "36",
+      "depth": "10",
+      "height": "4"
+     },
+     "op": "new"
+    },
+    {
+     "id": "K",
+     "name": "Knob",
+     "type": "primitive",
+     "shape": "cylinder",
+     "plane": {
+      "kind": "std",
+      "name": "XY",
+      "offset": "4"
+     },
+     "at": [
+      "26",
+      "0"
+     ],
+     "size": {
+      "diameter": "9",
+      "height": "18"
+     },
+     "op": "join"
+    },
+    {
+     "id": "C",
+     "name": "Hub",
+     "type": "primitive",
+     "shape": "cylinder",
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "at": [
+      "0",
+      "0"
+     ],
+     "size": {
+      "diameter": "14",
+      "height": "4"
+     },
+     "op": "join"
+    }
+   ],
+   "partNo": "GW-05",
+   "description": "Handle on the small gear"
+  },
+  {
+   "id": "MP-pump-plate",
+   "kind": "part",
+   "name": "Pump plate",
+   "unit": "mm",
+   "params": [],
+   "material": {
+    "name": "Plywood",
+    "density": 600,
+    "color": "#c8a06a"
+   },
+   "features": [
+    {
+     "id": "B",
+     "name": "Plate",
+     "type": "primitive",
+     "shape": "box",
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "at": [
+      "100",
+      "45"
+     ],
+     "size": {
+      "width": "200",
+      "depth": "90",
+      "height": "6"
+     },
+     "op": "new"
+    },
+    {
+     "id": "A",
+     "name": "Crank axle",
+     "type": "primitive",
+     "shape": "cylinder",
+     "plane": {
+      "kind": "std",
+      "name": "XY",
+      "offset": "6"
+     },
+     "at": [
+      "40",
+      "45"
+     ],
+     "size": {
+      "diameter": "6",
+      "height": "16"
+     },
+     "op": "join"
+    }
+   ],
+   "partNo": "CS-01",
+   "description": "Back plate with the crank axle, 6 mm plywood"
+  },
+  {
+   "id": "MP-rails",
+   "kind": "part",
+   "name": "Guide rails",
+   "unit": "mm",
+   "params": [],
+   "material": {
+    "name": "Aluminium",
+    "density": 2700,
+    "color": "#d0d4d9",
+    "metal": true
+   },
+   "features": [
+    {
+     "id": "R1",
+     "name": "Upper rail",
+     "type": "primitive",
+     "shape": "box",
+     "plane": {
+      "kind": "std",
+      "name": "XY",
+      "offset": "6"
+     },
+     "at": [
+      "125",
+      "58"
+     ],
+     "size": {
+      "width": "90",
+      "depth": "6",
+      "height": "12"
+     },
+     "op": "new"
+    },
+    {
+     "id": "R2",
+     "name": "Lower rail",
+     "type": "primitive",
+     "shape": "box",
+     "plane": {
+      "kind": "std",
+      "name": "XY",
+      "offset": "6"
+     },
+     "at": [
+      "125",
+      "32"
+     ],
+     "size": {
+      "width": "90",
+      "depth": "6",
+      "height": "12"
+     },
+     "op": "join"
+    }
+   ],
+   "partNo": "CS-02",
+   "description": "Two rails the piston slides between"
+  },
+  {
+   "id": "MP-pump-crank",
+   "kind": "part",
+   "name": "Crank",
+   "unit": "mm",
+   "params": [],
+   "material": {
+    "name": "PLA",
+    "density": 1240,
+    "color": "#3fb950"
+   },
+   "features": [
+    {
+     "id": "D",
+     "name": "Disc",
+     "type": "primitive",
+     "shape": "cylinder",
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "at": [
+      "0",
+      "0"
+     ],
+     "size": {
+      "diameter": "46",
+      "height": "6"
+     },
+     "op": "new"
+    },
+    {
+     "id": "P",
+     "name": "Handle pin",
+     "type": "primitive",
+     "shape": "cylinder",
+     "plane": {
+      "kind": "std",
+      "name": "XY",
+      "offset": "6"
+     },
+     "at": [
+      "15",
+      "0"
+     ],
+     "size": {
+      "diameter": "6",
+      "height": "16"
+     },
+     "op": "join"
+    },
+    {
+     "id": "A",
+     "name": "Axle hole",
+     "type": "primitive",
+     "shape": "cylinder",
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "at": [
+      "0",
+      "0"
+     ],
+     "size": {
+      "diameter": "6.2",
+      "height": "6"
+     },
+     "op": "cut"
+    }
+   ],
+   "partNo": "CS-03",
+   "description": "Crank disc, pin at 15 mm"
+  },
+  {
+   "id": "MP-rod",
+   "kind": "part",
+   "name": "Connecting rod",
+   "unit": "mm",
+   "params": [],
+   "material": {
+    "name": "Acrylic",
+    "density": 1180,
+    "color": "#f0883e"
+   },
+   "features": [
+    {
+     "id": "B",
+     "name": "Bar",
+     "type": "primitive",
+     "shape": "box",
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "at": [
+      "30",
+      "0"
+     ],
+     "size": {
+      "width": "60",
+      "depth": "10",
+      "height": "4"
+     },
+     "op": "new"
+    },
+    {
+     "id": "E1",
+     "name": "End",
+     "type": "primitive",
+     "shape": "cylinder",
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "at": [
+      "0",
+      "0"
+     ],
+     "size": {
+      "diameter": "10",
+      "height": "4"
+     },
+     "op": "join"
+    },
+    {
+     "id": "E2",
+     "name": "End",
+     "type": "primitive",
+     "shape": "cylinder",
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "at": [
+      "60",
+      "0"
+     ],
+     "size": {
+      "diameter": "10",
+      "height": "4"
+     },
+     "op": "join"
+    },
+    {
+     "id": "H0",
+     "name": "Pin hole",
+     "type": "primitive",
+     "shape": "cylinder",
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "at": [
+      "0",
+      "0"
+     ],
+     "size": {
+      "diameter": "6.2",
+      "height": "4"
+     },
+     "op": "cut"
+    },
+    {
+     "id": "H1",
+     "name": "Pin hole",
+     "type": "primitive",
+     "shape": "cylinder",
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "at": [
+      "60",
+      "0"
+     ],
+     "size": {
+      "diameter": "6.2",
+      "height": "4"
+     },
+     "op": "cut"
+    }
+   ],
+   "partNo": "CS-04",
+   "description": "Link, 60 mm between pins, 4 mm acrylic"
+  },
+  {
+   "id": "MP-piston",
+   "kind": "part",
+   "name": "Piston",
+   "unit": "mm",
+   "params": [],
+   "material": {
+    "name": "Aluminium",
+    "density": 2700,
+    "color": "#8b949e",
+    "metal": true
+   },
+   "features": [
+    {
+     "id": "B",
+     "name": "Block",
+     "type": "primitive",
+     "shape": "box",
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "at": [
+      "0",
+      "0"
+     ],
+     "size": {
+      "width": "24",
+      "depth": "16",
+      "height": "10"
+     },
+     "op": "new"
+    },
+    {
+     "id": "P",
+     "name": "Pin",
+     "type": "primitive",
+     "shape": "cylinder",
+     "plane": {
+      "kind": "std",
+      "name": "XY",
+      "offset": "10"
+     },
+     "at": [
+      "0",
+      "0"
+     ],
+     "size": {
+      "diameter": "6",
+      "height": "9"
+     },
+     "op": "join"
+    }
+   ],
+   "partNo": "CS-05",
+   "description": "Piston block with its pin"
+  },
+  {
+   "id": "MP-link-plate",
+   "kind": "part",
+   "name": "Linkage plate",
+   "unit": "mm",
+   "params": [],
+   "material": {
+    "name": "Plywood",
+    "density": 600,
+    "color": "#c8a06a"
+   },
+   "features": [
+    {
+     "id": "B",
+     "name": "Plate",
+     "type": "primitive",
+     "shape": "box",
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "at": [
+      "85",
+      "80"
+     ],
+     "size": {
+      "width": "170",
+      "depth": "160",
+      "height": "6"
+     },
+     "op": "new"
+    },
+    {
+     "id": "A1",
+     "name": "Crank axle",
+     "type": "primitive",
+     "shape": "cylinder",
+     "plane": {
+      "kind": "std",
+      "name": "XY",
+      "offset": "6"
+     },
+     "at": [
+      "60",
+      "40"
+     ],
+     "size": {
+      "diameter": "6",
+      "height": "8"
+     },
+     "op": "join"
+    },
+    {
+     "id": "S",
+     "name": "Spacer",
+     "type": "primitive",
+     "shape": "cylinder",
+     "plane": {
+      "kind": "std",
+      "name": "XY",
+      "offset": "6"
+     },
+     "at": [
+      "120",
+      "40"
+     ],
+     "size": {
+      "diameter": "12",
+      "height": "6.5"
+     },
+     "op": "join"
+    },
+    {
+     "id": "A2",
+     "name": "Arm axle",
+     "type": "primitive",
+     "shape": "cylinder",
+     "plane": {
+      "kind": "std",
+      "name": "XY",
+      "offset": "6"
+     },
+     "at": [
+      "120",
+      "40"
+     ],
+     "size": {
+      "diameter": "6",
+      "height": "16"
+     },
+     "op": "join"
+    }
+   ],
+   "partNo": "FB-01",
+   "description": "Back plate with two axles, 6 mm plywood"
+  },
+  {
+   "id": "MP-link-crank",
+   "kind": "part",
+   "name": "Crank",
+   "unit": "mm",
+   "params": [],
+   "material": {
+    "name": "PLA",
+    "density": 1240,
+    "color": "#3fb950"
+   },
+   "features": [
+    {
+     "id": "D",
+     "name": "Disc",
+     "type": "primitive",
+     "shape": "cylinder",
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "at": [
+      "0",
+      "0"
+     ],
+     "size": {
+      "diameter": "56",
+      "height": "6"
+     },
+     "op": "new"
+    },
+    {
+     "id": "P",
+     "name": "Handle pin",
+     "type": "primitive",
+     "shape": "cylinder",
+     "plane": {
+      "kind": "std",
+      "name": "XY",
+      "offset": "6"
+     },
+     "at": [
+      "20",
+      "0"
+     ],
+     "size": {
+      "diameter": "6",
+      "height": "16"
+     },
+     "op": "join"
+    },
+    {
+     "id": "A",
+     "name": "Axle hole",
+     "type": "primitive",
+     "shape": "cylinder",
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "at": [
+      "0",
+      "0"
+     ],
+     "size": {
+      "diameter": "6.2",
+      "height": "6"
+     },
+     "op": "cut"
+    }
+   ],
+   "partNo": "FB-02",
+   "description": "Crank disc, pin at 20 mm"
+  },
+  {
+   "id": "MP-coupler",
+   "kind": "part",
+   "name": "Coupler",
+   "unit": "mm",
+   "params": [],
+   "material": {
+    "name": "Acrylic",
+    "density": 1180,
+    "color": "#f0883e"
+   },
+   "features": [
+    {
+     "id": "B",
+     "name": "Bar",
+     "type": "primitive",
+     "shape": "box",
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "at": [
+      "30",
+      "0"
+     ],
+     "size": {
+      "width": "60",
+      "depth": "10",
+      "height": "4"
+     },
+     "op": "new"
+    },
+    {
+     "id": "E1",
+     "name": "End",
+     "type": "primitive",
+     "shape": "cylinder",
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "at": [
+      "0",
+      "0"
+     ],
+     "size": {
+      "diameter": "10",
+      "height": "4"
+     },
+     "op": "join"
+    },
+    {
+     "id": "E2",
+     "name": "End",
+     "type": "primitive",
+     "shape": "cylinder",
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "at": [
+      "60",
+      "0"
+     ],
+     "size": {
+      "diameter": "10",
+      "height": "4"
+     },
+     "op": "join"
+    },
+    {
+     "id": "H0",
+     "name": "Pin hole",
+     "type": "primitive",
+     "shape": "cylinder",
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "at": [
+      "0",
+      "0"
+     ],
+     "size": {
+      "diameter": "6.2",
+      "height": "4"
+     },
+     "op": "cut"
+    },
+    {
+     "id": "H1",
+     "name": "Pin hole",
+     "type": "primitive",
+     "shape": "cylinder",
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "at": [
+      "60",
+      "0"
+     ],
+     "size": {
+      "diameter": "6.2",
+      "height": "4"
+     },
+     "op": "cut"
+    }
+   ],
+   "partNo": "FB-03",
+   "description": "Link, 60 mm between pins, 4 mm acrylic"
+  },
+  {
+   "id": "MP-arm",
+   "kind": "part",
+   "name": "Waving arm",
+   "unit": "mm",
+   "params": [],
+   "material": {
+    "name": "Acrylic",
+    "density": 1180,
+    "color": "#58a6ff"
+   },
+   "features": [
+    {
+     "id": "B",
+     "name": "Bar",
+     "type": "primitive",
+     "shape": "box",
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "at": [
+      "45",
+      "0"
+     ],
+     "size": {
+      "width": "90",
+      "depth": "10",
+      "height": "4"
+     },
+     "op": "new"
+    },
+    {
+     "id": "E1",
+     "name": "End",
+     "type": "primitive",
+     "shape": "cylinder",
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "at": [
+      "0",
+      "0"
+     ],
+     "size": {
+      "diameter": "10",
+      "height": "4"
+     },
+     "op": "join"
+    },
+    {
+     "id": "E2",
+     "name": "End",
+     "type": "primitive",
+     "shape": "cylinder",
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "at": [
+      "90",
+      "0"
+     ],
+     "size": {
+      "diameter": "10",
+      "height": "4"
+     },
+     "op": "join"
+    },
+    {
+     "id": "Hd",
+     "name": "Hand",
+     "type": "primitive",
+     "shape": "cylinder",
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "at": [
+      "90",
+      "0"
+     ],
+     "size": {
+      "diameter": "26",
+      "height": "4"
+     },
+     "op": "join"
+    },
+    {
+     "id": "H0",
+     "name": "Pin hole",
+     "type": "primitive",
+     "shape": "cylinder",
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "at": [
+      "0",
+      "0"
+     ],
+     "size": {
+      "diameter": "6.2",
+      "height": "4"
+     },
+     "op": "cut"
+    },
+    {
+     "id": "H1",
+     "name": "Pin hole",
+     "type": "primitive",
+     "shape": "cylinder",
+     "plane": {
+      "kind": "std",
+      "name": "XY"
+     },
+     "at": [
+      "50",
+      "0"
+     ],
+     "size": {
+      "diameter": "6.2",
+      "height": "4"
+     },
+     "op": "cut"
+    }
+   ],
+   "partNo": "FB-04",
+   "description": "Link, 90 mm between pins, 4 mm acrylic"
+  },
+  {
+   "id": "MA-wall",
+   "kind": "assembly",
+   "name": "Gear wall",
+   "unit": "mm",
+   "params": [],
+   "components": [
+    {
+     "id": "C-frame",
+     "name": "Frame plate",
+     "part": "MP-frame",
+     "place": [
+      0,
+      0,
+      0,
+      90,
+      0,
+      0
+     ],
+     "grounded": true
+    },
+    {
+     "id": "C-g20",
+     "name": "Gear 20",
+     "part": "MP-g20",
+     "place": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "C-g40",
+     "name": "Gear 40",
+     "part": "MP-g40",
+     "place": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "C-handle",
+     "name": "Crank handle",
+     "part": "MP-handle",
+     "place": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "joints": [
+    {
+     "id": "J-small",
+     "name": "Small axle",
+     "kind": "revolute",
+     "parent": "C-frame",
+     "child": "C-g20",
+     "a": {
+      "at": [
+       40,
+       45,
+       6.5
+      ],
+      "z": [
+       0,
+       0,
+       1
+      ],
+      "x": [
+       1,
+       0,
+       0
+      ]
+     },
+     "b": {
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0,
+       -1
+      ],
+      "x": [
+       1,
+       0,
+       0
+      ]
+     },
+     "value": 0
+    },
+    {
+     "id": "J-big",
+     "name": "Big axle",
+     "kind": "revolute",
+     "parent": "C-frame",
+     "child": "C-g40",
+     "a": {
+      "at": [
+       100,
+       45,
+       6.5
+      ],
+      "z": [
+       0,
+       0,
+       1
+      ],
+      "x": [
+       1,
+       0,
+       0
+      ]
+     },
+     "b": {
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0,
+       -1
+      ],
+      "x": [
+       1,
+       0,
+       0
+      ]
+     },
+     "value": 0,
+     "link": {
+      "joint": "J-small",
+      "ratio": -0.5,
+      "offset": 4.5
+     }
+    },
+    {
+     "id": "J-handle",
+     "name": "Handle on gear",
+     "kind": "rigid",
+     "parent": "C-g20",
+     "child": "C-handle",
+     "a": {
+      "at": [
+       0,
+       0,
+       8
+      ],
+      "z": [
+       0,
+       0,
+       1
+      ],
+      "x": [
+       1,
+       0,
+       0
+      ]
+     },
+     "b": {
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0,
+       -1
+      ],
+      "x": [
+       1,
+       0,
+       0
+      ]
+     },
+     "value": 0
+    }
+   ]
+  },
+  {
+   "id": "MA-pump",
+   "kind": "assembly",
+   "name": "Crank and slider",
+   "unit": "mm",
+   "params": [],
+   "components": [
+    {
+     "id": "C-plate",
+     "name": "Pump plate",
+     "part": "MP-pump-plate",
+     "place": [
+      0,
+      0,
+      0,
+      90,
+      0,
+      0
+     ],
+     "grounded": true
+    },
+    {
+     "id": "C-rails",
+     "name": "Guide rails",
+     "part": "MP-rails",
+     "place": [
+      0,
+      0,
+      0,
+      90,
+      0,
+      0
+     ],
+     "grounded": true
+    },
+    {
+     "id": "C-crank",
+     "name": "Crank",
+     "part": "MP-pump-crank",
+     "place": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "C-rod",
+     "name": "Connecting rod",
+     "part": "MP-rod",
+     "place": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "C-piston",
+     "name": "Piston",
+     "part": "MP-piston",
+     "place": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "joints": [
+    {
+     "id": "J-crank",
+     "name": "Crank axle",
+     "kind": "revolute",
+     "parent": "C-plate",
+     "child": "C-crank",
+     "a": {
+      "at": [
+       40,
+       45,
+       6.5
+      ],
+      "z": [
+       0,
+       0,
+       1
+      ],
+      "x": [
+       1,
+       0,
+       0
+      ]
+     },
+     "b": {
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0,
+       -1
+      ],
+      "x": [
+       1,
+       0,
+       0
+      ]
+     },
+     "value": 0
+    },
+    {
+     "id": "J-pin",
+     "name": "Crank pin",
+     "kind": "revolute",
+     "parent": "C-crank",
+     "child": "C-rod",
+     "a": {
+      "at": [
+       15,
+       0,
+       10.5
+      ],
+      "z": [
+       0,
+       0,
+       1
+      ],
+      "x": [
+       1,
+       0,
+       0
+      ]
+     },
+     "b": {
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0,
+       -1
+      ],
+      "x": [
+       1,
+       0,
+       0
+      ]
+     },
+     "value": 0,
+     "solved": true
+    },
+    {
+     "id": "J-slide",
+     "name": "Piston slide",
+     "kind": "slider",
+     "parent": "C-plate",
+     "child": "C-piston",
+     "a": {
+      "at": [
+       0,
+       45,
+       6.5
+      ],
+      "z": [
+       1,
+       0,
+       0
+      ],
+      "x": [
+       0,
+       1,
+       0
+      ]
+     },
+     "b": {
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "z": [
+       -1,
+       0,
+       0
+      ],
+      "x": [
+       0,
+       1,
+       0
+      ]
+     },
+     "value": 115,
+     "solved": true
+    },
+    {
+     "id": "J-gudgeon",
+     "name": "Piston pin",
+     "kind": "revolute",
+     "parent": "C-rod",
+     "child": "C-piston",
+     "a": {
+      "at": [
+       60,
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0,
+       1
+      ],
+      "x": [
+       1,
+       0,
+       0
+      ]
+     },
+     "b": {
+      "at": [
+       0,
+       0,
+       10.5
+      ],
+      "z": [
+       0,
+       0,
+       -1
+      ],
+      "x": [
+       1,
+       0,
+       0
+      ]
+     },
+     "value": 0
+    }
+   ]
+  },
+  {
+   "id": "MA-linkage",
+   "kind": "assembly",
+   "name": "Waving arm",
+   "unit": "mm",
+   "params": [],
+   "components": [
+    {
+     "id": "C-lplate",
+     "name": "Linkage plate",
+     "part": "MP-link-plate",
+     "place": [
+      0,
+      0,
+      0,
+      90,
+      0,
+      0
+     ],
+     "grounded": true
+    },
+    {
+     "id": "C-lcrank",
+     "name": "Crank",
+     "part": "MP-link-crank",
+     "place": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "C-coupler",
+     "name": "Coupler",
+     "part": "MP-coupler",
+     "place": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "C-arm",
+     "name": "Waving arm",
+     "part": "MP-arm",
+     "place": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "joints": [
+    {
+     "id": "J-lcrank",
+     "name": "Crank axle",
+     "kind": "revolute",
+     "parent": "C-lplate",
+     "child": "C-lcrank",
+     "a": {
+      "at": [
+       60,
+       40,
+       6.5
+      ],
+      "z": [
+       0,
+       0,
+       1
+      ],
+      "x": [
+       1,
+       0,
+       0
+      ]
+     },
+     "b": {
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0,
+       -1
+      ],
+      "x": [
+       1,
+       0,
+       0
+      ]
+     },
+     "value": 0
+    },
+    {
+     "id": "J-cpin",
+     "name": "Crank pin",
+     "kind": "revolute",
+     "parent": "C-lcrank",
+     "child": "C-coupler",
+     "a": {
+      "at": [
+       20,
+       0,
+       10.5
+      ],
+      "z": [
+       0,
+       0,
+       1
+      ],
+      "x": [
+       1,
+       0,
+       0
+      ]
+     },
+     "b": {
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0,
+       -1
+      ],
+      "x": [
+       1,
+       0,
+       0
+      ]
+     },
+     "value": 55.8,
+     "solved": true
+    },
+    {
+     "id": "J-arm",
+     "name": "Arm axle",
+     "kind": "revolute",
+     "parent": "C-lplate",
+     "child": "C-arm",
+     "a": {
+      "at": [
+       120,
+       40,
+       12.5
+      ],
+      "z": [
+       0,
+       0,
+       1
+      ],
+      "x": [
+       1,
+       0,
+       0
+      ]
+     },
+     "b": {
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0,
+       -1
+      ],
+      "x": [
+       1,
+       0,
+       0
+      ]
+     },
+     "value": 97.2,
+     "solved": true
+    },
+    {
+     "id": "J-apin",
+     "name": "Arm pin",
+     "kind": "revolute",
+     "parent": "C-coupler",
+     "child": "C-arm",
+     "a": {
+      "at": [
+       60,
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0,
+       1
+      ],
+      "x": [
+       1,
+       0,
+       0
+      ]
+     },
+     "b": {
+      "at": [
+       50,
+       0,
+       4.5
+      ],
+      "z": [
+       0,
+       0,
+       -1
+      ],
+      "x": [
+       1,
+       0,
+       0
+      ]
+     },
+     "value": 0
+    }
+   ]
+  },
+  {
+   "id": "MD-frame",
+   "kind": "drawing",
+   "name": "Frame plate drawing",
+   "unit": "mm",
+   "layers": [
+    {
+     "id": "0",
+     "name": "0",
+     "color": "#e6edf3",
+     "visible": true,
+     "locked": false,
+     "lineweight": 0.25,
+     "linetype": "continuous"
+    },
+    {
+     "id": "L-outline",
+     "name": "Outline",
+     "color": "#e6edf3",
+     "visible": true,
+     "locked": false,
+     "lineweight": 0.5,
+     "linetype": "continuous"
+    },
+    {
+     "id": "L-hidden",
+     "name": "Hidden",
+     "color": "#8b949e",
+     "visible": true,
+     "locked": false,
+     "lineweight": 0.25,
+     "linetype": "hidden"
+    },
+    {
+     "id": "L-centre",
+     "name": "Centre lines",
+     "color": "#3fb950",
+     "visible": true,
+     "locked": false,
+     "lineweight": 0.18,
+     "linetype": "center"
+    },
+    {
+     "id": "L-dims",
+     "name": "Dimensions",
+     "color": "#58a6ff",
+     "visible": true,
+     "locked": false,
+     "lineweight": 0.18,
+     "linetype": "continuous"
+    },
+    {
+     "id": "L-text",
+     "name": "Text",
+     "color": "#d29922",
+     "visible": true,
+     "locked": false,
+     "lineweight": 0.18,
+     "linetype": "continuous"
+    },
+    {
+     "id": "L-hatch",
+     "name": "Hatching",
+     "color": "#bc8cff",
+     "visible": true,
+     "locked": false,
+     "lineweight": 0.13,
+     "linetype": "continuous"
+    }
+   ],
+   "entities": [
+    {
+     "id": "V1",
+     "layer": "L-outline",
+     "type": "view",
+     "source": "MP-frame",
+     "dir": "top",
+     "at": [
+      60,
+      130
+     ],
+     "scale": 1,
+     "hidden": true
+    },
+    {
+     "id": "V2",
+     "layer": "L-outline",
+     "type": "view",
+     "source": "MP-frame",
+     "dir": "front",
+     "at": [
+      60,
+      80
+     ],
+     "scale": 1,
+     "hidden": true
+    },
+    {
+     "id": "D1",
+     "layer": "L-dims",
+     "type": "dim",
+     "kind": "linear",
+     "pts": [
+      [
+       60,
+       130
+      ],
+      [
+       220,
+       130
+      ],
+      [
+       140,
+       115
+      ]
+     ],
+     "horizontal": true
+    },
+    {
+     "id": "D2",
+     "layer": "L-dims",
+     "type": "dim",
+     "kind": "linear",
+     "pts": [
+      [
+       60,
+       130
+      ],
+      [
+       60,
+       220
+      ],
+      [
+       45,
+       175
+      ]
+     ],
+     "horizontal": false
+    },
+    {
+     "id": "D3",
+     "layer": "L-dims",
+     "type": "dim",
+     "kind": "linear",
+     "pts": [
+      [
+       100,
+       175
+      ],
+      [
+       160,
+       175
+      ],
+      [
+       130,
+       240
+      ]
+     ],
+     "horizontal": true
+    },
+    {
+     "id": "C1",
+     "layer": "L-centre",
+     "type": "line",
+     "a": [
+      90,
+      175
+     ],
+     "b": [
+      110,
+      175
+     ]
+    },
+    {
+     "id": "C2",
+     "layer": "L-centre",
+     "type": "line",
+     "a": [
+      100,
+      165
+     ],
+     "b": [
+      100,
+      185
+     ]
+    },
+    {
+     "id": "C3",
+     "layer": "L-centre",
+     "type": "line",
+     "a": [
+      150,
+      175
+     ],
+     "b": [
+      170,
+      175
+     ]
+    },
+    {
+     "id": "C4",
+     "layer": "L-centre",
+     "type": "line",
+     "a": [
+      160,
+      165
+     ],
+     "b": [
+      160,
+      185
+     ]
+    },
+    {
+     "id": "T1",
+     "layer": "L-text",
+     "type": "text",
+     "at": [
+      240,
+      200
+     ],
+     "text": "Axle holes Ø6.2 through, 60 apart",
+     "height": 3.5,
+     "rot": 0
+    },
+    {
+     "id": "T2",
+     "layer": "L-text",
+     "type": "text",
+     "at": [
+      240,
+      192
+     ],
+     "text": "Mounting holes Ø5, countersunk Ø10 × 90°",
+     "height": 3.5,
+     "rot": 0
+    },
+    {
+     "id": "T3",
+     "layer": "L-text",
+     "type": "text",
+     "at": [
+      240,
+      184
+     ],
+     "text": "Corners R8; 6 mm birch plywood",
+     "height": 3.5,
+     "rot": 0
+    },
+    {
+     "id": "B1",
+     "layer": "L-text",
+     "type": "bom",
+     "source": "MA-wall",
+     "at": [
+      240,
+      160
+     ],
+     "height": 3.5
+    }
+   ],
+   "blocks": [],
+   "sheet": {
+    "w": 420,
+    "h": 297,
+    "title": "Gear wall — frame plate",
+    "drawnBy": "Workshop",
+    "scale": "1:1",
+    "number": "GW-01",
+    "date": "2026-12-19"
+   },
+   "dimStyle": {
+    "textHeight": 3.5,
+    "arrow": 3,
+    "decimals": 1
+   }
+  }
+ ]
+}

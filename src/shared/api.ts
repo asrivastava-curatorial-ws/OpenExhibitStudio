@@ -58,6 +58,26 @@ export async function dialog(o: DialogOptions): Promise<string[]> {
   }
 }
 
+/**
+ * Saves a file a page made (exported pages, sheets): inside the app a save dialog and the core
+ * write it (downloads do nothing there); in a browser it is a download. Returns where it went,
+ * or null when the person cancelled.
+ */
+export async function saveFile(name: string, data: Blob, filters?: { name: string; ext: string[] }[], title = 'Save'): Promise<string | null> {
+  if (!inApp()) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(data);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    return name;
+  }
+  const [path] = await dialog({ kind: 'save', title, name, filters });
+  if (!path) return null;
+  await upload(`/api/save-file?path=${encodeURIComponent(path)}`, data, data.type || 'application/octet-stream');
+  return path;
+}
+
 /** True in the app's own windows (the core marks them); false in an ordinary browser. */
 export function inApp(): boolean {
   return !!(globalThis as any).__OEX_SHELL__;
@@ -99,7 +119,7 @@ export async function openExternal(url: string): Promise<void> {
 }
 
 export const MEDIA_FILTERS = [
-  { name: 'Media', ext: ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'mp4', 'webm', 'mov', 'm4v', 'mp3', 'wav', 'ogg', 'm4a', 'glb', 'gltf', 'obj', 'pdf', 'html', 'js', 'json', 'csv'] },
+  { name: 'Media', ext: ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'mp4', 'webm', 'mov', 'm4v', 'mp3', 'wav', 'ogg', 'm4a', 'glb', 'gltf', 'obj', 'stl', 'ply', 'fbx', '3mf', 'dae', 'splat', 'spz', 'ksplat', 'sog', 'simpack', 'swf', 'dcr', 'pdf', 'html', 'js', 'json', 'csv'] },
   { name: 'All files', ext: ['*'] },
 ];
 
@@ -135,9 +155,13 @@ export interface SessionState {
   vars: Record<string, any>;
   screens: Record<string, { scene: string; since: number }>;
   layers: Record<string, { visible?: boolean }>;
-  timelines: Record<string, { playing: boolean; origin: number; pos: number }>;
-  media: Record<string, { cmd: string; at: number }>;
+  timelines: Record<string, { playing: boolean; origin: number; pos: number; shown?: boolean }>;
+  media: Record<string, { cmd: string; at: number; frame?: string }>;
   lang: string;
+  /** Show control (cue lists): playheads, running cues, light levels. */
+  cues?: { lists: Record<string, { playhead: string }>; active: any[]; lights: [number, number, number][] };
+  /** Animatronics: the animation each rig plays and its show-clock start (ms). */
+  motion?: Record<string, { clip: string; start: number }> | null;
 }
 
 export interface Hello {
@@ -157,6 +181,9 @@ export interface Hello {
   audience: any;
   hw: any;
   cluster: any;
+  /** Live values (`<id>.<property>`): mixer clips and faders, tempo, controlled parameters. */
+  params: Record<string, any>;
+  controls: { midi: string[]; osc: number };
 }
 
 type Handler = (msg: any) => void;
@@ -169,6 +196,10 @@ export class Live {
   hello: Hello | null = null;
   state: SessionState | null = null;
   channels: Record<string, number> = {};
+  /** Live values shared by every page and computer (see live.rs). */
+  params: Record<string, any> = {};
+  /** Bumped on every live value change (cheap change detection for interfaces). */
+  paramsRev = 0;
   private handlers = new Map<string, Set<Handler>>();
   private pingTimer = 0;
   private closed = false;
@@ -211,7 +242,17 @@ export class Live {
         case 'hello':
           this.hello = msg;
           this.state = msg.state;
+          this.params = { ...(msg.params ?? {}) };
+          this.paramsRev++;
           this.clock.set(msg.now);
+          break;
+        case 'params':
+          if (msg.reset) this.params = {};
+          for (const [k, v] of Object.entries(msg.set ?? {})) {
+            if (v === null) delete this.params[k];
+            else this.params[k] = v;
+          }
+          this.paramsRev++;
           break;
         case 'state':
           this.state = msg.state;
@@ -252,6 +293,21 @@ export class Live {
 
   send(msg: unknown) {
     if (this.ws?.readyState === 1) this.ws.send(JSON.stringify(msg));
+  }
+
+  /** Changes live values for the whole installation (null removes one). Shown at once on this page. */
+  setParams(set: Record<string, unknown>) {
+    for (const [k, v] of Object.entries(set)) {
+      if (v === null) delete this.params[k];
+      else this.params[k] = v;
+    }
+    this.paramsRev++;
+    this.send({ t: 'p', set });
+  }
+
+  /** Runs actions in the core (mixer clips, parameters, …); `value` is what operands read as the event value. */
+  act(actions: unknown[], value: unknown = null) {
+    this.send({ t: 'act', actions, value });
   }
 
   /** A visitor event: `kind` press/change/key/…, `source` layer id or key, `screen` where it happened. */

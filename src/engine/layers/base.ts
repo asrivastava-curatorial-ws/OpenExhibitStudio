@@ -49,11 +49,25 @@ export interface Host {
   overlay(layer: Layer, el: HTMLElement | null): void;
   cameraFor(layerId: string, wanted: string): string;
   plugin(id: string): Promise<any>;
+  /** Live pictures: mixer compositions, node networks, scenes, clip previews (engine/live). */
+  liveSource?(src: unknown): { tex: THREE.Texture; flip: boolean; w: number; h: number } | null;
+  /** A composition's view (to say whether this window plays its sound). */
+  liveComposition?(id: string): { audible: boolean } | null;
+  /** Runs exhibit actions (scripts in animations set variables, change scenes …). */
+  act?(actions: unknown[]): void;
+  /** Whether scripts on this page talk to the exhibit: one page does, so nothing happens twice. */
+  primary?(): boolean;
+  /** Pictures and text of running show-control cues on a screen (drawn over its scene). */
+  cueOverlays?(screen: string, t: number): Layer[];
+  /** Media cues of show timelines on a screen (its stage), drawn over its scene. */
+  stageLayers?(screen: string, t: number): Layer[];
 }
 
 export interface TextTarget {
   value: string;
   maxLength: number;
+  /** Visitors spell in Roman letters and get this script ('deva', 'knda'…; see shared/translit). */
+  script?: string;
   submit(value: string): void;
   cancel(): void;
 }

@@ -1,27 +1,32 @@
 # Rust crates compiled into OpenExhibit
 
-Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licence; all are permissive (MIT, Apache-2.0, BSD, ISC, Zlib, Unicode, MPL-2.0 for a few) and allow redistribution in binary form.
+Generated from Cargo.lock with `cargo metadata` (scripts/rust-licenses.py). Each crate keeps its own licence; all are permissive (MIT, Apache-2.0, BSD, ISC, Zlib, Unicode, MPL-2.0 for a few) or offer a permissive choice, and allow redistribution in binary form. The list covers every platform's crates; each build compiles only its own.
 
 | Licence | Crates |
 |---|---|
-| MIT OR Apache-2.0 | 244 |
-| MIT | 133 |
-| Apache-2.0 OR MIT | 38 |
-| MIT/Apache-2.0 | 19 |
+| MIT OR Apache-2.0 | 276 |
+| MIT | 143 |
+| Apache-2.0 OR MIT | 54 |
+| MIT/Apache-2.0 | 21 |
+| Zlib OR Apache-2.0 OR MIT | 18 |
 | Unicode-3.0 | 18 |
-| Zlib OR Apache-2.0 OR MIT | 17 |
-| Unlicense OR MIT | 14 |
+| Unlicense OR MIT | 15 |
 | MPL-2.0 | 8 |
+| Apache-2.0 | 6 |
+| Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | 6 |
 | Apache-2.0/MIT | 5 |
-| Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | 5 |
-| Apache-2.0 | 4 |
+| ISC | 4 |
 | BSD-3-Clause | 3 |
 | Zlib | 3 |
+| Apache-2.0 OR ISC OR MIT | 3 |
+| (MIT OR Apache-2.0) AND Unicode-3.0 | 3 |
 | MIT OR Zlib OR Apache-2.0 | 2 |
 | BSD-3-Clause OR MIT OR Apache-2.0 | 2 |
 | MIT OR Apache-2.0 OR LGPL-2.1-or-later | 2 |
 | MIT OR Apache-2.0 OR Zlib | 2 |
 | Unlicense/MIT | 2 |
+| Apache-2.0 OR BSL-1.0 OR MIT | 2 |
+| CDLA-Permissive-2.0 | 2 |
 | BSD-2-Clause OR Apache-2.0 OR MIT | 2 |
 | 0BSD OR MIT OR Apache-2.0 | 1 |
 | BSD-3-Clause AND MIT | 1 |
@@ -32,13 +37,12 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | Apache-2.0 / MIT | 1 |
 | MIT OR BSD-3-Clause | 1 |
 | MIT / Apache-2.0 | 1 |
-| ISC | 1 |
 | BSD-2-Clause OR MIT OR Apache-2.0 | 1 |
 | MIT AND BSD-3-Clause | 1 |
+| Apache-2.0 AND ISC | 1 |
 | Apache-2.0 OR BSL-1.0 | 1 |
 | Apache-2.0 WITH LLVM-exception | 1 |
 | MIT OR GPL-3.0-only | 1 |
-| (MIT OR Apache-2.0) AND Unicode-3.0 | 1 |
 
 | Crate | Version | Licence |
 |---|---|---|
@@ -51,6 +55,7 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | android_system_properties | 0.1.7 | MIT OR Apache-2.0 |
 | anyhow | 1.0.105 | MIT OR Apache-2.0 |
 | arbitrary | 1.5.0 | MIT OR Apache-2.0 |
+| arc-swap | 1.9.5 | MIT OR Apache-2.0 |
 | async-trait | 0.1.92 | MIT OR Apache-2.0 |
 | atk | 0.18.2 | MIT |
 | atk-sys | 0.18.2 | MIT |
@@ -61,6 +66,7 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | base64 | 0.21.7 | MIT OR Apache-2.0 |
 | base64 | 0.22.1 | MIT OR Apache-2.0 |
 | base64 | 0.23.1 | MIT OR Apache-2.0 |
+| base64ct | 1.8.3 | Apache-2.0 OR MIT |
 | bit-set | 0.11.1 | Apache-2.0 OR MIT |
 | bit-set | 0.8.0 | Apache-2.0 OR MIT |
 | bit-vec | 0.10.2 | Apache-2.0 OR MIT |
@@ -73,6 +79,7 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | brotli | 9.1.5 | BSD-3-Clause AND MIT |
 | brotli-decompressor | 6.4.2 | BSD-3-Clause/MIT |
 | bs58 | 0.5.1 | MIT/Apache-2.0 |
+| btoi | 0.5.0 | MIT OR Apache-2.0 |
 | bumpalo | 3.20.4 | MIT OR Apache-2.0 |
 | bytemuck | 1.25.2 | Zlib OR Apache-2.0 OR MIT |
 | byteorder | 1.5.1 | Unlicense OR MIT |
@@ -89,9 +96,12 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | cfg-expr | 0.15.8 | MIT OR Apache-2.0 |
 | cfg-if | 1.0.5 | MIT OR Apache-2.0 |
 | cfg_aliases | 0.2.2 | MIT |
+| chacha20 | 0.10.2 | MIT OR Apache-2.0 |
 | chrono | 0.4.45 | MIT OR Apache-2.0 |
+| cmov | 0.5.4 | Apache-2.0 OR MIT |
 | combine | 4.6.9 | MIT |
 | const-oid | 0.10.3 | Apache-2.0 OR MIT |
+| const-oid | 0.9.6 | Apache-2.0 OR MIT |
 | cookie | 0.18.3 | MIT OR Apache-2.0 |
 | core-foundation | 0.10.1 | MIT OR Apache-2.0 |
 | core-foundation-sys | 0.8.7 | MIT OR Apache-2.0 |
@@ -104,6 +114,7 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | cpufeatures | 0.3.1 | MIT OR Apache-2.0 |
 | crc32fast | 1.5.6 | MIT OR Apache-2.0 |
 | crossbeam-channel | 0.5.17 | MIT OR Apache-2.0 |
+| crossbeam-queue | 0.3.14 | MIT OR Apache-2.0 |
 | crossbeam-utils | 0.8.23 | MIT OR Apache-2.0 |
 | crypto-common | 0.1.7 | MIT OR Apache-2.0 |
 | crypto-common | 0.2.2 | MIT OR Apache-2.0 |
@@ -111,11 +122,17 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | cssparser | 0.38.0 | MPL-2.0 |
 | cssparser-macros | 0.7.1 | MPL-2.0 |
 | ctor | 1.0.14 | Apache-2.0 OR MIT |
+| ctutils | 0.4.9 | Apache-2.0 OR MIT |
+| darling | 0.23.0 | MIT |
 | darling | 0.24.1 | MIT |
+| darling_core | 0.23.0 | MIT |
 | darling_core | 0.24.1 | MIT |
+| darling_macro | 0.23.0 | MIT |
 | darling_macro | 0.24.1 | MIT |
 | data-encoding | 2.11.1 | MIT |
 | dbus | 0.9.12 | Apache-2.0/MIT |
+| der | 0.7.10 | Apache-2.0 OR MIT |
+| der_derive | 0.7.3 | Apache-2.0 OR MIT |
 | deranged | 0.5.9 | MIT OR Apache-2.0 |
 | derive_arbitrary | 1.5.0 | MIT OR Apache-2.0 |
 | derive_more | 2.1.1 | MIT |
@@ -142,12 +159,14 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | equivalent | 1.0.3 | Apache-2.0 OR MIT |
 | erased-serde | 0.4.11 | MIT OR Apache-2.0 |
 | errno | 0.3.15 | MIT OR Apache-2.0 |
+| fallible-iterator | 0.2.0 | MIT/Apache-2.0 |
 | fallible-iterator | 0.3.0 | MIT/Apache-2.0 |
 | fallible-streaming-iterator | 0.1.9 | MIT/Apache-2.0 |
 | fastrand | 2.5.0 | Apache-2.0 OR MIT |
 | fdeflate | 0.3.7 | MIT OR Apache-2.0 |
 | field-offset | 0.3.6 | MIT OR Apache-2.0 |
 | find-msvc-tools | 0.1.17 | MIT OR Apache-2.0 |
+| flagset | 0.4.7 | Apache-2.0 |
 | flate2 | 1.1.11 | MIT OR Apache-2.0 |
 | flume | 0.11.1 | Apache-2.0/MIT |
 | fnv | 1.0.7 | Apache-2.0 / MIT |
@@ -173,6 +192,7 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | gdkx11 | 0.18.2 | MIT |
 | gdkx11-sys | 0.18.2 | MIT |
 | generic-array | 0.14.7 | MIT |
+| gethostname | 1.1.0 | Apache-2.0 |
 | getrandom | 0.2.17 | MIT OR Apache-2.0 |
 | getrandom | 0.3.4 | MIT OR Apache-2.0 |
 | getrandom | 0.4.4 | MIT OR Apache-2.0 |
@@ -183,9 +203,12 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | glib-sys | 0.18.1 | MIT |
 | glob | 0.3.4 | MIT OR Apache-2.0 |
 | gobject-sys | 0.18.0 | MIT |
+| gpiocdev | 0.7.3 | Apache-2.0 OR MIT |
+| gpiocdev-uapi | 0.6.4 | Apache-2.0 OR MIT |
 | gtk | 0.18.2 | MIT |
 | gtk-sys | 0.18.2 | MIT |
 | gtk3-macros | 0.18.2 | MIT |
+| h2 | 0.4.21 | MIT |
 | hashbrown | 0.12.3 | MIT OR Apache-2.0 |
 | hashbrown | 0.15.5 | MIT OR Apache-2.0 |
 | hashbrown | 0.17.2 | MIT OR Apache-2.0 |
@@ -195,6 +218,7 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | hex | 0.4.3 | MIT OR Apache-2.0 |
 | hidapi | 2.6.7 | MIT |
 | hmac | 0.12.1 | MIT OR Apache-2.0 |
+| hmac | 0.13.0 | MIT OR Apache-2.0 |
 | html5ever | 0.39.0 | MIT OR Apache-2.0 |
 | html5ever | 0.40.1 | MIT OR Apache-2.0 |
 | http | 1.6.0 | MIT OR Apache-2.0 |
@@ -205,6 +229,7 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | httpdate | 1.0.3 | MIT OR Apache-2.0 |
 | hybrid-array | 0.4.15 | MIT OR Apache-2.0 |
 | hyper | 1.13.1 | MIT |
+| hyper-rustls | 0.27.11 | Apache-2.0 OR ISC OR MIT |
 | hyper-util | 0.1.21 | MIT |
 | iana-time-zone | 0.1.65 | MIT OR Apache-2.0 |
 | iana-time-zone-haiku | 0.1.2 | MIT OR Apache-2.0 |
@@ -224,6 +249,7 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | indexmap | 2.14.2 | Apache-2.0 OR MIT |
 | infer | 0.22.0 | MIT |
 | io-kit-sys | 0.4.1 | MIT / Apache-2.0 |
+| ioctl-sys | 0.8.0 | MIT OR Apache-2.0 |
 | ipnet | 2.12.3 | MIT OR Apache-2.0 |
 | itoa | 1.0.19 | MIT OR Apache-2.0 |
 | javascriptcore-rs | 1.1.2 | MIT |
@@ -239,6 +265,8 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | jiff-tzdb-platform | 0.1.3 | Unlicense OR MIT |
 | jiff-tzdb-platform | 1.0.0 | Unlicense OR MIT |
 | jni | 0.21.1 | MIT/Apache-2.0 |
+| jni | 0.22.5 | MIT OR Apache-2.0 |
+| jni-macros | 0.22.5 | MIT OR Apache-2.0 |
 | jni-sys | 0.3.1 | MIT OR Apache-2.0 |
 | jni-sys | 0.4.1 | MIT OR Apache-2.0 |
 | jni-sys-macros | 0.4.1 | MIT OR Apache-2.0 |
@@ -246,11 +274,13 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | json-patch | 4.2.0 | MIT/Apache-2.0 |
 | jsonptr | 0.7.1 | MIT OR Apache-2.0 |
 | keyboard-types | 0.8.3 | MIT OR Apache-2.0 |
+| keyed_priority_queue | 0.4.2 | MIT |
 | libappindicator | 0.9.0 | Apache-2.0 OR MIT |
 | libappindicator-sys | 0.9.0 | Apache-2.0 OR MIT |
 | libc | 0.2.191 | MIT OR Apache-2.0 |
 | libdbus-sys | 0.2.7 | Apache-2.0/MIT |
 | libloading | 0.7.4 | ISC |
+| libloading | 0.8.9 | ISC |
 | libredox | 0.1.25 | MIT |
 | libsqlite3-sys | 0.35.0 | MIT |
 | link-section | 0.19.4 | Apache-2.0 OR MIT |
@@ -258,10 +288,16 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | litemap | 0.8.3 | Unicode-3.0 |
 | lock_api | 0.4.14 | MIT OR Apache-2.0 |
 | log | 0.4.35 | MIT OR Apache-2.0 |
+| lru | 0.18.5 | MIT |
 | mach2 | 0.4.3 | BSD-2-Clause OR MIT OR Apache-2.0 |
+| manyhow | 0.11.4 | MIT OR Apache-2.0 |
+| manyhow-macros | 0.11.4 | MIT OR Apache-2.0 |
 | markup5ever | 0.39.0 | MIT OR Apache-2.0 |
 | markup5ever | 0.40.0 | MIT OR Apache-2.0 |
 | matchit | 0.8.4 | MIT AND BSD-3-Clause |
+| md-5 | 0.10.6 | MIT OR Apache-2.0 |
+| md-5 | 0.11.0 | MIT OR Apache-2.0 |
+| mdns-sd | 0.13.11 | Apache-2.0 OR MIT |
 | memchr | 2.8.4 | Unlicense OR MIT |
 | memoffset | 0.9.1 | MIT |
 | midir | 0.10.4 | MIT |
@@ -275,6 +311,9 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | muda | 0.20.0 | Apache-2.0 OR MIT |
 | multer | 3.1.0 | MIT |
 | multiversion_no_op | 1.0.0 | Apache-2.0 OR MIT |
+| mysql-common-derive | 0.32.2 | MIT OR Apache-2.0 |
+| mysql_async | 0.37.1 | MIT OR Apache-2.0 |
+| mysql_common | 0.37.3 | MIT OR Apache-2.0 |
 | ndk | 0.9.0 | MIT OR Apache-2.0 |
 | ndk-context | 0.1.1 | MIT OR Apache-2.0 |
 | ndk-sys | 0.6.0+11769913 | MIT OR Apache-2.0 |
@@ -282,7 +321,9 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | nix | 0.26.4 | MIT |
 | nix | 0.31.4 | MIT |
 | nom | 7.1.3 | MIT |
+| num-bigint | 0.4.8 | MIT OR Apache-2.0 |
 | num-conv | 0.2.2 | MIT OR Apache-2.0 |
+| num-integer | 0.1.47 | MIT OR Apache-2.0 |
 | num-traits | 0.2.19 | MIT OR Apache-2.0 |
 | num_enum | 0.7.6 | BSD-3-Clause OR MIT OR Apache-2.0 |
 | num_enum_derive | 0.7.6 | BSD-3-Clause OR MIT OR Apache-2.0 |
@@ -300,10 +341,12 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | objc2-foundation | 0.3.2 | MIT |
 | objc2-io-surface | 0.3.2 | Zlib OR Apache-2.0 OR MIT |
 | objc2-quartz-core | 0.3.2 | Zlib OR Apache-2.0 OR MIT |
+| objc2-system-configuration | 0.3.2 | Zlib OR Apache-2.0 OR MIT |
 | objc2-ui-kit | 0.3.2 | Zlib OR Apache-2.0 OR MIT |
 | objc2-user-notifications | 0.3.2 | Zlib OR Apache-2.0 OR MIT |
 | objc2-web-kit | 0.3.2 | Zlib OR Apache-2.0 OR MIT |
 | once_cell | 1.21.4 | MIT OR Apache-2.0 |
+| openssl-probe | 0.2.2 | MIT OR Apache-2.0 |
 | option-ext | 0.2.0 | MPL-2.0 |
 | pango | 0.18.3 | MIT |
 | pango-sys | 0.18.0 | MIT |
@@ -327,6 +370,8 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | png | 0.18.1 | MIT OR Apache-2.0 |
 | portable-atomic | 1.15.0 | Apache-2.0 OR MIT |
 | portable-atomic-util | 0.2.8 | Apache-2.0 OR MIT |
+| postgres-protocol | 0.6.13 | MIT OR Apache-2.0 |
+| postgres-types | 0.2.15 | MIT OR Apache-2.0 |
 | potential_utf | 0.1.6 | Unicode-3.0 |
 | powerfmt | 0.2.1 | MIT OR Apache-2.0 |
 | ppv-lite86 | 0.2.21 | MIT OR Apache-2.0 |
@@ -336,6 +381,7 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | proc-macro-crate | 3.5.0 | MIT OR Apache-2.0 |
 | proc-macro-error | 1.0.4 | MIT OR Apache-2.0 |
 | proc-macro-error-attr | 1.0.4 | MIT OR Apache-2.0 |
+| proc-macro-utils | 0.10.0 | MIT OR Apache-2.0 |
 | proc-macro2 | 1.0.107 | MIT OR Apache-2.0 |
 | qrcode | 0.14.1 | MIT OR Apache-2.0 |
 | quick-xml | 0.37.5 | MIT |
@@ -343,10 +389,12 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | quote | 1.0.47 | MIT OR Apache-2.0 |
 | r-efi | 5.3.0 | MIT OR Apache-2.0 OR LGPL-2.1-or-later |
 | r-efi | 7.2.0 | MIT OR Apache-2.0 OR LGPL-2.1-or-later |
+| rand | 0.10.5 | MIT OR Apache-2.0 |
 | rand | 0.8.8 | MIT OR Apache-2.0 |
 | rand | 0.9.5 | MIT OR Apache-2.0 |
 | rand_chacha | 0.3.1 | MIT OR Apache-2.0 |
 | rand_chacha | 0.9.0 | MIT OR Apache-2.0 |
+| rand_core | 0.10.1 | MIT OR Apache-2.0 |
 | rand_core | 0.6.4 | MIT OR Apache-2.0 |
 | rand_core | 0.9.5 | MIT OR Apache-2.0 |
 | raw-window-handle | 0.6.2 | MIT OR Apache-2.0 OR Zlib |
@@ -359,6 +407,7 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | regex-syntax | 0.8.12 | MIT OR Apache-2.0 |
 | reqwest | 0.13.5 | MIT OR Apache-2.0 |
 | rfd | 0.17.2 | MIT |
+| ring | 0.17.14 | Apache-2.0 AND ISC |
 | rosc | 0.11.4 | MIT/Apache-2.0 |
 | rumqttc | 0.24.0 | Apache-2.0 |
 | rusqlite | 0.37.0 | MIT |
@@ -368,14 +417,24 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | rustc-hash | 2.1.4 | Apache-2.0 OR MIT |
 | rustc_version | 0.4.1 | MIT OR Apache-2.0 |
 | rustix | 1.1.6 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT |
+| rustls | 0.23.49 | Apache-2.0 OR ISC OR MIT |
+| rustls-native-certs | 0.8.5 | Apache-2.0 OR ISC OR MIT |
+| rustls-pki-types | 1.16.0 | MIT OR Apache-2.0 |
+| rustls-platform-verifier | 0.7.1 | MIT OR Apache-2.0 |
+| rustls-platform-verifier-android | 0.2.0 | MIT OR Apache-2.0 |
+| rustls-webpki | 0.103.17 | ISC |
 | rustversion | 1.0.23 | MIT OR Apache-2.0 |
 | ryu | 1.0.23 | Apache-2.0 OR BSL-1.0 |
 | same-file | 1.0.6 | Unlicense/MIT |
+| saturating | 0.1.0 | MIT |
+| schannel | 0.1.31 | MIT |
 | schemars | 0.8.22 | MIT |
 | schemars | 0.9.0 | MIT |
 | schemars | 1.2.3 | MIT |
 | schemars_derive | 0.8.22 | MIT |
 | scopeguard | 1.2.0 | MIT OR Apache-2.0 |
+| security-framework | 3.7.0 | MIT OR Apache-2.0 |
+| security-framework-sys | 2.17.0 | MIT OR Apache-2.0 |
 | selectors | 0.38.0 | MPL-2.0 |
 | selectors | 0.41.0 | MPL-2.0 |
 | semver | 1.0.28 | MIT OR Apache-2.0 |
@@ -403,6 +462,7 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | shlex | 2.0.1 | MIT OR Apache-2.0 |
 | signal-hook-registry | 1.4.9 | MIT OR Apache-2.0 |
 | simd-adler32 | 0.3.10 | MIT |
+| simd_cesu8 | 1.2.1 | Apache-2.0 OR MIT |
 | simdutf8 | 0.1.5 | MIT OR Apache-2.0 |
 | siphasher | 1.0.4 | MIT OR Apache-2.0 |
 | slab | 0.4.12 | MIT |
@@ -413,12 +473,14 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | soup3 | 0.5.0 | MIT |
 | soup3-sys | 0.5.0 | MIT |
 | spin | 0.9.9 | MIT |
+| spki | 0.7.3 | Apache-2.0 OR MIT |
 | stable_deref_trait | 1.2.1 | MIT OR Apache-2.0 |
 | static_vcruntime | 3.0.0 | MIT OR Apache-2.0 OR Zlib |
 | string_cache | 0.11.0 | MIT OR Apache-2.0 |
 | string_cache | 0.9.0 | MIT OR Apache-2.0 |
 | string_cache_codegen | 0.11.2 | MIT OR Apache-2.0 |
 | string_cache_codegen | 0.6.1 | MIT OR Apache-2.0 |
+| stringprep | 0.1.5 | MIT/Apache-2.0 |
 | strsim | 0.11.1 | MIT |
 | subtle | 2.6.1 | BSD-3-Clause |
 | swift-rs | 1.0.9 | MIT OR Apache-2.0 |
@@ -444,6 +506,7 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | tauri-winres | 0.3.7 | MIT |
 | tempfile | 3.27.0 | MIT OR Apache-2.0 |
 | tendril | 0.5.1 | MIT OR Apache-2.0 |
+| termcolor | 1.4.1 | Unlicense OR MIT |
 | thiserror | 1.0.69 | MIT OR Apache-2.0 |
 | thiserror | 2.0.21 | MIT OR Apache-2.0 |
 | thiserror-impl | 1.0.69 | MIT OR Apache-2.0 |
@@ -453,9 +516,14 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | time-macros | 0.2.32 | MIT OR Apache-2.0 |
 | tinystr | 0.8.5 | Unicode-3.0 |
 | tinyvec | 1.13.3 | Zlib OR Apache-2.0 OR MIT |
+| tls_codec | 0.4.2 | Apache-2.0 OR MIT |
+| tls_codec_derive | 0.4.2 | Apache-2.0 OR MIT |
 | tokio | 1.54.1 | MIT |
 | tokio-macros | 2.7.2 | MIT |
 | tokio-modbus | 0.16.1 | MIT OR Apache-2.0 |
+| tokio-postgres | 0.7.19 | MIT OR Apache-2.0 |
+| tokio-postgres-rustls | 0.14.0 | MIT |
+| tokio-rustls | 0.26.6 | MIT OR Apache-2.0 |
 | tokio-serial | 5.5.0 | MIT |
 | tokio-tungstenite | 0.27.0 | MIT |
 | tokio-tungstenite | 0.29.0 | MIT |
@@ -479,12 +547,17 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | try-lock | 0.2.5 | MIT |
 | tungstenite | 0.27.0 | MIT OR Apache-2.0 |
 | tungstenite | 0.29.0 | MIT OR Apache-2.0 |
+| twox-hash | 2.1.5 | MIT |
 | typeid | 1.0.3 | MIT OR Apache-2.0 |
 | typenum | 1.20.1 | MIT OR Apache-2.0 |
 | unescaper | 0.1.10 | MIT OR GPL-3.0-only |
 | unicase | 2.10.0 | MIT OR Apache-2.0 |
+| unicode-bidi | 0.3.18 | MIT OR Apache-2.0 |
 | unicode-ident | 1.0.27 | (MIT OR Apache-2.0) AND Unicode-3.0 |
+| unicode-normalization | 0.1.26 | (MIT OR Apache-2.0) AND Unicode-3.0 |
+| unicode-properties | 0.1.5 | (MIT OR Apache-2.0) AND Unicode-3.0 |
 | unicode-segmentation | 1.13.3 | MIT OR Apache-2.0 |
+| untrusted | 0.9.0 | ISC |
 | url | 2.5.9 | MIT OR Apache-2.0 |
 | urlpattern | 0.6.0 | MIT |
 | utf-8 | 0.7.6 | MIT OR Apache-2.0 |
@@ -499,7 +572,9 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | walkdir | 2.5.1 | Unlicense/MIT |
 | want | 0.3.2 | MIT |
 | wasi | 0.11.1+wasi-snapshot-preview1 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT |
+| wasi | 0.14.7+wasi-0.2.4 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT |
 | wasip2 | 1.0.4+wasi-0.2.12 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT |
+| wasite | 1.0.2 | Apache-2.0 OR BSL-1.0 OR MIT |
 | wasm-bindgen | 0.2.130 | MIT OR Apache-2.0 |
 | wasm-bindgen-futures | 0.4.80 | MIT OR Apache-2.0 |
 | wasm-bindgen-macro | 0.2.130 | MIT OR Apache-2.0 |
@@ -512,9 +587,12 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | web_atoms | 0.3.0 | MIT OR Apache-2.0 |
 | webkit2gtk | 2.0.2 | MIT |
 | webkit2gtk-sys | 2.0.2 | MIT |
+| webpki-root-certs | 1.0.12 | CDLA-Permissive-2.0 |
+| webpki-roots | 1.0.12 | CDLA-Permissive-2.0 |
 | webview2-com | 0.39.1 | MIT |
 | webview2-com-macros | 0.8.1 | MIT |
 | webview2-com-sys | 0.39.1 | MIT |
+| whoami | 2.1.3 | Apache-2.0 OR BSL-1.0 OR MIT |
 | winapi | 0.3.9 | MIT/Apache-2.0 |
 | winapi-i686-pc-windows-gnu | 0.4.0 | MIT/Apache-2.0 |
 | winapi-util | 0.1.11 | Unlicense OR MIT |
@@ -530,6 +608,7 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | windows-implement | 0.60.2 | MIT OR Apache-2.0 |
 | windows-interface | 0.56.0 | MIT OR Apache-2.0 |
 | windows-interface | 0.59.3 | MIT OR Apache-2.0 |
+| windows-link | 0.100.0 | MIT OR Apache-2.0 |
 | windows-link | 0.101.0 | MIT OR Apache-2.0 |
 | windows-link | 0.2.1 | MIT OR Apache-2.0 |
 | windows-numerics | 0.3.1 | MIT OR Apache-2.0 |
@@ -568,12 +647,15 @@ Generated from Cargo.lock with `cargo metadata`. Each crate keeps its own licenc
 | wry | 0.57.4 | Apache-2.0 OR MIT |
 | x11 | 2.21.0 | MIT |
 | x11-dl | 2.21.0 | MIT |
+| x509-cert | 0.2.5 | Apache-2.0 OR MIT |
 | yoke | 0.8.4 | Unicode-3.0 |
 | yoke-derive | 0.8.4 | Unicode-3.0 |
 | zerocopy | 0.8.66 | BSD-2-Clause OR Apache-2.0 OR MIT |
 | zerocopy-derive | 0.8.66 | BSD-2-Clause OR Apache-2.0 OR MIT |
 | zerofrom | 0.1.8 | Unicode-3.0 |
 | zerofrom-derive | 0.1.8 | Unicode-3.0 |
+| zeroize | 1.9.2 | Apache-2.0 OR MIT |
+| zeroize_derive | 1.5.0 | Apache-2.0 OR MIT |
 | zerotrie | 0.2.5 | Unicode-3.0 |
 | zerovec | 0.11.9 | Unicode-3.0 |
 | zerovec-derive | 0.11.7 | Unicode-3.0 |

@@ -6,7 +6,7 @@ import { drawText } from '../text';
 import type { Layer } from '../../shared/model';
 
 /** A layer that renders its own 3D scene into a texture. */
-abstract class RenderedLayer extends LayerView {
+export abstract class RenderedLayer extends LayerView {
   rt = new THREE.WebGLRenderTarget(2, 2, { type: THREE.HalfFloatType, samples: 4 });
   scene3 = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(35, 1, 0.01, 1000);
@@ -65,6 +65,7 @@ export class ModelLayer extends RenderedLayer {
   private clips: THREE.AnimationClip[] = [];
   private radius = 1;
   private envReady = false;
+  private pitchSet: number | undefined;
 
   constructor(layer: Layer, host: Host) {
     super(layer, host);
@@ -77,25 +78,10 @@ export class ModelLayer extends RenderedLayer {
   private async load(id: string) {
     const url = this.host.assets.url(id);
     const name = (this.host.assets.asset(id)?.name ?? url).toLowerCase();
-    let obj: THREE.Object3D;
-    if (name.endsWith('.obj')) {
-      const { OBJLoader } = await import('three/examples/jsm/loaders/OBJLoader.js');
-      obj = await new OBJLoader().loadAsync(url);
-    } else if (name.endsWith('.stl')) {
-      const { STLLoader } = await import('three/examples/jsm/loaders/STLLoader.js');
-      const g = await new STLLoader().loadAsync(url);
-      obj = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0xc9d1d9, roughness: 0.6, metalness: 0.1 }));
-    } else if (name.endsWith('.ply')) {
-      const { PLYLoader } = await import('three/examples/jsm/loaders/PLYLoader.js');
-      const g = await new PLYLoader().loadAsync(url);
-      g.computeVertexNormals();
-      obj = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: g.hasAttribute('color'), color: 0xffffff, roughness: 0.7 }));
-    } else {
-      const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
-      const gltf = await new GLTFLoader().loadAsync(url);
-      obj = gltf.scene;
-      this.clips = gltf.animations;
-    }
+    // Every format the model editor opens (glTF/GLB, OBJ, STL, PLY, FBX, 3MF, Collada).
+    const { loadModel } = await import('../models');
+    const obj = await loadModel(url, name);
+    this.clips = obj.animations ?? [];
     if (this.assetId !== id) return;
     const box = new THREE.Box3().setFromObject(obj);
     const sphere = box.getBoundingSphere(new THREE.Sphere());
@@ -132,10 +118,16 @@ export class ModelLayer extends RenderedLayer {
       this.assetId = p.asset;
       if (p.asset) this.load(p.asset).catch((e) => console.warn('model', e));
     }
+    // The starting view (seen from above by so many degrees); visitors turn it from there.
+    const pitch = p.pitch ?? 9;
+    if (pitch !== this.pitchSet) {
+      this.pitchSet = pitch;
+      this.pitch = clamp(pitch * Math.PI / 180, -1.3, 1.3);
+    }
     if (!f.editing && f.t - this.lastInteract > 4000) this.yaw += ((p.autoRotate || 0) * Math.PI / 180) * f.dt;
     if (this.root) this.root.rotation.set(this.pitch, this.yaw, 0, 'YXZ');
     this.mixer?.update(f.editing ? 0 : f.dt);
-    const d = this.radius / Math.sin((this.camera.fov * Math.PI) / 360) * 1.05;
+    const d = this.radius / Math.sin((this.camera.fov * Math.PI) / 360) * 1.05 / Math.max(0.1, p.zoom ?? 1);
     this.camera.position.set(0, 0, d);
     this.camera.near = d / 100;
     this.camera.far = d * 10;

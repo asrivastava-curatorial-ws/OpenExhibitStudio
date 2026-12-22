@@ -134,8 +134,8 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 12px 0; }
 .list .item:hover .actions { display: flex; }
 .pill.purple { color: var(--purple); border-color: #bc8cff66; }
 .row .tabs { margin-bottom: 0; border-bottom: 0; }
-a.button { display: inline-block; text-decoration: none; background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius); padding: 5px 12px; color: var(--fg2); white-space: nowrap; }
-a.button:hover { background: var(--bg4); color: var(--fg); }
+a.button, label.button { display: inline-block; text-decoration: none; background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius); padding: 5px 12px; color: var(--fg2); white-space: nowrap; cursor: pointer; }
+a.button:hover, label.button:hover { background: var(--bg4); color: var(--fg); }
 a.button.small, button.small { padding: 2px 8px; font-size: 11px; }
 button.card { color: var(--fg2); font: inherit; }
 button.card:hover { border-color: var(--accent); background: var(--bg2); }
@@ -147,8 +147,9 @@ code { font-family: var(--mono); font-size: 11px; background: var(--bg3); paddin
 .topbar { grid-column: 1 / 3; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--bg2); border-bottom: 1px solid var(--border); min-width: 0; }
 .topbar .title { font-weight: 600; color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 32vw; }
 .rail { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; background: var(--bg2); border-right: 1px solid var(--border); overflow-y: auto; }
-.rail button { width: 56px; height: 48px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; background: transparent; border: 0; border-radius: 8px; color: var(--muted); font-size: 18px; }
+.rail button { width: 56px; height: 44px; flex: none; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; background: transparent; border: 0; border-radius: 8px; color: var(--muted); font-size: 18px; }
 .rail button span { font-size: 9px; letter-spacing: 0.02em; }
+.rail-group { width: 56px; margin: 6px 0 1px; padding-top: 5px; border-top: 1px solid var(--border); color: var(--muted); font-size: 8px; text-transform: uppercase; letter-spacing: 0.08em; text-align: center; flex: none; }
 .rail button:hover:not(:disabled) { background: var(--bg3); color: var(--fg); }
 .rail button.active { background: #1f6feb26; color: var(--fg); box-shadow: inset 2px 0 0 var(--accent); }
 .main { min-width: 0; min-height: 0; position: relative; overflow: hidden; }
@@ -164,3 +165,16 @@ code { font-family: var(--mono); font-size: 11px; background: var(--bg3); paddin
 .palette .res .kind { width: 92px; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
 .row > select { width: auto; max-width: 100%; }
 .pill { white-space: nowrap; }
+/* Lists of items in the inspector (playlists, events, choices). */
+.items-input { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+.items-row { border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px; background: var(--bg); }
+.items-row.open { border-color: #388bfd; }
+.items-thumb { width: 34px; height: 24px; object-fit: cover; border-radius: 3px; }
+.items-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.media-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; max-height: 60vh; overflow: auto; }
+.media-pick-item { display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--border); border-radius: 8px; padding: 6px; cursor: pointer; position: relative; }
+.media-pick-item.on { border-color: #388bfd; background: rgba(56, 139, 253, 0.12); }
+.media-pick-item input { position: absolute; top: 8px; left: 8px; }
+.media-pick-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+.media-pick-icon { font-size: 40px; text-align: center; padding: 16px 0; }
+.modal button.choice { width: 100%; text-align: left; padding: 8px 12px; }

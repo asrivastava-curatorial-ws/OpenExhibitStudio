@@ -1,0 +1,21 @@
+/* Passport workspace */
+.pp-ws { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.pp-empty { height: 100%; display: grid; place-items: center; }
+.pp-top { display: flex; align-items: center; gap: 10px; padding: 6px 12px; border-bottom: 1px solid var(--border); background: var(--bg2); flex-wrap: wrap; }
+.pp-top input[type=text] { max-width: 240px; }
+.pp-body { flex: 1; overflow: auto; }
+.pp-pane { max-width: 860px; padding: 14px 18px 30px; }
+.pp-pane.wide { max-width: none; }
+.pp-list { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; }
+.pp-row { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.pp-row > input[type=text], .pp-row > .grow { flex: 1; }
+.pp-icon { width: 46px; text-align: center; font-size: 20px; padding: 4px; }
+.pp-badge { border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; margin: 8px 0; background: var(--bg2); }
+.pp-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
+.pp-chips button.on { background: #1f6feb33; border-color: var(--accent); }
+.pp-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.pp-stats > div { display: flex; flex-direction: column; align-items: center; min-width: 110px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg2); }
+.pp-big { font-size: 26px; font-weight: 700; color: var(--accent); }
+.pp-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+.pp-table th, .pp-table td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--border); }
+.pp-table th { color: var(--muted); font-weight: 600; }

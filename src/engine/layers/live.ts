@@ -136,21 +136,38 @@ export class PluginLayer extends CanvasLayer {
   private failed = '';
   private surface = document.createElement('canvas');
   private vars: Record<string, any> = {};
+  /** The settings the plug-in sees (kept as one object, changed in place when edited). */
+  private config: Record<string, any> = {};
+  private configKey = '';
+  private defaults: Record<string, any> = {};
   draw(ctx: CanvasRenderingContext2D, w: number, h: number, f: Frame) {
     this.vars = f.vars;
     const p = this.layer.props;
+    const key = JSON.stringify(p.config ?? {});
+    if (key !== this.configKey) {
+      this.configKey = key;
+      for (const k of Object.keys(this.config)) delete this.config[k];
+      Object.assign(this.config, this.defaults, p.config ?? {});
+    }
     if (p.plugin !== this.loading) {
       this.loading = p.plugin;
       this.instance?.dispose?.();
       this.instance = null;
       this.failed = '';
+      const want = p.plugin;
       if (p.plugin) this.host.plugin(p.plugin).then((mod) => {
+        if (want !== this.loading) return;
         this.surface.width = Math.round(w);
         this.surface.height = Math.round(h);
+        this.defaults = mod.defaults ?? {};
+        for (const k of Object.keys(this.config)) delete this.config[k];
+        Object.assign(this.config, this.defaults, this.layer.props.config ?? {});
+        const base: string = mod.base ?? '';
         this.instance = mod.create({
-          canvas: this.surface, width: w, height: h, config: p.config ?? {},
+          canvas: this.surface, width: w, height: h, config: this.config,
           vars: () => this.vars, emit: (name: string, value?: unknown) => this.host.emit('event', name, value ?? null),
           assetUrl: (id: string) => this.host.assets.url(id),
+          url: (path: string) => (base ? new URL(base + path.replace(/^\.?\//, ''), location.href).href : path),
         });
       }).catch((e) => (this.failed = String(e?.message ?? e)));
     }
@@ -160,7 +177,7 @@ export class PluginLayer extends CanvasLayer {
         this.surface.height = Math.round(h);
       }
       try {
-        this.instance.update?.({ t: f.t, dt: f.dt, vars: f.vars, channels: f.channels, lang: f.lang, editing: f.editing });
+        this.instance.update?.({ t: f.t, dt: f.dt, vars: f.vars, channels: f.channels, lang: f.lang, editing: f.editing, config: this.config, width: this.surface.width, height: this.surface.height });
       } catch (e) {
         this.failed = String((e as Error).message);
         this.instance = null;

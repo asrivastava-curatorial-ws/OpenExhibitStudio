@@ -1,0 +1,516 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "Xu7acbp1kns",
+ "title": "Planetarium",
+ "languages": [
+  "en"
+ ],
+ "assets": {},
+ "screens": [
+  {
+   "id": "Du7acbp1m6q",
+   "name": "Kiosk",
+   "width": 1920,
+   "height": 1080,
+   "start": "Su7acbp1lwu",
+   "idleSeconds": 0,
+   "wrap": false
+  },
+  {
+   "id": "Du7acbp1rtt",
+   "name": "Dome",
+   "width": 2048,
+   "height": 2048,
+   "start": "Su7acbp1pxf",
+   "idleSeconds": 0
+  }
+ ],
+ "scenes": [
+  {
+   "id": "Su7acbp1lwu",
+   "name": "Sky tonight",
+   "width": 1920,
+   "height": 1080,
+   "background": "#000000",
+   "layers": [
+    {
+     "id": "Lu7acbp1o5u",
+     "type": "sky",
+     "name": "Sky tonight",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "sky": "SKY-kiosk",
+      "interactive": true
+     }
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  },
+  {
+   "id": "Su7acbp1pxf",
+   "name": "Dome show",
+   "width": 2048,
+   "height": 2048,
+   "background": "#000000",
+   "layers": [
+    {
+     "id": "Lu7acbp1q6u",
+     "type": "dome",
+     "name": "Dome master",
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 2048,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "dome": "DOME-show"
+     }
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  }
+ ],
+ "variables": [],
+ "rules": [],
+ "timelines": [],
+ "installation": {
+  "template": "Kiosk",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "Ou7acbp1nyq",
+    "name": "Touchscreen",
+    "node": "pc1",
+    "kind": "touch",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1920,
+     1080
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Du7acbp1m6q",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": true,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [],
+ "audience": {
+  "decks": []
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Du7acbp1m6q",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 0,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {},
+ "skies": [
+  {
+   "id": "SKY-kiosk",
+   "name": "Sky tonight",
+   "place": {
+    "name": "Bengaluru, India",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "elevation": 920,
+    "utcOffset": 5.5
+   },
+   "time": {
+    "mode": "now",
+    "date": "2026-12-19T14:30:00Z",
+    "rate": 1
+   },
+   "view": {
+    "az": 180,
+    "alt": 40,
+    "fov": 110
+   },
+   "projection": "stereographic",
+   "dome": {
+    "on": false,
+    "fov": 180,
+    "tilt": 0,
+    "front": 180
+   },
+   "look": {
+    "stars": true,
+    "starScale": 1,
+    "starBright": 1,
+    "magLimit": 0,
+    "twinkle": 0.3,
+    "starNames": true,
+    "constellationLines": true,
+    "constellationNames": true,
+    "constellationBounds": false,
+    "planets": true,
+    "planetNames": true,
+    "dsos": true,
+    "dsoNames": false,
+    "milkyWay": 1,
+    "atmosphere": true,
+    "ground": true,
+    "cardinal": true,
+    "gridAzimuthal": false,
+    "gridEquatorial": false,
+    "ecliptic": false,
+    "equator": false,
+    "meridian": false,
+    "horizonLine": false,
+    "lightPollution": 3,
+    "refraction": true,
+    "nightMode": false,
+    "labelScale": 1,
+    "lineWidth": 1
+   },
+   "steps": [],
+   "show": {
+    "autoplay": false,
+    "loop": true
+   },
+   "kiosk": {
+    "interactive": true,
+    "info": true,
+    "buttons": true,
+    "resetAfter": 120
+   }
+  },
+  {
+   "id": "SKY-show",
+   "name": "Evening show",
+   "place": {
+    "name": "Bengaluru, India",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "elevation": 920,
+    "utcOffset": 5.5
+   },
+   "time": {
+    "mode": "set",
+    "date": "2026-12-19T12:05:00Z",
+    "rate": 60
+   },
+   "view": {
+    "az": 245,
+    "alt": 12,
+    "fov": 100
+   },
+   "projection": "stereographic",
+   "dome": {
+    "on": false,
+    "fov": 180,
+    "tilt": 0,
+    "front": 180
+   },
+   "look": {
+    "stars": true,
+    "starScale": 1,
+    "starBright": 1,
+    "magLimit": 0,
+    "twinkle": 0.3,
+    "starNames": false,
+    "constellationLines": false,
+    "constellationNames": false,
+    "constellationBounds": false,
+    "planets": true,
+    "planetNames": true,
+    "dsos": false,
+    "dsoNames": false,
+    "milkyWay": 1,
+    "atmosphere": true,
+    "ground": true,
+    "cardinal": true,
+    "gridAzimuthal": false,
+    "gridEquatorial": false,
+    "ecliptic": false,
+    "equator": false,
+    "meridian": false,
+    "horizonLine": false,
+    "lightPollution": 3,
+    "refraction": true,
+    "nightMode": false,
+    "labelScale": 1.4,
+    "lineWidth": 1.6
+   },
+   "steps": [
+    {
+     "id": "st1",
+     "title": "Sunset",
+     "duration": 14,
+     "move": 0,
+     "date": "2026-12-19T12:05:00Z",
+     "rate": 60,
+     "view": {
+      "az": 245,
+      "alt": 12,
+      "fov": 100
+     },
+     "caption": "The Sun sets in the south-west"
+    },
+    {
+     "id": "st2",
+     "title": "Night falls",
+     "duration": 12,
+     "move": 8,
+     "advance": 1.5,
+     "rate": 0,
+     "view": {
+      "az": 120,
+      "alt": 35,
+      "fov": 110
+     },
+     "caption": "As the sky darkens, the stars come out"
+    },
+    {
+     "id": "st3",
+     "title": "Orion",
+     "duration": 12,
+     "move": 4,
+     "target": "Orion",
+     "view": {
+      "az": 0,
+      "alt": 0,
+      "fov": 60
+     },
+     "look": {
+      "constellationLines": true,
+      "constellationNames": true
+     },
+     "caption": "Orion, the hunter, rising in the east"
+    },
+    {
+     "id": "st4",
+     "title": "The Orion Nebula",
+     "duration": 12,
+     "move": 5,
+     "target": "M42",
+     "view": {
+      "az": 0,
+      "alt": 0,
+      "fov": 5
+     },
+     "look": {
+      "dsos": true,
+      "dsoNames": true,
+      "constellationNames": false
+     },
+     "caption": "The Orion Nebula (M42): a cloud of gas where new stars are born,\nabout 1,300 light-years away"
+    },
+    {
+     "id": "st5",
+     "title": "Sirius",
+     "duration": 10,
+     "move": 5,
+     "target": "Sirius",
+     "view": {
+      "az": 0,
+      "alt": 0,
+      "fov": 30
+     },
+     "look": {
+      "dsos": false,
+      "starNames": true
+     },
+     "caption": "Sirius, the brightest star of the night sky, 8.6 light-years away"
+    },
+    {
+     "id": "st6",
+     "title": "The Moon",
+     "duration": 10,
+     "move": 5,
+     "target": "Moon",
+     "view": {
+      "az": 0,
+      "alt": 0,
+      "fov": 3
+     },
+     "caption": "Tonight’s Moon: more than half of it is lit by the Sun"
+    },
+    {
+     "id": "st7",
+     "title": "The sky turns",
+     "duration": 16,
+     "move": 5,
+     "rate": 900,
+     "view": {
+      "az": 180,
+      "alt": 45,
+      "fov": 140
+     },
+     "look": {
+      "starNames": false,
+      "constellationNames": true
+     },
+     "caption": "The Earth turns: stars rise in the east and set in the west"
+    },
+    {
+     "id": "st8",
+     "title": "All round us",
+     "duration": 12,
+     "move": 6,
+     "rate": 0,
+     "view": {
+      "az": 180,
+      "alt": 0,
+      "fov": 200
+     },
+     "look": {
+      "atmosphere": false,
+      "ground": false,
+      "constellationNames": false
+     },
+     "caption": "Without the air and the ground, the stars are all round us"
+    }
+   ],
+   "show": {
+    "autoplay": true,
+    "loop": true
+   },
+   "kiosk": {
+    "interactive": false,
+    "info": false,
+    "buttons": false,
+    "resetAfter": 0
+   }
+  }
+ ],
+ "domes": [
+  {
+   "id": "DOME-show",
+   "name": "Evening show dome",
+   "source": {
+    "kind": "sky",
+    "sky": "SKY-show"
+   },
+   "fov": 180,
+   "tilt": 0,
+   "turn": 0,
+   "spin": 0,
+   "mask": true
+  }
+ ]
+}

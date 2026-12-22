@@ -29,6 +29,11 @@ use tower::ServiceExt;
 #[folder = "../dist"]
 struct Dist;
 
+/// A file that comes with the app (the built pages, examples, the plug-in catalogue).
+pub fn embedded_file(path: &str) -> Option<Vec<u8>> {
+    Dist::get(path).map(|f| f.data.into_owned())
+}
+
 pub const COOKIE: &str = "oex";
 
 /// Error type for handlers: a 400 with `{ "error": message }`.
@@ -67,6 +72,8 @@ pub async fn start(core: CoreRef) -> anyhow::Result<u16> {
     let port = listener.local_addr()?.port();
     core.port.store(port, std::sync::atomic::Ordering::Relaxed);
     let app = router(core.clone());
+    crate::data::tls_provider();
+    crate::hub::start(&core);
     tokio::spawn(async move {
         if let Err(e) = axum::serve(listener, app.into_make_service_with_connect_info::<SocketAddr>()).await {
             eprintln!("server stopped: {e}");
@@ -81,6 +88,26 @@ fn router(core: CoreRef) -> Router {
         .merge(crate::audience::admin_routes())
         .merge(crate::booth::admin_routes())
         .merge(crate::hardware::routes())
+        .merge(crate::circuits::routes())
+        .merge(crate::expeyes::routes())
+        .merge(crate::data::routes())
+        .merge(crate::calib::routes())
+        .merge(crate::mpcdi::routes())
+        .merge(crate::hub::routes())
+        .merge(crate::video::routes())
+        .merge(crate::lighting::routes())
+        .merge(crate::bridges::routes())
+        .merge(crate::palette::routes())
+        .merge(crate::plugins::routes())
+        .merge(crate::tempo::routes())
+        .merge(crate::cues::routes())
+        .merge(crate::motion::routes())
+        .merge(crate::passport::admin_routes())
+        .merge(crate::openmedia::routes())
+        .merge(crate::simpacks::routes())
+        .merge(crate::hapwriter::routes())
+        .merge(crate::film::routes())
+        .merge(crate::remote::admin_routes())
         .merge(crate::cluster::admin_routes())
         .route("/ws/live", get(ws_live))
         .route("/assets/{*path}", get(asset))
@@ -91,6 +118,13 @@ fn router(core: CoreRef) -> Router {
         .merge(crate::audience::public_routes())
         .merge(crate::booth::public_routes())
         .merge(crate::cluster::public_routes())
+        .merge(crate::data::public_routes())
+        .merge(crate::hub::public_routes())
+        .merge(crate::video::public_routes())
+        .merge(crate::remote::public_routes())
+        .merge(crate::ar::public_routes())
+        .merge(crate::passport::public_routes())
+        .route("/remote", get(|s, u| page(s, u, "remote.html")))
         .route("/auth", get(auth))
         .route("/api/info", get(info))
         .route("/api/qr", get(qr))
@@ -100,6 +134,7 @@ fn router(core: CoreRef) -> Router {
         .route("/d/{code}", get(|s, u| page(s, u, "download.html")))
         .route("/present", get(|s, u| page(s, u, "present.html")))
         .route("/board", get(|s, u| page(s, u, "board.html")))
+        .route("/staff", get(|s, u| page(s, u, "staff.html")))
         .fallback(any(static_file))
         .with_state(core)
 }
@@ -202,9 +237,11 @@ fn serve_cached(path: &str, headers: &HeaderMap) -> Response {
             let mime = mime_guess::from_path(path).first_or_octet_stream();
             let cache = if path.starts_with("app/") { "public, max-age=31536000, immutable" } else { "no-cache" };
             if headers.get(header::IF_NONE_MATCH).and_then(|v| v.to_str().ok()) == Some(etag.as_str()) {
-                return (StatusCode::NOT_MODIFIED, [(header::ETAG, etag), (header::CACHE_CONTROL, cache.to_string())]).into_response();
+                return (StatusCode::NOT_MODIFIED, [(header::ETAG, etag), (header::CACHE_CONTROL, cache.to_string()), (header::ACCESS_CONTROL_ALLOW_ORIGIN, "*".to_string())]).into_response();
             }
-            ([(header::CONTENT_TYPE, mime.as_ref().to_string()), (header::CACHE_CONTROL, cache.to_string()), (header::ETAG, etag)], file.data.into_owned()).into_response()
+            // Public files of the app; the sandboxed frame simulations run in has no origin of its own and loads
+            // its scripts and fonts from here.
+            ([(header::CONTENT_TYPE, mime.as_ref().to_string()), (header::CACHE_CONTROL, cache.to_string()), (header::ETAG, etag), (header::ACCESS_CONTROL_ALLOW_ORIGIN, "*".to_string())], file.data.into_owned()).into_response()
         }
         None => (StatusCode::NOT_FOUND, "not found").into_response(),
     }
@@ -284,6 +321,9 @@ pub fn qr_svg(text: &str, dark: &str, light: &str) -> Option<String> {
 
 /// One message with everything a renderer needs to start.
 pub fn hello(core: &CoreRef) -> Value {
+    // Before the guards: the cluster's status reads the site again, and a second read of a lock
+    // this thread holds can wait behind a writer that waits for this thread.
+    let cluster = core.cluster.status(core);
     let exhibit = core.exhibit.read();
     let site = core.site.read();
     json!({
@@ -299,9 +339,11 @@ pub fn hello(core: &CoreRef) -> Value {
         "revision": exhibit.as_ref().map(|l| l.revision.clone()),
         "site": site.profile,
         "state": core.session.snapshot(),
+        "params": core.live.snapshot(),
+        "controls": core.controls.status(),
         "audience": core.audience.public_state(),
         "hw": core.hw.status(),
-        "cluster": core.cluster.status(core),
+        "cluster": cluster,
     })
 }
 
@@ -332,6 +374,9 @@ async fn live(core: CoreRef, socket: WebSocket) {
                     let Ok(v) = serde_json::from_str::<Value>(&text) else { continue };
                     match util::s(&v, "t") {
                         "ev" => core.dispatch(Event::from_json(&v)),
+                        // Live values (faders, clips) and actions from Studio, operator and mixer pages.
+                        "p" => core.live.set(&core, v.get("set").and_then(Value::as_object).cloned().unwrap_or_default()),
+                        "act" => core.perform_event(util::arr(&v, "actions"), Event::new("studio", util::s(&v, "source"), "", v.get("value").cloned().unwrap_or(Value::Null))),
                         // Camera inputs (markers, motion, presence) measured by a renderer page.
                         "input" => core.hw.input(&core, util::s(&v, "device"), util::s(&v, "channel"), v.get("value").cloned().unwrap_or(Value::Null)),
                         "ping" => {
@@ -339,6 +384,8 @@ async fn live(core: CoreRef, socket: WebSocket) {
                             if tx.send(Message::Text(pong.to_string().into())).await.is_err() { return; }
                         }
                         "report" => core.cluster.report(&core, &v),
+                        // Simulator inputs for a running circuit (buttons, dials, sensors in the designer).
+                        "circ-in" => core.circuits.inputs(util::s(&v, "id"), v.clone()),
                         _ => {}
                     }
                 }

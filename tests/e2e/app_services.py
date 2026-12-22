@@ -37,6 +37,13 @@ def api_error(core, path, body):
         return None
     except urllib.error.HTTPError as e:
         return json.loads(e.read() or b"{}").get("error", str(e.code))
+    except RuntimeError as e:
+        # The harness reports "path: HTTP code: {json}".
+        text = str(e)
+        try:
+            return json.loads(text[text.index("{"):]).get("error", text)
+        except ValueError:
+            return text
 
 
 work = Path(tempfile.mkdtemp(prefix="oex-services-"))

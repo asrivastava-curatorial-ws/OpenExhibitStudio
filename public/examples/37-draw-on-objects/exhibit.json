@@ -1,0 +1,1484 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "Xuu4vkg048h",
+ "title": "Paint the white shapes",
+ "languages": [
+  "en"
+ ],
+ "assets": {
+  "outline-fish": {
+   "id": "outline-fish",
+   "name": "outline-fish.png",
+   "path": "assets/outline-fish.png",
+   "kind": "image",
+   "sha256": "eb7c98a7c9f413099c7f82f3448685ea196394840d52208f6a18476712b50ab8",
+   "size": 4772,
+   "width": 600,
+   "height": 450
+  },
+  "outline-vase": {
+   "id": "outline-vase",
+   "name": "outline-vase.png",
+   "path": "assets/outline-vase.png",
+   "kind": "image",
+   "sha256": "a86dfa849968d77c80803d81c3760268bbce1e274e0e1a70b8b4af3ed1024b0f",
+   "size": 3750,
+   "width": 600,
+   "height": 450
+  },
+  "outline-teapot": {
+   "id": "outline-teapot",
+   "name": "outline-teapot.png",
+   "path": "assets/outline-teapot.png",
+   "kind": "image",
+   "sha256": "a53e2f35a60638ab2d6a6cbd0dcc724b4e00d74a9b042a7c9f3859d212c91e86",
+   "size": 4359,
+   "width": 600,
+   "height": 450
+  }
+ },
+ "screens": [
+  {
+   "id": "Duu4vkg06g2",
+   "name": "Controls",
+   "width": 1920,
+   "height": 1080,
+   "start": "Suu4vkg05xz",
+   "idleSeconds": 0,
+   "wrap": false
+  },
+  {
+   "id": "Duu4vkg09gi",
+   "name": "Wall",
+   "width": 1920,
+   "height": 1080,
+   "start": "Suu4vkg08o9",
+   "idleSeconds": 0,
+   "wrap": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "Suu4vkg05xz",
+   "name": "Fish",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Luu4w1a0fsd",
+     "type": "text",
+     "name": "Paint the white shapes",
+     "x": 60,
+     "y": 50,
+     "w": 580,
+     "h": 150,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Paint the white shapes"
+      },
+      "font": "Noto Sans",
+      "size": 52,
+      "weight": "700",
+      "color": "#e6edf3",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4w1a0gfw",
+     "type": "text",
+     "name": "Draw on the fish here an",
+     "x": 60,
+     "y": 210,
+     "w": 560,
+     "h": 260,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Draw on the fish here and press Send: the projector paints your picture onto the real one. Only what is inside the outline lands on it."
+      },
+      "font": "Noto Sans",
+      "size": 28,
+      "weight": "400",
+      "color": "#8b949e",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4w1a0dnv",
+     "type": "drawing",
+     "name": "Fish pad",
+     "x": 680,
+     "y": 30,
+     "w": 1200,
+     "h": 1023,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "var": "fish_drawings",
+      "background": "#ffffff",
+      "colors": "#e5534b,#f0883e,#e3b341,#3fb950,#58a6ff,#a371f7,#111111",
+      "brush": 14,
+      "keep": 12
+     }
+    },
+    {
+     "id": "Luu4w1a0edv",
+     "type": "image",
+     "name": "Fish outline",
+     "x": 680,
+     "y": 30,
+     "w": 1200,
+     "h": 900,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "asset": "outline-fish",
+      "fit": "fill",
+      "radius": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4w1a0ht8",
+     "type": "button",
+     "name": "Fish",
+     "x": 60,
+     "y": 540,
+     "w": 560,
+     "h": 120,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Fish"
+      },
+      "font": "Noto Sans",
+      "size": 40,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#1f6feb",
+      "pressed": "#388bfd",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4w1a0i5o",
+     "type": "button",
+     "name": "Vase",
+     "x": 60,
+     "y": 690,
+     "w": 560,
+     "h": 120,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Vase"
+      },
+      "font": "Noto Sans",
+      "size": 40,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#21262d",
+      "pressed": "#388bfd",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Suu4vkh0blm"
+      }
+     ]
+    },
+    {
+     "id": "Luu4w1a0jab",
+     "type": "button",
+     "name": "Teapot",
+     "x": 60,
+     "y": 840,
+     "w": 560,
+     "h": 120,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Teapot"
+      },
+      "font": "Noto Sans",
+      "size": 40,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#21262d",
+      "pressed": "#388bfd",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Suu4vkh0ckf"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  },
+  {
+   "id": "Suu4vkg08o9",
+   "name": "Objects",
+   "width": 1920,
+   "height": 1080,
+   "background": "#000000",
+   "layers": [
+    {
+     "id": "Luu4w1a0ksz",
+     "type": "shape",
+     "name": "Fish light",
+     "x": 120,
+     "y": 380,
+     "w": 560,
+     "h": 420,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "shape": "rect",
+      "fill": "#3d444d",
+      "stroke": "",
+      "strokeWidth": 0,
+      "radius": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4w1a0lxv",
+     "type": "gallery",
+     "name": "Fish paintings",
+     "x": 120,
+     "y": 380,
+     "w": 560,
+     "h": 420,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "var": "fish_drawings",
+      "layout": "slideshow",
+      "columns": 4,
+      "seconds": 8,
+      "background": ""
+     }
+    },
+    {
+     "id": "Luu4wbk0tpf",
+     "type": "shape",
+     "name": "Vase light",
+     "x": 700,
+     "y": 250,
+     "w": 560,
+     "h": 420,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "shape": "rect",
+      "fill": "#3d444d",
+      "stroke": "",
+      "strokeWidth": 0,
+      "radius": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4wbk0u3u",
+     "type": "gallery",
+     "name": "Vase paintings",
+     "x": 700,
+     "y": 250,
+     "w": 560,
+     "h": 420,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "var": "vase_drawings",
+      "layout": "slideshow",
+      "columns": 4,
+      "seconds": 8,
+      "background": ""
+     }
+    },
+    {
+     "id": "Luu4wtz12nw",
+     "type": "shape",
+     "name": "Teapot light",
+     "x": 1240,
+     "y": 400,
+     "w": 560,
+     "h": 420,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "shape": "rect",
+      "fill": "#3d444d",
+      "stroke": "",
+      "strokeWidth": 0,
+      "radius": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4wu013zh",
+     "type": "gallery",
+     "name": "Teapot paintings",
+     "x": 1240,
+     "y": 400,
+     "w": 560,
+     "h": 420,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "var": "teapot_drawings",
+      "layout": "slideshow",
+      "columns": 4,
+      "seconds": 8,
+      "background": ""
+     }
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  },
+  {
+   "id": "Suu4vkh0blm",
+   "name": "Vase",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Luu4wbj0o6m",
+     "type": "text",
+     "name": "Paint the white shapes",
+     "x": 60,
+     "y": 50,
+     "w": 580,
+     "h": 150,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Paint the white shapes"
+      },
+      "font": "Noto Sans",
+      "size": 52,
+      "weight": "700",
+      "color": "#e6edf3",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4wbj0pny",
+     "type": "text",
+     "name": "Draw on the vase here an",
+     "x": 60,
+     "y": 210,
+     "w": 560,
+     "h": 260,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Draw on the vase here and press Send: the projector paints your picture onto the real one. Only what is inside the outline lands on it."
+      },
+      "font": "Noto Sans",
+      "size": 28,
+      "weight": "400",
+      "color": "#8b949e",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4wbj0m4p",
+     "type": "drawing",
+     "name": "Vase pad",
+     "x": 680,
+     "y": 30,
+     "w": 1200,
+     "h": 1023,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "var": "vase_drawings",
+      "background": "#ffffff",
+      "colors": "#e5534b,#f0883e,#e3b341,#3fb950,#58a6ff,#a371f7,#111111",
+      "brush": 14,
+      "keep": 12
+     }
+    },
+    {
+     "id": "Luu4wbj0nub",
+     "type": "image",
+     "name": "Vase outline",
+     "x": 680,
+     "y": 30,
+     "w": 1200,
+     "h": 900,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "asset": "outline-vase",
+      "fit": "fill",
+      "radius": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4wbj0qq1",
+     "type": "button",
+     "name": "Fish",
+     "x": 60,
+     "y": 540,
+     "w": 560,
+     "h": 120,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Fish"
+      },
+      "font": "Noto Sans",
+      "size": 40,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#21262d",
+      "pressed": "#388bfd",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Suu4vkg05xz"
+      }
+     ]
+    },
+    {
+     "id": "Luu4wbj0r3j",
+     "type": "button",
+     "name": "Vase",
+     "x": 60,
+     "y": 690,
+     "w": 560,
+     "h": 120,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Vase"
+      },
+      "font": "Noto Sans",
+      "size": 40,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#1f6feb",
+      "pressed": "#388bfd",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4wbk0s6w",
+     "type": "button",
+     "name": "Teapot",
+     "x": 60,
+     "y": 840,
+     "w": 560,
+     "h": 120,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Teapot"
+      },
+      "font": "Noto Sans",
+      "size": 40,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#21262d",
+      "pressed": "#388bfd",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Suu4vkh0ckf"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  },
+  {
+   "id": "Suu4vkh0ckf",
+   "name": "Teapot",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Luu4wtz0xtn",
+     "type": "text",
+     "name": "Paint the white shapes",
+     "x": 60,
+     "y": 50,
+     "w": 580,
+     "h": 150,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Paint the white shapes"
+      },
+      "font": "Noto Sans",
+      "size": 52,
+      "weight": "700",
+      "color": "#e6edf3",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4wtz0yuj",
+     "type": "text",
+     "name": "Draw on the teapot here ",
+     "x": 60,
+     "y": 210,
+     "w": 560,
+     "h": 260,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Draw on the teapot here and press Send: the projector paints your picture onto the real one. Only what is inside the outline lands on it."
+      },
+      "font": "Noto Sans",
+      "size": 28,
+      "weight": "400",
+      "color": "#8b949e",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4wtz0vwf",
+     "type": "drawing",
+     "name": "Teapot pad",
+     "x": 680,
+     "y": 30,
+     "w": 1200,
+     "h": 1023,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "var": "teapot_drawings",
+      "background": "#ffffff",
+      "colors": "#e5534b,#f0883e,#e3b341,#3fb950,#58a6ff,#a371f7,#111111",
+      "brush": 14,
+      "keep": 12
+     }
+    },
+    {
+     "id": "Luu4wtz0w3g",
+     "type": "image",
+     "name": "Teapot outline",
+     "x": 680,
+     "y": 30,
+     "w": 1200,
+     "h": 900,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "asset": "outline-teapot",
+      "fit": "fill",
+      "radius": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4wtz0zq6",
+     "type": "button",
+     "name": "Fish",
+     "x": 60,
+     "y": 540,
+     "w": 560,
+     "h": 120,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Fish"
+      },
+      "font": "Noto Sans",
+      "size": 40,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#21262d",
+      "pressed": "#388bfd",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Suu4vkg05xz"
+      }
+     ]
+    },
+    {
+     "id": "Luu4wtz10rx",
+     "type": "button",
+     "name": "Vase",
+     "x": 60,
+     "y": 690,
+     "w": 560,
+     "h": 120,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Vase"
+      },
+      "font": "Noto Sans",
+      "size": 40,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#21262d",
+      "pressed": "#388bfd",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Suu4vkh0blm"
+      }
+     ]
+    },
+    {
+     "id": "Luu4wtz11i7",
+     "type": "button",
+     "name": "Teapot",
+     "x": 60,
+     "y": 840,
+     "w": 560,
+     "h": 120,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Teapot"
+      },
+      "font": "Noto Sans",
+      "size": 40,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#1f6feb",
+      "pressed": "#388bfd",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  }
+ ],
+ "variables": [
+  {
+   "name": "fish_drawings",
+   "value": [],
+   "keep": true
+  },
+  {
+   "name": "vase_drawings",
+   "value": [],
+   "keep": true
+  },
+  {
+   "name": "teapot_drawings",
+   "value": [],
+   "keep": true
+  }
+ ],
+ "rules": [],
+ "timelines": [],
+ "installation": {
+  "template": "Touchscreen + wall",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "Ouu4vkg07w0",
+    "name": "Touchscreen",
+    "node": "pc1",
+    "kind": "touch",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1920,
+     1080
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Duu4vkg06g2",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": true,
+    "audio": true
+   },
+   {
+    "id": "Ouu4vkg0anj",
+    "name": "Wall projector",
+    "node": "pc1",
+    "kind": "projector",
+    "display": {
+     "monitor": "",
+     "index": 1,
+     "region": []
+    },
+    "resolution": [
+     1920,
+     1080
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Duu4vkg09gi",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "auto",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [
+     {
+      "id": "Muu4wu014xp",
+      "points": [
+       [
+        0.13363049848274844,
+        0.5076432182644051
+       ],
+       [
+        0.1416894036810009,
+        0.4907325011940063
+       ],
+       [
+        0.15248658308128787,
+        0.4756299823777701
+       ],
+       [
+        0.16567066685896842,
+        0.46282713919060775
+       ],
+       [
+        0.18081260877582828,
+        0.45274061125651766
+       ],
+       [
+        0.18791666666666665,
+        0.38685185185185184
+       ],
+       [
+        0.24134641778315621,
+        0.44258902053380683
+       ],
+       [
+        0.2568191934775915,
+        0.4465536347361745
+       ],
+       [
+        0.27149345061347047,
+        0.4530886589889569
+       ],
+       [
+        0.28499102745503796,
+        0.46202568298751306
+       ],
+       [
+        0.2969640858092164,
+        0.47313439589045
+       ],
+       [
+        0.307104074961132,
+        0.486128521526205
+       ],
+       [
+        0.3151496831549173,
+        0.5006731958495638
+       ],
+       [
+        0.3208935717068081,
+        0.5163935965279755
+       ],
+       [
+        0.3241877182096288,
+        0.5328846022696248
+       ],
+       [
+        0.324947231132053,
+        0.549721232968339
+       ],
+       [
+        0.3231525375088252,
+        0.5664696016184357
+       ],
+       [
+        0.3188498873442505,
+        0.5826980957640921
+       ],
+       [
+        0.31215016173026555,
+        0.5979885003326141
+       ],
+       [
+        0.3032260153943844,
+        0.6119467752115453
+       ],
+       [
+        0.29230742731525405,
+        0.6242132098269542
+       ],
+       [
+        0.2796757740683133,
+        0.6344716930351731
+       ],
+       [
+        0.2656565786339141,
+        0.6424578594390092
+       ],
+       [
+        0.25061112153414883,
+        0.6479659021944542
+       ],
+       [
+        0.23492713048289035,
+        0.6508538767390182
+       ],
+       [
+        0.21900878848065414,
+        0.6510473587623951
+       ],
+       [
+        0.20326631784984983,
+        0.6485413621520263
+       ],
+       [
+        0.18810540863418435,
+        0.6434004674873031
+       ],
+       [
+        0.17391676379678103,
+        0.6357571577710613
+       ],
+       [
+        0.16106603064162606,
+        0.6258084042872608
+       ],
+       [
+        0.14988437792981452,
+        0.6138105905687237
+       ],
+       [
+        0.1406599615222501,
+        0.6000729052864032
+       ],
+       [
+        0.1336304984827484,
+        0.5849493743281875
+       ],
+       [
+        0.07708333333333334,
+        0.6785185185185185
+       ],
+       [
+        0.10041666666666667,
+        0.5462962962962963
+       ],
+       [
+        0.07708333333333334,
+        0.41407407407407404
+       ]
+      ],
+      "feather": 0.002,
+      "invert": true
+     },
+     {
+      "id": "Muu4wu015aa",
+      "points": [
+       [
+        0.5308333333333334,
+        0.24314814814814817
+       ],
+       [
+        0.5264583333333334,
+        0.2625925925925926
+       ],
+       [
+        0.525,
+        0.2937037037037037
+       ],
+       [
+        0.53375,
+        0.3325925925925926
+       ],
+       [
+        0.55125,
+        0.3792592592592593
+       ],
+       [
+        0.56,
+        0.4337037037037037
+       ],
+       [
+        0.5570833333333333,
+        0.48814814814814816
+       ],
+       [
+        0.5454166666666667,
+        0.5425925925925926
+       ],
+       [
+        0.53375,
+        0.5814814814814815
+       ],
+       [
+        0.5366666666666667,
+        0.600925925925926
+       ],
+       [
+        0.5395833333333333,
+        0.6087037037037036
+       ],
+       [
+        0.48125,
+        0.6087037037037036
+       ],
+       [
+        0.4841666666666667,
+        0.600925925925926
+       ],
+       [
+        0.48708333333333337,
+        0.5814814814814815
+       ],
+       [
+        0.47541666666666665,
+        0.5425925925925926
+       ],
+       [
+        0.46375,
+        0.48814814814814816
+       ],
+       [
+        0.4608333333333333,
+        0.4337037037037037
+       ],
+       [
+        0.46958333333333335,
+        0.3792592592592593
+       ],
+       [
+        0.48708333333333337,
+        0.3325925925925926
+       ],
+       [
+        0.49583333333333335,
+        0.2937037037037037
+       ],
+       [
+        0.494375,
+        0.2625925925925926
+       ],
+       [
+        0.49,
+        0.24314814814814817
+       ]
+      ],
+      "feather": 0.002,
+      "invert": true
+     },
+     {
+      "id": "Muu4wu0166v",
+      "points": [
+       [
+        0.7139970511692292,
+        0.581438162583917
+       ],
+       [
+        0.7196128831744788,
+        0.5657185991876298
+       ],
+       [
+        0.7274531113755095,
+        0.5514117968754768
+       ],
+       [
+        0.7372756974928694,
+        0.5389594256763526
+       ],
+       [
+        0.7487774052198275,
+        0.5287459068625531
+       ],
+       [
+        0.7616031615307512,
+        0.5210865453534571
+       ],
+       [
+        0.7625,
+        0.5103703703703704
+       ],
+       [
+        0.7741666666666667,
+        0.4987037037037037
+       ],
+       [
+        0.7829166666666667,
+        0.48703703703703705
+       ],
+       [
+        0.7829166666666667,
+        0.4675925925925926
+       ],
+       [
+        0.8004166666666667,
+        0.4675925925925926
+       ],
+       [
+        0.8004166666666667,
+        0.48703703703703705
+       ],
+       [
+        0.8091666666666666,
+        0.4987037037037037
+       ],
+       [
+        0.8208333333333333,
+        0.5103703703703704
+       ],
+       [
+        0.821730171802582,
+        0.521086545353457
+       ],
+       [
+        0.8365035301365141,
+        0.5302224324595664
+       ],
+       [
+        0.849413720463568,
+        0.5427349888661226
+       ],
+       [
+        0.8599242678450754,
+        0.5581042630649964
+       ],
+       [
+        0.8675984130142071,
+        0.5756915944149155
+       ],
+       [
+        0.8966666666666666,
+        0.4987037037037037
+       ],
+       [
+        0.9141666666666667,
+        0.47148148148148145
+       ],
+       [
+        0.92,
+        0.48703703703703705
+       ],
+       [
+        0.89375,
+        0.5492592592592593
+       ],
+       [
+        0.8693362821641042,
+        0.6415248003790458
+       ],
+       [
+        0.863581968434967,
+        0.6575520458885785
+       ],
+       [
+        0.8555162377348892,
+        0.6720985455510806
+       ],
+       [
+        0.8453983292850765,
+        0.6846967628984992
+       ],
+       [
+        0.833553440988149,
+        0.6949417808594407
+       ],
+       [
+        0.8203622772999764,
+        0.7025043161270115
+       ],
+       [
+        0.806248813075222,
+        0.7071413025952371
+       ],
+       [
+        0.7916666666666666,
+        0.7087037037037037
+       ],
+       [
+        0.7770845202581114,
+        0.7071413025952371
+       ],
+       [
+        0.7629710560333571,
+        0.7025043161270116
+       ],
+       [
+        0.7497798923451844,
+        0.6949417808594407
+       ],
+       [
+        0.7379350040482568,
+        0.6846967628984992
+       ],
+       [
+        0.7278170955984443,
+        0.6720985455510806
+       ],
+       [
+        0.7197513648983663,
+        0.6575520458885785
+       ],
+       [
+        0.7139970511692292,
+        0.6415248003790459
+       ],
+       [
+        0.6895833333333333,
+        0.6464814814814815
+       ],
+       [
+        0.6720833333333334,
+        0.6153703703703703
+       ],
+       [
+        0.6720833333333334,
+        0.5725925925925925
+       ],
+       [
+        0.6866666666666668,
+        0.5453703703703704
+       ]
+      ],
+      "feather": 0.002,
+      "invert": true
+     }
+    ],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": false,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [],
+ "audience": {
+  "decks": []
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Duu4vkg06g2",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 120,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {}
+}

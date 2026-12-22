@@ -121,6 +121,15 @@ export class SceneView {
     renderer.render(this.scene, this.camera);
   }
 
+  /** Draws over what the target already holds (show-control cue pictures over a screen). */
+  renderOver(renderer: THREE.WebGLRenderer) {
+    const ac = renderer.autoClear;
+    renderer.autoClear = false;
+    renderer.clearDepth();
+    renderer.render(this.scene, this.camera);
+    renderer.autoClear = ac;
+  }
+
   /** Topmost interactive layer under scene point (x, y). */
   layerAt(x: number, y: number, f: Frame): LayerView | null {
     for (let i = this.order.length - 1; i >= 0; i--) {

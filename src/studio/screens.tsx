@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Layer, LayerType, Scene } from '../shared/model';
 import { clone, newId } from '../shared/model';
 import { LAYERS, LAYER, makeLayer, makeScene, scenesOf } from '../shared/defs';
+import { pluginHost } from '../engine/plugins';
 import { Engine } from '../engine/engine';
 import { doc, update, scene, sceneId, selection, selectedLayers, trying, live } from './state';
 import { LayerInspector, SceneInspector, patchLayer } from './inspector';
@@ -472,6 +473,19 @@ function Toolbar(p: { onFit: () => void; zoom: number; setZoom: (z: number) => v
     selection.value = [l.id];
     setMenu(false);
   };
+  const addPlugin = (key: string) => {
+    const x = pluginHost.layers.get(key);
+    if (!x) return;
+    const size = x.def.size ?? [640, 360];
+    const l = makeLayer('plugin', Math.round((s.width - size[0]) / 2), Math.round((s.height - size[1]) / 2));
+    Object.assign(l, { w: size[0], h: size[1], name: x.def.label });
+    l.props = { plugin: `pkg:${key}`, config: { ...(x.def.defaults ?? {}) } };
+    update((d) => void d.scenes.find((y) => y.id === s.id)!.layers.push(l));
+    selection.value = [l.id];
+    setMenu(false);
+  };
+  void pluginHost.rev.value;
+  const pluginLayers = [...pluginHost.layers.entries()];
   const groups = [...new Set(LAYERS.map((l) => l.group))];
   return (
     <div class="row" style={{ padding: '6px 8px', borderBottom: '1px solid var(--border)', background: 'var(--bg2)', position: 'relative' }}>
@@ -488,6 +502,16 @@ function Toolbar(p: { onFit: () => void; zoom: number; setZoom: (z: number) => v
               ))}
             </div>
           ))}
+          {pluginLayers.length > 0 && (
+            <div>
+              <h3>Plug-ins</h3>
+              {pluginLayers.map(([k, x]) => (
+                <button key={k} class="ghost" style={{ display: 'block', width: '100%', textAlign: 'left' }} title={`${x.def.help ?? ''} (plug-in ${x.plugin})`} onClick={() => addPlugin(k)}>
+                  <span style={{ display: 'inline-block', width: '20px' }}>{x.def.icon ?? '⧈'}</span>{x.def.label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       )}
       <span class="spacer" />

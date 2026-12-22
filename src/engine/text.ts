@@ -1,6 +1,7 @@
 // Text drawn with the browser's own shaping, so every script (Kannada, Devanagari, Tamil …)
 // renders correctly, then uploaded as a texture.
 
+import { pathText } from '../shared/datapath';
 import type { I18n } from '../shared/model';
 import { text as pick } from '../shared/model';
 
@@ -75,19 +76,28 @@ export function drawText(ctx: CanvasRenderingContext2D, value: string, x: number
   }
 }
 
-/** Replaces {variable} placeholders (and a few built-ins) with live values. */
+/** Replaces {variable} placeholders (and a few built-ins) with live values. Paths reach into
+ * outside data: {weather.current.temp}, {headlines[0].title}, {headlines[].title} (one per line). */
 export function interpolate(template: string, vars: Record<string, any>, extra: Record<string, string> = {}): string {
   if (!template.includes('{')) return template;
-  return template.replace(/\{([\w.\-]+)\}/g, (_, key: string) => {
+  return template.replace(/\{([\w.\-]+(?:\[-?\d*\][\w.\-]*)*)\}/g, (_, key: string) => {
     if (key in extra) return extra[key];
     if (key === 'time') return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     if (key === 'date') return new Date().toLocaleDateString();
-    const v = vars[key];
-    if (v === undefined || v === null) return '';
-    if (typeof v === 'number') return Number.isInteger(v) ? String(v) : String(Math.round(v * 1000) / 1000);
-    if (Array.isArray(v)) return String(v.length);
-    return String(v);
+    if (!(key in vars)) {
+      const at = key.search(/[.[]/);
+      if (at > 0 && key.slice(0, at) in vars) return pathText(vars[key.slice(0, at)], key.slice(at), shown);
+    }
+    return shown(vars[key]);
   });
+}
+
+function shown(v: unknown): string {
+  if (v === undefined || v === null) return '';
+  if (typeof v === 'number') return Number.isInteger(v) ? String(v) : String(Math.round(v * 1000) / 1000);
+  if (Array.isArray(v)) return String(v.length);
+  if (typeof v === 'object') return JSON.stringify(v);
+  return String(v);
 }
 
 export function localText(v: I18n | undefined, lang: string): string {

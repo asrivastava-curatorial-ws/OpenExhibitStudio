@@ -43,7 +43,7 @@ function App() {
       else if (m.t === 'rejoin') { store.clear(c); setJoined(false); }
       else if (m.t === 'view') { setView(m.view); setJoined(true); }
       else if (m.t === 'gone') { setGone(m.error); sock.current?.close(); }
-      else if (m.t === 'error') { setError(m.error); setTimeout(() => setError(''), 3500); }
+      else if (m.t === 'error') { setError(m.error); setTimeout(() => setError(''), 3500); if (!store.get(c)?.pid) sock.current?.close(); }
       else if (m.t === 'asked') { setError('Question sent ✓'); setTimeout(() => setError(''), 2500); }
     }, (s) => {
       const saved = store.get(c);
@@ -57,17 +57,24 @@ function App() {
   }, [code]);
 
   useEffect(() => {
-    document.body.classList.toggle('light', view?.theme === 'light' || info?.theme === 'light');
+    const theme = view?.theme || info?.theme || 'dark';
+    document.body.classList.toggle('light', theme === 'light' || theme === 'paper');
+    document.body.dataset.theme = theme;
   }, [view, info]);
 
   const send = (m: any) => sock.current?.send(m);
   const now = sock.current?.clock.now() ?? Date.now();
 
   if (gone) return <div class="phone center"><h1>Thank you!</h1><p class="muted">{gone}</p><button class="big" onClick={() => location.reload()}>Join another session</button></div>;
-  if (!joined) return <JoinForm code={code} setCode={setCode} info={info} onJoin={(j) => { store.set(code, { name: j.name, team: j.team, avatar: j.avatar }); connect(code, j); }} />;
+  if (!joined && error) return <div class="phone"><div class="card" style={{ borderColor: 'var(--yellow)', margin: '8px 0' }}>{error}</div><JoinForm code={code} setCode={setCode} info={info} onJoin={(j) => { setError(''); store.set(code, { name: j.name, team: j.team, avatar: j.avatar, fields: j.fields }); connect(code, j); }} /></div>;
+  if (!joined) return <JoinForm code={code} setCode={setCode} info={info} onJoin={(j) => { store.set(code, { name: j.name, team: j.team, avatar: j.avatar, fields: j.fields }); connect(code, j); }} />;
   if (!view) return <div class="phone center"><h1>Joining…</h1></div>;
+  // The slide's own background, as on the big screen.
+  const design = view.slide?.design ?? {};
+  const look = design.image ? { backgroundImage: `linear-gradient(rgba(0,0,0,${design.dim ?? 0.45}), rgba(0,0,0,${design.dim ?? 0.45})), url(${design.image})`, backgroundSize: 'cover', backgroundPosition: 'center', color: design.text || '#fff' }
+    : design.background ? { background: design.background, color: design.text || undefined } : design.text ? { color: design.text } : {};
   return (
-    <div class="phone">
+    <div class="phone" style={look}>
       {!connected && <div class="pill red" style={{ marginBottom: '8px' }}>Reconnecting…</div>}
       <div class="row" style={{ marginBottom: '6px' }}>
         <span style={{ fontSize: '26px' }}>{view.me?.avatar}</span>
@@ -81,14 +88,17 @@ function App() {
   );
 }
 
-function JoinForm(p: { code: string; setCode: (c: string) => void; info: any; onJoin: (j: { name: string; team: string; avatar: string }) => void }) {
+function JoinForm(p: { code: string; setCode: (c: string) => void; info: any; onJoin: (j: { name: string; team: string; avatar: string; fields: Record<string, string> }) => void }) {
   const saved = store.get(p.code) ?? {};
   const [name, setName] = useState(saved.name ?? '');
   const [team, setTeam] = useState(saved.team ?? '');
   const [avatar, setAvatar] = useState(saved.avatar ?? AVATARS[Math.floor(Math.random() * AVATARS.length)]);
+  const [fields, setFields] = useState<Record<string, string>>(saved.fields ?? {});
   const info = p.info;
-  const ok = p.code.length === 6;
-  const wrong = info?.active && ok && info.code !== p.code;
+  const form: { id: string; label: string; kind: string; options?: string[]; required?: boolean }[] = info?.active ? info.form ?? [] : [];
+  const missing = form.some((f) => f.required && !(fields[f.id] ?? '').trim());
+  const ok = p.code.length === 6 && !missing;
+  const wrong = info?.active && p.code.length === 6 && info.code !== p.code;
   return (
     <div class="phone">
       <h1>{info?.active ? info.title : 'Live session'}</h1>
@@ -108,10 +118,22 @@ function JoinForm(p: { code: string; setCode: (c: string) => void; info: any; on
           </div>
         </div>
       )}
+      {form.map((f) => (
+        <label key={f.id} class="field"><span>{f.label}{f.required ? ' *' : ''}</span>
+          {f.kind === 'choice' ? (
+            <select value={fields[f.id] ?? ''} onChange={(e) => setFields({ ...fields, [f.id]: e.currentTarget.value })}>
+              <option value="">Choose…</option>
+              {(f.options ?? []).map((o) => <option key={o} value={o}>{o}</option>)}
+            </select>
+          ) : (
+            <input {...({ type: f.kind === 'email' ? 'email' : f.kind === 'number' ? 'number' : 'text', inputMode: f.kind === 'number' ? 'decimal' : 'text' } as any)} maxLength={80} value={fields[f.id] ?? ''} onInput={(e) => setFields({ ...fields, [f.id]: e.currentTarget.value })} />
+          )}
+        </label>
+      ))}
       <div class="field"><span>Pick an avatar</span>
         <div class="avatars">{AVATARS.map((a) => <button key={a} class={a === avatar ? 'on' : ''} onClick={() => setAvatar(a)}>{a}</button>)}</div>
       </div>
-      <button class="big primary" style={{ marginTop: '12px' }} disabled={!ok || wrong || info?.locked} onClick={() => p.onJoin({ name: name.trim(), team, avatar })}>Join</button>
+      <button class="big primary" style={{ marginTop: '12px' }} disabled={!ok || wrong || info?.locked} onClick={() => p.onJoin({ name: name.trim(), team, avatar, fields })}>Join</button>
       <p class="hint center" style={{ marginTop: '14px' }}>Your answers stay on this museum computer and are deleted after the session.</p>
     </div>
   );
@@ -146,8 +168,18 @@ function Stage(p: { view: any; send: (m: any) => void; now: number }) {
       {s.body && <p style={{ whiteSpace: 'pre-wrap' }}>{s.body}</p>}
       {s.image && s.type !== 'pin' && <img src={s.image} style={{ maxWidth: '100%', maxHeight: '32vh', borderRadius: '10px', display: 'block', margin: '0 auto 10px' }} />}
       {open && !v.selfPaced && <Timer view={v} now={p.now} />}
-      {reveal && v.result && <div class="result" style={{ color: v.result.correct ? 'var(--green)' : 'var(--red)' }}>{v.result.correct ? `✓ Correct  +${Math.round(v.result.points)}` : '✗ Not this time'}</div>}
-      {reveal && !v.result && ['choice', 'multi', 'image-choice', 'type', 'number', 'order', 'match', 'categorise', 'pin'].includes(s.type) && <div class="result muted">No answer</div>}
+      {reveal && v.result && (
+        <div class={`verdict ${v.result.correct ? 'good' : v.result.partial ? 'part' : 'bad'}`}>
+          <div class="big-mark">{v.result.correct ? '✓' : v.result.partial ? '½' : '✗'}</div>
+          <div>
+            <b>{v.result.correct ? 'Correct!' : v.result.partial ? `Partly right: ${Math.round(v.result.partial * 100)} %` : 'Incorrect'}</b>
+            {(v.result.correct || v.result.partial) && <div>+{Math.round(v.result.points)} points{v.result.bonus ? ` (with a streak bonus of ${Math.round(v.result.bonus)})` : ''}</div>}
+            {v.result.correct && (v.me?.streak ?? 0) >= 2 && <div>🔥 {v.me.streak} in a row</div>}
+            {!v.result.correct && answerText(s, v.answer) && <div>The answer: {answerText(s, v.answer)}</div>}
+          </div>
+        </div>
+      )}
+      {reveal && !v.result && ['choice', 'multi', 'image-choice', 'type', 'number', 'order', 'match', 'categorise', 'pin'].includes(s.type) && <div class="verdict none"><div class="big-mark">⏱</div><div><b>No answer this time</b>{answerText(s, v.answer) && <div>The answer: {answerText(s, v.answer)}</div>}</div></div>}
       <Answer view={v} send={p.send} answered={answered} open={open} reveal={reveal} />
       {v.explanation && (reveal || answered) && <div class="card" style={{ marginTop: '10px' }}>{v.explanation}</div>}
       {v.phase === 'closed' && <p class="muted center">Answers are closed.</p>}
@@ -165,7 +197,28 @@ function Answer(p: { view: any; send: (m: any) => void; answered: boolean; open:
   const disabled = !p.open || (p.answered && !['wordcloud', 'ideas'].includes(s.type));
   const correct: any = v.answer;
   switch (s.type) {
-    case 'choice': case 'image-choice': case 'poll':
+    case 'choice': case 'poll':
+      return (
+        <>
+          <div class="choices">
+            {s.options.map((o: any, i: number) => {
+              const chosen = mine?.option === i;
+              const right = p.reveal && Array.isArray(correct) && correct.includes(i);
+              const wrong = p.reveal && chosen && !right;
+              return (
+                <button key={i} class={`choice${chosen ? ' chosen' : ''}${right ? ' right' : ''}${wrong ? ' wrong' : ''}${(p.answered || p.reveal) && !chosen && !right ? ' dim' : ''}`} disabled={disabled} onClick={() => answer({ option: i })}>
+                  <span class="letter" style={{ background: TILE[i % TILE.length] }}>{'ABCDEFGH'[i]}</span>
+                  <span class="grow">{o.text}</span>
+                  {right && <span class="mark">✓</span>}
+                </button>
+              );
+            })}
+          </div>
+          {s.type === 'poll' && v.results?.counts && <Bars labels={s.options.map((o: any) => o.text)} values={v.results.counts} />}
+          {p.answered && p.open && <div class="sent">✓ Your answer is in. Waiting for the others…</div>}
+        </>
+      );
+    case 'image-choice':
       return (
         <>
           <div class="tiles">
@@ -179,8 +232,7 @@ function Answer(p: { view: any; send: (m: any) => void; answered: boolean; open:
               );
             })}
           </div>
-          {s.type === 'poll' && v.results?.counts && <Bars labels={s.options.map((o: any) => o.text)} values={v.results.counts} />}
-          {p.answered && p.open && <p class="muted center">Answer sent ✓</p>}
+          {p.answered && p.open && <div class="sent">✓ Your answer is in. Waiting for the others…</div>}
         </>
       );
     case 'multi': return <Multi s={s} mine={mine} disabled={disabled} correct={p.reveal ? correct : null} onSend={answer} />;
@@ -197,6 +249,15 @@ function Answer(p: { view: any; send: (m: any) => void; answered: boolean; open:
     case 'spinner': return <div class="card center"><div class="small muted">{(s.entries ?? []).length} on the wheel</div>{(s.winners ?? []).length > 0 && <div style={{ fontSize: '22px', marginTop: '6px' }}>🎉 {s.winners[s.winners.length - 1]}</div>}</div>;
     default: return null;
   }
+}
+
+/** The right answer in words, for the verdict. */
+function answerText(s: any, correct: any): string {
+  if (correct == null) return '';
+  if (['choice', 'multi', 'image-choice'].includes(s.type) && Array.isArray(correct)) return correct.map((i: number) => s.options?.[i]?.text ?? '').filter(Boolean).join(', ');
+  if (s.type === 'type') return String(correct);
+  if (s.type === 'number' && typeof correct === 'object') return `${correct.answer}${correct.tolerance ? ` ± ${correct.tolerance}` : ''}`;
+  return '';
 }
 
 function Bars(p: { labels: string[]; values: number[]; good?: number[] }) {

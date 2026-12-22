@@ -2,6 +2,7 @@
 
 import { CanvasLayer, clamp, type Frame, type PointerEv } from './base';
 import { drawText, roundRect, interpolate, localText } from '../text';
+import { scriptOf } from '../../shared/translit';
 
 export class SliderLayer extends CanvasLayer {
   interactive = true;
@@ -86,6 +87,13 @@ export class ToggleLayer extends CanvasLayer {
   }
 }
 
+/** The script visitors spell into: one chosen, or that of the language they picked ('auto'). */
+export function typingScript(choice: string | undefined, lang: string): string | undefined {
+  if (!choice) return undefined;
+  if (choice === 'auto') return scriptOf(lang) ?? undefined;
+  return choice;
+}
+
 export class InputLayer extends CanvasLayer {
   interactive = true;
   private editing: string | null = null;
@@ -111,6 +119,7 @@ export class InputLayer extends CanvasLayer {
     this.host.keyboard(true, {
       value: this.editing,
       maxLength: p.maxLength || 80,
+      script: typingScript(p.script, f.lang),
       submit: (v) => {
         this.editing = null;
         this.host.emit('change', this.layer.id, v);
@@ -137,6 +146,11 @@ export class DrawingLayer extends CanvasLayer {
     return Math.max(56, h * 0.12);
   }
 
+  /** Distance between pens: closer together when many would reach the buttons. */
+  private penStep(w: number, bar: number, n: number) {
+    return Math.min(bar * 0.9, (w - bar * 5) / Math.max(1, n));
+  }
+
   draw(ctx: CanvasRenderingContext2D, w: number, h: number, f: Frame) {
     const p = this.layer.props;
     const bar = this.bar(h);
@@ -152,17 +166,17 @@ export class DrawingLayer extends CanvasLayer {
     // Tool bar: pens, clear, send.
     ctx.fillStyle = '#161b22';
     ctx.fillRect(0, h - bar, w, bar);
-    const r = bar * 0.32;
+    const step = this.penStep(w, bar, colors.length);
+    const r = Math.min(bar * 0.32, step * 0.4);
     colors.forEach((c, i) => {
       ctx.beginPath();
-      ctx.arc(bar * 0.6 + i * bar * 0.9, h - bar / 2, r, 0, Math.PI * 2);
+      ctx.arc(bar * 0.15 + step * (i + 0.5), h - bar / 2, r, 0, Math.PI * 2);
       ctx.fillStyle = c;
       ctx.fill();
-      if (c === this.color) {
-        ctx.lineWidth = 4;
-        ctx.strokeStyle = '#58a6ff';
-        ctx.stroke();
-      }
+      // A ring shows the chosen pen; a faint one keeps dark pens visible on the bar.
+      ctx.lineWidth = c === this.color ? 4 : 2;
+      ctx.strokeStyle = c === this.color ? '#58a6ff' : '#484f58';
+      ctx.stroke();
     });
     const btn = (label: string, x: number, bg: string) => {
       roundRect(ctx, x, h - bar * 0.85, bar * 2.2, bar * 0.7, 10);
@@ -193,8 +207,9 @@ export class DrawingLayer extends CanvasLayer {
     if (e.y > this.h - bar) {
       if (e.type !== 'up') return;
       const colors: string[] = String(p.colors || '#111111').split(',').map((c) => c.trim()).filter(Boolean);
-      const i = Math.floor((e.x - bar * 0.15) / (bar * 0.9));
-      if (e.x < colors.length * bar * 0.9 + bar * 0.2 && colors[i]) this.color = colors[i];
+      const step = this.penStep(this.w, bar, colors.length);
+      const i = Math.floor((e.x - bar * 0.15) / step);
+      if (e.x >= bar * 0.15 && e.x < bar * 0.15 + colors.length * step && colors[i]) this.color = colors[i];
       else if (e.x > this.w - bar * 4.8 && e.x < this.w - bar * 2.6) this.clear(this.w, this.h - bar);
       else if (e.x > this.w - bar * 2.4) this.send(f);
       return;

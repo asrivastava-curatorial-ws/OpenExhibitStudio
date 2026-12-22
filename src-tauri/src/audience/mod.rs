@@ -2,7 +2,9 @@
 //! Phones, the presenter console and boards get pushed updates over WebSockets; the whole
 //! session is saved to SQLite after every change, so it resumes after a power cut.
 
+pub mod ai;
 pub mod room;
+pub mod words;
 
 use crate::core::{Core, CoreRef};
 use crate::server::{ApiResult, Q};
@@ -110,8 +112,8 @@ fn open_db(path: &PathBuf) -> anyhow::Result<rusqlite::Connection> {
 fn to_json(r: &Room) -> Value {
     json!({
         "code": r.code, "deck": r.deck, "index": r.index, "phase": r.phase.name(), "locked": r.locked, "started": r.started,
-        "participants": r.participants.iter().map(|p| json!({ "id": p.id, "key": p.key, "name": p.name, "team": p.team, "avatar": p.avatar, "joined": p.joined, "score": p.score, "index": p.index })).collect::<Vec<_>>(),
-        "answers": r.answers.iter().map(|a| json!({ "pid": a.pid, "slide": a.slide, "payload": a.payload, "correct": a.correct, "points": a.points, "ms": a.ms })).collect::<Vec<_>>(),
+        "participants": r.participants.iter().map(|p| json!({ "id": p.id, "key": p.key, "name": p.name, "team": p.team, "avatar": p.avatar, "joined": p.joined, "score": p.score, "index": p.index, "fields": p.fields, "streak": p.streak })).collect::<Vec<_>>(),
+        "answers": r.answers.iter().map(|a| json!({ "pid": a.pid, "slide": a.slide, "payload": a.payload, "correct": a.correct, "points": a.points, "ms": a.ms, "partial": a.partial, "bonus": a.bonus })).collect::<Vec<_>>(),
         "ideas": r.ideas.iter().map(|i| json!({ "id": i.id, "slide": i.slide, "pid": i.pid, "text": i.text, "votes": i.votes, "hidden": i.hidden })).collect::<Vec<_>>(),
         "questions": r.questions.iter().map(|q| json!({ "id": q.id, "pid": q.pid, "name": q.name, "text": q.text, "votes": q.votes, "approved": q.approved, "answered": q.answered, "hidden": q.hidden, "at": q.at })).collect::<Vec<_>>(),
         "spins": r.spins, "remaining": if r.deadline > 0.0 { Some(r.deadline - r.opened) } else { r.paused_left },
@@ -129,8 +131,9 @@ fn from_json(v: &Value, assets: HashMap<String, String>) -> Room {
         id: s(p, "id").into(), key: s(p, "key").into(), name: s(p, "name").into(), team: s(p, "team").into(), avatar: s(p, "avatar").into(),
         joined: p["joined"].as_u64().unwrap_or(0), score: p["score"].as_f64().unwrap_or(0.0), index: p["index"].as_u64().unwrap_or(0) as usize,
         last_react: 0.0, opened: 0.0, online: false,
+        fields: serde_json::from_value(p["fields"].clone()).unwrap_or_default(), streak: p["streak"].as_u64().unwrap_or(0) as u32,
     }).collect();
-    r.answers = util::arr(v, "answers").iter().map(|a| Answer { pid: s(a, "pid").into(), slide: s(a, "slide").into(), payload: a["payload"].clone(), correct: a["correct"].as_bool(), points: a["points"].as_f64().unwrap_or(0.0), ms: a["ms"].as_f64().unwrap_or(0.0) }).collect();
+    r.answers = util::arr(v, "answers").iter().map(|a| Answer { pid: s(a, "pid").into(), slide: s(a, "slide").into(), payload: a["payload"].clone(), correct: a["correct"].as_bool(), points: a["points"].as_f64().unwrap_or(0.0), ms: a["ms"].as_f64().unwrap_or(0.0), partial: a["partial"].as_f64(), bonus: a["bonus"].as_f64().unwrap_or(0.0) }).collect();
     r.ideas = util::arr(v, "ideas").iter().map(|i| Idea { id: s(i, "id").into(), slide: s(i, "slide").into(), pid: s(i, "pid").into(), text: s(i, "text").into(), votes: strs(&i["votes"]), hidden: i["hidden"].as_bool().unwrap_or(false) }).collect();
     r.questions = util::arr(v, "questions").iter().map(|q| Question { id: s(q, "id").into(), pid: s(q, "pid").into(), name: s(q, "name").into(), text: s(q, "text").into(), votes: strs(&q["votes"]), approved: q["approved"].as_bool().unwrap_or(false), answered: q["answered"].as_bool().unwrap_or(false), hidden: q["hidden"].as_bool().unwrap_or(false), at: q["at"].as_u64().unwrap_or(0) }).collect();
     r.spins = serde_json::from_value(v["spins"].clone()).unwrap_or_default();
@@ -148,8 +151,17 @@ fn deck_assets(core: &Core, deck: &Value) -> HashMap<String, String> {
     let Some(l) = ex.as_ref() else { return out };
     let assets = l.doc.get("assets").cloned().unwrap_or_default();
     let mut want = Vec::new();
+    if let Some(m) = deck.get("settings").and_then(|x| x.get("music")) {
+        for k in ["lobby", "questions", "leaderboard"] {
+            want.push(s(m, k).to_string());
+        }
+    }
     for sl in util::arr(deck, "slides") {
         want.push(s(sl, "image").to_string());
+        want.push(s(sl, "video").to_string());
+        if let Some(d) = sl.get("design") {
+            want.push(s(d, "image").to_string());
+        }
         for o in util::arr(sl, "options") {
             want.push(s(o, "image").to_string());
         }
@@ -275,8 +287,11 @@ pub fn admin_routes() -> Router<CoreRef> {
         .route("/api/aud/sessions", get(sessions))
         .route("/api/aud/cmd", post(command))
         .route("/api/aud/host", get(host_view))
+        .route("/api/aud/report", get(report_view))
         .route("/api/aud/export/{kind}", get(export))
         .route("/api/aud/export-file", post(export_file))
+        .route("/api/aud/ai/models", get(ai_models))
+        .route("/api/aud/ai/generate", post(ai_generate))
         .route("/ws/aud/host", get(ws_host))
 }
 
@@ -349,10 +364,18 @@ async fn host_view(State(core): State<CoreRef>) -> ApiResult {
     }))
 }
 
+async fn report_view(State(core): State<CoreRef>) -> ApiResult {
+    let g = core.audience.room.lock();
+    match g.as_ref() {
+        Some(r) => Ok(Json(r.report())),
+        None => Err(anyhow::anyhow!("No live session to report on").into()),
+    }
+}
+
 async fn info(State(core): State<CoreRef>) -> Json<Value> {
     let g = core.audience.room.lock();
     Json(match g.as_ref() {
-        Some(r) => json!({ "active": true, "code": r.code, "title": s(&r.deck, "title"), "theme": s(&r.settings, "theme"), "teams": r.settings.get("teams"), "anonymous": util::b(&r.settings, "anonymous", false), "locked": r.locked }),
+        Some(r) => json!({ "active": true, "code": r.code, "title": s(&r.deck, "title"), "theme": s(&r.settings, "theme"), "teams": r.settings.get("teams"), "anonymous": util::b(&r.settings, "anonymous", false), "locked": r.locked, "form": r.settings.get("joinForm").cloned().unwrap_or(json!([])) }),
         None => json!({ "active": false }),
     })
 }
@@ -367,6 +390,19 @@ async fn asset(State(core): State<CoreRef>, AxPath(id): AxPath<String>, req: Req
         Some(p) => crate::server::serve_path(PathBuf::from(p), req).await,
         None => (StatusCode::NOT_FOUND, "not part of the live session").into_response(),
     }
+}
+
+/// Studio: the local language models (Ollama) that can write questions.
+async fn ai_models() -> ApiResult {
+    match ai::models().await {
+        Ok(list) => Ok(Json(json!({ "models": list }))),
+        Err(e) => Ok(Json(json!({ "models": [], "error": e }))),
+    }
+}
+
+/// Studio: questions about a topic written by a local language model.
+async fn ai_generate(Json(b): Json<Value>) -> ApiResult {
+    ai::generate(&b).await.map(Json).map_err(|e| anyhow::anyhow!(e).into())
 }
 
 async fn export(State(core): State<CoreRef>, AxPath(kind): AxPath<String>) -> Response {
@@ -391,16 +427,19 @@ fn export_csv(core: &CoreRef, kind: &str) -> Option<(String, String)> {
     let r = g.as_ref()?;
     let mut out = String::from("\u{feff}");
     if kind.starts_with("answers") {
-        out.push_str("Participant,Team,Slide,Question,Type,Answer,Correct,Points,Seconds\n");
+        let form: Vec<(String, String)> = util::arr(&r.settings, "joinForm").iter().map(|x| (s(x, "id").to_string(), s(x, "label").to_string())).filter(|(id, _)| !id.is_empty()).collect();
+        out.push_str(&format!("Participant,Team,{}Slide,Question,Type,Answer,Correct,Points,Seconds\n", form.iter().map(|(_, l)| format!("{},", room::cell(l))).collect::<String>()));
         for a in &r.answers {
             let p = r.participants.iter().find(|p| p.id == a.pid);
+            let extra: String = form.iter().map(|(id, _)| format!("{},", room::cell(&p.and_then(|p| p.fields.get(id).cloned()).unwrap_or_default()))).collect();
             let (i, sl) = r.slides.iter().enumerate().find(|(_, sl)| s(sl, "id") == a.slide).map(|(i, sl)| (i + 1, sl.clone())).unwrap_or((0, json!({})));
             let row = [
                 p.map(|p| p.name.clone()).unwrap_or_default(), p.map(|p| p.team.clone()).unwrap_or_default(), i.to_string(), s(&sl, "title").to_string(),
                 s(&sl, "type").to_string(), room::describe(&sl, &a.payload), a.correct.map(|c| if c { "yes" } else { "no" }.to_string()).unwrap_or_default(),
                 a.points.to_string(), format!("{:.1}", a.ms / 1000.0),
             ];
-            out.push_str(&row.iter().map(|c| room::cell(c)).collect::<Vec<_>>().join(","));
+            let cells: Vec<String> = row.iter().map(|c| room::cell(c)).collect();
+            out.push_str(&format!("{},{},{}{}", cells[0], cells[1], extra, cells[2..].join(",")));
             out.push('\n');
         }
     } else {
@@ -576,7 +615,7 @@ async fn player(core: CoreRef, socket: WebSocket, code: String) {
                     let mut g = core.audience.room.lock();
                     let Some(r) = g.as_mut().filter(|r| r.code == code) else { break };
                     match s(&v, "t") {
-                        "join" => match r.join(s(&v, "name"), s(&v, "team"), s(&v, "avatar")) {
+                        "join" => match r.join(s(&v, "name"), s(&v, "team"), s(&v, "avatar"), v.get("fields").unwrap_or(&Value::Null)) {
                             Ok(p) => {
                                 pid = p.id.clone();
                                 let name = p.name.clone();

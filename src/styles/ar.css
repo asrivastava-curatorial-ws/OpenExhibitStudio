@@ -1,0 +1,35 @@
+/* AR workspace */
+.ar-ws { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.ar-empty { height: 100%; display: grid; place-items: center; }
+.ar-top { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-bottom: 1px solid var(--border); background: var(--bg2); flex-wrap: wrap; }
+.ar-top select { max-width: 220px; }
+.ar-top button.on { background: #1f6feb33; border-color: var(--accent); }
+.ar-sep { width: 1px; height: 22px; background: var(--border); margin: 0 4px; }
+.ar-main { flex: 1; display: grid; grid-template-columns: 250px minmax(0, 1fr) 320px; min-height: 0; }
+.ar-left { overflow: auto; background: var(--bg2); border-right: 1px solid var(--border); padding: 4px 6px 12px; }
+.ar-head { display: flex; justify-content: space-between; align-items: center; margin: 8px 2px 6px; }
+.ar-pick { display: flex; flex-direction: column; gap: 6px; padding: 6px; border: 1px dashed var(--border); border-radius: 8px; margin-bottom: 6px; }
+.ar-target { display: flex; gap: 8px; align-items: center; padding: 5px; border-radius: 8px; cursor: pointer; border: 1px solid transparent; }
+.ar-target:hover { background: #ffffff0a; }
+.ar-target.on { border-color: var(--accent); background: #1f6feb1a; }
+.ar-target img { width: 64px; height: 44px; object-fit: cover; border-radius: 4px; background: #010409; }
+.ar-name { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ar-stars { color: #e3b341; letter-spacing: 1px; }
+.ar-stars span { color: #484f58; }
+.ar-kinds { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+.ar-item { display: flex; gap: 8px; align-items: center; padding: 4px 6px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.ar-item:hover { background: #ffffff0a; }
+.ar-item.on { background: #f0883e22; outline: 1px solid #f0883e; }
+.ar-icon { width: 18px; text-align: center; color: var(--muted); }
+.ar-centre { position: relative; min-width: 0; min-height: 0; background: #10151c; overflow: hidden; touch-action: none; }
+.ar-centre canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ar-hint { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); pointer-events: none; }
+.ar-warn { position: absolute; left: 12px; right: 12px; top: 10px; padding: 8px 12px; border-radius: 8px; background: #9e6a0333; border: 1px solid #9e6a03; color: #f0d39a; font-size: 12px; pointer-events: none; }
+.ar-tip { position: absolute; left: 10px; bottom: 8px; padding: 3px 8px; border-radius: 6px; background: #0d1117cc; pointer-events: none; }
+.ar-side { overflow: auto; background: var(--bg2); border-left: 1px solid var(--border); padding: 8px 12px 18px; }
+.ar-phead { display: flex; align-items: center; gap: 6px; margin: 2px 0 8px; }
+.ar-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; }
+.ar-rating { margin: 8px 0; padding: 8px; border: 1px solid var(--border); border-radius: 8px; background: #0d1117; }
+.ar-rating .ar-stars { font-size: 18px; }
+.ar-qr { display: flex; gap: 16px; align-items: center; margin-top: 10px; }
+.ar-qr img { width: 180px; height: 180px; background: #fff; padding: 8px; border-radius: 8px; }

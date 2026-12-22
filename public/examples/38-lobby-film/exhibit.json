@@ -1,0 +1,1224 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "Xxmssrx04cq",
+ "title": "Lantern Coast lobby film",
+ "languages": [
+  "en"
+ ],
+ "assets": {
+  "A-lf-11": {
+   "id": "A-lf-11",
+   "name": "dawn-harbour.png",
+   "path": "assets/dawn-harbour.png",
+   "kind": "image",
+   "sha256": "6d3f4046c63d9c33371a4433dec4b3280cffaabcd95347caeb805eca8c051db6",
+   "size": 274993,
+   "width": 1280,
+   "height": 720
+  },
+  "A-lf-23": {
+   "id": "A-lf-23",
+   "name": "lamp-street.png",
+   "path": "assets/lamp-street.png",
+   "kind": "image",
+   "sha256": "c6721a8e2c2e9ea48cdbad1b0fda3402ac83e1e31bd46d513e7855c19b3977e6",
+   "size": 311348,
+   "width": 1280,
+   "height": 720
+  },
+  "A-lf-37": {
+   "id": "A-lf-37",
+   "name": "salt-meadow.png",
+   "path": "assets/salt-meadow.png",
+   "kind": "image",
+   "sha256": "f8953c2401a9bbf0d8e0d03aaef5a739db85e22230720f81bab0707bf19134ab",
+   "size": 242785,
+   "width": 1280,
+   "height": 720
+  },
+  "A-lf-53": {
+   "id": "A-lf-53",
+   "name": "night-light.png",
+   "path": "assets/night-light.png",
+   "kind": "image",
+   "sha256": "e8a95d2235f24725f26703f5edf416657d97e5287c3f0e6e5caff73b7fe3c973",
+   "size": 276351,
+   "width": 1280,
+   "height": 720
+  },
+  "A-lf-music": {
+   "id": "A-lf-music",
+   "name": "harbour-pad.wav",
+   "path": "assets/harbour-pad.wav",
+   "kind": "audio",
+   "sha256": "36dfab370a91c68d4bdf6af679b631baeaa9944a2435aedb34c28076b171e446",
+   "size": 1764044,
+   "duration": 40
+  }
+ },
+ "screens": [
+  {
+   "id": "Dxmssrx06fp",
+   "name": "Kiosk",
+   "width": 1920,
+   "height": 1080,
+   "start": "Sxmssrx05vt",
+   "idleSeconds": 0,
+   "wrap": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "Sxmssrx05vt",
+   "name": "Lobby screen",
+   "width": 1920,
+   "height": 1080,
+   "background": "#000000",
+   "layers": [
+    {
+     "id": "Lxmsvxt0n7a",
+     "type": "film",
+     "name": "Lobby film",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "film": "Fxmsvxt0cbr",
+      "timeline": "TLxmsvxt0a19",
+      "fit": "contain",
+      "autoplay": true,
+      "loop": true,
+      "sound": true,
+      "volume": 1,
+      "subtitles": "show",
+      "poster": 0
+     }
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  }
+ ],
+ "variables": [],
+ "rules": [],
+ "timelines": [],
+ "installation": {
+  "template": "Kiosk",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "Oxmssrx0720",
+    "name": "Touchscreen",
+    "node": "pc1",
+    "kind": "touch",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1920,
+     1080
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Dxmssrx06fp",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": true,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [],
+ "audience": {
+  "decks": []
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Dxmssrx06fp",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 0,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {},
+ "films": [
+  {
+   "id": "Fxmsvxt0cbr",
+   "name": "Lantern Coast",
+   "bins": [
+    {
+     "id": "Bxmsvxt0boj",
+     "name": "Master"
+    }
+   ],
+   "pool": [
+    {
+     "id": "Pxmsvxt0d1f",
+     "bin": "Bxmsvxt0boj",
+     "kind": "timeline",
+     "name": "Lobby film",
+     "timeline": "TLxmsvxt0a19"
+    },
+    {
+     "id": "P-lf-0",
+     "bin": "Bxmsvxt0boj",
+     "kind": "media",
+     "name": "Dawn over Gull Harbour",
+     "asset": "A-lf-11",
+     "rating": 4
+    },
+    {
+     "id": "P-lf-1",
+     "bin": "Bxmsvxt0boj",
+     "kind": "media",
+     "name": "The Street of Lamps",
+     "asset": "A-lf-23",
+     "rating": 4
+    },
+    {
+     "id": "P-lf-2",
+     "bin": "Bxmsvxt0boj",
+     "kind": "media",
+     "name": "The salt meadows",
+     "asset": "A-lf-37",
+     "rating": 4
+    },
+    {
+     "id": "P-lf-3",
+     "bin": "Bxmsvxt0boj",
+     "kind": "media",
+     "name": "The great lantern at night",
+     "asset": "A-lf-53",
+     "rating": 4
+    },
+    {
+     "id": "P-lf-music",
+     "bin": "Bxmsvxt0boj",
+     "kind": "media",
+     "name": "Harbour pad",
+     "asset": "A-lf-music"
+    }
+   ],
+   "timelines": [
+    {
+     "id": "TLxmsvxt0a19",
+     "name": "Lobby film",
+     "width": 1280,
+     "height": 720,
+     "fps": 25,
+     "df": false,
+     "startTc": 90000,
+     "tracks": [
+      {
+       "id": "Txmsvxt08pd",
+       "kind": "video",
+       "name": "V1",
+       "on": true
+      },
+      {
+       "id": "Txmsvxt0eex",
+       "kind": "video",
+       "name": "Titles",
+       "on": true
+      },
+      {
+       "id": "Txmsvxt0fen",
+       "kind": "video",
+       "name": "Look",
+       "on": true
+      },
+      {
+       "id": "Txmsvxt098y",
+       "kind": "audio",
+       "name": "A1",
+       "on": true,
+       "channels": 2,
+       "strip": {
+        "gain": 0,
+        "pan": 0
+       }
+      },
+      {
+       "id": "Txmsvxt0g41",
+       "kind": "subtitle",
+       "name": "Subtitles",
+       "on": true,
+       "lang": "en"
+      }
+     ],
+     "clips": [
+      {
+       "id": "C-lf-0",
+       "track": "Txmsvxt08pd",
+       "start": 0,
+       "length": 225,
+       "in": 0,
+       "src": {
+        "kind": "media",
+        "asset": "A-lf-11"
+       },
+       "name": "Dawn over Gull Harbour",
+       "video": {
+        "zoom": [
+         1,
+         1
+        ],
+        "pos": [
+         0,
+         0
+        ],
+        "rot": 0,
+        "anchor": [
+         0,
+         0
+        ],
+        "crop": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "opacity": 1,
+        "blend": "normal",
+        "fit": "fit",
+        "retime": "nearest",
+        "dynZoom": {
+         "on": true,
+         "from": [
+          0,
+          0,
+          1,
+          1
+         ],
+         "to": [
+          0.18,
+          0.12,
+          0.7,
+          0.7
+         ],
+         "ease": "smooth"
+        }
+       },
+       "grade": {
+        "nodes": [
+         {
+          "id": "Nxmsvxt0hmv",
+          "kind": "corrector",
+          "on": true,
+          "x": 80,
+          "y": 60,
+          "inputs": [
+           "src"
+          ],
+          "prim": {
+           "lift": [
+            0.02,
+            0,
+            -0.02,
+            0
+           ],
+           "gamma": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "gain": [
+            1.08,
+            1,
+            0.92,
+            1.05
+           ],
+           "offset": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "contrast": 1,
+           "pivot": 0.435,
+           "sat": 1,
+           "hue": 0,
+           "lumMix": 100,
+           "temp": 0,
+           "tint": 0,
+           "midDetail": 0,
+           "boost": 0,
+           "shadows": 0,
+           "highlights": 0
+          }
+         }
+        ],
+        "out": "Nxmsvxt0hmv"
+       }
+      },
+      {
+       "id": "C-lf-1",
+       "track": "Txmsvxt08pd",
+       "start": 200,
+       "length": 225,
+       "in": 0,
+       "src": {
+        "kind": "media",
+        "asset": "A-lf-23"
+       },
+       "name": "The Street of Lamps",
+       "video": {
+        "zoom": [
+         1,
+         1
+        ],
+        "pos": [
+         0,
+         0
+        ],
+        "rot": 0,
+        "anchor": [
+         0,
+         0
+        ],
+        "crop": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "opacity": 1,
+        "blend": "normal",
+        "fit": "fit",
+        "retime": "nearest",
+        "dynZoom": {
+         "on": true,
+         "from": [
+          0.25,
+          0.2,
+          0.7,
+          0.7
+         ],
+         "to": [
+          0,
+          0.05,
+          0.85,
+          0.85
+         ],
+         "ease": "smooth"
+        }
+       },
+       "grade": {
+        "nodes": [
+         {
+          "id": "Nxmsvxt0it9",
+          "kind": "corrector",
+          "on": true,
+          "x": 80,
+          "y": 60,
+          "inputs": [
+           "src"
+          ],
+          "prim": {
+           "lift": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "gamma": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "gain": [
+            1,
+            1,
+            1,
+            1
+           ],
+           "offset": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "contrast": 1.15,
+           "pivot": 0.435,
+           "sat": 1.25,
+           "hue": 0,
+           "lumMix": 100,
+           "temp": 0,
+           "tint": 0,
+           "midDetail": 0,
+           "boost": 0,
+           "shadows": 0,
+           "highlights": 0
+          }
+         }
+        ],
+        "out": "Nxmsvxt0it9"
+       },
+       "trans": {
+        "kind": "cross",
+        "frames": 25,
+        "align": "end",
+        "ease": "smooth"
+       }
+      },
+      {
+       "id": "C-lf-2",
+       "track": "Txmsvxt08pd",
+       "start": 400,
+       "length": 225,
+       "in": 0,
+       "src": {
+        "kind": "media",
+        "asset": "A-lf-37"
+       },
+       "name": "The salt meadows",
+       "video": {
+        "zoom": [
+         1,
+         1
+        ],
+        "pos": [
+         0,
+         0
+        ],
+        "rot": 0,
+        "anchor": [
+         0,
+         0
+        ],
+        "crop": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "opacity": 1,
+        "blend": "normal",
+        "fit": "fit",
+        "retime": "nearest",
+        "dynZoom": {
+         "on": true,
+         "from": [
+          0,
+          0.3,
+          0.6,
+          0.6
+         ],
+         "to": [
+          0.4,
+          0.25,
+          0.6,
+          0.6
+         ],
+         "ease": "smooth"
+        }
+       },
+       "grade": {
+        "nodes": [
+         {
+          "id": "Nxmsvxt0jp6",
+          "kind": "corrector",
+          "on": true,
+          "x": 80,
+          "y": 60,
+          "inputs": [
+           "src"
+          ],
+          "prim": {
+           "lift": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "gamma": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "gain": [
+            1,
+            1,
+            1,
+            1
+           ],
+           "offset": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "contrast": 1,
+           "pivot": 0.435,
+           "sat": 1,
+           "hue": 0,
+           "lumMix": 100,
+           "temp": 0.4,
+           "tint": 0,
+           "midDetail": 0,
+           "boost": 0,
+           "shadows": 0,
+           "highlights": -0.2
+          }
+         }
+        ],
+        "out": "Nxmsvxt0jp6"
+       },
+       "trans": {
+        "kind": "smooth",
+        "frames": 25,
+        "align": "end",
+        "ease": "smooth"
+       }
+      },
+      {
+       "id": "C-lf-3",
+       "track": "Txmsvxt08pd",
+       "start": 600,
+       "length": 225,
+       "in": 0,
+       "src": {
+        "kind": "media",
+        "asset": "A-lf-53"
+       },
+       "name": "The great lantern at night",
+       "video": {
+        "zoom": [
+         1,
+         1
+        ],
+        "pos": [
+         0,
+         0
+        ],
+        "rot": 0,
+        "anchor": [
+         0,
+         0
+        ],
+        "crop": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "opacity": 1,
+        "blend": "normal",
+        "fit": "fit",
+        "retime": "nearest",
+        "dynZoom": {
+         "on": true,
+         "from": [
+          0.1,
+          0.1,
+          0.8,
+          0.8
+         ],
+         "to": [
+          0.3,
+          0.05,
+          0.55,
+          0.55
+         ],
+         "ease": "smooth"
+        }
+       },
+       "grade": {
+        "nodes": [
+         {
+          "id": "Nxmsvxt0k9s",
+          "kind": "corrector",
+          "on": true,
+          "x": 80,
+          "y": 60,
+          "inputs": [
+           "src"
+          ],
+          "prim": {
+           "lift": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "gamma": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "gain": [
+            0.9,
+            0.95,
+            1.1,
+            0.9
+           ],
+           "offset": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "contrast": 1,
+           "pivot": 0.435,
+           "sat": 1,
+           "hue": 0,
+           "lumMix": 100,
+           "temp": 0,
+           "tint": 0,
+           "midDetail": 0,
+           "boost": 0,
+           "shadows": 0,
+           "highlights": 0
+          }
+         },
+         {
+          "id": "Nxmsvxt0ltq",
+          "kind": "corrector",
+          "on": true,
+          "x": 190,
+          "y": 60,
+          "inputs": [
+           "Nxmsvxt0k9s"
+          ],
+          "prim": {
+           "lift": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "gamma": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "gain": [
+            1,
+            1,
+            1,
+            0.6
+           ],
+           "offset": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "contrast": 1,
+           "pivot": 0.435,
+           "sat": 1,
+           "hue": 0,
+           "lumMix": 100,
+           "temp": 0,
+           "tint": 0,
+           "midDetail": 0,
+           "boost": 0,
+           "shadows": 0,
+           "highlights": 0
+          },
+          "windows": [
+           {
+            "id": "W-lamp",
+            "shape": "circle",
+            "on": true,
+            "invert": true,
+            "x": 0.5,
+            "y": 0.55,
+            "w": 0.55,
+            "h": 0.6,
+            "rot": 0,
+            "softIn": 0,
+            "softOut": 0.3
+           }
+          ],
+          "label": "vignette"
+         }
+        ],
+        "out": "Nxmsvxt0ltq"
+       },
+       "trans": {
+        "kind": "cross",
+        "frames": 25,
+        "align": "end",
+        "ease": "smooth"
+       }
+      },
+      {
+       "id": "C-lf-t1",
+       "track": "Txmsvxt0eex",
+       "start": 25,
+       "length": 100,
+       "in": 0,
+       "src": {
+        "kind": "title",
+        "title": {
+         "style": "text",
+         "text": "Lantern Coast",
+         "font": "Noto Sans",
+         "size": 110,
+         "weight": 700,
+         "color": "#ffffff",
+         "align": "centre",
+         "x": 0.5,
+         "y": 0.5,
+         "leading": 1.2,
+         "shadow": {
+          "color": "#000000",
+          "x": 0,
+          "y": 4,
+          "blur": 12
+         }
+        }
+       },
+       "name": "Opening title",
+       "fadeIn": 12,
+       "fadeOut": 12,
+       "video": {
+        "zoom": [
+         1,
+         1
+        ],
+        "pos": [
+         0,
+         0
+        ],
+        "rot": 0,
+        "anchor": [
+         0,
+         0
+        ],
+        "crop": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "opacity": 1,
+        "blend": "normal",
+        "fit": "fit",
+        "retime": "nearest"
+       }
+      },
+      {
+       "id": "C-lf-t2",
+       "track": "Txmsvxt0eex",
+       "start": 225,
+       "length": 125,
+       "in": 0,
+       "src": {
+        "kind": "title",
+        "title": {
+         "style": "lower-third",
+         "text": "Name Surname",
+         "font": "Noto Sans",
+         "size": 64,
+         "weight": 700,
+         "color": "#ffffff",
+         "align": "left",
+         "x": 0.08,
+         "y": 0.8,
+         "leading": 1.2,
+         "sub": "An invented coast, painted for this example",
+         "box": {
+          "color": "#1f6febcc",
+          "pad": 24,
+          "radius": 6
+         }
+        }
+       },
+       "name": "Lower third",
+       "video": {
+        "zoom": [
+         1,
+         1
+        ],
+        "pos": [
+         0,
+         0
+        ],
+        "rot": 0,
+        "anchor": [
+         0,
+         0
+        ],
+        "crop": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "opacity": 1,
+        "blend": "normal",
+        "fit": "fit",
+        "retime": "nearest"
+       }
+      },
+      {
+       "id": "C-lf-t3",
+       "track": "Txmsvxt0eex",
+       "start": 650,
+       "length": 175,
+       "in": 0,
+       "src": {
+        "kind": "title",
+        "title": {
+         "style": "scroll",
+         "text": "Credits\n\nA film by\nThe exhibition team",
+         "font": "Noto Sans",
+         "size": 56,
+         "weight": 500,
+         "color": "#ffffff",
+         "align": "centre",
+         "x": 0.5,
+         "y": 0.5,
+         "leading": 1.2,
+         "shadow": {
+          "color": "#000000",
+          "x": 0,
+          "y": 4,
+          "blur": 12
+         }
+        }
+       },
+       "name": "Credits",
+       "video": {
+        "zoom": [
+         1,
+         1
+        ],
+        "pos": [
+         0,
+         0
+        ],
+        "rot": 0,
+        "anchor": [
+         0,
+         0
+        ],
+        "crop": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "opacity": 1,
+        "blend": "normal",
+        "fit": "fit",
+        "retime": "nearest"
+       }
+      },
+      {
+       "id": "C-lf-look",
+       "track": "Txmsvxt0fen",
+       "start": 0,
+       "length": 825,
+       "in": 0,
+       "src": {
+        "kind": "adjustment"
+       },
+       "name": "Warm look",
+       "grade": {
+        "nodes": [
+         {
+          "id": "Nxmsvxt0mg7",
+          "kind": "corrector",
+          "on": true,
+          "x": 80,
+          "y": 60,
+          "inputs": [
+           "src"
+          ],
+          "prim": {
+           "lift": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "gamma": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "gain": [
+            1,
+            1,
+            1,
+            1
+           ],
+           "offset": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "contrast": 1,
+           "pivot": 0.435,
+           "sat": 1,
+           "hue": 0,
+           "lumMix": 100,
+           "temp": 0,
+           "tint": 0,
+           "midDetail": 0,
+           "boost": 0,
+           "shadows": 0,
+           "highlights": 0
+          },
+          "lut": "builtin:warm"
+         }
+        ],
+        "out": "Nxmsvxt0mg7"
+       },
+       "video": {
+        "zoom": [
+         1,
+         1
+        ],
+        "pos": [
+         0,
+         0
+        ],
+        "rot": 0,
+        "anchor": [
+         0,
+         0
+        ],
+        "crop": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "opacity": 1,
+        "blend": "normal",
+        "fit": "fit",
+        "retime": "nearest"
+       }
+      },
+      {
+       "id": "C-lf-s0",
+       "track": "Txmsvxt0g41",
+       "start": 38,
+       "length": 88,
+       "in": 0,
+       "src": {
+        "kind": "subtitle",
+        "text": "Every evening the coast lights its lamps."
+       }
+      },
+      {
+       "id": "C-lf-s1",
+       "track": "Txmsvxt0g41",
+       "start": 238,
+       "length": 113,
+       "in": 0,
+       "src": {
+        "kind": "subtitle",
+        "text": "One lamp for every boat still out at sea."
+       }
+      },
+      {
+       "id": "C-lf-s2",
+       "track": "Txmsvxt0g41",
+       "start": 450,
+       "length": 125,
+       "in": 0,
+       "src": {
+        "kind": "subtitle",
+        "text": "The meadows keep the salt the tide leaves behind."
+       }
+      },
+      {
+       "id": "C-lf-s3",
+       "track": "Txmsvxt0g41",
+       "start": 675,
+       "length": 113,
+       "in": 0,
+       "src": {
+        "kind": "subtitle",
+        "text": "And the great lantern turns until morning."
+       }
+      },
+      {
+       "id": "C-lf-music",
+       "track": "Txmsvxt098y",
+       "start": 0,
+       "length": 825,
+       "in": 0,
+       "src": {
+        "kind": "media",
+        "asset": "A-lf-music"
+       },
+       "name": "Harbour pad",
+       "audio": {
+        "gain": -3,
+        "pan": 0
+       },
+       "fadeIn": 50,
+       "fadeOut": 75
+      }
+     ],
+     "markers": [
+      {
+       "id": "MK-lf-0",
+       "f": 0,
+       "name": "Dawn over Gull Harbour",
+       "color": "#58a6ff"
+      },
+      {
+       "id": "MK-lf-1",
+       "f": 200,
+       "name": "The Street of Lamps",
+       "color": "#58a6ff"
+      },
+      {
+       "id": "MK-lf-2",
+       "f": 400,
+       "name": "The salt meadows",
+       "color": "#58a6ff"
+      },
+      {
+       "id": "MK-lf-3",
+       "f": 600,
+       "name": "The great lantern at night",
+       "color": "#58a6ff"
+      }
+     ],
+     "master": {
+      "gain": 0,
+      "pan": 0
+     },
+     "buses": [],
+     "loudness": -18,
+     "playhead": 0
+    }
+   ],
+   "current": "TLxmsvxt0a19",
+   "multicams": [],
+   "gallery": [],
+   "queue": [],
+   "settings": {
+    "width": 1280,
+    "height": 720,
+    "fps": 25,
+    "proxies": "auto",
+    "proxyHeight": 1080,
+    "useProxies": true
+   }
+  }
+ ]
+}

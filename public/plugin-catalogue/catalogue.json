@@ -1,0 +1,70 @@
+{
+  "name": "OpenExhibit examples",
+  "plugins": [
+    {
+      "id": "clock-and-date",
+      "name": "Clock and date",
+      "version": "1.0.0",
+      "description": "A clock layer, digital or analogue, with the date written in the visitor's language.",
+      "author": "OpenExhibit",
+      "license": "GPL-3.0-or-later",
+      "api": 1,
+      "permissions": [],
+      "url": "clock-and-date-1.0.0.oexplugin",
+      "sha256": "7ed2853635df8aa1cb4e4621e3829b1cb2e9fd04af00953013b73b83103bbf14"
+    },
+    {
+      "id": "countdown",
+      "name": "Countdown",
+      "version": "1.0.0",
+      "description": "A countdown layer: to a time of day (the next show) or for a few minutes from when the scene opens; it sends an event at zero.",
+      "author": "OpenExhibit",
+      "license": "GPL-3.0-or-later",
+      "api": 1,
+      "permissions": [],
+      "url": "countdown-1.0.0.oexplugin",
+      "sha256": "b0578b6dab891a0fd6ef35ca50530af04083191bd23676ec6a71586b1e6b1f12"
+    },
+    {
+      "id": "news-ticker",
+      "name": "News ticker",
+      "version": "1.0.0",
+      "description": "A scrolling line of text: your own words, or a list from outside data (headlines, today's events).",
+      "author": "OpenExhibit",
+      "license": "GPL-3.0-or-later",
+      "api": 1,
+      "permissions": [],
+      "url": "news-ticker-1.0.0.oexplugin",
+      "sha256": "1fe5bdfe71d0720f5b8e136447923fbea23e969c94e0d387047caac8c832c5e9"
+    },
+    {
+      "id": "opening-hours",
+      "name": "Opening hours",
+      "version": "1.0.0",
+      "description": "Keeps variables saying whether the museum is open now, when it opens and closes today, and how many minutes are left; the hours are set on each computer.",
+      "author": "OpenExhibit",
+      "license": "GPL-3.0-or-later",
+      "api": 1,
+      "permissions": [
+        "variables"
+      ],
+      "url": "opening-hours-1.0.0.oexplugin",
+      "sha256": "54601763ce915f1fe2c533b438a6c1b18210ffbd8407c49c0dd9e8dca0a7d0b1"
+    },
+    {
+      "id": "visitor-tally",
+      "name": "Visitor tally",
+      "version": "1.0.0",
+      "description": "Actions that count visitors (or presses, answers, plays) into a total kept on the computer, so it survives restarts; variables show the total and today's count.",
+      "author": "OpenExhibit",
+      "license": "GPL-3.0-or-later",
+      "api": 1,
+      "permissions": [
+        "variables",
+        "storage"
+      ],
+      "url": "visitor-tally-1.0.0.oexplugin",
+      "sha256": "1878d000b5c3a6ecdea6914f7aa931badbfba734ed644dd8a7c1dd585732de8e"
+    }
+  ]
+}

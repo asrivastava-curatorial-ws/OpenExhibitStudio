@@ -1,0 +1,579 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "Xucdry404e2",
+ "title": "Simulation station",
+ "languages": [
+  "en"
+ ],
+ "assets": {
+  "A-oscillation-lab": {
+   "id": "A-oscillation-lab",
+   "name": "oscillation-lab-1.0.0.simpack",
+   "path": "assets/oscillation-lab-1.0.0.simpack",
+   "kind": "simpack",
+   "sha256": "31b6e0c0817d2fc169f591d819a4b90f5a7e0fb7dd631dd6658dbecbaf34708a",
+   "size": 8175,
+   "sim": {
+    "id": "oscillation-lab",
+    "name": "Oscillation lab",
+    "version": "1.0.0",
+    "blurb": "Pull a mass on a spring or swing a pendulum, and find out what sets the rhythm of every swing.",
+    "category": "physics",
+    "entry": "main.js",
+    "plate": "plate.svg",
+    "science": "science.md",
+    "help": "help.md",
+    "author": "OpenExhibit examples",
+    "license": "GPL-3.0-or-later",
+    "minutes": 6,
+    "tags": [
+     "Guided",
+     "Plots"
+    ],
+    "scenes": [
+     {
+      "id": "spring",
+      "name": "Mass on a spring",
+      "blurb": "A mass hangs from a spring: pull it down and let go."
+     },
+     {
+      "id": "pendulum",
+      "name": "Pendulum",
+      "blurb": "A weight on a string swings under gravity, here or on other worlds."
+     }
+    ],
+    "sceneLabel": "Oscillator",
+    "root": ""
+   }
+  },
+  "A-planet-orbits": {
+   "id": "A-planet-orbits",
+   "name": "planet-orbits-1.0.0.simpack",
+   "path": "assets/planet-orbits-1.0.0.simpack",
+   "kind": "simpack",
+   "sha256": "acefdfff80715a8aaa3af4bef89b812bcbc3e11325d838b2d27bc4a7ec423b9a",
+   "size": 5906,
+   "sim": {
+    "id": "planet-orbits",
+    "name": "Planet orbits",
+    "version": "1.0.0",
+    "blurb": "Throw a planet around a star and discover Kepler's laws: ellipses, equal areas, and the rhythm of the years.",
+    "category": "space",
+    "entry": "main.js",
+    "plate": "plate.svg",
+    "science": "science.md",
+    "author": "OpenExhibit examples",
+    "license": "GPL-3.0-or-later",
+    "uses": [
+     "three"
+    ],
+    "minutes": 5,
+    "tags": [
+     "3D",
+     "Guided",
+     "Console"
+    ],
+    "root": ""
+   }
+  }
+ },
+ "screens": [
+  {
+   "id": "Ducdry506j1",
+   "name": "Kiosk",
+   "width": 1920,
+   "height": 1080,
+   "start": "Sucdry505tb",
+   "idleSeconds": 0,
+   "wrap": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "Sucdry505tb",
+   "name": "Menu",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Lucdrz10c5y",
+     "type": "text",
+     "name": "Simulation station",
+     "x": 0,
+     "y": 120,
+     "w": 1920,
+     "h": 140,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Simulation station"
+      },
+      "font": "Noto Sans",
+      "size": 96,
+      "weight": "600",
+      "color": "#e6edf3",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Lucdrz10das",
+     "type": "text",
+     "name": "Try the experiments: eve",
+     "x": 0,
+     "y": 270,
+     "w": 1920,
+     "h": 70,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Try the experiments: every result you find is counted below."
+      },
+      "font": "Noto Sans",
+      "size": 38,
+      "weight": "400",
+      "color": "#8b949e",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Lucdrz10eec",
+     "type": "button",
+     "name": "Oscillation lab",
+     "x": 340,
+     "y": 420,
+     "w": 560,
+     "h": 220,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Oscillation lab"
+      },
+      "font": "Noto Sans",
+      "size": 44,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#1f6feb",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Sucdrz0083e"
+      }
+     ]
+    },
+    {
+     "id": "Lucdrz10fl5",
+     "type": "button",
+     "name": "Planet orbits",
+     "x": 1020,
+     "y": 420,
+     "w": 560,
+     "h": 220,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Planet orbits"
+      },
+      "font": "Noto Sans",
+      "size": 44,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#8957e5",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Sucdrz10aiu"
+      }
+     ]
+    },
+    {
+     "id": "Lucdrz10grm",
+     "type": "text",
+     "name": "Experiments finished tod",
+     "x": 0,
+     "y": 760,
+     "w": 1920,
+     "h": 70,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Experiments finished today: {finished}"
+      },
+      "font": "Noto Sans",
+      "size": 40,
+      "weight": "600",
+      "color": "#3fb950",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Lucdrz10hl8",
+     "type": "text",
+     "name": "{note}",
+     "x": 0,
+     "y": 850,
+     "w": 1920,
+     "h": 70,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "{note}"
+      },
+      "font": "Noto Sans",
+      "size": 34,
+      "weight": "600",
+      "color": "#e3b341",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  },
+  {
+   "id": "Sucdrz0083e",
+   "name": "Oscillation lab",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Lucdrz109ma",
+     "type": "sim",
+     "name": "Oscillation lab",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "source": "pack:A-oscillation-lab",
+      "scene": "spring",
+      "back": {
+       "en": "‹ Menu"
+      },
+      "chrome": true,
+      "panel": "auto",
+      "dock": "auto",
+      "theme": "dark",
+      "textScale": 1,
+      "sound": true,
+      "volume": 0.8,
+      "idle": 120,
+      "attract": true,
+      "experiment": "",
+      "bridge": true
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Sucdry505tb"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  },
+  {
+   "id": "Sucdrz10aiu",
+   "name": "Planet orbits",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Lucdrz10bf0",
+     "type": "sim",
+     "name": "Planet orbits",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "source": "pack:A-planet-orbits",
+      "scene": "",
+      "back": {
+       "en": "‹ Menu"
+      },
+      "chrome": true,
+      "panel": "auto",
+      "dock": "auto",
+      "theme": "dark",
+      "textScale": 1,
+      "sound": true,
+      "volume": 0.8,
+      "idle": 120,
+      "attract": true,
+      "experiment": "",
+      "bridge": true
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Sucdry505tb"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  }
+ ],
+ "variables": [
+  {
+   "name": "finished",
+   "value": 0
+  },
+  {
+   "name": "period",
+   "value": 0
+  },
+  {
+   "name": "note",
+   "value": ""
+  }
+ ],
+ "rules": [
+  {
+   "id": "Rucdrz10iwe",
+   "name": "Count finished experiments",
+   "enabled": true,
+   "when": {
+    "type": "event",
+    "name": "experiment-finish"
+   },
+   "if": [],
+   "do": [
+    {
+     "type": "add",
+     "var": "finished",
+     "value": {
+      "value": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "Rucdrz10jsj",
+   "name": "Resonance found",
+   "enabled": true,
+   "when": {
+    "type": "event",
+    "name": "resonance"
+   },
+   "if": [],
+   "do": [
+    {
+     "type": "set",
+     "var": "note",
+     "value": {
+      "value": "Someone just found resonance in the oscillation lab!"
+     }
+    }
+   ]
+  }
+ ],
+ "timelines": [],
+ "installation": {
+  "template": "Kiosk",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "Oucdry507l2",
+    "name": "Touchscreen",
+    "node": "pc1",
+    "kind": "touch",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1920,
+     1080
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Ducdry506j1",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": true,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [],
+ "audience": {
+  "decks": []
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Ducdry506j1",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 300,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {}
+}

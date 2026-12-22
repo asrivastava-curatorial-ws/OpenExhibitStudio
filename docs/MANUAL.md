@@ -17,6 +17,13 @@
 15. [Keyboard](#15-keyboard)
 16. [Troubleshooting](#16-troubleshooting)
 
+More manuals: [Mixer](MIXER.md) · [Node networks](NODES.md) ([operators](NODE-OPERATORS.md)) ·
+[Mapping](MAPPING.md) · [DMX lights](LIGHTING.md) · [Live video in and out](VIDEO.md) ·
+[Timecode](TIMECODE.md) · [Circuits](CIRCUITS.md) · [Hardware](HARDWARE.md) ·
+[Outside data](DATA.md) · [Museum hub](HUB.md) · [Graphic design](DESIGN.md) · [Animation](ANIMATE.md) · [3D models](MODEL.md) ·
+[Dioramas](DIORAMA.md) · [Mechanics](MECHANICS.md) · [Planner](PLANNER.md) · [Plug-ins](PLUGINS.md) · [File format](FORMAT.md) ·
+[Architecture](ARCHITECTURE.md) · [Testing](TESTING.md)
+
 ---
 
 ## 1. Ideas in two minutes
@@ -40,21 +47,48 @@
 
 ## 2. Studio
 
-The rail on the left holds the workspaces (Ctrl+1…9):
+The rail on the left holds the workspaces in groups (Ctrl+1…9 open the first nine):
 
-| Workspace | For |
-|---|---|
-| Home | New exhibit (blank or from a layout), open a folder or `.oex`, recent exhibits, examples, import a 0.3 project |
-| Screens | Scenes of each screen, layers, the canvas editor and the inspector |
-| Interactions | When–If–Do rules, variables, an event trace while Try it runs |
-| Timeline | Cues, keyframe tracks and markers; transport while Try it runs |
-| Media | Every file of the exhibit: previews, where each is used, replace, PDF → pages, remove unused |
-| Installation | Screens, computers, outputs, 3D surfaces; Displays, Picture layout and 3D stage views |
-| Hardware | Devices and channels, connection on this computer, live values, arming, firmware |
-| Audience | Live audience decks and running a session (presenter console) |
-| Booth | Green-screen booth settings, camera keying, test shots, captures |
-| Book | Pages of a book screen, PDF → pages, page turning, printed-book detection |
-| Publish | Exhibit settings, plug-ins and apps, check, package, run here, send to Runners |
+| Group | Workspace | For |
+|---|---|---|
+| | Home | New exhibit (blank or from a layout), open a folder or `.oex`, recent exhibits, examples, import a 0.3 project |
+| Create | Screens | Scenes of each screen, layers, the canvas editor and the inspector |
+| | Interact | When–If–Do rules, variables, an event trace while Try it runs |
+| | Timeline | Cues, keyframe tracks and markers; transport while Try it runs |
+| | Media | Every file of the exhibit: previews, where each is used, replace, PDF → pages, remove unused; *Edit in Model*, *Edit in Animate* |
+| | Design | Panels, labels, posters, maps and signs: vector drawing, page layout, print-ready PDF, print merge; pages on screens — [DESIGN.md](DESIGN.md) |
+| | Animate | Vector animations with a timeline, symbols and actions; SWF import; HTML export — [ANIMATE.md](ANIMATE.md) |
+| | Sketch | Creative coding in p5.js: sketches for scenes and the Mixer that talk to the exhibit — [SKETCH.md](SKETCH.md) |
+| | Hologram | Content for pyramids, Pepper's ghost, LED fans, light-field displays and gauze — [HOLOGRAM.md](HOLOGRAM.md) |
+| | Sandbox | Hands-on 2D physics for kiosks and tables, with visitor tools and lessons — [SANDBOX.md](SANDBOX.md) |
+| | Tours | 360° virtual tours with hotspots, sounds, floor plans and a skin; web page export — [TOURS.md](TOURS.md) |
+| | Sky | Planetarium for any place and time, shows in steps, fulldome masters — [SKY.md](SKY.md) |
+| | Model | Editing imported 3D models: objects, meshes, booleans, UVs, materials, lights — [MODEL.md](MODEL.md) |
+| | Diorama | Printable modular diorama kits and museum scene dioramas — [DIORAMA.md](DIORAMA.md) |
+| | Mechanics | Parts from constrained sketches and features, assemblies that move (gears, linkages), 2D drawings; STEP, STL, DXF — [MECHANICS.md](MECHANICS.md) |
+| | AR | Pictures, videos, models, text and buttons on printed panels through visitors' phones — [AR.md](AR.md) |
+| | Story | A story world as a wiki, maps, timelines, family trees and relation graphs for kiosks — [STORY.md](STORY.md) |
+| | Film | Films for exhibits: media, cut, edit, composite, colour, sound and deliver pages; renders with FFmpeg; Film layers play timelines live — [FILM.md](FILM.md) |
+| Live | Mixer | Live visuals: decks of clips in layers and columns, effects, sources, crossfader, tempo, controllers — [MIXER.md](MIXER.md) |
+| | Cues | Show control: cue lists with GO for sound, video, text, lights, network, MIDI, timecode — [CUES.md](CUES.md) |
+| | Show | Media on a stage of displays along timelines, in step on every computer — [SHOW.md](SHOW.md) |
+| | Nodes | Node networks of operators (textures, channels, 3D, data) — [NODES.md](NODES.md) |
+| | Audience | Live audience decks (quizzes, polls, Q&A) and the presenter console |
+| | Booth | Green-screen booth settings, camera keying, test shots, captures |
+| | Passport | Visitor passports: stamps at stations, badges, points, take-home pages — [PASSPORT.md](PASSPORT.md) |
+| Devices | Circuits | Electronics-only exhibits: breadboard, program, simulator, upload — [CIRCUITS.md](CIRCUITS.md) |
+| | Motion | Animatronics: servos, steppers and lights on curves with sound and lip-sync — [MOTION.md](MOTION.md) |
+| | Hardware | Devices and channels, connection on this computer, live values, arming, firmware |
+| | Data | Outside data into variables; webhooks, MQTT and e-mail out — [DATA.md](DATA.md) |
+| Install | Planner | Floor plans of halls and fairs (booths, exhibitors, exhibits, services, paths) with checks for aisles, exits and access, a 3D walk and a stand finder; diagrams and org charts; build-up schedules — [PLANNER.md](PLANNER.md) |
+| | Install | Screens, computers, outputs, 3D surfaces; Displays, Picture layout and 3D stage views |
+| | Mapping | Projection in steps: arrange, camera calibration, content area, blending, slices, DMX lights — [MAPPING.md](MAPPING.md) |
+| | Hub | The museum's computers and projectors, schedule, issues, visitors, lights, analytics and the staff page — [HUB.md](HUB.md) |
+| Share | Book | Pages of a book screen, PDF → pages, page turning, printed-book detection |
+| | Publish | Exhibit settings, check, package, run here, send to Runners |
+| | Plug-ins | Your own layers, effects, sources, node operators, actions and tools — [PLUGINS.md](PLUGINS.md) |
+
+Workspaces added by plug-ins appear under *Plug-in tools*.
 
 The top bar shows the save state, undo/redo, **Find** (Ctrl+K — jump to any scene, layer,
 output, device, file …), problems to fix, **Try it** (F5) and **Save** (Ctrl+S; Ctrl+Shift+S
@@ -85,11 +119,29 @@ When the exhibit has several languages (Publish → Languages), text fields show
 language and the action *Set language* switches them. Write `{name}` in any text to show a
 variable, e.g. `Score: {score}`.
 
-Layer types: Text · Picture · Video · Sound · Shape (also invisible hotspots) · Button · Slider ·
-Switch · Text box (on-screen keyboard on touchscreens) · Drawing pad · Gallery · Gauge · Live
-chart · QR code (`{audience.url}` = live audience link) · Clock/timer · 3D model (GLB, glTF, OBJ) ·
-Globe · Solar system · Particles · Fractal · Camera (green screen or AI cut-out) · Live audience
-board · Booth panel · Web interactive · Plug-in.
+Indian languages need no special keyboard. The letter button beside a language's box (अ, ಕ, த …)
+opens a helper: spell the words in Roman letters ("namaste", "bengaLUru", "vaNakkam": aa or A for
+ā, T D N L for the retroflex letters, sh/Sh, x for kṣ, GY for jñ, M for the anusvara; ITRANS and
+IAST work too; `{English}` stays as typed) and the text appears in the language's script; or bring
+another language's text over (Hindi into Kannada script, Kannada into Devanagari …); the English box
+can write any of them in Roman letters (plain, IAST or ISO 15919). Devanagari, Bengali, Gurmukhi,
+Gujarati, Odia, Tamil, Telugu, Kannada and Malayalam are covered, on this computer only. On kiosks, a
+*Text box* or *Word cloud* can do the same for visitors (*Typing*: spell into the visitor's language
+or a chosen script): the on-screen keyboard shows the text in the script with the Roman letters under
+it, and its ABC key types letters as they are.
+
+Layer types, by the groups of the *Add layer* menu:
+
+| Group | Layers |
+|---|---|
+| Basic | Text · Shape (also invisible hotspots) |
+| Controls | Button · Slider · Switch · Text box (on-screen keyboard on touchscreens) · Drawing pad · Physics sandbox ([SANDBOX.md](SANDBOX.md)) |
+| Media | Picture · Video · Sound · 3D model (GLB, glTF, OBJ, STL, PLY, FBX, 3MF, Collada; its animation, starting view and zoom) · Gaussian splat (3D capture) · Animation ([ANIMATE.md](ANIMATE.md)) · Sketch ([SKETCH.md](SKETCH.md)) · Hologram ([HOLOGRAM.md](HOLOGRAM.md)) · Virtual tour ([TOURS.md](TOURS.md)) · Film ([FILM.md](FILM.md)) · SWF movie · Shockwave movie |
+| Data | Gallery · Gauge · Live chart · Oscilloscope (ExpEYES) · QR code (`{audience.url}` = live audience link) · Clock / timer |
+| Live | Camera (green screen or AI cut-out) · Live audience board · Booth panel · Mixer composition ([MIXER.md](MIXER.md)) · Node network ([NODES.md](NODES.md)) · Live stream ([VIDEO.md](VIDEO.md)) · Augmented reality ([AR.md](AR.md)) |
+| Museum apps | Media playlist · Media browser · Timelapse viewer · Timeline explorer · Before / after · Word cloud · Voting kiosk · Information station · Data feed (these nine in [HUB.md](HUB.md)) · Passport station ([PASSPORT.md](PASSPORT.md)) · Story explorer ([STORY.md](STORY.md)) · Simulation ([SIMULATIONS.md](SIMULATIONS.md)) · Floor plan finder ([PLANNER.md](PLANNER.md)) · Design page ([DESIGN.md](DESIGN.md)) |
+| Science | Sky (planetarium) · Fulldome master ([SKY.md](SKY.md)) · Animatronic figure ([MOTION.md](MOTION.md)) · Globe · Solar system · Particles · Fractal |
+| Extend | Web interactive · Plug-in ([PLUGINS.md](PLUGINS.md)) |
 
 Videos and sounds can **follow a timeline**: they stay frame-locked to it on every output and
 every computer.
@@ -173,7 +225,8 @@ Every output has (Installation inspector or Runner Setup):
   (Shift ×10, Alt ¼), Tab selects the next, Shift while dragging is fine control, double-click
   resets a grid point.
 * **Masks** — polygons that black out parts of the output (doors, frames, irregular screens);
-  *keep inside* for round or shaped screens; soft edges.
+  *keep inside* for round or shaped screens, and several *keep inside* masks for one projector
+  lighting several objects (it lights what is inside any of them); soft edges.
 * **Blending** — *Automatic* computes, for every pixel, how much light each projector should give
   so the sum is even (a partition of unity with smooth S-curves, then projector gamma). It covers
   side-by-side rows, columns, grids with four-way corners, 360° rings across the seam, stacked
@@ -189,6 +242,12 @@ Every output has (Installation inspector or Runner Setup):
 Typical order on site: displays and resolution → corner pin each projector to the screen edges
 (grid pattern) → grid warp for curvature → check *White* and *Gradient* for an even blend →
 adjust gamma/curve → colour match → black level lift last.
+
+The **Mapping** workspace gathers this work in steps and adds camera calibration: a webcam or
+phone measures where each projector's pixels land on flat, curved, dome and ring screens and
+works out warps, blends and brightness matching; *Pick points* aims projectors at 3D objects;
+*Slices* map objects piece by piece; DMX lights take their colours from the picture. See
+[MAPPING.md](MAPPING.md).
 
 ## 7. Camera alignment
 
@@ -245,7 +304,14 @@ Studio pairs the same way (Publish → Send to Runners) and sends new versions w
 
 ## 10. Live audience
 
-**Audience → Slides**: decks of slides. Quiz slides score (faster answers earn more with *speed
+**Audience** opens the deck editor: slides down the left (**＋ New slide** picks a type), the
+slide in the middle as the board will show it with a phone beside it showing what visitors see,
+and **Content** and **Design** on the right — a theme for all slides (Dark, Light, Aurora, Ocean,
+Sunset, Forest, Paper) and, per slide, a background colour or picture, dimming and text colour.
+**Edit** and **Live session** switch between making the deck and running it; **▶ Present**
+starts a session straight away.
+
+Quiz slides score (faster answers earn more with *speed
 bonus*): pick answer, pick answers, pick a picture, type answer (small typos accepted), number
 (± tolerance), correct order, match pairs, categorise, pin on image. Opinion slides: poll, word
 cloud, scales, ranking, brainstorm (with voting), Q&A. Present: content, spinner wheel. Each
@@ -254,11 +320,36 @@ board. *Import…* takes Aiken quiz text, CSV, PowerPoint (titles, text, first p
 (one picture per page). *Settings*: leaderboard after each question / at the end / never, speed
 bonus, self-paced, anonymous, reactions, Q&A, teams, light or dark board.
 
+* **New deck** starts blank or from a template: Science quiz, Icebreaker, Visitor feedback, Team
+  trivia, Workshop check-in, Exhibition opening.
+* **Content slides** have layouts: title, statement, bullet points, two columns (a line of `---`
+  between them), quote (the title is the quote, the text who said it), big number, text and
+  picture, full picture, and video (from the media, with its sound, on the big screen).
+* **Results charts** for pick-an-answer and poll slides: columns, bars, pie or donut.
+* **Scoring** (Settings): *partly right* answers to multiple-choice, order, match and sort questions
+  earn that share of the points; *streaks* — right answers in a row — earn a bonus (100 by default
+  for the second, up to five times that). Phones say “Partly right: 50 %” and “🔥 3 in a row”.
+* **Joining** (Settings): questions asked when people join besides their name — text, a choice from a
+  list, a number or an email, each required or not (school, class, age group…). The answers go
+  into the CSV export and the report.
+* **Friendly words** (Settings): offensive words in names, word clouds, ideas and questions are
+  masked (f***) or refused, or let through; a built-in list (English and Hindi in Latin letters,
+  look-alike letters and stretched words caught) plus the deck's own words.
+* **Music on the big screen** (Settings): tracks for the lobby, open questions and the leaderboard,
+  faded between, at a set volume.
+* **✦ Write questions…**: questions on a topic written by a language model running on this
+  computer (Ollama, if installed — nothing is sent anywhere): how many, which kinds (multiple
+  choice, true or false, several right answers, type the answer, a number), for whom, in which
+  language. Check them before a session.
+* **PowerPoint…** saves the deck as a .pptx file in the deck's colours, with its pictures and an
+  answer slide after each quiz question (to show or hand out without a live session).
+
 **Run a session**: choose the deck and the network address phones use (the museum Wi-Fi). The
 presenter console shows the board, one big **Next** (it does the sensible step: start, show
 results, leaderboard, next slide), timer pause and +10 s, stop answers, spin, people (online,
-answered, score, remove), Q&A moderation (show, answered, hide), idea moderation, scores, and
-CSV exports (every answer; summary). Keys: Space/→ next, ← back, R results, L leaderboard,
+answered, score, remove), Q&A moderation (show, answered, hide), idea moderation, scores,
+CSV exports (every answer; summary) and a **Report…** to print or save as PDF (people with their
+join answers and scores, teams, every slide with its results as a chart, the questions asked). Keys: Space/→ next, ← back, R results, L leaderboard,
 P pause. *Open board window* or `http://<address>/board` shows the board on any screen
 (`?view=join`, `?view=leaderboard`, `?view=qa`, `?theme=light`); the **Live audience board**
 layer shows it inside an exhibit — on a monitor, a blended wall or a dome.
@@ -327,7 +418,8 @@ Details for every transport and the OES1 protocol: [HARDWARE.md](HARDWARE.md).
 ## 14. Publishing and updating
 
 **Publish** has the exhibit settings (title, languages, visit reset, first timeline, hide the
-pointer), plug-ins and external apps, **Check** (missing files, broken references, outputs
+pointer), external apps (plug-in packages are managed in **Plug-ins** and travel inside the
+exhibit), **Check** (missing files, broken references, outputs
 without computers, quiz slides without answers …; click to go there), **Package** (one `.oex`
 file to copy by USB), **Run on this computer** (show on displays, start a Runner) and **Send to
 Runners** (pair once, then Send). Installed versions are kept on each Runner (the last three);
@@ -342,6 +434,10 @@ Runner home can roll back.
 | Warp handles | arrows 1 px (Shift ×10, Alt ¼), Tab next point, Shift-drag fine, double-click reset grid point |
 | Runner | F10 operator panel, F12 hardware off, F11 full screen (not kiosk) |
 | Presenter | Space/→ next, ← back, R results, L leaderboard, P pause |
+
+The 2.0 workspaces have their own keys, listed in their manuals: [Mixer](MIXER.md),
+[Nodes](NODES.md) (Tab adds an operator), [Design](DESIGN.md#keyboard), [Animate](ANIMATE.md) (the usual drawing-tool keys,
+F5–F8 for frames and symbols), [Model](MODEL.md) and [Diorama](DIORAMA.md).
 
 ## 16. Troubleshooting
 

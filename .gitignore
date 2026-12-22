@@ -8,3 +8,6 @@ src-tauri/gen/
 .DS_Store
 __pycache__/
 test-results/
+/public/vendor/ruffle/
+/public/vendor/dirplayer/
+src-tauri/binaries/

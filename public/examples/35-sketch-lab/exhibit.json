@@ -1,0 +1,737 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "Xuu4wu62boi",
+ "title": "Sketch lab",
+ "languages": [
+  "en"
+ ],
+ "assets": {},
+ "screens": [
+  {
+   "id": "Duu4wu62dvp",
+   "name": "Kiosk",
+   "width": 1920,
+   "height": 1080,
+   "start": "Suu4wu62ctx",
+   "idleSeconds": 0,
+   "wrap": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "Suu4wu62ctx",
+   "name": "Menu",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Luu4wu62fw3",
+     "type": "text",
+     "name": "Sketch lab",
+     "x": 120,
+     "y": 70,
+     "w": 1680,
+     "h": 120,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Sketch lab"
+      },
+      "font": "Noto Sans",
+      "size": 80,
+      "weight": "700",
+      "color": "#e6edf3",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4wu62gli",
+     "type": "text",
+     "name": "Three things to play wit",
+     "x": 160,
+     "y": 190,
+     "w": 1600,
+     "h": 70,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Three things to play with — several fingers at once."
+      },
+      "font": "Noto Sans",
+      "size": 32,
+      "weight": "400",
+      "color": "#8b949e",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4wu62l8e",
+     "type": "button",
+     "name": "Kaleidoscope",
+     "x": 120,
+     "y": 330,
+     "w": 533.3333333333334,
+     "h": 300,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": ""
+      },
+      "font": "Noto Sans",
+      "size": 36,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#161b22",
+      "pressed": "#21262d",
+      "radius": 22,
+      "image": "",
+      "border": "#a371f7"
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Suu4wu62icr"
+      }
+     ]
+    },
+    {
+     "id": "Luu4wu62mzi",
+     "type": "text",
+     "name": "Kaleidoscope",
+     "x": 150,
+     "y": 360,
+     "w": 473.33333333333337,
+     "h": 120,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Kaleidoscope"
+      },
+      "font": "Noto Sans",
+      "size": 50,
+      "weight": "700",
+      "color": "#a371f7",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4wu62n2f",
+     "type": "text",
+     "name": "Paint with light: every ",
+     "x": 160,
+     "y": 465,
+     "w": 453.33333333333337,
+     "h": 135,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Paint with light: every stroke is mirrored round the circle, and fades away."
+      },
+      "font": "Noto Sans",
+      "size": 28,
+      "weight": "400",
+      "color": "#8b949e",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4wu62sk3",
+     "type": "button",
+     "name": "Colour mixing",
+     "x": 693.3333333333334,
+     "y": 330,
+     "w": 533.3333333333334,
+     "h": 300,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": ""
+      },
+      "font": "Noto Sans",
+      "size": 36,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#161b22",
+      "pressed": "#21262d",
+      "radius": 22,
+      "image": "",
+      "border": "#3fb950"
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Suu4wu62pum"
+      }
+     ]
+    },
+    {
+     "id": "Luu4wu62tnf",
+     "type": "text",
+     "name": "Colour mixing",
+     "x": 723.3333333333334,
+     "y": 360,
+     "w": 473.33333333333337,
+     "h": 120,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Colour mixing"
+      },
+      "font": "Noto Sans",
+      "size": 50,
+      "weight": "700",
+      "color": "#3fb950",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4wu62uuh",
+     "type": "text",
+     "name": "Slide red, green and blu",
+     "x": 733.3333333333334,
+     "y": 465,
+     "w": 453.33333333333337,
+     "h": 135,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Slide red, green and blue light together and see what they make."
+      },
+      "font": "Noto Sans",
+      "size": 28,
+      "weight": "400",
+      "color": "#8b949e",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4wu62zjm",
+     "type": "button",
+     "name": "Tone figures",
+     "x": 1266.6666666666667,
+     "y": 330,
+     "w": 533.3333333333334,
+     "h": 300,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": ""
+      },
+      "font": "Noto Sans",
+      "size": 36,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#161b22",
+      "pressed": "#21262d",
+      "radius": 22,
+      "image": "",
+      "border": "#58a6ff"
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Suu4wu62w4m"
+      }
+     ]
+    },
+    {
+     "id": "Luu4wu630mh",
+     "type": "text",
+     "name": "Tone figures",
+     "x": 1296.6666666666667,
+     "y": 360,
+     "w": 473.33333333333337,
+     "h": 120,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Tone figures"
+      },
+      "font": "Noto Sans",
+      "size": 50,
+      "weight": "700",
+      "color": "#58a6ff",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Luu4wu631tc",
+     "type": "text",
+     "name": "Two tones draw one figur",
+     "x": 1306.6666666666667,
+     "y": 465,
+     "w": 453.33333333333337,
+     "h": 135,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Two tones draw one figure: find the ratios that make it stand still."
+      },
+      "font": "Noto Sans",
+      "size": 28,
+      "weight": "400",
+      "color": "#8b949e",
+      "align": "center",
+      "valign": "middle",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  },
+  {
+   "id": "Suu4wu62icr",
+   "name": "Kaleidoscope",
+   "width": 1920,
+   "height": 1080,
+   "background": "#000000",
+   "layers": [
+    {
+     "id": "Luu4wu62jr",
+     "type": "sketch",
+     "name": "Kaleidoscope",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "sketch": "Kuu4wu62h71",
+      "fit": "contain",
+      "background": true,
+      "interactive": true
+     }
+    },
+    {
+     "id": "Luu4wu62kkj",
+     "type": "button",
+     "name": "Back",
+     "x": 40,
+     "y": 30,
+     "w": 300,
+     "h": 80,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "‹ All of them"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#30363d",
+      "pressed": "#484f58",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Suu4wu62ctx"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.3
+   }
+  },
+  {
+   "id": "Suu4wu62pum",
+   "name": "Colour mixing",
+   "width": 1920,
+   "height": 1080,
+   "background": "#000000",
+   "layers": [
+    {
+     "id": "Luu4wu62qld",
+     "type": "sketch",
+     "name": "Colour mixing",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "sketch": "Kuu4wu62odn",
+      "fit": "contain",
+      "background": true,
+      "interactive": true
+     }
+    },
+    {
+     "id": "Luu4wu62rdy",
+     "type": "button",
+     "name": "Back",
+     "x": 40,
+     "y": 30,
+     "w": 300,
+     "h": 80,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "‹ All of them"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#30363d",
+      "pressed": "#484f58",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Suu4wu62ctx"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.3
+   }
+  },
+  {
+   "id": "Suu4wu62w4m",
+   "name": "Tone figures",
+   "width": 1920,
+   "height": 1080,
+   "background": "#000000",
+   "layers": [
+    {
+     "id": "Luu4wu62xli",
+     "type": "sketch",
+     "name": "Tone figures",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "sketch": "Kuu4wu62vok",
+      "fit": "contain",
+      "background": true,
+      "interactive": true
+     }
+    },
+    {
+     "id": "Luu4wu62y1l",
+     "type": "button",
+     "name": "Back",
+     "x": 40,
+     "y": 30,
+     "w": 300,
+     "h": 80,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "‹ All of them"
+      },
+      "font": "Noto Sans",
+      "size": 30,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#30363d",
+      "pressed": "#484f58",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "goto",
+       "scene": "Suu4wu62ctx"
+      }
+     ]
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.3
+   }
+  }
+ ],
+ "variables": [
+  {
+   "name": "slices",
+   "value": 6
+  },
+  {
+   "name": "ratio",
+   "value": "2:3"
+  }
+ ],
+ "rules": [],
+ "timelines": [],
+ "installation": {
+  "template": "Kiosk",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "Ouu4wu62eqt",
+    "name": "Touchscreen",
+    "node": "pc1",
+    "kind": "touch",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1920,
+     1080
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Duu4wu62dvp",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": true,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [],
+ "audience": {
+  "decks": []
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Duu4wu62dvp",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 240,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {},
+ "sketches": [
+  {
+   "id": "Kuu4wu62h71",
+   "name": "Kaleidoscope",
+   "files": [
+    {
+     "name": "sketch.js",
+     "text": "// Kaleidoscope light painting: drag a finger (or the mouse) and the stroke is drawn again in every\n// slice of the circle, mirrored, in light that adds up where strokes cross and fades slowly away.\n// Several fingers paint in several colours. Double-tap to start again. The number of slices follows\n// the exhibit variable \"slices\" (6 when it is not set); the buttons below the circle change it.\n\nlet paint;                 // the painting: strokes stay on it and fade\nlet hue = 200;\nconst last = new Map();    // where each finger was in the frame before\nconst CHOICES = [4, 6, 8, 12];\n\nfunction slices() {\n  const n = Number(exhibit.get('slices'));\n  return n >= 2 && n <= 24 ? Math.round(n) : 6;\n}\n\nfunction setup() {\n  createCanvas(1920, 1080);\n  paint = createGraphics(width, height);\n  paint.background(0);\n  textFont('Noto Sans');\n}\n\n/** The buttons for the number of slices: [x, y, w, h, n]. */\nfunction buttons() {\n  return CHOICES.map((n, i) => [width / 2 - 250 + i * 130, height - 92, 110, 64, n]);\n}\n\nfunction brush(x0, y0, x1, y1, hue) {\n  const n = slices();\n  const h = Math.round(hue) % 360; // CSS colours in p5 take whole degrees\n  const cx = width / 2, cy = height / 2;\n  const g = paint.drawingContext;\n  paint.push();\n  paint.blendMode(ADD);\n  paint.translate(cx, cy);\n  g.shadowBlur = 16;\n  g.shadowColor = `hsl(${h}, 100%, 50%)`;\n  paint.stroke(`hsla(${h}, 100%, 52%, 0.7)`);\n  paint.strokeWeight(6);\n  for (let i = 0; i < n; i++) {\n    paint.push();\n    paint.rotate((TWO_PI * i) / n);\n    paint.line(x0 - cx, y0 - cy, x1 - cx, y1 - cy);\n    paint.scale(1, -1); // the mirror image in the same slice\n    paint.line(x0 - cx, y0 - cy, x1 - cx, y1 - cy);\n    paint.pop();\n  }\n  g.shadowBlur = 0;\n  paint.pop();\n}\n\nfunction draw() {\n  // Light fades slowly, as on a long-exposure photograph.\n  paint.push();\n  paint.blendMode(BLEND);\n  paint.noStroke();\n  paint.fill(0, 0, 0, 7);\n  paint.rect(0, 0, width, height);\n  // Small fades leave a faint trace behind (they round away to nothing): take that off too, now and then.\n  if (frameCount % 4 === 0) {\n    paint.blendMode(DIFFERENCE);\n    paint.fill(2);\n    paint.rect(0, 0, width, height);\n  }\n  paint.pop();\n  hue = (hue + 0.5) % 360;\n  const fingers = touches.length ? touches : mouseIsPressed ? [{ x: mouseX, y: mouseY, id: 'mouse' }] : [];\n  const seen = new Set();\n  fingers.forEach((t, i) => {\n    seen.add(t.id);\n    const before = last.get(t.id);\n    if (before && !onButton(t.x, t.y)) brush(before.x, before.y, t.x, t.y, (hue + i * 110) % 360);\n    last.set(t.id, { x: t.x, y: t.y });\n  });\n  for (const id of [...last.keys()]) if (!seen.has(id)) last.delete(id);\n  image(paint, 0, 0);\n  // The slices, faintly, and the controls.\n  const n = slices();\n  stroke(255, 18);\n  strokeWeight(1);\n  for (let i = 0; i < n; i++) {\n    const a = (TWO_PI * i) / n;\n    line(width / 2, height / 2, width / 2 + cos(a) * 520, height / 2 + sin(a) * 520);\n  }\n  noStroke();\n  textAlign(CENTER, CENTER);\n  for (const [x, y, w, h, k] of buttons()) {\n    fill(k === n ? color(31, 111, 235) : color(22, 27, 34, 220));\n    rect(x, y, w, h, 12);\n    fill(230);\n    textSize(26);\n    text(`${k}`, x + w / 2, y + h / 2);\n  }\n  fill(139, 148, 158);\n  textSize(26);\n  textAlign(RIGHT, CENTER);\n  const [bx, by, , bh] = buttons()[0];\n  text('Slices', bx - 24, by + bh / 2);\n  textAlign(CENTER, TOP);\n  text('Draw with one finger or several: every stroke is mirrored round the circle', width / 2, 40);\n  textAlign(RIGHT, BOTTOM);\n  textSize(22);\n  text('Double-tap to start again', width - 40, height - 30);\n}\n\nfunction onButton(x, y) {\n  return buttons().some(([bx, by, w, h]) => x >= bx && x <= bx + w && y >= by && y <= by + h);\n}\n\nfunction mousePressed() {\n  for (const [x, y, w, h, n] of buttons()) {\n    if (mouseX >= x && mouseX <= x + w && mouseY >= y && mouseY <= y + h) exhibit.set('slices', n);\n  }\n}\n\nfunction doubleClicked() {\n  paint.background(0);\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "Kuu4wu62odn",
+   "name": "Colour mixing",
+   "files": [
+    {
+     "name": "sketch.js",
+     "text": "// Colour-mixing light wall: three pools of coloured light — red, green and blue — that visitors drag\n// about with their fingers (several at once). Where the pools overlap the light adds up: red and green\n// make yellow, green and blue cyan, blue and red magenta, and all three white. The mixes are named\n// where they appear.\n\nconst pools = [\n  { name: 'red', rgb: [255, 0, 0], x: 760, y: 420 },\n  { name: 'green', rgb: [0, 255, 0], x: 1160, y: 420 },\n  { name: 'blue', rgb: [0, 0, 255], x: 960, y: 740 },\n];\nconst R = 300;\nconst grab = new Map(); // finger id → pool and the offset from its centre\n\nconst MIXES = { 'red+green': 'yellow', 'green+blue': 'cyan', 'red+blue': 'magenta', 'red+green+blue': 'white' };\n\nfunction setup() {\n  createCanvas(1920, 1080);\n  textFont('Noto Sans');\n}\n\nfunction lightPool(p) {\n  const g = drawingContext;\n  const grad = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, R);\n  const [r, gg, b] = p.rgb;\n  grad.addColorStop(0, `rgba(${r},${gg},${b},1)`);\n  grad.addColorStop(0.55, `rgba(${r},${gg},${b},0.9)`);\n  grad.addColorStop(1, `rgba(${r},${gg},${b},0)`);\n  g.fillStyle = grad;\n  g.beginPath();\n  g.arc(p.x, p.y, R, 0, Math.PI * 2);\n  g.fill();\n}\n\nfunction draw() {\n  background(0);\n  // Fingers pick up the pool they touch and carry it.\n  const fingers = touches.length ? touches : mouseIsPressed ? [{ x: mouseX, y: mouseY, id: 'mouse' }] : [];\n  const down = new Set(fingers.map((f) => f.id));\n  for (const id of [...grab.keys()]) if (!down.has(id)) grab.delete(id);\n  for (const f of fingers) {\n    let g = grab.get(f.id);\n    if (!g) {\n      const taken = new Set([...grab.values()].map((x) => x.pool));\n      const near = pools.filter((p) => !taken.has(p) && dist(f.x, f.y, p.x, p.y) < R * 0.8).sort((a, b) => dist(f.x, f.y, a.x, a.y) - dist(f.x, f.y, b.x, b.y))[0];\n      if (!near) continue;\n      g = { pool: near, dx: near.x - f.x, dy: near.y - f.y };\n      grab.set(f.id, g);\n    }\n    g.pool.x = constrain(f.x + g.dx, R * 0.4, width - R * 0.4);\n    g.pool.y = constrain(f.y + g.dy, R * 0.4, height - R * 0.4);\n  }\n  blendMode(ADD);\n  for (const p of pools) lightPool(p);\n  blendMode(BLEND);\n  // Names where the pools overlap most.\n  noStroke();\n  textAlign(CENTER, CENTER);\n  textSize(30);\n  const pairs = [[0, 1], [1, 2], [0, 2]];\n  for (const [i, j] of pairs) {\n    const a = pools[i], b = pools[j];\n    if (dist(a.x, a.y, b.x, b.y) < R * 1.1) {\n      const c = pools[3 - i - j];\n      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;\n      if (dist(mx, my, c.x, c.y) > R * 0.7) {\n        fill(0, 160);\n        text(MIXES[`${a.name}+${b.name}`] ?? MIXES[`${b.name}+${a.name}`], mx, my);\n      }\n    }\n  }\n  const cx = (pools[0].x + pools[1].x + pools[2].x) / 3, cy = (pools[0].y + pools[1].y + pools[2].y) / 3;\n  if (pools.every((p) => dist(p.x, p.y, cx, cy) < R * 0.55)) {\n    fill(0, 170);\n    text('white', cx, cy);\n  }\n  fill(139, 148, 158);\n  textSize(26);\n  text('Slide the coloured lights together: what colour do two make? All three?', width / 2, height - 60);\n}\n"
+    }
+   ]
+  },
+  {
+   "id": "Kuu4wu62vok",
+   "name": "Tone figures",
+   "files": [
+    {
+     "name": "sketch.js",
+     "text": "// Two-axis tone figures: a point of light moves across with one tone and up and down with another.\n// When the two tones are in a simple ratio — 1:2, 2:3, 3:4 — the light traces a closed figure that\n// holds still, and the tones sound sweet together; a ratio slightly off makes the figure turn slowly,\n// as the tones beat. The left slider sets the tone across (left ear), the right one the tone up and\n// down (right ear); tap the speaker to hear them. The exhibit variable \"ratio\" says which ratio is set.\n\nconst BASE = 220;           // Hz of \"1\"\nlet a = 2, b = 3;           // the two numbers of the ratio\nlet detune = 0;             // a small offset that makes the figure turn\nlet phase = 0;\nlet audio = null;           // { ctx, oscA, oscB } once the speaker is tapped\nlet dragging = null;        // which slider a finger holds\nconst trail = [];\n\n/** Slider boxes: [x, y, w, h]. */\nconst sliderA = () => [140, 200, 90, 680];\nconst sliderB = () => [width - 230, 200, 90, 680];\nconst speaker = () => [width / 2 - 70, height - 140, 140, 90];\nconst offBox = () => [width / 2 - 230, height - 230, 460, 64];\n\nfunction setup() {\n  createCanvas(1920, 1080);\n  textFont('Noto Sans');\n  exhibit.set('ratio', `${a}:${b}`);\n}\n\nfunction inside([x, y, w, h], px, py) {\n  return px >= x && px <= x + w && py >= y && py <= y + h;\n}\n\n/** 1 … 8 from a height on a slider. */\nfunction valueAt(box, py) {\n  const [, y, , h] = box;\n  return constrain(round(map(py, y + h, y, 1, 8)), 1, 8);\n}\n\nfunction sound(on) {\n  if (on && !audio) {\n    const ctx = new AudioContext();\n    const make = (pan) => {\n      const o = ctx.createOscillator();\n      const g = ctx.createGain();\n      const p = ctx.createStereoPanner();\n      g.gain.value = 0.12;\n      p.pan.value = pan;\n      o.connect(g).connect(p).connect(ctx.destination);\n      o.start();\n      return o;\n    };\n    audio = { ctx, oscA: make(-0.8), oscB: make(0.8) };\n  } else if (!on && audio) {\n    audio.ctx.close();\n    audio = null;\n  }\n}\n\nfunction tune() {\n  if (!audio) return;\n  const t = audio.ctx.currentTime;\n  audio.oscA.frequency.setTargetAtTime(BASE * a, t, 0.03);\n  audio.oscB.frequency.setTargetAtTime(BASE * b * (1 + detune), t, 0.03);\n}\n\nfunction drawSlider(box, value, label, hueDeg) {\n  const [x, y, w, h] = box;\n  noStroke();\n  fill(22, 27, 34);\n  rect(x, y, w, h, 14);\n  for (let v = 1; v <= 8; v++) {\n    const yy = map(v, 1, 8, y + h - 30, y + 30);\n    fill(v === value ? color(`hsl(${hueDeg}, 90%, 60%)`) : color(48, 54, 61));\n    circle(x + w / 2, yy, v === value ? 46 : 16);\n    if (v === value) {\n      fill(13, 17, 23);\n      textSize(22);\n      textAlign(CENTER, CENTER);\n      text(v, x + w / 2, yy);\n    }\n  }\n  fill(139, 148, 158);\n  textSize(22);\n  textAlign(CENTER, TOP);\n  text(label, x + w / 2, y + h + 16);\n}\n\nfunction draw() {\n  background(13, 17, 23);\n  // The figure: x follows tone a, y tone b.\n  const cx = width / 2, cy = height / 2 - 10, r = 300;\n  // Slightly off, the two drift apart: the figure turns.\n  phase += detune * 2;\n  for (let k = 0; k < 6; k++) {\n    const t = (frameCount * 6 + k) / 360;\n    trail.push([cx + r * sin(TWO_PI * a * t * 0.5 + phase), cy + r * sin(TWO_PI * b * t * 0.5)]);\n  }\n  while (trail.length > 900) trail.shift();\n  noFill();\n  for (let i = 1; i < trail.length; i++) {\n    const k = i / trail.length;\n    stroke(`hsla(${Math.round(200 + 60 * k)}, 90%, ${Math.round(45 + 25 * k)}%, ${k.toFixed(3)})`);\n    strokeWeight(1 + 4 * k);\n    line(trail[i - 1][0], trail[i - 1][1], trail[i][0], trail[i][1]);\n  }\n  const head = trail[trail.length - 1];\n  noStroke();\n  fill(255);\n  circle(head[0], head[1], 16);\n  drawSlider(sliderA(), a, 'across', 200);\n  drawSlider(sliderB(), b, 'up and down', 30);\n  // Ratio, and the speaker.\n  textAlign(CENTER, CENTER);\n  fill(230);\n  textSize(44);\n  const simple = gcdOf(a, b) === 1 && max(a, b) <= 4;\n  text(`${a} : ${b}${detune ? '  (a little off)' : ''}`, width / 2, 90);\n  fill(simple && !detune ? color(63, 185, 80) : color(139, 148, 158));\n  textSize(24);\n  text(simple && !detune ? 'a simple ratio: the figure stands still' : detune ? 'slightly off: the figure turns, the tones beat' : 'try a simpler ratio', width / 2, 140);\n  const [sx, sy, sw, sh] = speaker();\n  fill(audio ? color(31, 111, 235) : color(22, 27, 34));\n  rect(sx, sy, sw, sh, 16);\n  fill(230);\n  textSize(30);\n  text(audio ? '🔊 on' : '🔈 off', sx + sw / 2, sy + sh / 2);\n  const [ox, oy, ow, oh] = offBox();\n  fill(detune ? color(31, 111, 235) : color(22, 27, 34));\n  rect(ox, oy, ow, oh, 14);\n  fill(230);\n  textSize(24);\n  text(detune ? 'slightly off: on' : 'put it slightly off', ox + ow / 2, oy + oh / 2);\n  // A finger on a slider moves it.\n  const f = touches.length ? touches[0] : mouseIsPressed ? { x: mouseX, y: mouseY } : null;\n  if (f && dragging) {\n    const v = valueAt(dragging === 'a' ? sliderA() : sliderB(), f.y);\n    if (dragging === 'a' && v !== a) a = v;\n    if (dragging === 'b' && v !== b) b = v;\n    tune();\n  }\n}\n\nfunction gcdOf(x, y) {\n  return y ? gcdOf(y, x % y) : x;\n}\n\nfunction mousePressed() {\n  if (inside(sliderA(), mouseX, mouseY)) dragging = 'a';\n  else if (inside(sliderB(), mouseX, mouseY)) dragging = 'b';\n  else if (inside(speaker(), mouseX, mouseY)) {\n    sound(!audio);\n    tune();\n  } else if (inside(offBox(), mouseX, mouseY)) {\n    detune = detune ? 0 : 0.004;\n    tune();\n  }\n}\n\nfunction mouseReleased() {\n  if (dragging) exhibit.set('ratio', `${a}:${b}`);\n  dragging = null;\n}\n"
+    }
+   ]
+  }
+ ]
+}

@@ -47,6 +47,8 @@ pub struct Transport {
     pub origin: f64,
     /// Position in seconds (while paused or stopped).
     pub pos: f64,
+    /// Its media cues are on the stage: played or moved since it was last stopped (a stopped timeline shows nothing).
+    pub shown: bool,
     #[serde(skip)]
     pub gen: u64,
 }
@@ -62,6 +64,10 @@ pub struct State {
     pub timelines: BTreeMap<String, Transport>,
     /// Media commands per layer: { cmd, at }.
     pub media: BTreeMap<String, Value>,
+    /// Show control: playheads, running cues (with show-clock times and envelopes) and light levels.
+    pub cues: Value,
+    /// Animatronics: what each rig plays ({ clip, start } with the show-clock start), for figures drawn on screens.
+    pub motion: Value,
     pub lang: String,
     #[serde(skip)]
     activity: HashMap<String, f64>,
@@ -126,6 +132,24 @@ const MAX_STEPS: usize = 512;
 const MAX_DEPTH: usize = 16;
 
 impl Session {
+    /// The cue engine's state (published when it changes).
+    pub fn set_cues(&self, v: Value) {
+        let mut st = self.state.lock();
+        st.cues = v;
+        st.rev += 1;
+        drop(st);
+        self.changed.notify_one();
+    }
+
+    /// What the animatronics play (published when it changes).
+    pub fn set_motion(&self, v: Value) {
+        let mut st = self.state.lock();
+        st.motion = v;
+        st.rev += 1;
+        drop(st);
+        self.changed.notify_one();
+    }
+
     pub fn snapshot(&self) -> Value {
         serde_json::to_value(&*self.state.lock()).unwrap_or(Value::Null)
     }
@@ -138,9 +162,11 @@ impl Session {
         st.vars = v.get("vars").and_then(Value::as_object).cloned().unwrap_or_default();
         st.screens = v.get("screens").and_then(|x| serde_json::from_value::<BTreeMap<String, ScreenStateIn>>(x.clone()).ok()).unwrap_or_default().into_iter().map(|(k, x)| (k, ScreenState { scene: x.scene, since: x.since, history: vec![] })).collect();
         st.layers = v.get("layers").and_then(|x| serde_json::from_value(x.clone()).ok()).unwrap_or_default();
-        st.timelines = v.get("timelines").and_then(|x| serde_json::from_value::<BTreeMap<String, TransportIn>>(x.clone()).ok()).unwrap_or_default().into_iter().map(|(k, t)| (k, Transport { playing: t.playing, origin: t.origin, pos: t.pos, gen: 0 })).collect();
+        st.timelines = v.get("timelines").and_then(|x| serde_json::from_value::<BTreeMap<String, TransportIn>>(x.clone()).ok()).unwrap_or_default().into_iter().map(|(k, t)| (k, Transport { playing: t.playing, origin: t.origin, pos: t.pos, shown: t.shown, gen: 0 })).collect();
         st.media = v.get("media").and_then(|x| serde_json::from_value(x.clone()).ok()).unwrap_or_default();
         st.lang = s(v, "lang").to_string();
+        st.cues = v.get("cues").cloned().unwrap_or(Value::Null);
+        st.motion = v.get("motion").cloned().unwrap_or(Value::Null);
         drop(st);
         self.changed.notify_one();
     }
@@ -167,6 +193,8 @@ struct TransportIn {
     origin: f64,
     #[serde(default)]
     pos: f64,
+    #[serde(default)]
+    shown: bool,
 }
 
 fn compile(doc: &Value) -> Model {
@@ -204,7 +232,7 @@ fn compile(doc: &Value) -> Model {
                 }
             }
             let ty = s(l, "type");
-            if matches!(ty, "slider" | "toggle" | "input" | "drawing") {
+            if matches!(ty, "slider" | "toggle" | "input" | "drawing" | "cloud" | "voting") {
                 let var = l.get("props").map(|p| s(p, "var")).unwrap_or("");
                 if !var.is_empty() {
                     m.layer_var.insert(id, (var.to_string(), ty.to_string()));
@@ -219,6 +247,10 @@ fn compile(doc: &Value) -> Model {
         let mut markers: Vec<(f64, String)> = arr(t, "markers").iter().map(|c| (f(c, "at", 0.0), s(c, "name").to_string())).collect();
         markers.sort_by(|a, b| a.0.total_cmp(&b.0));
         m.timelines.insert(s(t, "id").to_string(), TimelineDef { duration: f(t, "duration", 10.0).max(0.01), looped: util::b(t, "loop", false), cues, markers });
+        // A show timeline that starts by itself: a rule of its own.
+        if let Some(when) = t.get("start").filter(|w| w.is_object() && !s(w, "type").is_empty()) {
+            m.rules.push(json!({ "id": format!("start:{}", s(t, "id")), "when": when, "if": [], "do": [{ "type": "play", "timeline": s(t, "id") }] }));
+        }
     }
     m.variables = arr(doc, "variables").iter().map(|v| (s(v, "name").to_string(), v.get("value").cloned().unwrap_or(Value::Null), util::b(v, "keep", false))).collect();
     let settings = doc.get("settings").cloned().unwrap_or_default();
@@ -240,6 +272,11 @@ impl Core {
     /// same exhibit is edited live in Studio.
     pub fn session_load(self: &CoreRef, doc: &Value, keep: bool) {
         let model = compile(doc);
+        self.live.set_model(crate::live::Model::from_doc(doc));
+        self.cues_load(doc);
+        self.motion_load(doc);
+        self.circuits.load(self, doc);
+        self.data.load(self, doc, keep);
         let generation = {
             let mut g = self.session.generation.lock();
             *g += 1;
@@ -333,6 +370,8 @@ impl Core {
             self.cluster.forward_event(&ev);
             return;
         }
+        // Counted where events are handled (the leader of a cluster), for the hub's use figures.
+        self.museum.note_event(&ev.kind);
         if !self.session.loaded() {
             return;
         }
@@ -340,17 +379,47 @@ impl Core {
         self.handle(ev, 0, &mut steps);
     }
 
+    /// Timecode positions (seconds) where rules fire.
+    pub fn timecode_cues(&self) -> Vec<f64> {
+        let model = self.session.model.read();
+        model.rules.iter().filter(|r| util::b(r, "enabled", true)).filter_map(|r| r.get("when")).filter(|w| s(w, "type") == "timecode").map(|w| f(w, "at", -1.0)).filter(|at| *at >= 0.0).collect()
+    }
+
     /// Runs actions directly (Studio's transport and "test" buttons, the operator panel).
     pub fn perform(self: &CoreRef, actions: &[Value]) {
+        self.perform_event(actions, Event::new("studio", "", "", Value::Null));
+    }
+
+    /// Sets variables from outside data (sources and webhooks), running "variable changes" rules.
+    pub fn set_vars(self: &CoreRef, values: serde_json::Map<String, Value>) {
+        if self.cluster.is_follower() {
+            let actions: Vec<Value> = values.into_iter().map(|(name, v)| json!({ "type": "set", "var": name, "value": { "value": v } })).collect();
+            self.perform(&actions);
+            return;
+        }
         if !self.session.loaded() {
             return;
         }
-        let ev = Event::new("studio", "", "", Value::Null);
+        let mut steps = 0usize;
+        for (name, v) in values {
+            self.set_var(&name, v, 0, &mut steps);
+        }
+    }
+
+    /// Runs actions as if `ev` had happened (control mappings pass the control's value).
+    pub fn perform_event(self: &CoreRef, actions: &[Value], ev: Event) {
+        if self.cluster.is_follower() {
+            self.cluster.forward(&json!({ "t": "act", "actions": actions, "kind": ev.kind, "source": ev.source, "value": ev.value }));
+            return;
+        }
+        if !self.session.loaded() {
+            return;
+        }
         let mut steps = 0usize;
         self.run(actions, 0, &ev, 0, &mut steps);
     }
 
-    fn handle(self: &CoreRef, ev: Event, depth: usize, steps: &mut usize) {
+    pub(crate) fn handle(self: &CoreRef, ev: Event, depth: usize, steps: &mut usize) {
         if depth > MAX_DEPTH {
             self.note("warn", format!("Event chain too deep at {} {} — check rules that trigger each other", ev.kind, ev.source));
             return;
@@ -365,6 +434,26 @@ impl Core {
             }
         }
         self.trace(&ev);
+        // A passport scanned at a station: stamped, then rules see "passport" events.
+        if ev.kind == "passport-scan" {
+            self.passport_scan(&ev, depth, steps);
+            return;
+        }
+        self.cues_on_event(&ev);
+        // Keys and hardware channels can also be mapped to live parameters and mixer actions.
+        match ev.kind.as_str() {
+            "key" => self.controls.input(self, &format!("key:{}", ev.source), 1.0),
+            "keyup" => {
+                self.controls.input(self, &format!("key:{}", ev.source), 0.0);
+                return;
+            }
+            "input" => {
+                if let Some(v) = num(&ev.value) {
+                    self.controls.input(self, &format!("ch:{}", ev.source), v);
+                }
+            }
+            _ => {}
+        }
         if ev.kind == "booth" && (ev.source == "person" || ev.source == "empty") {
             let mut st = self.session.state.lock();
             st.booth_present = ev.source == "person";
@@ -375,11 +464,24 @@ impl Core {
             if let Some((var, ty)) = model.layer_var.get(&ev.source) {
                 let value = match ty.as_str() {
                     "toggle" => Value::Bool(truthy(&ev.value)),
-                    "drawing" => {
+                    "drawing" | "cloud" => {
                         let mut list = self.session.var(var).as_array().cloned().unwrap_or_default();
                         list.push(ev.value.clone());
                         let excess = list.len().saturating_sub(500);
                         list.drain(0..excess);
+                        Value::Array(list)
+                    }
+                    // A vote for option n adds one to the n-th count.
+                    "voting" => {
+                        let mut list = self.session.var(var).as_array().cloned().unwrap_or_default();
+                        let n = num(&ev.value).unwrap_or(-1.0);
+                        if n >= 0.0 && n < 64.0 {
+                            let i = n as usize;
+                            while list.len() <= i {
+                                list.push(json!(0));
+                            }
+                            list[i] = json_num(num(&list[i]).unwrap_or(0.0) + 1.0);
+                        }
                         Value::Array(list)
                     }
                     _ => ev.value.clone(),
@@ -403,7 +505,7 @@ impl Core {
         self.broadcast(json!({ "t": "trace", "kind": ev.kind, "source": ev.source, "screen": ev.screen, "value": ev.value, "at": self.now() }));
     }
 
-    fn set_var(self: &CoreRef, name: &str, value: Value, depth: usize, steps: &mut usize) {
+    pub(crate) fn set_var(self: &CoreRef, name: &str, value: Value, depth: usize, steps: &mut usize) {
         let changed = {
             let mut st = self.session.state.lock();
             let changed = st.vars.get(name) != Some(&value);
@@ -495,30 +597,66 @@ impl Core {
         o.clone()
     }
 
+    /// Fills `{name}` placeholders: variables (with paths into outside data: `{weather.main.temp}`,
+    /// `{news[0].title}`, `{news[].title}`), `{value}` (and `{value.path}`), `{event}`, `{screen}`,
+    /// `{exhibit}`, `{time}` and `{date}`. Other braces (JSON bodies) stay as they are, and so do
+    /// `{secret:name}`, which web requests fill from this computer's secrets.
     pub fn interpolate(&self, text: &str, ev: &Event) -> String {
+        if !text.contains('{') {
+            return text.to_string();
+        }
+        let title = self.exhibit.read().as_ref().map(|l| s(&l.doc, "title").to_string()).unwrap_or_default();
         let st = self.session.state.lock();
         let mut out = String::new();
         let mut rest = text;
         while let Some(start) = rest.find('{') {
             out.push_str(&rest[..start]);
-            match rest[start..].find('}') {
-                Some(end) => {
-                    let key = &rest[start + 1..start + end];
-                    if key == "value" {
-                        out.push_str(&display(&ev.value));
-                    } else {
-                        out.push_str(&st.vars.get(key).map(display).unwrap_or_default());
-                    }
-                    rest = &rest[start + end + 1..];
+            let after = &rest[start + 1..];
+            let token = after.find('}').map(|end| &after[..end]).filter(|k| !k.is_empty() && k.chars().all(|c| c.is_alphanumeric() || "_-.[]".contains(c)));
+            let Some(key) = token else {
+                out.push('{');
+                rest = after;
+                continue;
+            };
+            match key {
+                "value" => out.push_str(&display(&ev.value)),
+                "event" => out.push_str(&if ev.source.is_empty() { ev.kind.clone() } else { format!("{} {}", ev.kind, ev.source) }),
+                "screen" => out.push_str(&ev.screen),
+                "exhibit" => out.push_str(&title),
+                "time" | "date" => {
+                    let now = chrono_like_now();
+                    out.push_str(if key == "time" { &now.1 } else { &now.0 });
                 }
-                None => {
-                    out.push_str(&rest[start..]);
-                    rest = "";
+                _ => {
+                    if let Some(v) = st.vars.get(key) {
+                        out.push_str(&display(v));
+                    } else if let Some(i) = key.find(['.', '[']).filter(|&i| i > 0) {
+                        let base = if &key[..i] == "value" { Some(&ev.value) } else { st.vars.get(&key[..i]) };
+                        if let Some(b) = base {
+                            out.push_str(&crate::data::path_text(b, &key[i..]));
+                        }
+                    }
                 }
             }
+            rest = &after[key.len() + 1..];
         }
         out.push_str(rest);
         out
+    }
+
+    /// The value `{key}` stands for (a variable, a path into one, or the event's value), as it is.
+    pub fn raw_value(&self, key: &str, ev: &Event) -> Option<Value> {
+        let st = self.session.state.lock();
+        if key == "value" {
+            return Some(ev.value.clone());
+        }
+        if let Some(v) = st.vars.get(key) {
+            return Some(v.clone());
+        }
+        let i = key.find(['.', '[']).filter(|&i| i > 0)?;
+        let base = if &key[..i] == "value" { Some(&ev.value) } else { st.vars.get(&key[..i]) }?;
+        let rest = key[i..].trim_start_matches('.');
+        crate::data::at(base, rest).cloned()
     }
 
     fn act(self: &CoreRef, a: &Value, ev: &Event, depth: usize, steps: &mut usize) {
@@ -614,7 +752,12 @@ impl Core {
             "seek" => self.timeline(s(a, "timeline"), "seek", f(a, "at", 0.0)),
             "media" => {
                 let mut st = self.session.state.lock();
-                st.media.insert(s(a, "layer").to_string(), json!({ "cmd": s(a, "command"), "at": self.now() }));
+                let mut cmd = json!({ "cmd": s(a, "command"), "at": self.now() });
+                // Animations can also go to a frame or label.
+                if let Some(frame) = a.get("frame").filter(|v| !v.is_null()) {
+                    cmd["frame"] = json!(frame.as_str().map(str::to_string).unwrap_or_else(|| frame.to_string()));
+                }
+                st.media.insert(s(a, "layer").to_string(), cmd);
                 st.rev += 1;
                 drop(st);
                 self.session.changed.notify_one();
@@ -623,9 +766,21 @@ impl Core {
                 let screen = if s(a, "screen").is_empty() { ev.screen.as_str() } else { s(a, "screen") };
                 self.broadcast(json!({ "t": "cmd", "cmd": "sound", "asset": s(a, "asset"), "screen": screen, "volume": f(a, "volume", 1.0), "at": self.now() }));
             }
+            "plugin" => {
+                // Plug-in actions run in the exhibit's main page (its first Runner window).
+                let params = a.get("params").cloned().unwrap_or_else(|| json!({}));
+                self.broadcast(json!({ "t": "cmd", "cmd": "plugin", "plugin": s(a, "plugin"), "params": params, "event": ev.source, "value": ev.value, "screen": ev.screen, "at": self.now() }));
+            }
             "emit" => {
                 let value = if a.get("value").is_some() { self.operand(a.get("value"), ev) } else { ev.value.clone() };
                 self.handle(Event::new("event", s(a, "event"), &ev.screen, value), depth + 1, steps);
+            }
+            "theatre" => {
+                let v = self.operand(a.get("code"), ev);
+                let (device, command) = (s(a, "device").to_string(), s(a, "command").to_string());
+                let value = if command == "black" { if a.get("on").and_then(Value::as_bool).unwrap_or(true) { 1.0 } else { 0.0 } } else { num(&v).unwrap_or(0.0) };
+                let core = self.clone();
+                tokio::spawn(async move { core.hw.theatre(&core, &device, &command, value).await });
             }
             "output" => {
                 let v = self.operand(a.get("value"), ev);
@@ -661,6 +816,28 @@ impl Core {
                     crate::windows::launch_app(self, app);
                 }
             }
+            "mixer" => {
+                let value = self.operand(a.get("value"), ev);
+                self.live.mixer(self, a, &value);
+            }
+            "timecode" => {
+                let at = a.get("at").and_then(Value::as_f64);
+                self.timecode.internal(self, s(a, "op"), at);
+            }
+            "param" => {
+                let value = self.operand(a.get("value"), ev);
+                self.live.set1(self, s(a, "param"), value);
+            }
+            "circuit" => {
+                let value = self.operand(a.get("value"), ev);
+                self.circuits.command(self, a, value);
+            }
+            "motion" => self.motion_command(&json!({ "cmd": s(a, "command"), "rig": s(a, "rig"), "clip": s(a, "clip") })),
+            "passport" => {
+                let v = self.operand(a.get("value"), ev);
+                self.passport_action(a, v);
+            }
+            "webhook" | "mqtt" | "email" | "sql" | "ws" => crate::data::act(self, a, ev),
             "reset" => {
                 let core = self.clone();
                 tokio::spawn(async move { core.reset_visit(false) });
@@ -705,6 +882,7 @@ impl Core {
                 "play" => {
                     let start = if pos_now >= def.duration { 0.0 } else { pos_now };
                     t.playing = true;
+                    t.shown = true;
                     t.origin = now - start * 1000.0;
                     t.pos = start;
                 }
@@ -714,9 +892,11 @@ impl Core {
                 }
                 "stop" => {
                     t.playing = false;
+                    t.shown = false;
                     t.pos = 0.0;
                 }
                 "seek" => {
+                    t.shown = true;
                     t.pos = at.clamp(0.0, def.duration);
                     t.origin = now - t.pos * 1000.0;
                 }
@@ -897,7 +1077,16 @@ fn matches(when: &Value, ev: &Event) -> bool {
         "page" => ev.kind == "page",
         "audience" => ev.kind == "audience" && ev.source == s(when, "what"),
         "booth" => ev.kind == "booth" && ev.source == s(when, "what"),
+        "passport" => {
+            let what = if s(when, "what").is_empty() { "checkin" } else { s(when, "what") };
+            let which = if what == "badge" { s(when, "badge") } else { s(when, "station") };
+            ev.kind == "passport" && (ev.source == format!("{what}:{which}") || (which.is_empty() && ev.source.starts_with(&format!("{what}:"))))
+        }
         "event" => ev.kind == "event" && ev.source == s(when, "name"),
+        "circuit" => ev.kind == "circuit" && ev.source == format!("{}:{}", s(when, "circuit"), s(when, "event")),
+        "data" => ev.kind == "data" && ev.source == s(when, "source"),
+        "hook" => ev.kind == "hook" && ev.source == s(when, "name"),
+        "timecode" => ev.kind == "timecode" && ev.source.parse::<f64>().map(|at| (at - f(when, "at", -1.0)).abs() < 1e-6).unwrap_or(false),
         _ => false,
     }
 }
@@ -1045,6 +1234,19 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn placeholders_keep_json_and_secrets() {
+        let core = test_core();
+        core.session_load(&quiz_doc(), false);
+        core.set_vars(serde_json::from_value(json!({ "news": [{ "title": "A" }, { "title": "B" }], "w": { "main": { "temp": 21.5 } } })).unwrap());
+        let ev = Event::new("hook", "alert", "", json!({ "message": "Hi" }));
+        assert_eq!(
+            core.interpolate(r#"{"m": "{value.message}", "t": {w.main.temp}, "k": "{secret:key}", "s": "{score}"}"#, &ev),
+            r#"{"m": "Hi", "t": 21.5, "k": "{secret:key}", "s": "0"}"#
+        );
+        assert_eq!(core.interpolate("{news[].title}|{news[1].title}|{event}", &ev), "A\nB|B|hook alert");
+    }
+
+    #[tokio::test]
     async fn visits_reset_variables_except_kept_ones() {
         let core = test_core();
         core.session_load(&quiz_doc(), false);
@@ -1055,4 +1257,10 @@ mod tests {
         assert_eq!(var(&core, "visits").as_f64().unwrap(), visits + 1.0, "kept variables count visits");
         assert_eq!(core.session.snapshot()["screens"]["d1"]["scene"], "s1");
     }
+}
+
+/// Local date (YYYY-MM-DD) and time (HH:MM) for {date} and {time}.
+fn chrono_like_now() -> (String, String) {
+    let now = chrono::Local::now();
+    (now.format("%Y-%m-%d").to_string(), now.format("%H:%M").to_string())
 }

@@ -1,0 +1,14 @@
+{
+  "id": "visitor-tally",
+  "name": "Visitor tally",
+  "version": "1.0.0",
+  "description": "Actions that count visitors (or presses, answers, plays) into a total kept on the computer, so it survives restarts; variables show the total and today's count.",
+  "author": "OpenExhibit",
+  "license": "GPL-3.0-or-later",
+  "api": 1,
+  "main": "main.js",
+  "permissions": ["variables", "storage"],
+  "settings": [
+    { "key": "variable", "label": "Variables start with", "type": "text", "default": "tally" }
+  ]
+}

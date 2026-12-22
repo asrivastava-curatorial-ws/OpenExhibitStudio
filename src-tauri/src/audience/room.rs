@@ -1,6 +1,7 @@
 //! One live audience session: slides, participants, answers, scoring and the three views
 //! (presenter, board, phone). Everything here is plain state; mod.rs adds I/O and timing.
 
+use super::words;
 use crate::util::{self, arr, f, s};
 use serde_json::{json, Map, Value};
 use std::collections::{BTreeMap, HashMap};
@@ -53,6 +54,10 @@ pub struct Participant {
     /// Self-paced: show-clock ms when this person's current question opened.
     pub opened: f64,
     pub online: bool,
+    /// Answers to the deck's join form, by field id.
+    pub fields: BTreeMap<String, String>,
+    /// Quiz questions answered right in a row.
+    pub streak: u32,
 }
 
 #[derive(Clone, Debug)]
@@ -64,6 +69,10 @@ pub struct Answer {
     pub points: f64,
     /// Milliseconds after the question opened.
     pub ms: f64,
+    /// Partly right (0..1) when the deck gives partial credit.
+    pub partial: Option<f64>,
+    /// Points for a streak of right answers, in `points`.
+    pub bonus: f64,
 }
 
 #[derive(Clone, Debug)]
@@ -157,12 +166,16 @@ impl Room {
 
     // ------------------------------------------------------------ participants
 
-    pub fn join(&mut self, name: &str, team: &str, avatar: &str) -> Result<Participant, String> {
+    pub fn join(&mut self, name: &str, team: &str, avatar: &str, answers: &Value) -> Result<Participant, String> {
         if self.locked {
             return Err("Joining is closed for this session.".into());
         }
         let anonymous = util::b(&self.settings, "anonymous", false);
         let mut name: String = name.trim().chars().filter(|c| !c.is_control()).take(24).collect();
+        if !anonymous && words::mode(&self.settings) != words::Mode::Off && words::offensive(&self.settings, &name) {
+            return Err("Please choose another name".into());
+        }
+        let fields = self.join_fields(answers)?;
         if anonymous || name.is_empty() {
             name = format!("Guest {}", self.participants.len() + 1);
         }
@@ -179,10 +192,40 @@ impl Room {
             teams.iter().min_by_key(|t| self.participants.iter().filter(|p| &p.team == *t).count()).cloned().unwrap_or_default()
         };
         let avatar = if AVATARS.contains(&avatar) { avatar.to_string() } else { AVATARS[self.participants.len() % AVATARS.len()].to_string() };
-        let p = Participant { id: util::random_id(10), key: util::random_secret(12), name, team, avatar, joined: util::unix_ms(), score: 0.0, index: 0, last_react: 0.0, opened: 0.0, online: true };
+        let p = Participant { id: util::random_id(10), key: util::random_secret(12), name, team, avatar, joined: util::unix_ms(), score: 0.0, index: 0, last_react: 0.0, opened: 0.0, online: true, fields, streak: 0 };
         self.participants.push(p.clone());
         self.touch();
         Ok(p)
+    }
+
+    /// The answers to the deck's join form ("joinForm": id, label, kind text | email | number | choice, options,
+    /// required): checked, trimmed and kept short.
+    fn join_fields(&self, answers: &Value) -> Result<BTreeMap<String, String>, String> {
+        let mut out = BTreeMap::new();
+        for field in arr(&self.settings, "joinForm") {
+            let (id, label, kind) = (s(field, "id"), s(field, "label"), s(field, "kind"));
+            if id.is_empty() {
+                continue;
+            }
+            let v: String = answers.get(id).map(|x| match x { Value::String(t) => t.clone(), Value::Number(n) => n.to_string(), _ => String::new() }).unwrap_or_default().trim().chars().filter(|c| !c.is_control()).take(80).collect();
+            if v.is_empty() {
+                if util::b(field, "required", false) {
+                    return Err(format!("Please fill in “{label}”"));
+                }
+                continue;
+            }
+            match kind {
+                "email" if !(v.contains('@') && v.rsplit('@').next().is_some_and(|d| d.contains('.'))) => return Err(format!("“{label}” needs an email address")),
+                "number" if v.parse::<f64>().is_err() => return Err(format!("“{label}” needs a number")),
+                "choice" if !arr(field, "options").iter().filter_map(Value::as_str).any(|o| o == v) => return Err(format!("Choose one for “{label}”")),
+                _ => {}
+            }
+            if words::mode(&self.settings) != words::Mode::Off && words::offensive(&self.settings, &v) {
+                return Err(format!("Please write something else for “{label}”"));
+            }
+            out.insert(id.to_string(), v);
+        }
+        Ok(out)
     }
 
     pub fn participant(&self, id: &str, key: &str) -> Option<&Participant> {
@@ -259,11 +302,28 @@ impl Room {
             self.phase = Phase::Closed;
             self.deadline = 0.0;
             self.paused_left = None;
+            self.end_streaks();
             self.touch();
         }
     }
 
+    /// A quiz question closed: streaks end for those who did not answer it.
+    fn end_streaks(&mut self) {
+        let Some(slide) = self.slide() else { return };
+        if !Room::scored(slide) || self.self_paced() {
+            return;
+        }
+        let sid = s(slide, "id").to_string();
+        let answered: std::collections::HashSet<String> = self.answers.iter().filter(|a| a.slide == sid).map(|a| a.pid.clone()).collect();
+        for p in self.participants.iter_mut().filter(|p| !answered.contains(&p.id)) {
+            p.streak = 0;
+        }
+    }
+
     pub fn reveal(&mut self) {
+        if self.phase == Phase::Open {
+            self.end_streaks();
+        }
         self.phase = Phase::Reveal;
         self.deadline = 0.0;
         self.paused_left = None;
@@ -336,11 +396,12 @@ impl Room {
                 if word.is_empty() {
                     return Err("Type a word".into());
                 }
+                let word = words::screen(&self.settings, &word)?;
                 let mine = self.answers.iter().filter(|a| a.pid == pid && a.slide == sid).count();
                 if mine >= limit {
                     return Err(format!("You can send {limit} words"));
                 }
-                self.answers.push(Answer { pid: pid.into(), slide: sid, payload: json!({ "text": word }), correct: None, points: 0.0, ms: now - self.opened });
+                self.answers.push(Answer { pid: pid.into(), slide: sid, payload: json!({ "text": word }), correct: None, points: 0.0, ms: now - self.opened, partial: None, bonus: 0.0 });
             }
             "ideas" => {
                 let limit = f(&slide, "limit", 3.0).max(1.0) as usize;
@@ -348,6 +409,7 @@ impl Room {
                 if text.is_empty() {
                     return Err("Write your idea".into());
                 }
+                let text = words::screen(&self.settings, &text)?;
                 if self.ideas.iter().filter(|i| i.pid == pid && i.slide == sid).count() >= limit {
                     return Err(format!("You can share {limit} ideas"));
                 }
@@ -361,14 +423,34 @@ impl Room {
                 let opened = if self.self_paced() { self.participants[pindex].opened.max(self.opened) } else { self.opened };
                 let ms = (now - opened).max(0.0);
                 let correct = if Room::scored(&slide) { Some(check(&slide, payload)) } else { None };
+                // Partly right: a share of the points (multiple choice, order, match, sort), when the deck allows it.
+                let partial = if correct == Some(false) && util::b(&self.settings, "partial", false) { Some(partial_credit(&slide, payload)).filter(|x| *x > 0.0) } else { None };
                 let mut points = 0.0;
-                if correct == Some(true) {
+                if correct == Some(true) || partial.is_some() {
                     let full = f(&slide, "points", 1000.0);
                     let secs = f(&slide, "seconds", 0.0);
-                    points = if util::b(&self.settings, "speedBonus", true) && secs > 0.0 { (full * (1.0 - 0.5 * (ms / (secs * 1000.0)).clamp(0.0, 1.0))).round() } else { full };
+                    // Faster answers get more: from `points` straight away down to `minPoints` at the time limit.
+                    let fast = slide.get("fast").and_then(Value::as_bool).unwrap_or_else(|| util::b(&self.settings, "speedBonus", true));
+                    let least = f(&slide, "minPoints", full * 0.5).clamp(0.0, full);
+                    points = if fast && secs > 0.0 { full - (full - least) * (ms / (secs * 1000.0)).clamp(0.0, 1.0) } else { full };
+                    points = (points * partial.unwrap_or(1.0)).round();
                 }
+                // Streaks: right answers in a row earn a bonus (100 for the second, up to 500).
+                let mut bonus = 0.0;
+                if correct.is_some() {
+                    let p = &mut self.participants[pindex];
+                    if correct == Some(true) {
+                        p.streak += 1;
+                        if util::b(&self.settings, "streak", false) {
+                            bonus = (f64::from(p.streak.saturating_sub(1)) * f(&self.settings, "streakBonus", 100.0)).min(5.0 * f(&self.settings, "streakBonus", 100.0));
+                        }
+                    } else {
+                        p.streak = 0;
+                    }
+                }
+                points += bonus;
                 self.participants[pindex].score += points;
-                self.answers.push(Answer { pid: pid.into(), slide: sid, payload: payload.clone(), correct, points, ms });
+                self.answers.push(Answer { pid: pid.into(), slide: sid, payload: payload.clone(), correct, points, ms, partial, bonus });
             }
         }
         self.touch();
@@ -408,6 +490,7 @@ impl Room {
         if text.len() < 2 {
             return Err("Write your question".into());
         }
+        let text = words::screen(&self.settings, &text)?;
         let name = self.participants.iter().find(|p| p.id == pid).map(|p| p.name.clone()).unwrap_or_default();
         if self.questions.iter().filter(|q| q.pid == pid && util::unix_ms() - q.at < 20_000).count() >= 3 {
             return Err("Please wait a moment before asking again".into());
@@ -622,13 +705,23 @@ impl Room {
     /// A slide as phones and the board see it: no correct answers, media as URLs.
     pub fn public_slide(&self, slide: &Value) -> Value {
         let mut v = json!({});
-        for key in ["id", "type", "title", "body", "seconds", "points", "max", "labels", "statements", "limit", "voting", "layout", "live"] {
+        for key in ["id", "type", "title", "body", "seconds", "points", "max", "labels", "statements", "limit", "voting", "layout", "live", "chart"] {
             if let Some(x) = slide.get(key) {
                 v[key] = x.clone();
             }
         }
         if let Some(img) = slide.get("image").and_then(Value::as_str).filter(|i| !i.is_empty()) {
             v["image"] = json!(format!("/aud/asset/{img}"));
+        }
+        if let Some(vid) = slide.get("video").and_then(Value::as_str).filter(|i| !i.is_empty()) {
+            v["video"] = json!(format!("/aud/asset/{vid}"));
+        }
+        if let Some(d) = slide.get("design").filter(|d| d.is_object()) {
+            let mut d = d.clone();
+            if let Some(img) = d.get("image").and_then(Value::as_str).filter(|i| !i.is_empty()).map(str::to_string) {
+                d["image"] = json!(format!("/aud/asset/{img}"));
+            }
+            v["design"] = d;
         }
         v["options"] = Value::Array(arr(slide, "options").iter().map(|o| {
             let mut x = json!({ "text": s(o, "text") });
@@ -677,6 +770,33 @@ impl Room {
             "spin": self.spin.as_ref().map(|(at, w)| json!({ "at": at, "winner": w })),
             "reactions": self.reactions.iter().rev().take(20).map(|(at, e)| json!([at, e])).collect::<Vec<_>>(),
             "people": self.participants.iter().rev().take(40).map(|p| json!({ "name": p.name, "avatar": p.avatar, "team": p.team })).collect::<Vec<_>>(),
+            "music": self.music(),
+        })
+    }
+
+    /// Background music for the board: lobby, questions and leaderboard (asset addresses) and the volume.
+    pub fn music(&self) -> Value {
+        let Some(m) = self.settings.get("music").filter(|m| m.is_object()) else { return Value::Null };
+        let url = |k: &str| m.get(k).and_then(Value::as_str).filter(|i| !i.is_empty()).map(|i| json!(format!("/aud/asset/{i}"))).unwrap_or(Value::Null);
+        json!({ "lobby": url("lobby"), "questions": url("questions"), "leaderboard": url("leaderboard"), "volume": f(m, "volume", 0.5).clamp(0.0, 1.0) })
+    }
+
+    /// Everything a report of the session needs: every slide with its results, everyone with their score and
+    /// join answers, the team scores and the questions asked.
+    pub fn report(&self) -> Value {
+        json!({
+            "title": s(&self.deck, "title"), "code": self.code, "started": self.started, "settings": self.settings,
+            "slides": self.slides.iter().enumerate().map(|(i, sl)| {
+                let mut r = self.results(sl, true);
+                r["index"] = json!(i + 1);
+                r["slide"] = sl.clone();
+                r
+            }).collect::<Vec<_>>(),
+            "people": self.ranked().iter().map(|(rank, p)| json!({ "rank": rank, "name": p.name, "team": p.team, "score": p.score, "fields": p.fields,
+                "right": self.answers.iter().filter(|a| a.pid == p.id && a.correct == Some(true)).count(),
+                "answered": self.answers.iter().filter(|a| a.pid == p.id && a.correct.is_some()).count() })).collect::<Vec<_>>(),
+            "teams": self.leaderboard(0)["teams"],
+            "qa": self.qa(true),
         })
     }
 
@@ -692,7 +812,7 @@ impl Room {
         v["ideas"] = json!(self.ideas.iter().map(|i| json!({ "id": i.id, "slide": i.slide, "text": i.text, "votes": i.votes.len(), "hidden": i.hidden })).collect::<Vec<_>>());
         v["participants"] = json!(self.participants.iter().map(|p| {
             let answered = slide.as_ref().map(|sl| self.answers.iter().any(|a| a.pid == p.id && a.slide == s(sl, "id"))).unwrap_or(false);
-            json!({ "id": p.id, "name": p.name, "team": p.team, "avatar": p.avatar, "score": p.score, "online": p.online, "answered": answered, "index": p.index })
+            json!({ "id": p.id, "name": p.name, "team": p.team, "avatar": p.avatar, "score": p.score, "online": p.online, "answered": answered, "index": p.index, "fields": p.fields, "streak": p.streak })
         }).collect::<Vec<_>>());
         v
     }
@@ -709,7 +829,7 @@ impl Room {
             "code": self.code, "join": join_url, "title": s(&self.deck, "title"), "theme": s(&self.settings, "theme"), "phase": phase.name(), "index": index, "total": self.slides.len(),
             "selfPaced": self.self_paced(), "deadline": if self.self_paced() { 0.0 } else { self.deadline }, "paused": self.paused_left,
             "reactions": util::b(&self.settings, "reactions", true), "qaOn": util::b(&self.settings, "qa", true),
-            "me": { "id": me.id, "name": me.name, "team": me.team, "avatar": me.avatar, "score": me.score },
+            "me": { "id": me.id, "name": me.name, "team": me.team, "avatar": me.avatar, "score": me.score, "streak": me.streak },
         });
         if let Some(sl) = &slide {
             let sid = s(sl, "id");
@@ -720,7 +840,7 @@ impl Room {
             v["mine"] = json!(mine.iter().map(|a| a.payload.clone()).collect::<Vec<_>>());
             if Room::scored(sl) && (reveal || (self.self_paced() && !mine.is_empty())) {
                 if let Some(a) = mine.first() {
-                    v["result"] = json!({ "correct": a.correct, "points": a.points });
+                    v["result"] = json!({ "correct": a.correct, "points": a.points, "partial": a.partial, "bonus": a.bonus });
                 }
                 v["answer"] = correct_answer(sl);
                 if let Some(e) = sl.get("explanation") {
@@ -855,6 +975,55 @@ pub fn check(slide: &Value, payload: &Value) -> bool {
     }
 }
 
+/// How much of an answer is right (0..1): chosen right options less wrong ones (multiple choice), items in
+/// their place (order), pairs matched (match), items in their group (sort).
+pub fn partial_credit(slide: &Value, payload: &Value) -> f64 {
+    let options = arr(slide, "options");
+    match Room::kind(slide) {
+        "multi" => {
+            let right: Vec<usize> = options.iter().enumerate().filter(|(_, o)| util::b(o, "correct", false)).map(|(i, _)| i).collect();
+            let mut chosen: Vec<usize> = arr(payload, "options").iter().filter_map(|v| v.as_u64().map(|x| x as usize)).collect();
+            chosen.sort();
+            chosen.dedup();
+            if right.is_empty() {
+                return 0.0;
+            }
+            let hits = chosen.iter().filter(|c| right.contains(c)).count() as f64;
+            let misses = chosen.len() as f64 - hits;
+            ((hits - misses) / right.len() as f64).clamp(0.0, 1.0)
+        }
+        "order" => {
+            let order: Vec<u64> = arr(payload, "order").iter().filter_map(Value::as_u64).collect();
+            if options.is_empty() {
+                return 0.0;
+            }
+            order.iter().enumerate().filter(|(i, &v)| v as usize == *i).count() as f64 / options.len() as f64
+        }
+        "match" => {
+            let m: Vec<u64> = arr(payload, "pairs").iter().filter_map(Value::as_u64).collect();
+            let n = arr(slide, "pairs").len();
+            if n == 0 {
+                return 0.0;
+            }
+            m.iter().enumerate().filter(|(i, &v)| v as usize == *i).count() as f64 / n as f64
+        }
+        "categorise" => {
+            let given = arr(payload, "groups");
+            let (mut idx, mut ok) = (0usize, 0usize);
+            for (g, grp) in arr(slide, "groups").iter().enumerate() {
+                for _ in arr(grp, "items") {
+                    if given.get(idx).and_then(Value::as_u64) == Some(g as u64) {
+                        ok += 1;
+                    }
+                    idx += 1;
+                }
+            }
+            if idx == 0 { 0.0 } else { ok as f64 / idx as f64 }
+        }
+        _ => 0.0,
+    }
+}
+
 /// The right answer in a form the board and phones can show.
 pub fn correct_answer(slide: &Value) -> Value {
     let options = arr(slide, "options");
@@ -914,8 +1083,8 @@ mod tests {
     #[test]
     fn scoring_flow_and_views() {
         let mut r = Room::new("123456".into(), deck(), HashMap::new());
-        let a = r.join("Asha", "", "").unwrap();
-        let b = r.join("Ravi", "Blue", "").unwrap();
+        let a = r.join("Asha", "", "", &Value::Null).unwrap();
+        let b = r.join("Ravi", "Blue", "", &Value::Null).unwrap();
         assert_eq!(a.team, "Red"); // smallest team filled first
         assert_eq!(r.next(0.0), "open");
         r.answer(&a.id, &json!({ "option": 1 }), 0.0).unwrap();
@@ -940,6 +1109,80 @@ mod tests {
         r.next(9500.0);
         r.next(9500.0);
         assert_eq!(r.next(9500.0), "end");
+    }
+
+    #[test]
+    fn partial_credit_streaks_join_forms_and_friendly_words() {
+        let deck = json!({ "title": "T", "settings": { "speedBonus": false, "partial": true, "streak": true, "profanity": "mask",
+            "joinForm": [{ "id": "school", "label": "School", "kind": "text", "required": true }, { "id": "age", "label": "Age group", "kind": "choice", "options": ["Under 12", "12–18", "Adult"] }] },
+            "slides": [
+                { "id": "m", "type": "multi", "title": "Mammals?", "options": [{ "text": "Bat", "correct": true }, { "text": "Shark" }, { "text": "Whale", "correct": true }, { "text": "Owl" }], "seconds": 0, "points": 1000 },
+                { "id": "o", "type": "order", "title": "Order", "options": [{ "text": "1" }, { "text": "2" }, { "text": "3" }, { "text": "4" }], "seconds": 0, "points": 1000 },
+                { "id": "q", "type": "choice", "title": "Q", "options": [{ "text": "a", "correct": true }, { "text": "b" }], "seconds": 0, "points": 1000 },
+                { "id": "w", "type": "wordcloud", "title": "W", "limit": 3 },
+            ]});
+        let mut r = Room::new("123456".into(), deck, HashMap::new());
+        // The join form: required fields, choices from the list.
+        assert_eq!(r.join("Asha", "", "", &json!({})).unwrap_err(), "Please fill in “School”");
+        assert!(r.join("Asha", "", "", &json!({ "school": "Hill Top", "age": "Pensioner" })).is_err());
+        let a = r.join("Asha", "", "", &json!({ "school": "Hill Top", "age": "Adult" })).unwrap();
+        assert_eq!(a.fields.get("age").map(String::as_str), Some("Adult"));
+        let b = r.join("Ravi", "", "", &json!({ "school": "Lake View" })).unwrap();
+        let bad = "Sh1t".to_string();
+        assert_eq!(r.join(&bad, "", "", &json!({ "school": "x" })).unwrap_err(), "Please choose another name");
+        // Multiple choice: one right and one wrong of two right → nothing; both right and one wrong → half.
+        r.next(0.0);
+        r.answer(&a.id, &json!({ "options": [0, 1] }), 0.0).unwrap();
+        r.answer(&b.id, &json!({ "options": [0, 2, 3] }), 0.0).unwrap();
+        assert_eq!(r.answers[0].points, 0.0);
+        assert_eq!(r.answers[1].points, 500.0);
+        assert_eq!(r.answers[1].partial, Some(0.5));
+        r.next(1.0);
+        r.next(1.0);
+        // Order: two of four in place → a quarter… no: half the points.
+        r.answer(&a.id, &json!({ "order": [0, 1, 3, 2] }), 2.0).unwrap();
+        r.answer(&b.id, &json!({ "order": [0, 1, 2, 3] }), 2.0).unwrap();
+        assert_eq!(r.answers[2].points, 500.0);
+        assert_eq!(r.answers[3].points, 1000.0);
+        r.next(3.0);
+        r.next(3.0);
+        // Ravi has two right in a row: a streak bonus of 100 on top; Asha's streak starts again.
+        r.answer(&b.id, &json!({ "option": 0 }), 4.0).unwrap();
+        r.answer(&a.id, &json!({ "option": 0 }), 4.0).unwrap();
+        assert_eq!(r.answers[4].bonus, 100.0);
+        assert_eq!(r.answers[4].points, 1100.0);
+        assert_eq!(r.answers[5].bonus, 0.0);
+        assert_eq!(r.participants[1].streak, 2);
+        assert_eq!(r.player(&b.id, "")["me"]["streak"], 2);
+        r.next(5.0);
+        r.next(5.0);
+        // Words are masked.
+        r.answer(&a.id, &json!({ "text": "oh shit" }), 6.0).unwrap();
+        assert_eq!(r.answers.last().unwrap().payload["text"], "oh s***");
+        // The host sees the join answers.
+        assert_eq!(r.host("")["participants"][0]["fields"]["school"], "Hill Top");
+    }
+
+    #[test]
+    fn a_question_left_unanswered_ends_a_streak() {
+        let deck = json!({ "title": "T", "settings": { "streak": true }, "slides": [
+            { "id": "a", "type": "choice", "title": "A", "options": [{ "text": "x", "correct": true }], "seconds": 0, "points": 1000 },
+            { "id": "b", "type": "choice", "title": "B", "options": [{ "text": "x", "correct": true }], "seconds": 0, "points": 1000 },
+            { "id": "c", "type": "choice", "title": "C", "options": [{ "text": "x", "correct": true }], "seconds": 0, "points": 1000 },
+        ]});
+        let mut r = Room::new("1".into(), deck, HashMap::new());
+        let a = r.join("A", "", "", &Value::Null).unwrap();
+        r.next(0.0);
+        r.answer(&a.id, &json!({ "option": 0 }), 0.0).unwrap();
+        r.next(1.0); // reveal
+        r.next(1.0); // next question
+        r.next(2.0); // reveal without answering
+        assert_eq!(r.participants[0].streak, 0);
+        r.next(2.0);
+        r.answer(&a.id, &json!({ "option": 0 }), 3.0).unwrap();
+        assert_eq!(r.answers.last().unwrap().bonus, 0.0);
+        assert_eq!(partial_credit(&json!({ "type": "categorise", "groups": [{ "items": ["x", "y"] }, { "items": ["z"] }] }), &json!({ "groups": [0, 1, 1] })), 2.0 / 3.0);
+        assert_eq!(partial_credit(&json!({ "type": "match", "pairs": [["a", "b"], ["c", "d"]] }), &json!({ "pairs": [1, 1] })), 0.5);
     }
 
     #[test]

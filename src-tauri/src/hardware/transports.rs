@@ -74,6 +74,8 @@ pub fn spawn(core: CoreRef, device: Value, settings: Value, gen: u64, rx: mpsc::
                 "hid" => hid(&link, &settings, &mut rx).await,
                 "tcp" => tcp(&link, &settings, &protocol, &mut rx).await,
                 "udp" => udp(&link, &settings, &mut rx).await,
+                "expeyes" => expeyes(&link, &settings, &mut rx).await,
+                "5dx" => theatre(&link, &settings, &mut rx).await,
                 other => Err(anyhow!("unknown transport {other}")),
             };
             if !link.alive() {
@@ -728,6 +730,123 @@ async fn udp(link: &Link, st: &Value, rx: &mut mpsc::UnboundedReceiver<Cmd>) -> 
             cmd = rx.recv() => match cmd {
                 Some(Cmd::Out { channel, address, value }) => { let _ = sock.send_to(format!("{} {}\n", if address.is_empty() { channel } else { address }, util::display(&util::json_num(value))).as_bytes(), &target).await; }
                 Some(Cmd::Disarm) => for c in link.outputs() { let _ = sock.send_to(format!("{} 0\n", s(c, "name")).as_bytes(), &target).await; },
+                Some(Cmd::Arm) => {}
+                None => return Ok(()),
+            }
+        }
+    }
+    Ok(())
+}
+
+// ---------------------------------------------------------------- ExpEYES-17 / SEELab3
+
+/// An ExpEYES as exhibit channels: inputs are read every `interval` ms, outputs set as they change.
+async fn expeyes(link: &Link, st: &Value, rx: &mut mpsc::UnboundedReceiver<Cmd>) -> Result<()> {
+    let port = setting(st, "port", "");
+    if port.is_empty() {
+        link.status("idle", "choose the ExpEYES port in Hardware (or “sim”)");
+        while link.alive() {
+            tokio::time::sleep(Duration::from_millis(300)).await;
+            while rx.try_recv().is_ok() {}
+        }
+        return Ok(());
+    }
+    let every = setting(st, "interval", "200").parse::<u64>().unwrap_or(200).max(20);
+    let reads: Vec<(String, String)> = link.inputs().map(|c| {
+        let name = s(c, "name").to_string();
+        let addr = s(c, "address");
+        (name.clone(), if addr.is_empty() { name } else { addr.to_string() })
+    }).collect();
+    let p = port.clone();
+    let version = tokio::task::spawn_blocking(move || crate::expeyes::with(&p, |e| Ok(e.version.clone()))).await.map_err(|e| anyhow!("{e}"))??;
+    link.status("connected", format!("ExpEYES {version} on {port}"));
+    let mut tick = tokio::time::interval(Duration::from_millis(every));
+    tick.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
+    while link.alive() {
+        tokio::select! {
+            _ = tick.tick() => {
+                if reads.is_empty() { continue; }
+                let (p, r) = (port.clone(), reads.clone());
+                let values = tokio::task::spawn_blocking(move || crate::expeyes::with(&p, |e| r.iter().map(|(n, a)| e.reading(a).map(|v| (n.clone(), v))).collect::<anyhow::Result<Vec<_>>>())).await.map_err(|e| anyhow!("{e}"))??;
+                for (name, v) in values {
+                    if v.is_finite() {
+                        link.input(&name, util::json_num(v));
+                    }
+                }
+            }
+            cmd = rx.recv() => match cmd {
+                Some(Cmd::Out { channel, address, value }) => {
+                    let what = if address.is_empty() { channel } else { address };
+                    let p = port.clone();
+                    tokio::task::spawn_blocking(move || crate::expeyes::with(&p, |e| e.output(&what, value))).await.map_err(|e| anyhow!("{e}"))??;
+                }
+                Some(Cmd::Disarm) => {
+                    let p = port.clone();
+                    let _ = tokio::task::spawn_blocking(move || crate::expeyes::with(&p, |e| { e.reset(); Ok(()) })).await;
+                }
+                Some(Cmd::Arm) => {}
+                None => return Ok(()),
+            }
+        }
+    }
+    Ok(())
+}
+
+// ---------------------------------------------------------------- 5Dx theatre (Control Server)
+
+/// A 4D theatre's Control Server: outputs are commands (play takes the programme's code), inputs the show's state,
+/// read every `poll` ms. Disarming stops a running show (the seats go back to rest) unless `stopOnDisarm` is false.
+async fn theatre(link: &Link, st: &Value, rx: &mut mpsc::UnboundedReceiver<Cmd>) -> Result<()> {
+    let url = setting(st, "url", "");
+    if url.is_empty() {
+        link.status("idle", "enter the address of the 5Dx Control Server in Hardware");
+        while link.alive() {
+            tokio::time::sleep(Duration::from_millis(300)).await;
+            while rx.try_recv().is_ok() {}
+        }
+        return Ok(());
+    }
+    let password = crate::data::with_secrets(&link.core, &setting(st, "password", ""));
+    let mut t = crate::fivedx::Theatre::new(&url, &setting(st, "user", "operator"), &password);
+    let health = t.health().await?;
+    t.state().await?; // signs in: a wrong password shows at once
+    link.status("connected", format!("{} {} at {}", health.get("product").and_then(Value::as_str).unwrap_or("5Dx Control Server"), health.get("version").and_then(Value::as_str).unwrap_or(""), t.base()));
+    let every = setting(st, "poll", "500").parse::<u64>().unwrap_or(500).clamp(100, 10_000);
+    let stop_on_disarm = setting(st, "stopOnDisarm", "true") != "false";
+    let mut last: HashMap<&'static str, Value> = HashMap::new();
+    let mut tick = tokio::time::interval(Duration::from_millis(every));
+    let mut n: u64 = 0;
+    let mut showing = false;
+    while link.alive() {
+        tokio::select! {
+            _ = tick.tick() => {
+                let state = t.state().await?;
+                // The device list every few seconds only.
+                let devices = if n % (5000 / every).max(1) == 0 { t.devices().await.ok() } else { None };
+                n += 1;
+                for (addr, v) in crate::fivedx::readings(&state, devices.as_ref()) {
+                    if addr == "state" {
+                        showing = matches!(v.as_str(), Some("PLAYING" | "PAUSED" | "PREPARING"));
+                    }
+                    if last.get(addr) != Some(&v) && link.by_address(addr).is_some() {
+                        last.insert(addr, v.clone());
+                        link.input(addr, v);
+                    }
+                }
+            }
+            cmd = rx.recv() => match cmd {
+                Some(Cmd::Out { channel, address, value }) => {
+                    let what = if address.is_empty() { channel.rsplit(['-', '.', '_']).next().unwrap_or("").to_string() } else { address };
+                    match t.command(&what, value).await {
+                        Ok(_) => link.core.note("info", format!("{}: {what}{}", link.name, if what == "play" { format!(" {}", value.round()) } else { String::new() })),
+                        Err(e) => link.core.note("warn", format!("{}: {e:#}", link.name)),
+                    }
+                }
+                Some(Cmd::Disarm) => if stop_on_disarm && showing {
+                    if let Err(e) = t.command("stop", 0.0).await {
+                        link.core.note("warn", format!("{}: could not stop the show: {e:#}", link.name));
+                    }
+                },
                 Some(Cmd::Arm) => {}
                 None => return Ok(()),
             }

@@ -1,0 +1,628 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "Xu7acbq1vyg",
+ "title": "Virtual museum tour",
+ "languages": [
+  "en"
+ ],
+ "assets": {
+  "pano-hall": {
+   "id": "pano-hall",
+   "name": "hall-360.jpg",
+   "path": "assets/hall-360.jpg",
+   "kind": "image",
+   "sha256": "e6c746a1940dc81aa70ef45b1f62692a121950f48deb48f74282aa897b354f89",
+   "size": 180307,
+   "width": 2048,
+   "height": 1024
+  },
+  "pano-machines": {
+   "id": "pano-machines",
+   "name": "machines-360.jpg",
+   "path": "assets/machines-360.jpg",
+   "kind": "image",
+   "sha256": "8f203876591c645248a3f4bd4deeef3ac78581714feb4c5a25c8d1ac098cba10",
+   "size": 166637,
+   "width": 2048,
+   "height": 1024
+  },
+  "pano-space": {
+   "id": "pano-space",
+   "name": "space-360.jpg",
+   "path": "assets/space-360.jpg",
+   "kind": "image",
+   "sha256": "b06ecd57ccf21d8feca73027a35e4b08dc75cc8ebef73c2daaa935b8ffb49be2",
+   "size": 152992,
+   "width": 2048,
+   "height": 1024
+  },
+  "museum-plan": {
+   "id": "museum-plan",
+   "name": "museum-plan.png",
+   "path": "assets/museum-plan.png",
+   "kind": "image",
+   "sha256": "6cddf15d094b1bb6b4cd22143b988e84eaa51c95fb00585ffe7e4b68d233d2cc",
+   "size": 6319,
+   "width": 900,
+   "height": 817
+  },
+  "machine-hum": {
+   "id": "machine-hum",
+   "name": "machine-hum.wav",
+   "path": "assets/machine-hum.wav",
+   "kind": "audio",
+   "sha256": "e79169bb4c4b1d957105011d747f0bd46cb34413c60720e3457160672cf01f90",
+   "size": 88244,
+   "duration": 2
+  },
+  "space-drone": {
+   "id": "space-drone",
+   "name": "space-drone.wav",
+   "path": "assets/space-drone.wav",
+   "kind": "audio",
+   "sha256": "5c07eb533059dc21d5d912070cae00529c10121cd8fe121f0c5dbff7f828e9a0",
+   "size": 176444,
+   "duration": 4
+  }
+ },
+ "screens": [
+  {
+   "id": "Du7acbq1xqu",
+   "name": "Kiosk",
+   "width": 1920,
+   "height": 1080,
+   "start": "Su7acbq1wk0",
+   "idleSeconds": 0,
+   "wrap": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "Su7acbq1wk0",
+   "name": "Tour",
+   "width": 1920,
+   "height": 1080,
+   "background": "#000000",
+   "layers": [
+    {
+     "id": "Lu7aok01zmq",
+     "type": "tour",
+     "name": "Museum tour",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "tour": "TR-museum",
+      "interactive": true,
+      "skin": true
+     }
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  }
+ ],
+ "variables": [],
+ "rules": [],
+ "timelines": [],
+ "installation": {
+  "template": "Kiosk",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "Ou7acbq1ym5",
+    "name": "Touchscreen",
+    "node": "pc1",
+    "kind": "touch",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1920,
+     1080
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Du7acbq1xqu",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": true,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [],
+ "audience": {
+  "decks": []
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Du7acbq1xqu",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 0,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {},
+ "tours": [
+  {
+   "id": "TR-museum",
+   "name": "Museum",
+   "nodes": [
+    {
+     "id": "hall",
+     "title": "Entrance hall",
+     "description": "The way in. The machines gallery is ahead, the space gallery to the right.",
+     "asset": "pano-hall",
+     "view": {
+      "pan": 12.1,
+      "tilt": 0,
+      "fov": 75
+     },
+     "north": 90,
+     "hotspots": [
+      {
+       "id": "h1",
+       "kind": "point",
+       "title": "Machines gallery",
+       "pan": 12.1,
+       "tilt": -3,
+       "action": {
+        "type": "node",
+        "node": "machines"
+       },
+       "style": {
+        "label": "always"
+       }
+      },
+      {
+       "id": "h2",
+       "kind": "point",
+       "title": "Space gallery",
+       "pan": 83.4,
+       "tilt": -3.3,
+       "action": {
+        "type": "node",
+        "node": "space"
+       },
+       "style": {
+        "label": "always"
+       }
+      },
+      {
+       "id": "h3",
+       "kind": "point",
+       "title": "Steel sphere",
+       "text": "A polished steel ball shows the whole room in its surface, bent round. Curved mirrors like this are used at road corners and in shops.",
+       "pan": -149.7,
+       "tilt": -9.4,
+       "action": {
+        "type": "info"
+       }
+      },
+      {
+       "id": "h4",
+       "kind": "point",
+       "title": "Waves",
+       "text": "Drop a stone into still water and rings spread out from it. Sound and light travel as waves too, and spread out in the same way.",
+       "pan": 148.5,
+       "tilt": 2.2,
+       "action": {
+        "type": "info"
+       }
+      }
+     ],
+     "plan": {
+      "id": "plan",
+      "x": 0.763,
+      "y": 0.824
+     }
+    },
+    {
+     "id": "machines",
+     "title": "Machines gallery",
+     "description": "Machines that turn, roll and spin. Listen: the big machine hums.",
+     "asset": "pano-machines",
+     "view": {
+      "pan": 2.6,
+      "tilt": 0,
+      "fov": 75
+     },
+     "north": 90,
+     "hotspots": [
+      {
+       "id": "h5",
+       "kind": "point",
+       "title": "Entrance hall",
+       "pan": 177.7,
+       "tilt": -2.3,
+       "action": {
+        "type": "node",
+        "node": "hall"
+       },
+       "style": {
+        "label": "always"
+       }
+      },
+      {
+       "id": "h6",
+       "kind": "point",
+       "title": "Bearing ball",
+       "text": "Ball bearings let wheels and shafts turn with very little friction: the balls roll instead of the parts rubbing against each other.",
+       "pan": 11.8,
+       "tilt": -1.9,
+       "action": {
+        "type": "info"
+       }
+      },
+      {
+       "id": "h7",
+       "kind": "point",
+       "title": "Copper",
+       "text": "Copper carries electricity very well, which is why most wires are made of it.",
+       "pan": -141.6,
+       "tilt": -5.6,
+       "action": {
+        "type": "info"
+       }
+      }
+     ],
+     "plan": {
+      "id": "plan",
+      "x": 0.281,
+      "y": 0.788
+     },
+     "sounds": [
+      {
+       "id": "s1",
+       "asset": "machine-hum",
+       "pan": 11.8,
+       "tilt": -2.3,
+       "volume": 0.8,
+       "focus": 0.7,
+       "loop": true
+      }
+     ]
+    },
+    {
+     "id": "space",
+     "title": "Space gallery",
+     "description": "The Sun and some of its family, not to scale.",
+     "asset": "pano-space",
+     "view": {
+      "pan": 87.2,
+      "tilt": 12.9,
+      "fov": 75
+     },
+     "north": 90,
+     "hotspots": [
+      {
+       "id": "h8",
+       "kind": "point",
+       "title": "Entrance hall",
+       "pan": -86.8,
+       "tilt": -3.2,
+       "action": {
+        "type": "node",
+        "node": "hall"
+       },
+       "style": {
+        "label": "always"
+       }
+      },
+      {
+       "id": "h9",
+       "kind": "point",
+       "title": "The Sun",
+       "text": "The Sun is a star about 109 times as wide as the Earth. Its light takes about 8 minutes and 20 seconds to reach us.",
+       "pan": 87.2,
+       "tilt": 18.1,
+       "action": {
+        "type": "info"
+       }
+      },
+      {
+       "id": "h10",
+       "kind": "point",
+       "title": "A gas giant",
+       "text": "Giant planets like this one are mostly gas. Winds blowing in opposite directions stretch their clouds into bands.",
+       "pan": 41.5,
+       "tilt": 12.1,
+       "action": {
+        "type": "info"
+       }
+      },
+      {
+       "id": "h11",
+       "kind": "point",
+       "title": "The Earth",
+       "text": "About seven tenths of the Earth is covered by oceans. Clouds come and go above them.",
+       "pan": 136.1,
+       "tilt": 9.1,
+       "action": {
+        "type": "info"
+       }
+      },
+      {
+       "id": "h12",
+       "kind": "point",
+       "title": "A red planet",
+       "text": "Its red colour comes from dust rich in iron oxide: rust.",
+       "pan": 112.3,
+       "tilt": 18.3,
+       "action": {
+        "type": "info"
+       }
+      },
+      {
+       "id": "h13",
+       "kind": "point",
+       "title": "The Moon",
+       "text": "The Moon is about a quarter as wide as the Earth and about 384,000 km away.",
+       "pan": -17.7,
+       "tilt": 6.5,
+       "action": {
+        "type": "info"
+       }
+      }
+     ],
+     "plan": {
+      "id": "plan",
+      "x": 0.752,
+      "y": 0.392
+     },
+     "ambient": {
+      "asset": "space-drone",
+      "volume": 0.35
+     }
+    }
+   ],
+   "start": "hall",
+   "plans": [
+    {
+     "id": "plan",
+     "name": "Ground floor",
+     "asset": "museum-plan"
+    }
+   ],
+   "transition": {
+    "kind": "zoom",
+    "duration": 1.2,
+    "color": "#000000"
+   },
+   "autorotate": {
+    "speed": 4,
+    "delay": 25,
+    "tour": true,
+    "dwell": 30
+   },
+   "skin": {
+    "elements": [
+     {
+      "id": "sk7",
+      "kind": "title",
+      "anchor": "tl",
+      "x": 24,
+      "y": 24,
+      "w": 640,
+      "h": 64
+     },
+     {
+      "id": "sk8",
+      "kind": "map",
+      "anchor": "tr",
+      "x": 24,
+      "y": 24,
+      "w": 420,
+      "h": 340
+     },
+     {
+      "id": "sk9",
+      "kind": "compass",
+      "anchor": "tr",
+      "x": 24,
+      "y": 380,
+      "w": 110,
+      "h": 110
+     },
+     {
+      "id": "sk10",
+      "kind": "thumbs",
+      "anchor": "bc",
+      "x": 0,
+      "y": 140,
+      "w": 1300,
+      "h": 140
+     },
+     {
+      "id": "sk11",
+      "kind": "button",
+      "anchor": "bc",
+      "x": -360,
+      "y": 24,
+      "w": 96,
+      "h": 96,
+      "action": "prev"
+     },
+     {
+      "id": "sk12",
+      "kind": "button",
+      "anchor": "bc",
+      "x": -240,
+      "y": 24,
+      "w": 96,
+      "h": 96,
+      "action": "autorotate"
+     },
+     {
+      "id": "sk13",
+      "kind": "button",
+      "anchor": "bc",
+      "x": -120,
+      "y": 24,
+      "w": 96,
+      "h": 96,
+      "action": "zoom-out"
+     },
+     {
+      "id": "sk14",
+      "kind": "button",
+      "anchor": "bc",
+      "x": 0,
+      "y": 24,
+      "w": 96,
+      "h": 96,
+      "action": "zoom-in"
+     },
+     {
+      "id": "sk15",
+      "kind": "button",
+      "anchor": "bc",
+      "x": 120,
+      "y": 24,
+      "w": 96,
+      "h": 96,
+      "action": "next"
+     },
+     {
+      "id": "sk16",
+      "kind": "button",
+      "anchor": "bc",
+      "x": 240,
+      "y": 24,
+      "w": 96,
+      "h": 96,
+      "action": "home"
+     },
+     {
+      "id": "sk17",
+      "kind": "button",
+      "anchor": "bc",
+      "x": 360,
+      "y": 24,
+      "w": 96,
+      "h": 96,
+      "action": "projection"
+     }
+    ],
+    "color": "#0d1117",
+    "accent": "#58a6ff"
+   },
+   "controls": {
+    "gyro": true,
+    "vr": true,
+    "inertia": true
+   },
+   "resetAfter": 180,
+   "intro": "little-planet"
+  }
+ ]
+}

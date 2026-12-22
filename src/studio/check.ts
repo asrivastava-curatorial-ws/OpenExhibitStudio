@@ -4,6 +4,7 @@
 import type { Action, Exhibit } from '../shared/model';
 import { LAYER } from '../shared/defs';
 import { screenOf } from '../shared/installation';
+import { pluginHost } from '../engine/plugins';
 
 export interface Problem {
   level: 'error' | 'warn' | 'info';
@@ -122,6 +123,11 @@ export function checkExhibit(d: Exhibit): Problem[] {
 
   // Plug-ins
   for (const p of d.plugins) {
+    if (p.kind === 'package') {
+      const st = pluginHost.status().find((s) => s.id === p.manifest?.id);
+      if (st?.status === 'error') out.push({ level: 'error', text: `Plug-in does not load: ${st.error}`, where: p.name, go: 'plugins' });
+      continue;
+    }
     if ((p.kind === 'layer' || p.kind === 'web') && (!p.asset || !d.assets[p.asset])) out.push({ level: 'error', text: 'Plug-in file is missing', where: p.name, go: 'publish' });
     if (p.kind === 'app' && !p.command) out.push({ level: 'error', text: 'App has no command', where: p.name, go: 'publish' });
   }

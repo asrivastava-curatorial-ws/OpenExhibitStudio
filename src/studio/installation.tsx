@@ -213,7 +213,7 @@ function SiteNotice() {
 
 // ---------------------------------------------------------------- displays (live preview with handles)
 
-function DisplaysView() {
+export function DisplaysView() {
   const d = doc.value!;
   const canvas = useRef<HTMLCanvasElement>(null);
   const engine = useRef<Engine | null>(null);

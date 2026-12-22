@@ -22,6 +22,11 @@ interface Props {
   onSelect: (kind: 'output' | 'surface', id: string) => void;
   onProjector: (outputId: string, patch: Partial<Projector>) => void;
   onSurface: (id: string, position: Vec3) => void;
+  /** Point picking (aiming a projector at a 3D object): clicks on surfaces give world points. */
+  pick?: boolean;
+  onPoint?: (p: Vec3) => void;
+  /** Picked points to show (the last one highlighted). */
+  marks?: Vec3[];
 }
 
 const MAX = 8;
@@ -160,6 +165,11 @@ export function Stage3D(p: Props) {
       const ray = new THREE.Raycaster();
       ray.params.Line = { threshold: 0.05 };
       ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
+      if (props.current.pick) {
+        const hit = ray.intersectObjects(c.pickables.filter((o) => o.userData.kind === 'surface'), false)[0];
+        if (hit) props.current.onPoint?.([hit.point.x, hit.point.y, hit.point.z].map((x) => Math.round(x * 10000) / 10000) as Vec3);
+        return;
+      }
       const hit = ray.intersectObjects(c.pickables, false)[0];
       if (hit) props.current.onSelect(hit.object.userData.kind, hit.object.userData.id);
     });
@@ -303,6 +313,26 @@ export function Stage3D(p: Props) {
     const c = ctx.current;
     if (c && !c.dragging) c.build();
   }, [p.inst, p.selected?.id, p.gizmo]);
+
+  // Picked points: small spheres, the newest one green.
+  const marksKey = JSON.stringify(p.marks ?? []);
+  useEffect(() => {
+    const c = ctx.current;
+    if (!c) return;
+    let g: THREE.Group = c.marks;
+    if (!g) {
+      g = c.marks = new THREE.Group();
+      c.scene.add(g);
+    }
+    for (const ch of [...g.children]) { g.remove(ch); (ch as THREE.Mesh).geometry.dispose(); }
+    const list = p.marks ?? [];
+    list.forEach((m, i) => {
+      const s = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 12), new THREE.MeshBasicMaterial({ color: i === list.length - 1 ? 0x3fb950 : 0xf0883e, depthTest: false }));
+      s.position.set(...m);
+      s.renderOrder = 10;
+      g.add(s);
+    });
+  }, [marksKey]);
 
   return (
     <div ref={host} style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden' }}>

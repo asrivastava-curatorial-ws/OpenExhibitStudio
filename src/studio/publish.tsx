@@ -74,7 +74,10 @@ function Plugins() {
     <div class="card">
       <h3 style={{ marginTop: 0 }}>Plug-ins and external apps</h3>
       <p class="hint" style={{ marginTop: 0 }}>Extend exhibits with your own code: plug-in layers (JavaScript modules that draw into a canvas, mapped and blended like any layer), local web interactives (PhET and other HTML5 simulations) and external applications (Godot, Unity or any program) started by actions and placed on a display.</p>
-      {d.plugins.map((p, i) => (
+      {d.plugins.some((p) => p.kind === 'package') && (
+        <p class="hint">Plug-in packages in this exhibit: {d.plugins.filter((p) => p.kind === 'package').map((p) => `${p.name} ${p.manifest?.version ?? ''}`.trim()).join(', ')} — managed in <a href="#" onClick={(e) => { e.preventDefault(); workspace.value = 'plugins'; }}>Plug-ins</a>.</p>
+      )}
+      {d.plugins.map((p, i) => p.kind === 'package' ? null : (
         <div key={p.id} class="card" style={{ marginBottom: '8px', background: 'var(--bg)' }}>
           <div class="row">
             <span class="pill">{p.kind === 'layer' ? 'layer' : p.kind === 'web' ? 'web' : 'app'}</span>

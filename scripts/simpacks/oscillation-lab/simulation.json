@@ -1,0 +1,22 @@
+{
+  "simulatorium": 1,
+  "id": "oscillation-lab",
+  "name": "Oscillation lab",
+  "version": "1.0.0",
+  "author": "OpenExhibit examples",
+  "license": "GPL-3.0-or-later",
+  "category": "physics",
+  "blurb": "Pull a mass on a spring or swing a pendulum, and find out what sets the rhythm of every swing.",
+  "description": "A mass on a spring and a pendulum, with friction and a rhythmic push. Change the mass, the stiffness, the length or the gravity and time the swings; push at the right rhythm and watch the swings grow.",
+  "entry": "main.js",
+  "plate": "plate.svg",
+  "science": "science.md",
+  "help": "help.md",
+  "minutes": 6,
+  "tags": ["Guided", "Plots"],
+  "sceneLabel": "Oscillator",
+  "scenes": [
+    { "id": "spring", "name": "Mass on a spring", "blurb": "A mass hangs from a spring: pull it down and let go." },
+    { "id": "pendulum", "name": "Pendulum", "blurb": "A weight on a string swings under gravity, here or on other worlds." }
+  ]
+}

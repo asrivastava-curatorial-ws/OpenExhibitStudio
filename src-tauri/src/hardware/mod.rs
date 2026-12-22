@@ -264,6 +264,50 @@ impl Gateway {
         core.broadcast(json!({ "t": "out", "channel": channel, "value": v }));
     }
 
+    /// A command to a 5Dx theatre device (play with a code, pause, resume, stop, restart, sync, black) from an
+    /// exhibit action or a cue; like outputs it needs the outputs armed. Theatres on other computers get it through
+    /// the cluster as an output on the device's channel for that command, when it has one.
+    pub async fn theatre(&self, core: &CoreRef, device: &str, command: &str, value: f64) {
+        let (known, node, channel) = {
+            let inner = self.inner.lock();
+            match inner.devices.iter().find(|d| s(d, "id") == device || s(d, "name") == device) {
+                Some(d) => (true, s(d, "node").to_string(), arr(d, "channels").iter().find(|c| s(c, "direction") == "out" && s(c, "address") == command).map(|c| s(c, "name").to_string())),
+                None => (false, String::new(), None),
+            }
+        };
+        if !known {
+            core.note("warn", format!("No 5Dx theatre called '{device}' in Hardware"));
+            return;
+        }
+        if !crate::fivedx::COMMANDS.contains(&command) {
+            core.note("warn", format!("Unknown 5Dx command '{command}'"));
+            return;
+        }
+        let mine = { let site = core.site.read(); node.is_empty() || node == site.node_id() };
+        if !mine {
+            match channel {
+                Some(c) => core.output(&c, value).await,
+                None => core.note("warn", format!("The 5Dx theatre '{device}' is on another computer and has no '{command}' channel")),
+            }
+            return;
+        }
+        let tx = {
+            let inner = self.inner.lock();
+            if !inner.armed {
+                drop(inner);
+                core.note("warn", "Outputs are not armed — arm them in Hardware (Studio) or the operator panel (Runner) to control the 4D theatre");
+                return;
+            }
+            inner.devices.iter().find(|d| s(d, "id") == device || s(d, "name") == device).and_then(|d| inner.local.get(s(d, "id")).cloned())
+        };
+        match tx {
+            Some(tx) => {
+                let _ = tx.send(Cmd::Out { channel: channel.unwrap_or_else(|| command.to_string()), address: command.to_string(), value });
+            }
+            None => core.note("warn", format!("The 5Dx theatre '{device}' is not connected")),
+        }
+    }
+
     fn virtual_input(&self, core: &CoreRef, channel: &str, value: Value) {
         self.note_value(core, channel, &value);
         core.dispatch(Event::new("input", channel, "", value));
@@ -322,6 +366,32 @@ pub fn routes() -> Router<crate::core::CoreRef> {
         .route("/api/hw/settings", post(settings))
         .route("/api/hw/firmware", post(firmware))
         .route("/api/hw/sketch", post(save_sketch))
+        .route("/api/hw/theatre", post(theatre_info))
+}
+
+/// A 5Dx theatre device as Studio sees it: the server's health, its published programmes and the show now.
+/// `{ device }` (an exhibit device), or `{ url, user, password }` to try settings before keeping them.
+async fn theatre_info(State(core): State<CoreRef>, Json(b): Json<Value>) -> ApiResult {
+    let mut st = b.clone();
+    if let Some(id) = b.get("device").and_then(Value::as_str) {
+        let doc = core.exhibit.read().as_ref().map(|l| l.doc.clone()).unwrap_or(Value::Null);
+        let d = arr(&doc, "devices").iter().find(|d| s(d, "id") == id).cloned().ok_or_else(|| anyhow!("no device {id}"))?;
+        st = d.get("settings").cloned().unwrap_or(json!({}));
+        let site = core.site.read();
+        if let (Some(base), Some(ov)) = (st.as_object_mut(), site.profile.get("devices").and_then(|x| x.get(id)).and_then(Value::as_object)) {
+            for (k, v) in ov {
+                base.insert(k.clone(), v.clone());
+            }
+        }
+    }
+    let password = crate::data::with_secrets(&core, s(&st, "password"));
+    let user = if s(&st, "user").is_empty() { "operator" } else { s(&st, "user") };
+    let mut t = crate::fivedx::Theatre::new(s(&st, "url"), user, &password);
+    let health = t.health().await?;
+    let programmes = t.programmes().await?;
+    let state = t.state().await?;
+    let devices = t.devices().await.unwrap_or(Value::Null);
+    Ok(Json(json!({ "health": health, "programmes": programmes, "state": state, "devices": devices, "url": t.base() })))
 }
 
 async fn status(State(core): State<CoreRef>) -> ApiResult {

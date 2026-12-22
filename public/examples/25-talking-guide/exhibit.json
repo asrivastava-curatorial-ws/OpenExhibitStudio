@@ -1,0 +1,1403 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "Xu7ac5u175n",
+ "title": "Talking guide",
+ "languages": [
+  "en"
+ ],
+ "assets": {
+  "A-hello": {
+   "id": "A-hello",
+   "name": "guide-hello.wav",
+   "path": "assets/guide-hello.wav",
+   "kind": "audio",
+   "sha256": "e5cf1e1cce6ae04285a2f5b9ef97e4a5974c5e2a56810c436a530b195450abd5",
+   "size": 174680,
+   "duration": 3.96
+  },
+  "A-oh": {
+   "id": "A-oh",
+   "name": "guide-oh.wav",
+   "path": "assets/guide-oh.wav",
+   "kind": "audio",
+   "sha256": "d545fa56a87887843d4553ec94fd17bfc680f94d248ecb27e413909ddd4e0fd9",
+   "size": 37530,
+   "duration": 0.8500226757369614
+  }
+ },
+ "screens": [
+  {
+   "id": "Du7ac5u19xi",
+   "name": "Kiosk",
+   "width": 1920,
+   "height": 1080,
+   "start": "Su7ac5u18vz",
+   "idleSeconds": 0,
+   "wrap": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "Su7ac5u18vz",
+   "name": "Meet the guide",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Lu7acbl1bjb",
+     "type": "motion",
+     "name": "Guide (on screen)",
+     "x": 100,
+     "y": 80,
+     "w": 860,
+     "h": 920,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "rig": "RIG-guide",
+      "angle": 18,
+      "spin": 0,
+      "background": "#0d1117"
+     }
+    },
+    {
+     "id": "Lu7acbl1cqv",
+     "type": "text",
+     "name": "Meet the guide",
+     "x": 1060,
+     "y": 150,
+     "w": 760,
+     "h": 110,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "Meet the guide"
+      },
+      "font": "Noto Sans",
+      "size": 76,
+      "weight": "600",
+      "color": "#e6edf3",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Lu7acbl1dn8",
+     "type": "text",
+     "name": "An animatronic head: sev",
+     "x": 1060,
+     "y": 290,
+     "w": 740,
+     "h": 260,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "An animatronic head: seven hobby servos move its neck, head, jaw, eyes, eyelids and brows. When nobody is there it looks around; press a button and it greets you."
+      },
+      "font": "Noto Sans",
+      "size": 32,
+      "weight": "400",
+      "color": "#c9d1d9",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    },
+    {
+     "id": "Lu7acbl1efm",
+     "type": "button",
+     "name": "Say hello",
+     "x": 1060,
+     "y": 600,
+     "w": 620,
+     "h": 130,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Say hello"
+      },
+      "font": "Noto Sans",
+      "size": 44,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#238636",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "motion",
+       "rig": "RIG-guide",
+       "command": "play",
+       "clip": "K-hello"
+      }
+     ]
+    },
+    {
+     "id": "Lu7acbl1fho",
+     "type": "button",
+     "name": "Surprise!",
+     "x": 1060,
+     "y": 770,
+     "w": 620,
+     "h": 130,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "label": {
+       "en": "Surprise!"
+      },
+      "font": "Noto Sans",
+      "size": 44,
+      "weight": "600",
+      "color": "#ffffff",
+      "background": "#8957e5",
+      "pressed": "#2ea043",
+      "radius": 16,
+      "image": "",
+      "border": ""
+     },
+     "actions": [
+      {
+       "type": "motion",
+       "rig": "RIG-guide",
+       "command": "play",
+       "clip": "K-surprise"
+      }
+     ]
+    },
+    {
+     "id": "Lu7acbl1gt9",
+     "type": "text",
+     "name": "On screen: the same move",
+     "x": 1060,
+     "y": 950,
+     "w": 760,
+     "h": 50,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "text": {
+       "en": "On screen: the same moves the real head makes."
+      },
+      "font": "Noto Sans",
+      "size": 24,
+      "weight": "400",
+      "color": "#8b949e",
+      "align": "left",
+      "valign": "top",
+      "lineHeight": 1.25,
+      "background": "",
+      "padding": 0
+     },
+     "actions": []
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  }
+ ],
+ "variables": [],
+ "rules": [],
+ "timelines": [],
+ "installation": {
+  "template": "Kiosk",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "Ou7ac5u1aiy",
+    "name": "Touchscreen",
+    "node": "pc1",
+    "kind": "touch",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1920,
+     1080
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Du7ac5u19xi",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": true,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [],
+ "audience": {
+  "decks": []
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Du7ac5u19xi",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 0,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {},
+ "motions": [
+  {
+   "id": "RIG-guide",
+   "name": "Guide head",
+   "model": {
+    "builtin": "head"
+   },
+   "controllers": [
+    {
+     "id": "C-board",
+     "name": "Board",
+     "kind": "board",
+     "port": "",
+     "baud": 115200,
+     "fqbn": "arduino:avr:uno"
+    }
+   ],
+   "channels": [
+    {
+     "id": "CH-neck",
+     "name": "Neck turn",
+     "color": "#58a6ff",
+     "controller": "C-board",
+     "kind": "servo",
+     "channel": 2,
+     "min": 1000,
+     "max": 2000,
+     "home": 0.5,
+     "invert": false,
+     "speed": 1500,
+     "part": {
+      "node": "neck",
+      "motion": "rotate",
+      "axis": "y",
+      "from": -50,
+      "to": 50
+     }
+    },
+    {
+     "id": "CH-nod",
+     "name": "Head nod",
+     "color": "#3fb950",
+     "controller": "C-board",
+     "kind": "servo",
+     "channel": 3,
+     "min": 1000,
+     "max": 2000,
+     "home": 0.45,
+     "invert": false,
+     "speed": 1500,
+     "part": {
+      "node": "head",
+      "motion": "rotate",
+      "axis": "x",
+      "from": -20,
+      "to": 25
+     }
+    },
+    {
+     "id": "CH-jaw",
+     "name": "Jaw",
+     "color": "#f85149",
+     "controller": "C-board",
+     "kind": "servo",
+     "channel": 4,
+     "min": 1000,
+     "max": 2000,
+     "home": 0,
+     "invert": false,
+     "speed": 0,
+     "part": {
+      "node": "jaw",
+      "motion": "rotate",
+      "axis": "x",
+      "from": 0,
+      "to": 28
+     }
+    },
+    {
+     "id": "CH-eyesx",
+     "name": "Eyes left–right",
+     "color": "#d29922",
+     "controller": "C-board",
+     "kind": "servo",
+     "channel": 5,
+     "min": 1000,
+     "max": 2000,
+     "home": 0.5,
+     "invert": false,
+     "speed": 1500,
+     "part": {
+      "node": "eye_l",
+      "motion": "rotate",
+      "axis": "y",
+      "from": -35,
+      "to": 35
+     }
+    },
+    {
+     "id": "CH-eyesy",
+     "name": "Eyes up–down",
+     "color": "#bc8cff",
+     "controller": "C-board",
+     "kind": "servo",
+     "channel": 6,
+     "min": 1000,
+     "max": 2000,
+     "home": 0.5,
+     "invert": false,
+     "speed": 1500,
+     "part": {
+      "node": "eye_l",
+      "motion": "rotate",
+      "axis": "x",
+      "from": 25,
+      "to": -25
+     }
+    },
+    {
+     "id": "CH-lids",
+     "name": "Eyelids",
+     "color": "#f778ba",
+     "controller": "C-board",
+     "kind": "servo",
+     "channel": 7,
+     "min": 1000,
+     "max": 2000,
+     "home": 0,
+     "invert": false,
+     "speed": 0,
+     "part": {
+      "node": "lid_l",
+      "motion": "rotate",
+      "axis": "x",
+      "from": -100,
+      "to": 10
+     }
+    },
+    {
+     "id": "CH-brows",
+     "name": "Brows",
+     "color": "#79c0ff",
+     "controller": "C-board",
+     "kind": "servo",
+     "channel": 8,
+     "min": 1000,
+     "max": 2000,
+     "home": 0.3,
+     "invert": false,
+     "speed": 1500,
+     "part": {
+      "node": "brow_l",
+      "motion": "slide",
+      "axis": "y",
+      "from": 0,
+      "to": 12
+     }
+    }
+   ],
+   "clips": [
+    {
+     "id": "K-look",
+     "name": "Look around",
+     "duration": 12,
+     "loop": true,
+     "tracks": [
+      {
+       "channel": "CH-neck",
+       "keys": [
+        {
+         "t": 0,
+         "v": 0.5
+        },
+        {
+         "t": 2.1,
+         "v": 0.5
+        },
+        {
+         "t": 3.4,
+         "v": 0.25
+        },
+        {
+         "t": 5.5,
+         "v": 0.25
+        },
+        {
+         "t": 7.2,
+         "v": 0.76
+        },
+        {
+         "t": 9.1,
+         "v": 0.76
+        },
+        {
+         "t": 10.6,
+         "v": 0.5
+        },
+        {
+         "t": 12,
+         "v": 0.5
+        }
+       ]
+      },
+      {
+       "channel": "CH-eyesx",
+       "keys": [
+        {
+         "t": 0,
+         "v": 0.5,
+         "mode": "step"
+        },
+        {
+         "t": 2,
+         "v": 0.5,
+         "mode": "linear"
+        },
+        {
+         "t": 2.08,
+         "v": 0.2
+        },
+        {
+         "t": 3.4,
+         "v": 0.5
+        },
+        {
+         "t": 5.4,
+         "v": 0.5,
+         "mode": "linear"
+        },
+        {
+         "t": 5.48,
+         "v": 0.82
+        },
+        {
+         "t": 7.2,
+         "v": 0.5
+        },
+        {
+         "t": 9.9,
+         "v": 0.5,
+         "mode": "linear"
+        },
+        {
+         "t": 9.98,
+         "v": 0.38
+        },
+        {
+         "t": 10.6,
+         "v": 0.5
+        },
+        {
+         "t": 12,
+         "v": 0.5
+        }
+       ]
+      },
+      {
+       "channel": "CH-eyesy",
+       "keys": [
+        {
+         "t": 0,
+         "v": 0.5
+        },
+        {
+         "t": 6.2,
+         "v": 0.5
+        },
+        {
+         "t": 6.6,
+         "v": 0.62
+        },
+        {
+         "t": 8.4,
+         "v": 0.62
+        },
+        {
+         "t": 8.9,
+         "v": 0.5
+        },
+        {
+         "t": 12,
+         "v": 0.5
+        }
+       ]
+      },
+      {
+       "channel": "CH-nod",
+       "keys": [
+        {
+         "t": 0,
+         "v": 0.45
+        },
+        {
+         "t": 3,
+         "v": 0.5
+        },
+        {
+         "t": 6,
+         "v": 0.42
+        },
+        {
+         "t": 9,
+         "v": 0.5
+        },
+        {
+         "t": 12,
+         "v": 0.45
+        }
+       ]
+      },
+      {
+       "channel": "CH-lids",
+       "keys": [
+        {
+         "t": 0,
+         "v": 0,
+         "mode": "step"
+        },
+        {
+         "t": 1.5,
+         "v": 0,
+         "mode": "linear"
+        },
+        {
+         "t": 1.57,
+         "v": 1,
+         "mode": "linear"
+        },
+        {
+         "t": 1.67,
+         "v": 0,
+         "mode": "linear"
+        },
+        {
+         "t": 6,
+         "v": 0,
+         "mode": "linear"
+        },
+        {
+         "t": 6.07,
+         "v": 1,
+         "mode": "linear"
+        },
+        {
+         "t": 6.17,
+         "v": 0,
+         "mode": "linear"
+        },
+        {
+         "t": 9.3,
+         "v": 0,
+         "mode": "linear"
+        },
+        {
+         "t": 9.370000000000001,
+         "v": 1,
+         "mode": "linear"
+        },
+        {
+         "t": 9.47,
+         "v": 0,
+         "mode": "linear"
+        },
+        {
+         "t": 12,
+         "v": 0
+        }
+       ]
+      },
+      {
+       "channel": "CH-brows",
+       "keys": [
+        {
+         "t": 0,
+         "v": 0.3
+        },
+        {
+         "t": 7.4,
+         "v": 0.3
+        },
+        {
+         "t": 7.8,
+         "v": 0.55
+        },
+        {
+         "t": 8.8,
+         "v": 0.55
+        },
+        {
+         "t": 9.3,
+         "v": 0.3
+        },
+        {
+         "t": 12,
+         "v": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "K-hello",
+     "name": "Hello",
+     "duration": 4.91,
+     "loop": false,
+     "audio": {
+      "asset": "A-hello",
+      "offset": 0.35,
+      "volume": 1
+     },
+     "tracks": [
+      {
+       "channel": "CH-jaw",
+       "keys": [
+        {
+         "t": 0.35,
+         "v": 0.1721
+        },
+        {
+         "t": 0.37,
+         "v": 0.319
+        },
+        {
+         "t": 0.47,
+         "v": 0.5551
+        },
+        {
+         "t": 0.57,
+         "v": 0.482
+        },
+        {
+         "t": 0.65,
+         "v": 0.5806
+        },
+        {
+         "t": 0.73,
+         "v": 0.5
+        },
+        {
+         "t": 0.77,
+         "v": 0.5721
+        },
+        {
+         "t": 0.81,
+         "v": 0.5296
+        },
+        {
+         "t": 0.87,
+         "v": 0.6439
+        },
+        {
+         "t": 1.01,
+         "v": 0.6508
+        },
+        {
+         "t": 1.05,
+         "v": 0.565
+        },
+        {
+         "t": 1.11,
+         "v": 0.2695
+        },
+        {
+         "t": 1.17,
+         "v": 0.1273
+        },
+        {
+         "t": 1.39,
+         "v": 0.0081
+        },
+        {
+         "t": 1.45,
+         "v": 0.4987
+        },
+        {
+         "t": 1.53,
+         "v": 0.6499
+        },
+        {
+         "t": 1.57,
+         "v": 0.6106
+        },
+        {
+         "t": 1.59,
+         "v": 0.4756
+        },
+        {
+         "t": 1.61,
+         "v": 0.4424
+        },
+        {
+         "t": 1.63,
+         "v": 0.4353
+        },
+        {
+         "t": 1.67,
+         "v": 0.629
+        },
+        {
+         "t": 1.73,
+         "v": 0.7297
+        },
+        {
+         "t": 1.77,
+         "v": 0.6532
+        },
+        {
+         "t": 1.79,
+         "v": 0.5087
+        },
+        {
+         "t": 1.81,
+         "v": 0.4811
+        },
+        {
+         "t": 1.85,
+         "v": 0.6803
+        },
+        {
+         "t": 1.87,
+         "v": 0.702
+        },
+        {
+         "t": 1.89,
+         "v": 0.6772
+        },
+        {
+         "t": 1.93,
+         "v": 0.5055
+        },
+        {
+         "t": 1.97,
+         "v": 0.5359
+        },
+        {
+         "t": 2.01,
+         "v": 0.479
+        },
+        {
+         "t": 2.07,
+         "v": 0.532
+        },
+        {
+         "t": 2.13,
+         "v": 0.7291
+        },
+        {
+         "t": 2.25,
+         "v": 0.5712
+        },
+        {
+         "t": 2.31,
+         "v": 0.7027
+        },
+        {
+         "t": 2.35,
+         "v": 0.6574
+        },
+        {
+         "t": 2.43,
+         "v": 0.8165
+        },
+        {
+         "t": 2.59,
+         "v": 0.8404
+        },
+        {
+         "t": 2.65,
+         "v": 0.7523
+        },
+        {
+         "t": 2.71,
+         "v": 0.3843
+        },
+        {
+         "t": 2.75,
+         "v": 0.2331
+        },
+        {
+         "t": 2.81,
+         "v": 0.1101
+        },
+        {
+         "t": 2.89,
+         "v": 0.0405
+        },
+        {
+         "t": 3.01,
+         "v": 0.009
+        },
+        {
+         "t": 3.03,
+         "v": 0.1053
+        },
+        {
+         "t": 3.05,
+         "v": 0.3602
+        },
+        {
+         "t": 3.07,
+         "v": 0.5047
+        },
+        {
+         "t": 3.13,
+         "v": 0.6441
+        },
+        {
+         "t": 3.23,
+         "v": 0.5545
+        },
+        {
+         "t": 3.27,
+         "v": 0.6658
+        },
+        {
+         "t": 3.29,
+         "v": 0.6591
+        },
+        {
+         "t": 3.39,
+         "v": 0.48
+        },
+        {
+         "t": 3.43,
+         "v": 0.6921
+        },
+        {
+         "t": 3.47,
+         "v": 0.7545
+        },
+        {
+         "t": 3.55,
+         "v": 0.6629
+        },
+        {
+         "t": 3.61,
+         "v": 0.7072
+        },
+        {
+         "t": 3.77,
+         "v": 0.5508
+        },
+        {
+         "t": 3.87,
+         "v": 0.6848
+        },
+        {
+         "t": 4.07,
+         "v": 0.695
+        },
+        {
+         "t": 4.09,
+         "v": 0.6565
+        },
+        {
+         "t": 4.13,
+         "v": 0.3982
+        },
+        {
+         "t": 4.17,
+         "v": 0.2415
+        },
+        {
+         "t": 4.31,
+         "v": 0
+        }
+       ]
+      },
+      {
+       "channel": "CH-brows",
+       "keys": [
+        {
+         "t": 0,
+         "v": 0.3
+        },
+        {
+         "t": 0.25,
+         "v": 0.85
+        },
+        {
+         "t": 1,
+         "v": 0.8
+        },
+        {
+         "t": 1.3,
+         "v": 0.45
+        },
+        {
+         "t": 2,
+         "v": 0.45
+        },
+        {
+         "t": 2.25,
+         "v": 0.65
+        },
+        {
+         "t": 2.7,
+         "v": 0.42
+        },
+        {
+         "t": 3.6,
+         "v": 0.42
+        },
+        {
+         "t": 3.85,
+         "v": 0.6
+        },
+        {
+         "t": 4.4,
+         "v": 0.35
+        },
+        {
+         "t": 4.909999999999999,
+         "v": 0.3
+        }
+       ]
+      },
+      {
+       "channel": "CH-nod",
+       "keys": [
+        {
+         "t": 0,
+         "v": 0.45
+        },
+        {
+         "t": 0.45,
+         "v": 0.42
+        },
+        {
+         "t": 0.85,
+         "v": 0.78
+        },
+        {
+         "t": 1.3,
+         "v": 0.4
+        },
+        {
+         "t": 2.1,
+         "v": 0.45
+        },
+        {
+         "t": 2.35,
+         "v": 0.58
+        },
+        {
+         "t": 2.6,
+         "v": 0.45
+        },
+        {
+         "t": 3.8,
+         "v": 0.45
+        },
+        {
+         "t": 4.05,
+         "v": 0.6
+        },
+        {
+         "t": 4.4,
+         "v": 0.45
+        },
+        {
+         "t": 4.909999999999999,
+         "v": 0.45
+        }
+       ]
+      },
+      {
+       "channel": "CH-neck",
+       "keys": [
+        {
+         "t": 0,
+         "v": 0.5
+        },
+        {
+         "t": 1.4,
+         "v": 0.5
+        },
+        {
+         "t": 2,
+         "v": 0.4
+        },
+        {
+         "t": 2.8,
+         "v": 0.4
+        },
+        {
+         "t": 3.5,
+         "v": 0.6
+        },
+        {
+         "t": 4.3,
+         "v": 0.6
+        },
+        {
+         "t": 4.909999999999999,
+         "v": 0.5
+        }
+       ]
+      },
+      {
+       "channel": "CH-eyesx",
+       "keys": [
+        {
+         "t": 0,
+         "v": 0.5,
+         "mode": "step"
+        },
+        {
+         "t": 1.3,
+         "v": 0.5,
+         "mode": "linear"
+        },
+        {
+         "t": 1.38,
+         "v": 0.34
+        },
+        {
+         "t": 2,
+         "v": 0.4
+        },
+        {
+         "t": 2.75,
+         "v": 0.4,
+         "mode": "linear"
+        },
+        {
+         "t": 2.83,
+         "v": 0.68
+        },
+        {
+         "t": 3.5,
+         "v": 0.6
+        },
+        {
+         "t": 4.3,
+         "v": 0.6
+        },
+        {
+         "t": 4.909999999999999,
+         "v": 0.5
+        }
+       ]
+      },
+      {
+       "channel": "CH-lids",
+       "keys": [
+        {
+         "t": 0,
+         "v": 0,
+         "mode": "step"
+        },
+        {
+         "t": 1.15,
+         "v": 0,
+         "mode": "linear"
+        },
+        {
+         "t": 1.22,
+         "v": 1,
+         "mode": "linear"
+        },
+        {
+         "t": 1.3199999999999998,
+         "v": 0,
+         "mode": "linear"
+        },
+        {
+         "t": 2.9,
+         "v": 0,
+         "mode": "linear"
+        },
+        {
+         "t": 2.9699999999999998,
+         "v": 1,
+         "mode": "linear"
+        },
+        {
+         "t": 3.07,
+         "v": 0,
+         "mode": "linear"
+        },
+        {
+         "t": 4.909999999999999,
+         "v": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "K-surprise",
+     "name": "Surprise",
+     "duration": 2.8,
+     "loop": false,
+     "audio": {
+      "asset": "A-oh",
+      "offset": 0.05,
+      "volume": 1
+     },
+     "tracks": [
+      {
+       "channel": "CH-brows",
+       "keys": [
+        {
+         "t": 0,
+         "v": 0.3
+        },
+        {
+         "t": 0.14,
+         "v": 1
+        },
+        {
+         "t": 1.9,
+         "v": 0.9
+        },
+        {
+         "t": 2.8,
+         "v": 0.3
+        }
+       ]
+      },
+      {
+       "channel": "CH-jaw",
+       "keys": [
+        {
+         "t": 0,
+         "v": 0
+        },
+        {
+         "t": 0.12,
+         "v": 0.9
+        },
+        {
+         "t": 0.7,
+         "v": 0.75
+        },
+        {
+         "t": 1.3,
+         "v": 0.15
+        },
+        {
+         "t": 1.7,
+         "v": 0
+        }
+       ]
+      },
+      {
+       "channel": "CH-nod",
+       "keys": [
+        {
+         "t": 0,
+         "v": 0.45
+        },
+        {
+         "t": 0.18,
+         "v": 0.08
+        },
+        {
+         "t": 1.5,
+         "v": 0.15
+        },
+        {
+         "t": 2.8,
+         "v": 0.45
+        }
+       ]
+      },
+      {
+       "channel": "CH-eyesy",
+       "keys": [
+        {
+         "t": 0,
+         "v": 0.5
+        },
+        {
+         "t": 0.15,
+         "v": 0.35
+        },
+        {
+         "t": 1.6,
+         "v": 0.4
+        },
+        {
+         "t": 2.8,
+         "v": 0.5
+        }
+       ]
+      },
+      {
+       "channel": "CH-lids",
+       "keys": [
+        {
+         "t": 0,
+         "v": 0,
+         "mode": "step"
+        },
+        {
+         "t": 2.1,
+         "v": 0,
+         "mode": "linear"
+        },
+        {
+         "t": 2.17,
+         "v": 1,
+         "mode": "linear"
+        },
+        {
+         "t": 2.27,
+         "v": 0,
+         "mode": "linear"
+        },
+        {
+         "t": 2.8,
+         "v": 0
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "idle": "K-look",
+   "triggers": [
+    {
+     "pin": 12,
+     "clip": "K-hello"
+    }
+   ],
+   "player": {
+    "rx": 10,
+    "tx": 11
+   }
+  }
+ ]
+}

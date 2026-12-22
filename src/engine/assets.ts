@@ -17,6 +17,14 @@ export class Assets {
   url(id: string | undefined): string {
     if (!id) return '';
     if (id.startsWith('/') || id.startsWith('blob:') || id.startsWith('data:') || id.startsWith('http')) return id;
+    const a = this.asset(id);
+    // Files the viewer cannot play are played from their optimised media.
+    if (a?.proxy) return assetUrl({ ...a, path: a.proxy });
+    return assetUrl(a);
+  }
+
+  /** The original file (not its optimised media). */
+  originalUrl(id: string | undefined): string {
     return assetUrl(this.asset(id));
   }
 

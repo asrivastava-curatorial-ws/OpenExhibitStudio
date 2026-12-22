@@ -1,0 +1,1885 @@
+{
+ "format": "openexhibit",
+ "version": 2,
+ "id": "Xukvxr70497",
+ "title": "Science fair",
+ "languages": [
+  "en"
+ ],
+ "assets": {},
+ "screens": [
+  {
+   "id": "Dukvxr70675",
+   "name": "Kiosk",
+   "width": 1920,
+   "height": 1080,
+   "start": "Sukvxr705dc",
+   "idleSeconds": 0,
+   "wrap": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "Sukvxr705dc",
+   "name": "Find a stand",
+   "width": 1920,
+   "height": 1080,
+   "background": "#0d1117",
+   "layers": [
+    {
+     "id": "Lukvy0h19a9",
+     "type": "floorplan",
+     "name": "Stand finder",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "rotation": 0,
+     "opacity": 1,
+     "visible": true,
+     "locked": false,
+     "props": {
+      "plan": "PL-fair",
+      "here": "",
+      "list": true,
+      "route": true,
+      "idle": 90,
+      "background": "#0d1117",
+      "accent": "#58a6ff",
+      "title": "Science fair — find a stand"
+     }
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  }
+ ],
+ "variables": [],
+ "rules": [],
+ "timelines": [],
+ "installation": {
+  "template": "Kiosk",
+  "nodes": [
+   {
+    "id": "pc1",
+    "name": "Computer 1"
+   }
+  ],
+  "surfaces": [],
+  "outputs": [
+   {
+    "id": "Oukvxr707b3",
+    "name": "Touchscreen",
+    "node": "pc1",
+    "kind": "touch",
+    "display": {
+     "monitor": "",
+     "index": 0,
+     "region": []
+    },
+    "resolution": [
+     1920,
+     1080
+    ],
+    "rotation": 0,
+    "flipX": false,
+    "flipY": false,
+    "source": {
+     "type": "screen",
+     "screen": "Dukvxr70675",
+     "view": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "warp": {
+     "corners": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "grid": {
+      "cols": 2,
+      "rows": 2,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "blend": {
+     "mode": "off",
+     "group": "",
+     "stack": "",
+     "edges": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "feather": 1,
+     "curve": 2,
+     "gamma": 2.2
+    },
+    "masks": [],
+    "color": {
+     "brightness": 0,
+     "contrast": 1,
+     "saturation": 1,
+     "gamma": 1,
+     "gain": [
+      1,
+      1,
+      1
+     ],
+     "blackLift": 0
+    },
+    "touch": true,
+    "audio": true
+   }
+  ],
+  "viewer": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "devices": [],
+ "audience": {
+  "decks": []
+ },
+ "booth": {
+  "enabled": false,
+  "screen": "Dukvxr70675",
+  "photo": true,
+  "video": true,
+  "countdown": 3,
+  "videoSeconds": 6,
+  "keepMinutes": 30,
+  "backgrounds": [],
+  "idleCycle": 8,
+  "title": "Green-screen booth"
+ },
+ "settings": {
+  "idleSeconds": 120,
+  "autoplay": "",
+  "hideCursor": true
+ },
+ "plugins": [],
+ "extensions": {},
+ "planner": [
+  {
+   "id": "PL-fair",
+   "kind": "plan",
+   "name": "Science fair hall",
+   "unit": "m",
+   "hall": {
+    "w": 48000,
+    "d": 30000
+   },
+   "grid": 500,
+   "snap": true,
+   "items": [
+    {
+     "id": "W-hall",
+     "type": "wall",
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       48000,
+       0
+      ],
+      [
+       48000,
+       30000
+      ],
+      [
+       0,
+       30000
+      ]
+     ],
+     "closed": true,
+     "thick": 200,
+     "height": 6000
+    },
+    {
+     "id": "D-in",
+     "type": "door",
+     "at": [
+      6000,
+      30000
+     ],
+     "width": 3000,
+     "rot": 0,
+     "swing": "double",
+     "exit": true,
+     "name": "Entrance"
+    },
+    {
+     "id": "D-w",
+     "type": "door",
+     "at": [
+      0,
+      24000
+     ],
+     "width": 1800,
+     "rot": 90,
+     "swing": "left",
+     "exit": true,
+     "name": "Exit west"
+    },
+    {
+     "id": "D-n",
+     "type": "door",
+     "at": [
+      40000,
+      0
+     ],
+     "width": 1800,
+     "rot": 0,
+     "swing": "left",
+     "exit": true,
+     "name": "Exit north"
+    },
+    {
+     "id": "D-e",
+     "type": "door",
+     "at": [
+      48000,
+      24000
+     ],
+     "width": 1800,
+     "rot": 90,
+     "swing": "left",
+     "exit": true,
+     "name": "Exit east"
+    },
+    {
+     "id": "C-12-11",
+     "type": "column",
+     "at": [
+      12000,
+      11000
+     ],
+     "w": 400,
+     "d": 400
+    },
+    {
+     "id": "C-12-22",
+     "type": "column",
+     "at": [
+      12000,
+      22000
+     ],
+     "w": 400,
+     "d": 400
+    },
+    {
+     "id": "C-24-11",
+     "type": "column",
+     "at": [
+      24000,
+      11000
+     ],
+     "w": 400,
+     "d": 400
+    },
+    {
+     "id": "C-24-22",
+     "type": "column",
+     "at": [
+      24000,
+      22000
+     ],
+     "w": 400,
+     "d": 400
+    },
+    {
+     "id": "C-36-11",
+     "type": "column",
+     "at": [
+      36000,
+      11000
+     ],
+     "w": 400,
+     "d": 400
+    },
+    {
+     "id": "C-36-22",
+     "type": "column",
+     "at": [
+      36000,
+      22000
+     ],
+     "w": 400,
+     "d": 400
+    },
+    {
+     "id": "Z-fair",
+     "type": "zone",
+     "pts": [
+      [
+       1500,
+       1500
+      ],
+      [
+       29500,
+       1500
+      ],
+      [
+       29500,
+       20000
+      ],
+      [
+       1500,
+       20000
+      ]
+     ],
+     "name": "Science fair",
+     "color": "#58a6ff",
+     "kind": "exhibition"
+    },
+    {
+     "id": "Z-hands",
+     "type": "zone",
+     "pts": [
+      [
+       31000,
+       1500
+      ],
+      [
+       46500,
+       1500
+      ],
+      [
+       46500,
+       20000
+      ],
+      [
+       31000,
+       20000
+      ]
+     ],
+     "name": "Hands-on",
+     "color": "#a371f7",
+     "kind": "exhibition"
+    },
+    {
+     "id": "Z-stage",
+     "type": "zone",
+     "pts": [
+      [
+       31000,
+       21000
+      ],
+      [
+       46500,
+       21000
+      ],
+      [
+       46500,
+       28800
+      ],
+      [
+       31000,
+       28800
+      ]
+     ],
+     "name": "Demo stage",
+     "color": "#f0883e",
+     "kind": "stage"
+    },
+    {
+     "id": "Z-cafe",
+     "type": "zone",
+     "pts": [
+      [
+       14000,
+       23500
+      ],
+      [
+       28000,
+       23500
+      ],
+      [
+       28000,
+       28800
+      ],
+      [
+       14000,
+       28800
+      ]
+     ],
+     "name": "Café",
+     "color": "#3fb950",
+     "kind": "cafe"
+    },
+    {
+     "id": "Bukvxr909ua",
+     "type": "booth",
+     "at": [
+      3000,
+      3000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "101",
+     "status": "allotted",
+     "exhibitor": "EX-1"
+    },
+    {
+     "id": "Bukvxr90aen",
+     "type": "booth",
+     "at": [
+      6000,
+      3000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "102",
+     "status": "allotted",
+     "exhibitor": "EX-2"
+    },
+    {
+     "id": "Bukvxr90byp",
+     "type": "booth",
+     "at": [
+      9000,
+      3000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "103",
+     "status": "allotted",
+     "exhibitor": "EX-3"
+    },
+    {
+     "id": "Bukvxr90c6v",
+     "type": "booth",
+     "at": [
+      12000,
+      3000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "104",
+     "status": "allotted",
+     "exhibitor": "EX-4"
+    },
+    {
+     "id": "Bukvxr90d2n",
+     "type": "booth",
+     "at": [
+      15000,
+      3000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "105",
+     "status": "free",
+     "note": "Kept free for a late school"
+    },
+    {
+     "id": "Bukvxr90eno",
+     "type": "booth",
+     "at": [
+      18000,
+      3000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "106",
+     "status": "free"
+    },
+    {
+     "id": "Bukvxr90fcy",
+     "type": "booth",
+     "at": [
+      21000,
+      3000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "107",
+     "status": "free"
+    },
+    {
+     "id": "Bukvxr90gsg",
+     "type": "booth",
+     "at": [
+      24000,
+      3000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "108",
+     "status": "free"
+    },
+    {
+     "id": "Bukvxr90hu2",
+     "type": "booth",
+     "at": [
+      3000,
+      6000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "109",
+     "status": "allotted",
+     "exhibitor": "EX-5"
+    },
+    {
+     "id": "Bukvxr90iq3",
+     "type": "booth",
+     "at": [
+      6000,
+      6000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "110",
+     "status": "allotted",
+     "exhibitor": "EX-6"
+    },
+    {
+     "id": "Bukvxr90j9l",
+     "type": "booth",
+     "at": [
+      9000,
+      6000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "111",
+     "status": "allotted",
+     "exhibitor": "EX-7"
+    },
+    {
+     "id": "Bukvxr90kgb",
+     "type": "booth",
+     "at": [
+      12000,
+      6000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "112",
+     "status": "allotted",
+     "exhibitor": "EX-8"
+    },
+    {
+     "id": "Bukvxr90l3r",
+     "type": "booth",
+     "at": [
+      15000,
+      6000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "113",
+     "status": "free"
+    },
+    {
+     "id": "Bukvxr90mip",
+     "type": "booth",
+     "at": [
+      18000,
+      6000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "114",
+     "status": "free"
+    },
+    {
+     "id": "Bukvxr90nc7",
+     "type": "booth",
+     "at": [
+      21000,
+      6000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "115",
+     "status": "free"
+    },
+    {
+     "id": "Bukvxr90o5y",
+     "type": "booth",
+     "at": [
+      24000,
+      6000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "116",
+     "status": "free"
+    },
+    {
+     "id": "Bukvxr90p75",
+     "type": "booth",
+     "at": [
+      3000,
+      13000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "117",
+     "status": "allotted",
+     "exhibitor": "EX-9"
+    },
+    {
+     "id": "Bukvxr90q2f",
+     "type": "booth",
+     "at": [
+      6000,
+      13000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "118",
+     "status": "allotted",
+     "exhibitor": "EX-10"
+    },
+    {
+     "id": "Bukvxr90rq4",
+     "type": "booth",
+     "at": [
+      9000,
+      13000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "119",
+     "status": "reserved",
+     "exhibitor": "EX-11"
+    },
+    {
+     "id": "Bukvxr90spr",
+     "type": "booth",
+     "at": [
+      12000,
+      13000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "120",
+     "status": "free"
+    },
+    {
+     "id": "Bukvxr90t7k",
+     "type": "booth",
+     "at": [
+      15000,
+      13000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "121",
+     "status": "free"
+    },
+    {
+     "id": "Bukvxr90up8",
+     "type": "booth",
+     "at": [
+      18000,
+      13000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "122",
+     "status": "free"
+    },
+    {
+     "id": "Bukvxr90vnq",
+     "type": "booth",
+     "at": [
+      21000,
+      13000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "123",
+     "status": "free"
+    },
+    {
+     "id": "Bukvxr90wbv",
+     "type": "booth",
+     "at": [
+      24000,
+      13000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "124",
+     "status": "free"
+    },
+    {
+     "id": "Bukvxr90xqr",
+     "type": "booth",
+     "at": [
+      3000,
+      16000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "125",
+     "status": "reserved",
+     "exhibitor": "EX-12"
+    },
+    {
+     "id": "Bukvxr90yyi",
+     "type": "booth",
+     "at": [
+      6000,
+      16000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "126",
+     "status": "reserved",
+     "exhibitor": "EX-13"
+    },
+    {
+     "id": "Bukvxr90z3j",
+     "type": "booth",
+     "at": [
+      9000,
+      16000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "127",
+     "status": "held",
+     "exhibitor": "EX-14"
+    },
+    {
+     "id": "Bukvxr910t0",
+     "type": "booth",
+     "at": [
+      12000,
+      16000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "128",
+     "status": "held",
+     "exhibitor": "EX-15"
+    },
+    {
+     "id": "Bukvxr911ol",
+     "type": "booth",
+     "at": [
+      15000,
+      16000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "129",
+     "status": "free"
+    },
+    {
+     "id": "Bukvxr9123g",
+     "type": "booth",
+     "at": [
+      18000,
+      16000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "130",
+     "status": "free"
+    },
+    {
+     "id": "Bukvxr913l9",
+     "type": "booth",
+     "at": [
+      21000,
+      16000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "131",
+     "status": "free"
+    },
+    {
+     "id": "Bukvxr914d1",
+     "type": "booth",
+     "at": [
+      24000,
+      16000
+     ],
+     "w": 3000,
+     "d": 3000,
+     "rot": 0,
+     "number": "132",
+     "status": "free"
+    },
+    {
+     "id": "X-wind",
+     "type": "exhibit",
+     "at": [
+      34000,
+      5000
+     ],
+     "w": 1200,
+     "d": 1200,
+     "rot": 0,
+     "name": "Wind tube",
+     "round": true,
+     "height": 2800,
+     "clearance": 1000,
+     "front": 1500,
+     "visitors": 6,
+     "minutes": 5,
+     "services": [
+      "power"
+     ],
+     "notes": "Fan noise; keep away from quiet areas",
+     "catalogue": "wind-tube"
+    },
+    {
+     "id": "X-water",
+     "type": "exhibit",
+     "at": [
+      41000,
+      5500
+     ],
+     "w": 2400,
+     "d": 1200,
+     "rot": 0,
+     "name": "Water table",
+     "height": 800,
+     "clearance": 1200,
+     "front": 1200,
+     "visitors": 10,
+     "minutes": 8,
+     "services": [
+      "power",
+      "water",
+      "drain"
+     ],
+     "notes": "Wet floor: non-slip mat around it",
+     "catalogue": "water-table"
+    },
+    {
+     "id": "X-rockets",
+     "type": "exhibit",
+     "at": [
+      36000,
+      15000
+     ],
+     "w": 2000,
+     "d": 1000,
+     "rot": 0,
+     "name": "Air rocket launcher",
+     "height": 1200,
+     "clearance": 1500,
+     "front": 2000,
+     "visitors": 6,
+     "minutes": 5,
+     "services": [
+      "power",
+      "air"
+     ],
+     "notes": "Rockets fly up: nothing hanging above (6 m clear)",
+     "catalogue": "air-rockets"
+    },
+    {
+     "id": "X-shake",
+     "type": "exhibit",
+     "at": [
+      42000,
+      15500
+     ],
+     "w": 1500,
+     "d": 1500,
+     "rot": 0,
+     "name": "Shake table",
+     "height": 1000,
+     "clearance": 1000,
+     "front": 1500,
+     "visitors": 6,
+     "minutes": 6,
+     "services": [
+      "power"
+     ],
+     "catalogue": "shake-table"
+    },
+    {
+     "id": "X-gears",
+     "type": "exhibit",
+     "at": [
+      47650,
+      10000
+     ],
+     "w": 3000,
+     "d": 300,
+     "rot": 90,
+     "name": "Gear wall",
+     "height": 2200,
+     "clearance": 500,
+     "front": 2000,
+     "visitors": 8,
+     "minutes": 6,
+     "services": [],
+     "notes": "Wall-mounted; parts tray at the front",
+     "catalogue": "gear-wall"
+    },
+    {
+     "id": "X-magnets",
+     "type": "exhibit",
+     "at": [
+      47650,
+      16500
+     ],
+     "w": 2400,
+     "d": 300,
+     "rot": 90,
+     "name": "Magnet wall",
+     "height": 2000,
+     "clearance": 500,
+     "front": 1500,
+     "visitors": 6,
+     "minutes": 4,
+     "services": [],
+     "notes": "Strong magnets: warning sign for pacemakers",
+     "catalogue": "magnet-wall"
+    },
+    {
+     "id": "X-stage",
+     "type": "exhibit",
+     "at": [
+      42500,
+      28300
+     ],
+     "w": 6000,
+     "d": 3000,
+     "rot": 180,
+     "name": "Demo stage",
+     "height": 600,
+     "clearance": 1000,
+     "front": 6000,
+     "visitors": 60,
+     "minutes": 20,
+     "services": [
+      "power",
+      "data",
+      "light"
+     ],
+     "catalogue": "stage"
+    },
+    {
+     "id": "S-p1",
+     "type": "service",
+     "at": [
+      34000,
+      7500
+     ],
+     "kind": "power"
+    },
+    {
+     "id": "S-p2",
+     "type": "service",
+     "at": [
+      41000,
+      8000
+     ],
+     "kind": "power"
+    },
+    {
+     "id": "S-w1",
+     "type": "service",
+     "at": [
+      40500,
+      3500
+     ],
+     "kind": "water"
+    },
+    {
+     "id": "S-d1",
+     "type": "service",
+     "at": [
+      41800,
+      3500
+     ],
+     "kind": "drain"
+    },
+    {
+     "id": "S-p3",
+     "type": "service",
+     "at": [
+      36000,
+      17600
+     ],
+     "kind": "power"
+    },
+    {
+     "id": "S-a1",
+     "type": "service",
+     "at": [
+      37500,
+      17600
+     ],
+     "kind": "air"
+    },
+    {
+     "id": "S-p4",
+     "type": "service",
+     "at": [
+      42000,
+      18000
+     ],
+     "kind": "power"
+    },
+    {
+     "id": "S-p5",
+     "type": "service",
+     "at": [
+      41000,
+      29200
+     ],
+     "kind": "power"
+    },
+    {
+     "id": "S-n1",
+     "type": "service",
+     "at": [
+      42500,
+      29200
+     ],
+     "kind": "data"
+    },
+    {
+     "id": "S-l1",
+     "type": "service",
+     "at": [
+      44000,
+      29200
+     ],
+     "kind": "light"
+    },
+    {
+     "id": "S-b0",
+     "type": "service",
+     "at": [
+      9000,
+      8000
+     ],
+     "kind": "power"
+    },
+    {
+     "id": "S-b1",
+     "type": "service",
+     "at": [
+      21000,
+      8000
+     ],
+     "kind": "power"
+    },
+    {
+     "id": "S-b2",
+     "type": "service",
+     "at": [
+      9000,
+      18000
+     ],
+     "kind": "power"
+    },
+    {
+     "id": "S-b3",
+     "type": "service",
+     "at": [
+      21000,
+      18000
+     ],
+     "kind": "power"
+    },
+    {
+     "id": "Y-info",
+     "type": "symbol",
+     "at": [
+      9500,
+      27800
+     ],
+     "symbol": "info",
+     "size": 900
+    },
+    {
+     "id": "Y-aid",
+     "type": "symbol",
+     "at": [
+      2500,
+      27800
+     ],
+     "symbol": "first-aid",
+     "size": 900
+    },
+    {
+     "id": "Y-wc",
+     "type": "symbol",
+     "at": [
+      12000,
+      28800
+     ],
+     "symbol": "toilet",
+     "size": 900
+    },
+    {
+     "id": "Y-cafe",
+     "type": "symbol",
+     "at": [
+      15500,
+      25000
+     ],
+     "symbol": "cafe",
+     "size": 1000
+    },
+    {
+     "id": "Y-ext",
+     "type": "symbol",
+     "at": [
+      30200,
+      2000
+     ],
+     "symbol": "extinguisher",
+     "size": 700
+    },
+    {
+     "id": "P-visit",
+     "type": "path",
+     "pts": [
+      [
+       6000,
+       28500
+      ],
+      [
+       15000,
+       11000
+      ],
+      [
+       27500,
+       11000
+      ],
+      [
+       33500,
+       10500
+      ],
+      [
+       44000,
+       11000
+      ],
+      [
+       42500,
+       22500
+      ]
+     ],
+     "name": "Suggested visit",
+     "color": "#f78166",
+     "route": true
+    },
+    {
+     "id": "M-width",
+     "type": "dim",
+     "a": [
+      0,
+      30000
+     ],
+     "b": [
+      48000,
+      30000
+     ],
+     "offset": 1800
+    },
+    {
+     "id": "M-depth",
+     "type": "dim",
+     "a": [
+      48000,
+      0
+     ],
+     "b": [
+      48000,
+      30000
+     ],
+     "offset": -1800
+    }
+   ],
+   "exhibitors": [
+    {
+     "id": "EX-1",
+     "name": "Kestrel Hill Makers",
+     "category": "Club",
+     "wants": 18
+    },
+    {
+     "id": "EX-2",
+     "name": "Lantern Lane Science Club",
+     "category": "School",
+     "wants": 9
+    },
+    {
+     "id": "EX-3",
+     "name": "Copperleaf Robotics",
+     "category": "School",
+     "wants": 9
+    },
+    {
+     "id": "EX-4",
+     "name": "Bluefin Junior Engineers",
+     "category": "Club",
+     "wants": 9
+    },
+    {
+     "id": "EX-5",
+     "name": "Saffron Valley Astronomy Circle",
+     "category": "Society",
+     "wants": 9
+    },
+    {
+     "id": "EX-6",
+     "name": "Riverstone Rocket Club",
+     "category": "Club",
+     "wants": 18
+    },
+    {
+     "id": "EX-7",
+     "name": "Tinker Owl Workshop",
+     "category": "Makerspace",
+     "wants": 9
+    },
+    {
+     "id": "EX-8",
+     "name": "Mossgate Botany Group",
+     "category": "School",
+     "wants": 9
+    },
+    {
+     "id": "EX-9",
+     "name": "Quarry Road Coders",
+     "category": "Club",
+     "wants": 9
+    },
+    {
+     "id": "EX-10",
+     "name": "Starling Bay Weather Watch",
+     "category": "Society",
+     "wants": 9
+    },
+    {
+     "id": "EX-11",
+     "name": "Ember Street Chemistry Lab",
+     "category": "School",
+     "wants": 18
+    },
+    {
+     "id": "EX-12",
+     "name": "Pebble Creek Pond Survey",
+     "category": "School",
+     "wants": 9
+    },
+    {
+     "id": "EX-13",
+     "name": "Northwind Kite Builders",
+     "category": "Club",
+     "wants": 9
+    },
+    {
+     "id": "EX-14",
+     "name": "Granite Fold Geology Club",
+     "category": "Society",
+     "wants": 9
+    },
+    {
+     "id": "EX-15",
+     "name": "Little Lighthouse Optics",
+     "category": "Makerspace",
+     "wants": 9
+    },
+    {
+     "id": "EX-16",
+     "name": "Cobalt Crescent Electronics",
+     "category": "Club",
+     "wants": 18,
+     "notes": "On the waiting list for a corner booth"
+    }
+   ],
+   "checks": {
+    "aisle": 1800,
+    "turning": 1500,
+    "exitTravel": 45000,
+    "areaPerPerson": 1.5,
+    "exitWidthPerPerson": 5,
+    "serviceReach": 5000
+   },
+   "sheet": {
+    "title": "Science fair — hall plan",
+    "venue": "Exhibition hall",
+    "date": "2027-01-16",
+    "drawnBy": "Exhibitions team"
+   },
+   "pricing": {
+    "currency": "₹",
+    "perM2": 500,
+    "premium": 10
+   }
+  },
+  {
+   "id": "DG-visit",
+   "kind": "diagram",
+   "name": "A visit to the fair",
+   "type": "flowchart",
+   "direction": "down",
+   "theme": "Night",
+   "nodes": [
+    {
+     "id": "f1",
+     "shape": "terminator",
+     "x": 110,
+     "y": 0,
+     "w": 170,
+     "h": 56,
+     "text": "Arrive at the entrance"
+    },
+    {
+     "id": "f2",
+     "shape": "decision",
+     "x": 110,
+     "y": 116,
+     "w": 170,
+     "h": 100,
+     "text": "Have a fair passport?"
+    },
+    {
+     "id": "f3",
+     "shape": "process",
+     "x": 110,
+     "y": 276,
+     "w": 170,
+     "h": 64,
+     "text": "Pick one up at the information desk"
+    },
+    {
+     "id": "f4",
+     "shape": "process",
+     "x": 110,
+     "y": 400,
+     "w": 170,
+     "h": 64,
+     "text": "Visit the booths, collect stamps"
+    },
+    {
+     "id": "f5",
+     "shape": "process",
+     "x": 110,
+     "y": 524,
+     "w": 170,
+     "h": 64,
+     "text": "Try the hands-on exhibits"
+    },
+    {
+     "id": "f6",
+     "shape": "decision",
+     "x": 110,
+     "y": 648,
+     "w": 170,
+     "h": 100,
+     "text": "A demo starting soon?"
+    },
+    {
+     "id": "f7",
+     "shape": "process",
+     "x": 0,
+     "y": 808,
+     "w": 170,
+     "h": 64,
+     "text": "Watch the demo on stage"
+    },
+    {
+     "id": "f8",
+     "shape": "process",
+     "x": 220,
+     "y": 808,
+     "w": 170,
+     "h": 64,
+     "text": "Café"
+    },
+    {
+     "id": "f9",
+     "shape": "terminator",
+     "x": 110,
+     "y": 932,
+     "w": 170,
+     "h": 56,
+     "text": "Stamp-filled passport out at the exit"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e-f1-f2",
+     "from": "f1",
+     "to": "f2",
+     "style": "orthogonal",
+     "arrow": "end"
+    },
+    {
+     "id": "e-f2-f3",
+     "from": "f2",
+     "to": "f3",
+     "style": "orthogonal",
+     "arrow": "end",
+     "label": "No"
+    },
+    {
+     "id": "e-f2-f4",
+     "from": "f2",
+     "to": "f4",
+     "style": "orthogonal",
+     "arrow": "end",
+     "label": "Yes"
+    },
+    {
+     "id": "e-f3-f4",
+     "from": "f3",
+     "to": "f4",
+     "style": "orthogonal",
+     "arrow": "end"
+    },
+    {
+     "id": "e-f4-f5",
+     "from": "f4",
+     "to": "f5",
+     "style": "orthogonal",
+     "arrow": "end"
+    },
+    {
+     "id": "e-f5-f6",
+     "from": "f5",
+     "to": "f6",
+     "style": "orthogonal",
+     "arrow": "end"
+    },
+    {
+     "id": "e-f6-f7",
+     "from": "f6",
+     "to": "f7",
+     "style": "orthogonal",
+     "arrow": "end",
+     "label": "Yes"
+    },
+    {
+     "id": "e-f6-f8",
+     "from": "f6",
+     "to": "f8",
+     "style": "orthogonal",
+     "arrow": "end",
+     "label": "No"
+    },
+    {
+     "id": "e-f7-f9",
+     "from": "f7",
+     "to": "f9",
+     "style": "orthogonal",
+     "arrow": "end"
+    },
+    {
+     "id": "e-f8-f9",
+     "from": "f8",
+     "to": "f9",
+     "style": "orthogonal",
+     "arrow": "end"
+    }
+   ]
+  },
+  {
+   "id": "DG-team",
+   "kind": "diagram",
+   "name": "The fair team",
+   "type": "org",
+   "direction": "down",
+   "theme": "Paper",
+   "nodes": [
+    {
+     "id": "t1",
+     "shape": "card",
+     "x": 600,
+     "y": 0,
+     "w": 200,
+     "h": 74,
+     "text": "Fair lead",
+     "sub": "Runs the day, speaks for the fair"
+    },
+    {
+     "id": "t2",
+     "shape": "card",
+     "x": 120,
+     "y": 144,
+     "w": 200,
+     "h": 74,
+     "text": "Floor manager",
+     "sub": "Hall, build-up, break-down"
+    },
+    {
+     "id": "t3",
+     "shape": "card",
+     "x": 480,
+     "y": 144,
+     "w": 200,
+     "h": 74,
+     "text": "Exhibitor desk",
+     "sub": "Booths, badges, questions"
+    },
+    {
+     "id": "t4",
+     "shape": "card",
+     "x": 840,
+     "y": 144,
+     "w": 200,
+     "h": 74,
+     "text": "Volunteer lead",
+     "sub": "Rotas and briefings"
+    },
+    {
+     "id": "t5",
+     "shape": "card",
+     "x": 1200,
+     "y": 144,
+     "w": 200,
+     "h": 74,
+     "text": "Safety officer",
+     "sub": "Exits, first aid, checks"
+    },
+    {
+     "id": "t6",
+     "shape": "card",
+     "x": 0,
+     "y": 288,
+     "w": 200,
+     "h": 74,
+     "text": "Build-up crew",
+     "sub": "Walls, power, signs"
+    },
+    {
+     "id": "t7",
+     "shape": "card",
+     "x": 240,
+     "y": 288,
+     "w": 200,
+     "h": 74,
+     "text": "Sound and light",
+     "sub": "Stage, screens"
+    },
+    {
+     "id": "t8",
+     "shape": "card",
+     "x": 720,
+     "y": 288,
+     "w": 200,
+     "h": 74,
+     "text": "Booth helpers",
+     "sub": "Help exhibitors settle in"
+    },
+    {
+     "id": "t9",
+     "shape": "card",
+     "x": 960,
+     "y": 288,
+     "w": 200,
+     "h": 74,
+     "text": "Guides",
+     "sub": "Tours for school groups"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e-t1-t2",
+     "from": "t1",
+     "to": "t2",
+     "style": "orthogonal",
+     "arrow": "none"
+    },
+    {
+     "id": "e-t1-t3",
+     "from": "t1",
+     "to": "t3",
+     "style": "orthogonal",
+     "arrow": "none"
+    },
+    {
+     "id": "e-t1-t4",
+     "from": "t1",
+     "to": "t4",
+     "style": "orthogonal",
+     "arrow": "none"
+    },
+    {
+     "id": "e-t1-t5",
+     "from": "t1",
+     "to": "t5",
+     "style": "orthogonal",
+     "arrow": "none"
+    },
+    {
+     "id": "e-t2-t6",
+     "from": "t2",
+     "to": "t6",
+     "style": "orthogonal",
+     "arrow": "none"
+    },
+    {
+     "id": "e-t2-t7",
+     "from": "t2",
+     "to": "t7",
+     "style": "orthogonal",
+     "arrow": "none"
+    },
+    {
+     "id": "e-t4-t8",
+     "from": "t4",
+     "to": "t8",
+     "style": "orthogonal",
+     "arrow": "none"
+    },
+    {
+     "id": "e-t4-t9",
+     "from": "t4",
+     "to": "t9",
+     "style": "orthogonal",
+     "arrow": "none"
+    }
+   ]
+  },
+  {
+   "id": "SC-build",
+   "kind": "schedule",
+   "name": "Build-up and fair days",
+   "workdays": true,
+   "holidays": [],
+   "tasks": [
+    {
+     "id": "g-hall",
+     "name": "Hall",
+     "start": "2027-01-11",
+     "days": 0,
+     "done": 0,
+     "after": [],
+     "group": true
+    },
+    {
+     "id": "t-mark",
+     "name": "Floor marking",
+     "start": "2027-01-11",
+     "days": 1,
+     "done": 100,
+     "after": [],
+     "parent": "g-hall",
+     "who": "Floor manager"
+    },
+    {
+     "id": "t-walls",
+     "name": "Shell walls for the booths",
+     "start": "2027-01-11",
+     "days": 2,
+     "done": 50,
+     "after": [
+      "t-mark"
+     ],
+     "parent": "g-hall",
+     "who": "Build-up crew"
+    },
+    {
+     "id": "t-power",
+     "name": "Power and data",
+     "start": "2027-01-11",
+     "days": 2,
+     "done": 0,
+     "after": [
+      "t-mark"
+     ],
+     "parent": "g-hall",
+     "who": "Electrician"
+    },
+    {
+     "id": "t-signs",
+     "name": "Carpet and signs",
+     "start": "2027-01-11",
+     "days": 1,
+     "done": 0,
+     "after": [
+      "t-walls"
+     ],
+     "parent": "g-hall",
+     "who": "Build-up crew"
+    },
+    {
+     "id": "g-hands",
+     "name": "Hands-on zone",
+     "start": "2027-01-11",
+     "days": 0,
+     "done": 0,
+     "after": [],
+     "group": true
+    },
+    {
+     "id": "t-arrive",
+     "name": "Exhibits arrive",
+     "start": "2027-01-11",
+     "days": 1,
+     "done": 0,
+     "after": [
+      "t-mark"
+     ],
+     "parent": "g-hands",
+     "who": "Floor manager"
+    },
+    {
+     "id": "t-setup",
+     "name": "Set up exhibits",
+     "start": "2027-01-11",
+     "days": 2,
+     "done": 0,
+     "after": [
+      "t-arrive",
+      "t-power"
+     ],
+     "parent": "g-hands",
+     "who": "Exhibits team"
+    },
+    {
+     "id": "t-test",
+     "name": "Test everything",
+     "start": "2027-01-11",
+     "days": 1,
+     "done": 0,
+     "after": [
+      "t-setup"
+     ],
+     "parent": "g-hands",
+     "who": "Exhibits team"
+    },
+    {
+     "id": "t-stage",
+     "name": "Stage sound and light",
+     "start": "2027-01-11",
+     "days": 1,
+     "done": 0,
+     "after": [
+      "t-power"
+     ],
+     "who": "Sound and light"
+    },
+    {
+     "id": "t-exh",
+     "name": "Exhibitors set up their booths",
+     "start": "2027-01-11",
+     "days": 1,
+     "done": 0,
+     "after": [
+      "t-signs",
+      "t-power"
+     ],
+     "who": "Exhibitor desk"
+    },
+    {
+     "id": "m-open",
+     "name": "Doors open",
+     "start": "2027-01-11",
+     "days": 0,
+     "done": 0,
+     "after": [
+      "t-test",
+      "t-exh",
+      "t-stage"
+     ]
+    },
+    {
+     "id": "t-fair",
+     "name": "Fair days",
+     "start": "2027-01-11",
+     "days": 2,
+     "done": 0,
+     "after": [
+      "m-open"
+     ],
+     "who": "Everyone"
+    },
+    {
+     "id": "t-down",
+     "name": "Break-down",
+     "start": "2027-01-11",
+     "days": 1,
+     "done": 0,
+     "after": [
+      "t-fair"
+     ],
+     "who": "Build-up crew"
+    }
+   ]
+  }
+ ]
+}

@@ -91,15 +91,19 @@ pub fn recovery_path(dir: &Path) -> PathBuf {
 pub fn asset_kind(name: &str) -> &'static str {
     let ext = Path::new(name).extension().and_then(|e| e.to_str()).unwrap_or("").to_ascii_lowercase();
     match ext.as_str() {
-        "png" | "jpg" | "jpeg" | "webp" | "gif" | "svg" | "avif" | "bmp" => "image",
-        "mp4" | "m4v" | "webm" | "mov" | "mkv" | "ogv" => "video",
-        "mp3" | "wav" | "ogg" | "oga" | "m4a" | "aac" | "flac" | "opus" => "audio",
-        "glb" | "gltf" | "obj" | "stl" | "ply" => "model",
+        "png" | "jpg" | "jpeg" | "webp" | "gif" | "svg" | "avif" | "bmp" | "tif" | "tiff" | "dpx" | "exr" | "tga" | "jxl" | "heic" | "heif" | "psd" => "image",
+        "mp4" | "m4v" | "webm" | "mov" | "mkv" | "ogv" | "mxf" | "avi" | "mts" | "m2ts" | "ts" | "mpg" | "mpeg" | "wmv" | "flv" | "3gp" | "dv" | "y4m" => "video",
+        "mp3" | "wav" | "ogg" | "oga" | "m4a" | "aac" | "flac" | "opus" | "aif" | "aiff" | "wma" | "ac3" | "eac3" | "caf" | "w64" => "audio",
+        "glb" | "gltf" | "obj" | "stl" | "ply" | "fbx" | "3mf" | "dae" => "model",
+        "splat" | "spz" | "ksplat" | "sog" => "splat",
         "ttf" | "otf" | "woff" | "woff2" => "font",
         "pdf" => "pdf",
         "html" | "htm" => "web",
         "js" | "mjs" => "code",
         "json" | "csv" | "txt" | "geojson" => "data",
+        "simpack" => "simpack",
+        "swf" | "spl" => "flash",
+        "dcr" | "dir" | "dxr" => "shockwave",
         _ => "other",
     }
 }
@@ -109,6 +113,14 @@ pub fn import_asset(dir: &Path, source: &Path) -> Result<Value> {
     let name = source.file_name().and_then(|n| n.to_str()).ok_or_else(|| anyhow!("no file name"))?;
     let assets = dir.join("assets");
     std::fs::create_dir_all(&assets)?;
+    if source.is_dir() && source.join("simulation.json").is_file() {
+        // A simulation pack's folder becomes one .simpack file.
+        let m: Value = util::read_json(&source.join("simulation.json")).context("simulation.json is not valid JSON")?;
+        let file = format!("{}-{}.simpack", util::safe_file_name(util::s(&m, "id")), util::safe_file_name(util::s(&m, "version")));
+        let target = unique(&assets, &file);
+        crate::simpacks::pack_folder(source, &target)?;
+        return describe(dir, &target, &file);
+    }
     if source.is_dir() {
         let entry = ["index.html", "index.htm"].into_iter().find(|n| source.join(n).exists()).ok_or_else(|| anyhow!("The folder has no index.html"))?;
         let target = unique(&assets, &util::safe_file_name(name));
@@ -122,6 +134,101 @@ pub fn import_asset(dir: &Path, source: &Path) -> Result<Value> {
     describe(dir, &target, name)
 }
 
+/// "+Y", "-Y", "COLMAP (-Y)", "+Z" … → "+y", "-y", "+z" ("" when unknown).
+fn up_of(text: &str) -> String {
+    let t = text.to_ascii_lowercase();
+    let b = t.as_bytes();
+    for i in 0..b.len().saturating_sub(1) {
+        if (b[i] == b'+' || b[i] == b'-') && matches!(b[i + 1], b'x' | b'y' | b'z') {
+            return t[i..i + 2].to_string();
+        }
+    }
+    String::new()
+}
+
+/// What OpenLift Studio made in one of its jobs, as assets: splats (with which way is up), 4D splat sequences (the
+/// folder of frames with its sequence.json), meshes, and stereo pictures and videos (with their stereo layout).
+/// `job` is the job's folder or its job.json. Previews, CAD files and code are left out.
+pub fn import_openlift(dir: &Path, job: &Path) -> Result<Value> {
+    let file = if job.is_dir() { job.join("job.json") } else { job.to_path_buf() };
+    let job_dir = file.parent().ok_or_else(|| anyhow!("no job folder"))?.to_path_buf();
+    let j = util::read_json(&file).with_context(|| format!("{} is not an OpenLift job (no job.json)", job.display()))?;
+    let title = util::s(&j, "title").to_string();
+    let source = format!("OpenLift Studio: {}", if title.is_empty() { util::s(&j, "pipeline") } else { &title });
+    // A job folder copied from another computer: its own paths, under this folder.
+    let old_dir = util::s(&j, "job_dir").to_string();
+    let locate = |p: &str| -> Option<PathBuf> {
+        let abs = PathBuf::from(p);
+        if abs.exists() {
+            return Some(abs);
+        }
+        if !old_dir.is_empty() {
+            if let Ok(rel) = abs.strip_prefix(&old_dir) {
+                let here = job_dir.join(rel);
+                if here.exists() {
+                    return Some(here);
+                }
+            }
+        }
+        let name = abs.file_name()?;
+        walk(&job_dir).into_iter().find(|f| f.file_name() == Some(name))
+    };
+    let assets = dir.join("assets");
+    std::fs::create_dir_all(&assets)?;
+    let mut out = vec![];
+    let mut skipped = vec![];
+    for a in util::arr(&j, "artifacts") {
+        let kind = util::s(a, "kind");
+        if a.get("preview").and_then(Value::as_bool) == Some(true) || !matches!(kind, "splat" | "splat4d" | "mesh" | "video" | "image") {
+            continue;
+        }
+        let Some(path) = locate(util::s(a, "path")) else {
+            skipped.push(util::s(a, "path").to_string());
+            continue;
+        };
+        let up = up_of(&a.get("up").map(|v| v.as_str().map(str::to_string).unwrap_or_else(|| v.to_string())).unwrap_or_default());
+        let described = if kind == "splat4d" {
+            // The frames' folder, whole.
+            let folder = path.parent().ok_or_else(|| anyhow!("no frames folder"))?;
+            let name = format!("{}-4d", util::safe_file_name(if title.is_empty() { "splat" } else { &title }));
+            let target = unique(&assets, &name);
+            copy_dir(folder, &target)?;
+            let seq_name = path.file_name().unwrap().to_string_lossy().to_string();
+            let seq = util::read_json(&target.join(&seq_name)).unwrap_or(Value::Null);
+            let rel = format!("assets/{}/{}", target.file_name().unwrap().to_string_lossy(), seq_name);
+            let mut d = json!({ "name": format!("{} (4D)", util::s(a, "label")), "path": rel, "kind": "splat", "sha256": util::sha256_file(&target.join(&seq_name))?, "size": dir_size(&target) });
+            d["frames"] = json!(util::arr(&seq, "frames").len());
+            d["fps"] = seq.get("fps").cloned().unwrap_or(json!(15));
+            if up.is_empty() {
+                d["up"] = json!(up_of(util::s(&seq, "up")));
+            }
+            d
+        } else {
+            let mut d = import_asset(dir, &path)?;
+            if kind == "splat" {
+                d["kind"] = json!("splat");
+            }
+            if let Some(st) = a.get("stereo").and_then(Value::as_str) {
+                let t = st.to_ascii_lowercase();
+                let half = t.contains("half");
+                let layout = if t.contains("vr180") { "vr180" } else if t.contains("anaglyph") { "anaglyph" } else if t.contains("ou") || t.contains("tb") || t.contains("over") { if half { "ou-half" } else { "ou" } } else if t.contains("sbs") || t.contains("side") { if half { "sbs-half" } else { "sbs" } } else { "" };
+                if !layout.is_empty() {
+                    d["stereo"] = json!(layout);
+                }
+            }
+            d
+        };
+        let mut d = described;
+        if !up.is_empty() {
+            d["up"] = json!(up);
+        }
+        d["source"] = json!(source);
+        out.push(d);
+    }
+    Ok(json!({ "job": { "title": title, "pipeline": util::s(&j, "pipeline"), "status": util::s(&j, "status") }, "assets": out, "missing": skipped }))
+}
+
+
 /// Stores uploaded bytes (drag and drop from the browser) into `assets/`.
 pub fn store_upload(dir: &Path, name: &str, data: &[u8]) -> Result<Value> {
     let assets = dir.join("assets");
@@ -131,15 +238,44 @@ pub fn store_upload(dir: &Path, name: &str, data: &[u8]) -> Result<Value> {
     describe(dir, &target, name)
 }
 
-fn describe(dir: &Path, target: &Path, name: &str) -> Result<Value> {
-    let rel = target.strip_prefix(dir)?.to_string_lossy().replace('\\', "/");
-    Ok(json!({
-        "name": name, "path": rel, "kind": asset_kind(name),
-        "sha256": util::sha256_file(target)?, "size": std::fs::metadata(target)?.len(),
-    }))
+/// The kind of a stored file: by its name, and for PLY by its header (Gaussian splats carry f_dc_*, scale_* …).
+pub fn file_kind(path: &Path, name: &str) -> &'static str {
+    let kind = asset_kind(name);
+    if kind == "model" && name.to_ascii_lowercase().ends_with(".ply") {
+        let mut head = vec![0u8; 8192];
+        if let Ok(mut f) = std::fs::File::open(path) {
+            use std::io::Read;
+            let n = f.read(&mut head).unwrap_or(0);
+            let text = String::from_utf8_lossy(&head[..n]);
+            let header = text.split("end_header").next().unwrap_or("");
+            if header.contains("f_dc_0") || (header.contains("scale_0") && header.contains("rot_0")) {
+                return "splat";
+            }
+        }
+    }
+    kind
 }
 
-fn unique(dir: &Path, name: &str) -> PathBuf {
+fn describe(dir: &Path, target: &Path, name: &str) -> Result<Value> {
+    let rel = target.strip_prefix(dir)?.to_string_lossy().replace('\\', "/");
+    let kind = file_kind(target, name);
+    let mut out = json!({
+        "name": name, "path": rel, "kind": kind,
+        "sha256": util::sha256_file(target)?, "size": std::fs::metadata(target)?.len(),
+    });
+    if kind == "simpack" {
+        match crate::simpacks::manifest_of(target) {
+            Ok(m) => out["sim"] = m,
+            Err(e) => {
+                let _ = std::fs::remove_file(target);
+                bail!("{name}: {e:#}");
+            }
+        }
+    }
+    Ok(out)
+}
+
+pub fn unique(dir: &Path, name: &str) -> PathBuf {
     let p = dir.join(name);
     if !p.exists() {
         return p;
@@ -163,7 +299,7 @@ fn copy_dir(from: &Path, to: &Path) -> Result<()> {
     Ok(())
 }
 
-fn dir_size(dir: &Path) -> u64 {
+pub fn dir_size(dir: &Path) -> u64 {
     walk(dir).iter().filter_map(|p| std::fs::metadata(p).ok()).map(|m| m.len()).sum()
 }
 
@@ -201,6 +337,30 @@ fn package_files(dir: &Path, doc: &Value) -> Result<Vec<String>> {
             } else {
                 files.push(rel.to_string());
             }
+            // Optimised media made for a file the viewer cannot play travels with it.
+            let proxy = util::s(a, "proxy");
+            if !proxy.is_empty() {
+                if let Some(full) = util::safe_join(dir, proxy).filter(|p| p.exists()) {
+                    files.push(full.strip_prefix(dir)?.to_string_lossy().replace('\\', "/"));
+                }
+            }
+        }
+    }
+    // Plug-in packages the exhibit carries (plugins/<id>/…).
+    for p in doc.get("plugins").and_then(Value::as_array).into_iter().flatten() {
+        if util::s(p, "kind") != "package" {
+            continue;
+        }
+        let id = p.get("manifest").map(|m| util::s(m, "id")).unwrap_or("");
+        if !crate::plugins::valid_id(id) {
+            continue;
+        }
+        let folder = dir.join("plugins").join(id);
+        if !folder.is_dir() {
+            bail!("Missing plug-in folder: plugins/{id}");
+        }
+        for f in walk(&folder) {
+            files.push(f.strip_prefix(dir)?.to_string_lossy().replace('\\', "/"));
         }
     }
     files.sort();
@@ -412,6 +572,31 @@ mod tests {
         });
         save(dir, &doc).unwrap();
         doc
+    }
+
+    #[test]
+    fn packages_carry_plugin_folders() {
+        let tmp = tempfile::tempdir().unwrap();
+        let src = tmp.path().join("src");
+        let mut doc = sample(&src);
+        std::fs::create_dir_all(src.join("plugins/clock/lib")).unwrap();
+        std::fs::write(src.join("plugins/clock/plugin.json"), r#"{"id":"clock","name":"Clock","main":"main.js"}"#).unwrap();
+        std::fs::write(src.join("plugins/clock/main.js"), "export function activate() {}").unwrap();
+        std::fs::write(src.join("plugins/clock/lib/face.js"), "export const r = 1;").unwrap();
+        // A plug-in folder the exhibit does not list stays out.
+        std::fs::create_dir_all(src.join("plugins/unused")).unwrap();
+        std::fs::write(src.join("plugins/unused/main.js"), "x").unwrap();
+        doc["plugins"] = json!([{ "id": "pkg:clock", "name": "Clock", "kind": "package", "manifest": { "id": "clock", "name": "Clock", "main": "main.js" } }]);
+        let pkg = tmp.path().join("t.oex");
+        let info = export_package(&src, &doc, &pkg).unwrap();
+        assert_eq!(info["files"], 5);
+        let out = tmp.path().join("out");
+        extract_package(&pkg, &out).unwrap();
+        assert!(out.join("plugins/clock/lib/face.js").is_file());
+        assert!(!out.join("plugins/unused").exists());
+        // A listed plug-in whose folder is missing is an error, not a silently broken exhibit.
+        std::fs::remove_dir_all(src.join("plugins/clock")).unwrap();
+        assert!(export_package(&src, &doc, &tmp.path().join("t2.oex")).unwrap_err().to_string().contains("plugins/clock"));
     }
 
     #[test]

@@ -216,16 +216,10 @@ export function surfaceShapeCode(s: Surface | undefined): number {
   return { plane: 1, cylinder: 2, sphere: 3, dome: 4, box: 5, mesh: 0 }[s.shape] ?? 0;
 }
 
-/** Loads an OBJ, GLB or glTF file as one merged geometry (positions and UVs) for a mesh surface. */
+/** Loads a model file (any format models.ts reads) as one merged geometry (positions and UVs) for a mesh surface. */
 export async function loadSurfaceMesh(url: string, name: string): Promise<THREE.BufferGeometry | null> {
-  let root: THREE.Object3D;
-  if (name.toLowerCase().endsWith('.obj')) {
-    const { OBJLoader } = await import('three/examples/jsm/loaders/OBJLoader.js');
-    root = await new OBJLoader().loadAsync(url);
-  } else {
-    const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
-    root = (await new GLTFLoader().loadAsync(url)).scene;
-  }
+  const { loadModel } = await import('./models');
+  const root = await loadModel(url, name);
   root.updateMatrixWorld(true);
   const { mergeGeometries } = await import('three/examples/jsm/utils/BufferGeometryUtils.js');
   const parts: THREE.BufferGeometry[] = [];

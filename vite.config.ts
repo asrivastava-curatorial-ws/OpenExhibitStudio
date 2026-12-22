@@ -46,7 +46,7 @@ export default defineConfig({
     target: 'es2022',
     chunkSizeWarningLimit: 2500,
     rollupOptions: {
-      input: { studio: page('studio'), runner: page('runner'), join: page('join'), present: page('present'), board: page('board'), download: page('download') },
+      input: { studio: page('studio'), runner: page('runner'), join: page('join'), present: page('present'), board: page('board'), download: page('download'), streams: page('streams'), remote: page('remote'), tour: page('tour'), ar: page('ar'), passport: page('passport'), simframe: page('simframe'), staff: page('staff') },
     },
   },
   server: { port: 5173, strictPort: true },

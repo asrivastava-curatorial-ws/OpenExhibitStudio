@@ -79,8 +79,8 @@ try:
         # Q1 choice: Asha right, Ravi wrong
         host.keyboard.press("Space")
         for ph in phones: ph.wait_for_selector("text=Largest planet?")
-        phones[0].click("button.tile:has-text('Jupiter')")
-        phones[1].click("button.tile:has-text('Mars')")
+        phones[0].click("button.choice:has-text('Jupiter')")
+        phones[1].click("button.choice:has-text('Mars')")
         time.sleep(0.6)
         phones[0].screenshot(path=str(OUT / "phone-q1.png"))
         host.screenshot(path=str(OUT / "host-q1.png"))
@@ -88,7 +88,7 @@ try:
         check(hv["phase"] == "closed", f"everyone answered closes the question (phase {hv['phase']})")
         host.keyboard.press("Space")  # reveal
         phones[0].wait_for_selector("text=Correct")
-        phones[1].wait_for_selector("text=Not this time")
+        phones[1].wait_for_selector("text=Incorrect")
         phones[0].screenshot(path=str(OUT / "phone-q1-reveal.png"))
         hv = core.api("/api/aud/host")
         scores = {p["name"]: p["score"] for p in hv["participants"]}
@@ -99,8 +99,8 @@ try:
         # Q2 poll
         host.keyboard.press("Space")
         for ph in phones: ph.wait_for_selector("text=Favourite gallery?")
-        phones[0].click("button.tile:has-text('Space')")
-        phones[1].click("button.tile:has-text('Space')")
+        phones[0].click("button.choice:has-text('Space')")
+        phones[1].click("button.choice:has-text('Space')")
         time.sleep(0.5)
         hv = core.api("/api/aud/host")
         check(hv["results"]["counts"] == [0, 2], f"poll counts {hv['results'].get('counts')}")
