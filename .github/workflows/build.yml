@@ -84,9 +84,13 @@ jobs:
           if ls src-tauri/binaries/ffmpeg-* >/dev/null 2>&1; then extra="--config src-tauri/tauri.ffmpeg.json"; else echo "::warning::FFmpeg was not fetched; the installers will use the computer's own"; fi
           if [ "$RUNNER_OS" = Linux ]; then
             npx tauri build --bundles deb $target 2>&1 | tee package.log
-            npx tauri build --bundles appimage $target $extra 2>&1 | tee -a package.log
+            npx tauri build --bundles appimage $target $extra 2>&1 | tee -a package.log \
+              || { [ -n "$extra" ] && echo "::warning::Packaging with FFmpeg failed; packaging without it" \
+                   && npx tauri build --bundles appimage $target 2>&1 | tee -a package.log; }
           else
-            npx tauri build --bundles ${{ matrix.bundles }} $target $extra 2>&1 | tee package.log
+            npx tauri build --bundles ${{ matrix.bundles }} $target $extra 2>&1 | tee package.log \
+              || { [ -n "$extra" ] && echo "::warning::Packaging with FFmpeg failed; packaging without it" \
+                   && npx tauri build --bundles ${{ matrix.bundles }} $target 2>&1 | tee -a package.log; }
           fi
 
       # Step logs need a GitHub sign-in; annotations and the job summary are public, so a failure

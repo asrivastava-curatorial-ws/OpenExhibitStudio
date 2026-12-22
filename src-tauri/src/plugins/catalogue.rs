@@ -296,10 +296,12 @@ mod tests {
         assert!(clean_entry(&json!({ "id": "clock", "name": "C", "version": "1", "url": "x", "sha256": "abc", "permissions": [] })).is_err());
         assert_eq!(package_url("https://museum.example/pl/catalogue.json", "clock-1.oexplugin").unwrap(), "https://museum.example/pl/clock-1.oexplugin");
         assert_eq!(package_url(BUILTIN, "clock-1.oexplugin").unwrap(), "builtin:clock-1.oexplugin");
-        let beside = Path::new("/srv/pl").join("clock-1.oexplugin").to_string_lossy().to_string();
-        assert_eq!(package_url("/srv/pl/catalogue.json", "clock-1.oexplugin").unwrap(), beside);
-        assert!(package_url("/srv/pl/catalogue.json", "../secret").is_err());
-        assert!(package_url("/srv/pl/catalogue.json", "/etc/passwd").is_err());
+        // A catalogue in a folder (an absolute path on this system: /srv/pl or C:\\…\\pl).
+        let dir = std::env::temp_dir().join("pl");
+        let cat = dir.join("catalogue.json").to_string_lossy().to_string();
+        assert_eq!(package_url(&cat, "clock-1.oexplugin").unwrap(), dir.join("clock-1.oexplugin").to_string_lossy());
+        assert!(package_url(&cat, "../secret").is_err());
+        assert!(package_url(&cat, "/etc/passwd").is_err());
     }
 
     #[test]

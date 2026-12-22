@@ -260,9 +260,21 @@ fn host_name() -> String {
 
 /// The name other programs list: "HOST (name)", at most 63 characters.
 pub fn full_name(name: &str) -> String {
-    let host = host_name();
-    let room = 63usize.saturating_sub(host.len() + 3);
-    let name: String = name.chars().take(room.max(1)).collect();
+    // 63 bytes in all. The source's own name keeps up to 40 bytes; a long computer name
+    // (build machines, some Macs) is shortened rather than the source's name lost.
+    let mut cut = 0;
+    for (i, c) in name.char_indices() {
+        if i + c.len_utf8() > 40 {
+            break;
+        }
+        cut = i + c.len_utf8();
+    }
+    let name = &name[..cut];
+    let mut host = host_name();
+    let room = 63usize.saturating_sub(name.len() + 3);
+    while host.len() > room {
+        host.pop();
+    }
     format!("{host} ({name})")
 }
 
@@ -623,6 +635,7 @@ mod tests {
         assert_eq!(unescape(r"PC1\032(x)"), "PC1 (x)");
         assert!(full_name("Main").ends_with(" (Main)"));
         assert!(full_name(&"x".repeat(200)).len() <= 63);
+        assert!(full_name("Main output of the lobby").ends_with(" (Main output of the lobby)"));
     }
 
     #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
